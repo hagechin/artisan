@@ -1451,7 +1451,7 @@ class ApplicationWindow(QMainWindow):
         'eventquantifiermin', 'eventquantifiermax', 'eventquantifiercoarse', 'eventquantifieraction', 'clusterEventsFlag', 'eventquantifierlinspaces',
         'eventquantifierthresholdfine', 'eventquantifierthresholdcoarse', 'eventquantifierthresholdmed', 'lastdigitizedvalue', 'lastdigitizedtemp',
         'readingslcdsflags', 'controlsflags', 'logoimgalpha', 'logoimgflag', 'logofilename', 'redrawOnResize', 'searchtextartisansettings', 'fileMenu', 'editMenu',
-        'RoastMenu', 'ConfMenu', 'ToolkitMenu', 'viewMenu', 'helpMenu', 'newRoastMenu', 'fileLoadAction', 'openRecentMenu', 'importMenu',
+        'RoastMenu', 'ConfMenu', 'ToolkitMenu', 'viewMenu', 'helpMenu', 'bullet_ai_dock', 'bullet_ai_action', 'newRoastMenu', 'fileLoadAction', 'openRecentMenu', 'importMenu',
         'fileSaveAction', 'fileSaveCopyAsAction', 'exportMenu', 'convMenu', 'convFromMenu', 'saveGraphMenu', 'reportMenu', 'htmlAction', 'productionMenu',
         'productionWebAction', 'productionCsvAction', 'productionExcelAction', 'rankingMenu', 'rankingWebAction', 'rankingCsvAction', 'rankingExcelAction',
         'saveStatisticsMenu', 'printAction', 'quitAction', 'cutAction', 'copyAction', 'pasteAction', 'editGraphAction', 'backgroundAction',
@@ -2032,6 +2032,10 @@ class ApplicationWindow(QMainWindow):
         self.ToolkitMenu: QMenu|None = None
         self.viewMenu: QMenu|None = None
         self.helpMenu: QMenu|None = None
+        self.bullet_ai_dock:QDockWidget|None = None
+        self.bullet_ai_action = QAction('AI焙煎アシスト', self)
+        self.bullet_ai_action.setCheckable(True)
+        self.bullet_ai_action.triggered.connect(self.toggleBulletAI)
 
         # initialize the variables holding QActions with shortcuts
         self.fullscreenAction:QAction|None = None
@@ -4146,6 +4150,8 @@ class ApplicationWindow(QMainWindow):
     def create_view_menu(self, ui_mode:UI_MODE) -> QMenu:
         del ui_mode
         view_menu = QMenu(f"&{QApplication.translate('Menu', 'View')}")
+        view_menu.addAction(self.bullet_ai_action)
+        view_menu.addSeparator()
         view_menu.addAction(self.controlsAction)
         view_menu.addAction(self.readingsAction)
         view_menu.addAction(self.eventsEditorAction)
@@ -4178,6 +4184,20 @@ class ApplicationWindow(QMainWindow):
             view_menu.addAction(self.fullscreenAction)
         return view_menu
 
+
+    @pyqtSlot(bool)
+    def toggleBulletAI(self, checked:bool = False) -> None:
+        if checked:
+            if self.bullet_ai_dock is None:
+                from artisanlib.bullet_ai_panel import BulletAIDock
+                self.bullet_ai_dock = BulletAIDock(self)
+                self.bullet_ai_dock.visibilityChanged.connect(self.bullet_ai_action.setChecked)
+                self.addDockWidget(Qt.DockWidgetArea.RightDockWidgetArea, self.bullet_ai_dock)
+                self.restoreDockWidget(self.bullet_ai_dock)
+            self.bullet_ai_dock.show()
+            self.bullet_ai_dock.raise_()
+        elif self.bullet_ai_dock is not None:
+            self.bullet_ai_dock.hide()
 
     def create_help_menu(self, ui_mode:UI_MODE) -> QMenu:
         help_menu = QMenu(f"&{QApplication.translate('Menu', 'Help')}")
@@ -21755,6 +21775,10 @@ class ApplicationWindow(QMainWindow):
             unsaved_changes = self.qmc.safesaveflag
             if self.qmc.checkSaved(): # if not canceled
                 _log.info('MODE: QUIT')
+                if self.bullet_ai_dock is not None:
+                    from artisanlib.bullet_ai_panel import BulletAIDock
+                    if isinstance(self.bullet_ai_dock, BulletAIDock):
+                        self.bullet_ai_dock.shutdown()
                 flagKeepON = self.qmc.flagKeepON
                 self.qmc.flagKeepON = False # temporarily turn keepOn off
 
