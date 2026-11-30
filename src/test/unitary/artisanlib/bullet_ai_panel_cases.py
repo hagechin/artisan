@@ -180,6 +180,43 @@ class BulletAIPanelTests(unittest.TestCase):
         self.assertEqual(self.dock.prompt.toPlainText(), '調整案を教えて')
         self.assertIn('通信を開始できません', self.dock.status.text())
 
+    def test_history_demo_chart_and_question_use_the_full_sample(self) -> None:
+        from artisanlib.bullet_ai_demo import HistoryDemoWindow
+        window = HistoryDemoWindow()
+        try:
+            window.show()
+            _app.processEvents()
+            self.assertIn('合成データ', window.title_label.text())
+            self.assertIn('DTR 20%', window.summary_label.text())
+            transport = FakeNetwork()
+            window.ai.network = cast(QNetworkAccessManager, transport)
+            window.ai.api_key.setText('demo-test-key')
+            window.ai.review_buttons[1].click()
+            self.assertIn('1ハゼ', window.ai.prompt.toPlainText())
+            self.assertEqual(transport.calls, [])
+            window.ai.send_message()
+            body = json.loads(transport.calls[0][1])
+            content = body['input'][-1]['content']
+            self.assertIn('profile_curve', content)
+            self.assertIn('"roast_duration_s": 600.0', content)
+            transport.calls[0][2].deliver(self.answer('過去の焙煎全体を確認しました。'))
+            self.assertIn('過去の焙煎全体', window.ai.transcript.toPlainText())
+        finally:
+            window.close()
+
+    def test_invalid_history_file_keeps_the_current_chart(self) -> None:
+        from artisanlib.bullet_ai_demo import HistoryDemoWindow
+        window = HistoryDemoWindow()
+        try:
+            old_title = window.qmc.title
+            path = Path(self.directory.name) / 'bad.json'
+            path.write_text('{}')
+            window.load_path(str(path))
+            self.assertEqual(window.qmc.title, old_title)
+            self.assertIn('開けません', window.statusBar().currentMessage())
+        finally:
+            window.close()
+
 
 if __name__ == '__main__':
     unittest.main(verbosity=2)

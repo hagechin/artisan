@@ -37,11 +37,20 @@ class BulletAIDock(QDockWidget):
         self._pending_timestamp = ''
         self._keys: dict[str, str] = {}
         self._provider = 'openai'
+        self._demo_window: Any = None
 
         body = QWidget(self)
         layout = QVBoxLayout(body)
         mode = QLabel('会話・分析モード')
         layout.addWidget(mode)
+        history_buttons = QHBoxLayout()
+        self.open_history_button = QPushButton('過去ログを開く')
+        self.demo_button = QPushButton('履歴デモ')
+        history_buttons.addWidget(self.open_history_button)
+        history_buttons.addWidget(self.demo_button)
+        layout.addLayout(history_buttons)
+        self.open_history_button.clicked.connect(self.open_history)
+        self.demo_button.clicked.connect(self.open_history_demo)
         form = QFormLayout()
         self.provider = QComboBox()
         self.provider.addItem('ChatGPT / OpenAI', 'openai')
@@ -56,6 +65,7 @@ class BulletAIDock(QDockWidget):
         self.goal.addItem('カーブ追従を相談', 'assist')
         self.goal.addItem('指定プロファイルの再現を相談', 'reproduce')
         self.goal.addItem('プロファイルのベースを相談', 'design')
+        self.goal.addItem('過去の焙煎を振り返る', 'review')
         form.addRow('接続先', self.provider)
         form.addRow('モデル', self.model)
         form.addRow('APIキー', self.api_key)
@@ -85,6 +95,18 @@ class BulletAIDock(QDockWidget):
         self.transcript.setMaximumBlockCount(2000)
         self.transcript.setPlaceholderText('焙煎の狙いや、いま気になる点を相談してください。')
         layout.addWidget(self.transcript, 1)
+        suggestions = QHBoxLayout()
+        self.review_buttons = []
+        for label, question in (
+            ('全体', 'この焙煎全体を振り返り、特徴と改善候補を教えてください。'),
+            ('1ハゼ前後', '1ハゼの前後でRoRはどう変わりましたか？直前の火力・排気の操作も含めて考えてください。'),
+            ('次の一釜', '次の一釜でカーブを改善するとしたら、火力・排気をどのタイミングで変える案がありますか？'),
+        ):
+            button = QPushButton(label)
+            button.clicked.connect(lambda _checked=False, text=question: self.set_review_question(text))
+            self.review_buttons.append(button)
+            suggestions.addWidget(button)
+        layout.addLayout(suggestions)
         self.prompt = QPlainTextEdit()
         self.prompt.setMaximumHeight(100)
         self.prompt.setPlaceholderText('例：RoRの落ち方を見て、次の火力と排気の調整案を教えて')
@@ -167,9 +189,43 @@ class BulletAIDock(QDockWidget):
 
     def _set_busy(self, busy: bool) -> None:
         for widget in (self.provider, self.model, self.api_key, self.goal,
-                       self.attach_data, self.prompt, self.send_button, self.clear_button):
+                       self.attach_data, self.prompt, self.send_button, self.clear_button,
+                       self.open_history_button, self.demo_button, *self.review_buttons):
             widget.setEnabled(not busy)
         self.cancel_button.setEnabled(busy)
+
+    def set_review_question(self, text: str) -> None:
+        self.goal.setCurrentIndex(self.goal.findData('review'))
+        self.prompt.setPlainText(text)
+        self.prompt.setFocus()
+
+    def open_history(self) -> None:
+        if self._reply is not None:
+            return
+        if self.aw.qmc.flagon:
+            self.status.setText('計測を停止してから過去ログを開いてください。')
+            return
+        callback = getattr(self.aw, 'fileLoad', None)
+        if callable(callback):
+            callback()
+            self.refresh_state()
+            self.goal.setCurrentIndex(self.goal.findData('review'))
+
+    def open_history_demo(self) -> None:
+        if self._reply is not None:
+            return
+        if hasattr(self.aw, 'load_sample'):
+            self.aw.load_sample()
+            return
+        if self._demo_window is None:
+            from artisanlib.bullet_ai_demo import HistoryDemoWindow
+            self._demo_window = HistoryDemoWindow(self.aw)
+            self._demo_window.destroyed.connect(self._demo_closed)
+        self._demo_window.show()
+        self._demo_window.raise_()
+
+    def _demo_closed(self, _object: Any = None) -> None:
+        self._demo_window = None
 
     def send_message(self) -> None:
         if self._reply is not None:
@@ -267,6 +323,8 @@ class BulletAIDock(QDockWidget):
             self.status.setText('新しい会話を開始しました。')
 
     def shutdown(self) -> None:
+        if self._demo_window is not None:
+            self._demo_window.close()
         self._refresh.stop()
         self.cancel_request()
         self._timeout.stop()

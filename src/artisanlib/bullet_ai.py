@@ -16,6 +16,7 @@ GOALS = {
     'assist': '目標カーブとの差とRoRの傾向を読み、次の火力・排気の調整案を理由とともに示す。',
     'reproduce': '参照プロファイルの再現に向け、現在との差、操作後の応答遅れ、調整案を示す。',
     'design': '会話から豆・投入量・狙いを確認し、目標カーブと火力・排気計画のベース案を作る。',
+    'review': '読み込んだ過去の焙煎全体を振り返る。1ハゼ前後のRoR、操作履歴、各フェーズの時間から改善案を考える。',
 }
 SYSTEM_PROMPT = '''あなたはAillio Bulletの焙煎アシスタントです。日本語で簡潔に回答してください。
 現在の実装は会話と分析のみで、機械を操作する機能はありません。
@@ -24,6 +25,8 @@ SYSTEM_PROMPT = '''あなたはAillio Bulletの焙煎アシスタントです。
 BTとIBTS、Artisanのチャンネル1と2を混同しないでください。
 温度は摂氏、RoRは摂氏/分です。時刻はCHARGE基準の秒です。
 参照カーブのセンサー対応が未確認なら一致を仮定せず、その旨を示してください。
+過去ログではrecorded_deviceとsensor_mappingを参照し、現在のdevice_idから記録時の機器を推測しないでください。
+曲線は間引かれているため、短いスパイクの有無を断定しないでください。
 sourceがprofileまたはemptyのデータをライブ計測と呼ばないでください。
 データ欠測・古いサンプル・不明なセンサーや操作値を推測で埋めないでください。
 受信したroast_snapshotは送信時点の情報です。返信時点でも同じ状態とは限りません。
@@ -86,7 +89,7 @@ def _indices(start: int, end: int, limit: int) -> list[int]:
     return [start + i * (end - start) // (count - 1) for i in range(count)]
 
 
-def _curve(qmc: Any, reference: bool = False) -> dict[str, Any]:
+def _curve(qmc: Any, reference: bool = False, full: bool = False) -> dict[str, Any]:
     times = qmc.timeB if reference else qmc.timex
     channel1 = qmc.temp1B if reference else qmc.temp1
     channel2 = qmc.temp2B if reference else qmc.temp2
@@ -96,9 +99,9 @@ def _curve(qmc: Any, reference: bool = False) -> dict[str, Any]:
     origin = times[charge] if 0 <= charge < count else None
     if not count:
         return {'points': [], 'charge_recorded': False, 'milestones_s': {}}
-    start = 0 if reference else bisect_left(times, times[count - 1] - 120, 0, count)
+    start = 0 if reference or full else bisect_left(times, times[count - 1] - 120, 0, count)
     points = []
-    for index in _indices(start, count - 1, 121 if reference else 61):
+    for index in _indices(start, count - 1, 241 if full else 121 if reference else 61):
         point = {
             'time_s': round(times[index] - origin, 2) if origin is not None else None,
             'channel_1_c': _temperature(channel1[index], qmc.mode),
@@ -116,6 +119,30 @@ def _curve(qmc: Any, reference: bool = False) -> dict[str, Any]:
     return {'points': points, 'charge_recorded': origin is not None, 'milestones_s': milestones}
 
 
+def _summary(qmc: Any, curve: dict[str, Any]) -> dict[str, Any]:
+    milestones = curve['milestones_s']
+    drop, dry, fc = (milestones.get(name) for name in ('drop', 'dry', 'fc_start'))
+    summary: dict[str, Any] = {'roast_duration_s': drop, 'first_crack_s': fc,
+                              'development_s': None, 'dtr_pct': None, 'weight_loss_pct': None}
+    summary['milestone_temperatures_c'] = {}
+    for position, name in ((0, 'charge'), (1, 'dry'), (2, 'fc_start'), (6, 'drop')):
+        index = qmc.timeindex[position] if position < len(qmc.timeindex) else -1
+        if 0 <= index < min(len(qmc.temp1), len(qmc.temp2)) and (position == 0 or index > 0):
+            summary['milestone_temperatures_c'][name] = {
+                'channel_1': _temperature(qmc.temp1[index], qmc.mode),
+                'channel_2': _temperature(qmc.temp2[index], qmc.mode),
+            }
+    if drop is not None and fc is not None and 0 < fc < drop:
+        summary.update(development_s=round(drop - fc, 2), dtr_pct=round(100 * (drop - fc) / drop, 2))
+    if dry is not None and fc is not None and 0 < dry < fc:
+        summary.update(drying_s=dry, maillard_s=round(fc - dry, 2))
+    if len(qmc.weight) >= 2:
+        green, roasted = (_number(value) for value in qmc.weight[:2])
+        if green is not None and roasted is not None and 0 < roasted <= green:
+            summary['weight_loss_pct'] = round(100 * (green - roasted) / green, 2)
+    return summary
+
+
 def capture_roast_snapshot(qmc: Any) -> dict[str, Any]:
     """Copy cached Artisan data without waiting on sampling or polling USB."""
     if not qmc.profileDataSemaphore.tryAcquire(1):
@@ -130,6 +157,15 @@ def capture_roast_snapshot(qmc: Any) -> dict[str, Any]:
             mapping = {'channel_1': 'BT', 'channel_2': 'IBTS'}
         elif qmc.device == 83:
             mapping = {'channel_1': 'DT/IBTS (sensor generation dependent)', 'channel_2': 'BT'}
+        profile_meter = str(getattr(qmc, 'profile_meter', ''))
+        if not live and profile_meter:
+            # A loaded profile can come from a different machine than the active setup.
+            if 'Aillio' in profile_meter and ('IBTS/BT' in profile_meter or 'R2' in profile_meter):
+                mapping = {'channel_1': 'BT', 'channel_2': 'IBTS'}
+            elif 'Aillio' in profile_meter:
+                mapping = {'channel_1': 'DT/IBTS (sensor generation dependent)', 'channel_2': 'BT'}
+            else:
+                mapping = {'channel_1': 'ET / recorded channel 1', 'channel_2': 'BT / recorded channel 2'}
         current = points[-1].copy() if points else {}
         count = min(len(qmc.timex), len(qmc.temp1), len(qmc.temp2))
         control_time = _number(getattr(qmc, 'R1_TX', None))
@@ -186,6 +222,7 @@ def capture_roast_snapshot(qmc: Any) -> dict[str, Any]:
             'captured_at': datetime.now(UTC).isoformat(timespec='seconds'),
             'source': source,
             'device_id': qmc.device,
+            'recorded_device': profile_meter or None,
             'title': str(qmc.title)[:200],
             'beans': str(qmc.beans)[:500],
             'weight': list(qmc.weight),
@@ -194,9 +231,14 @@ def capture_roast_snapshot(qmc: Any) -> dict[str, Any]:
             'current': current,
             'controls': controls,
             'recent_events': events,
+            'event_value_scale': 'Artisan external scale; Bullet steps may be multiplied by 10. P/F/D labels retain native steps.',
             'recent_curve': curve,
             'reference_curve': None,
+            'profile_curve': _curve(qmc, full=True) if not live else None,
+            'notes': str(getattr(qmc, 'roastingnotes', ''))[:2000],
+            'ror_source': str(getattr(qmc, 'ror_source', 'Artisan calculated RoR')),
         }
+        snapshot['summary'] = _summary(qmc, curve)
         if qmc.background:
             snapshot['reference_curve'] = {
                 'title': str(qmc.titleB)[:200],
