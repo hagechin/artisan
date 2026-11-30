@@ -72,3 +72,55 @@ QT_QPA_PLATFORM=offscreen python3 -m unittest discover -s test/unitary/artisanli
 - [Claude Sonnet 5.5](https://platform.claude.com/docs/en/models/sonnet-5-5/overview)
 
 次の段階は、会話から作る目標プロファイルのデータ形式と、ローカルのカーブ追従制御。RoasTime変換はサンプルの検証と並行して進める。
+
+## ビルドと開発環境
+
+以前のGitHub Actions設定は、既存の `h-coffee-intel-build` / `fuji-royal-build-test` ブランチに残っている。今回のAI開発用には、現在の5.0.0向けのビルド定義を別に用意した。
+
+### GitHub Actionsで確認用アプリを作る
+
+`.github/workflows/bullet-ai-macos.yml` は `codex/bullet-ai-*` ブランチへのpushで起動する。Apple Siliconは `macos-15`、Intelは `macos-15-intel` を使い、各環境のPython 3.14と `src/requirements.txt` で依存ライブラリを導入する。
+
+AIと富士ローヤルのテスト、アプリ本体のimport、QtのTLS対応を確認してからPyInstallerでビルドする。GitHubのビルドにAIのAPIキーやAppleの秘密鍵は不要。APIキーをCIのSecretsへ設定する必要はない。
+
+Actionsの実行結果のArtifactsから、各CPU向けのZIP、SHA-256、ソースのコミットと依存パッケージ一覧を取得できる。アプリ名は `Artisan Bullet AI.app`、Bundle IDは `jp.hatte.artisan.bulletai`。macOSの最低バージョンは、5.0.0のQt依存に合わせて14.4に設定した。
+
+これはアドホック署名の動作確認用アプリで、公証済みの配布版ではない。以前のDeveloper ID署名・公証の手順は、動作確認後の配布準備で再利用する。自動でGitHub Releaseを公開する処理は含めていない。
+
+最初のpushはこの開発コピーから行う：
+
+```sh
+git push -u origin codex/bullet-ai-assistant
+```
+
+手動実行用の `workflow_dispatch` も記述したが、新しいワークフローがデフォルトブランチにない段階ではActions画面からの手動実行ができない場合がある。初回は上記pushで起動する。
+
+### 手元のMacで開発・ビルドする
+
+日常の画面調整やBulletのUSB接続確認には、プロジェクト専用の `.venv` を使う。HomebrewのPythonや他のプロジェクトへ依存ライブラリを混ぜない。
+
+Python 3.14とlibusbが未導入の場合：
+
+```sh
+brew install python@3.14 libusb
+```
+
+リポジトリ直下から環境作成と起動：
+
+```sh
+bash .ci/setup-bullet-ai-macos.sh
+cd src
+../.venv/bin/python artisan.py
+```
+
+リポジトリ直下からアプリをビルド：
+
+```sh
+bash .ci/build-bullet-ai-macos.sh
+```
+
+成果物は `dist-bullet-ai/` に出力する。GitHubと手元で同じビルドスクリプトを使い、実行中のPythonと同じCPU向けに作る。Apple SiliconからIntelへのクロスビルドは行わず、Intel版はGitHubのIntelランナーで作る。
+
+環境の場所は `BULLET_AI_VENV`、環境作成に使うPythonは `BULLET_AI_PYTHON`、成果物の出力先は `BULLET_AI_OUTPUT_DIR` で変更できる。
+
+現時点ではスクリプトの構文、2つのCPU向けspec生成、ワークフローの構造をローカルで検証した段階。GitHubでの初回実行と成果物の動作確認はまだ。

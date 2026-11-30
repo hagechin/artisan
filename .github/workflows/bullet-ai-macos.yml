@@ -1,0 +1,72 @@
+name: Bullet AI macOS test builds
+
+on:
+  push:
+    branches: ['codex/bullet-ai-*']
+    paths:
+      - 'src/**'
+      - '.ci/**'
+      - '.github/workflows/bullet-ai-macos.yml'
+      - 'LICENSE'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bullet-ai-macos-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: macOS ${{ matrix.arch }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: macos-15
+            arch: arm64
+          - runner: macos-15-intel
+            arch: x86_64
+    env:
+      BULLET_AI_ARCH: ${{ matrix.arch }}
+      MACOSX_DEPLOYMENT_TARGET: '14.4'
+      QT_QPA_PLATFORM: offscreen
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.14'
+          cache: pip
+          cache-dependency-path: src/requirements.txt
+      - name: Install native and Python dependencies
+        run: |
+          brew list libusb >/dev/null 2>&1 || brew install libusb
+          python -m pip install --upgrade pip
+          python -m pip install -r src/requirements.txt
+          python -m pip check
+      - name: Test AI panel and retained Fuji Royal support
+        working-directory: src
+        run: |
+          python -m unittest discover -s test/unitary/artisanlib -p 'test_bullet_ai*.py' -v
+          python -m unittest discover -s test/unitary/artisanlib -p test_shinko_acs13a_protocol.py -v
+          python -m unittest discover -s test/unitary/artisanlib -p test_shinko_acs13a.py -v
+          python -m unittest discover -s test/unitary/artisanlib -p test_roasting_compass.py -v
+          python -c 'import artisanlib.main; import artisanlib.bullet_ai_panel; from PyQt6.QtNetwork import QSslSocket; assert QSslSocket.supportsSsl(), "Qt TLS backend unavailable"'
+      - name: Build and verify application
+        run: bash .ci/build-bullet-ai-macos.sh
+      - name: Upload test application and build provenance
+        uses: actions/upload-artifact@v7
+        with:
+          name: Artisan-Bullet-AI-mac-${{ matrix.arch }}-${{ github.sha }}
+          path: |
+            dist-bullet-ai/*.zip
+            dist-bullet-ai/*.sha256
+            dist-bullet-ai/BUILD-SOURCE.json
+            dist-bullet-ai/BUILD-DEPENDENCIES.txt
+          if-no-files-found: error
+          retention-days: 7
