@@ -1,3 +1,4 @@
+run-name: Bullet AI macOS (${{ github.ref_name }})
 name: Bullet AI macOS test builds
 
 on:
