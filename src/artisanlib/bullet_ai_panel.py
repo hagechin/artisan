@@ -20,6 +20,7 @@ from artisanlib.bullet_ai import (
 )
 
 from artisanlib.bullet_ai_credentials import AIKeyStore
+from artisanlib.bullet_ai_chat import ChatTranscript
 from artisanlib.bullet_ai_tools import ArtisanTools
 
 
@@ -89,10 +90,7 @@ class BulletAIDock(QDockWidget):
         self.open_history_button.clicked.connect(self.open_history)
         self.demo_button.clicked.connect(self.open_history_demo)
 
-        self.transcript = QPlainTextEdit()
-        self.transcript.setReadOnly(True)
-        self.transcript.setMaximumBlockCount(2000)
-        self.transcript.setPlaceholderText('豆や味の狙い、過去の焙煎、いま気になる点を自由に話してください。')
+        self.transcript = ChatTranscript()
         chat_layout.addWidget(self.transcript, 1)
         self.state = QLabel()
         self.state.setWordWrap(True)
@@ -550,7 +548,7 @@ class BulletAIDock(QDockWidget):
         self._pending_provider = config.provider
         self._pending_model = config.model
         self._pending_timestamp = snapshot['captured_at'] if snapshot else 'データ添付なし'
-        self.transcript.appendPlainText('あなた: ' + text)
+        self.transcript.append_message('user', text)
         self.prompt.clear()
         self._save_preferences()
         self._start_request(api, 'chat')
@@ -661,7 +659,7 @@ class BulletAIDock(QDockWidget):
                     results.append(result)
                     audit = call.name + ': ' + json.dumps(result, ensure_ascii=False, allow_nan=False)[:1600]
                     self._tool_audit.append(audit)
-                    self.transcript.appendPlainText('Artisan · ' + self._operation_message(call.name, result) + '\n')
+                    self.transcript.append_message('status', self._operation_message(call.name, result), 'Artisan')
                 self._tool_count += len(answer.calls)
                 self._steps.append(ToolStep(answer, results))
                 continuation = build_request(self._config(), self._pending_history, self._turn_snapshot,
@@ -669,13 +667,13 @@ class BulletAIDock(QDockWidget):
                                              steps=self._steps)
                 return
             text = answer.text + ('\n（出力上限に達したため、回答は途中までです。）' if answer.incomplete else '')
-            self.transcript.appendPlainText(f'{PROVIDER_NAMES[self._pending_provider]} / {self._pending_model}（{self._pending_timestamp}）:\n{text}\n')
+            self.transcript.append_message('assistant', text, f'{PROVIDER_NAMES[self._pending_provider]} · {self._pending_model}')
             audit = ('\nArtisan操作の結果:\n' + '\n'.join(self._tool_audit)) if self._tool_audit else ''
             self._history = [*self._pending_history, {'role': 'assistant', 'content': text + audit}][-20:]
             self.status.setText('回答を受信しました。次の送信には、その時点の焙煎データを添付します。')
         except AIError as exc:
             self.status.setText(str(exc))
-            self.transcript.appendPlainText('接続: ' + str(exc))
+            self.transcript.append_message('error', str(exc), '接続')
             self.prompt.setPlainText(self._pending_history[-1]['content'])
             if self._tool_audit:
                 self._history = [*self._pending_history, {'role': 'assistant', 'content':
