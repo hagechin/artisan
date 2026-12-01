@@ -480,7 +480,7 @@ def parse_answer(provider: Provider, raw: bytes) -> AIAnswer:
             for part in native.get('parts', []):
                 if 'functionCall' in part:
                     call = part['functionCall']
-                    calls.append(ToolCall(call.get('id', ''), call['name'], call.get('args')))
+                    calls.append(ToolCall(call.get('id', ''), call['name'], call.get('args', {})))
             texts = [part['text'] for part in candidate.get('content', {}).get('parts', [])
                      if 'text' in part and not part.get('thought')]
             incomplete = candidate.get('finishReason') == 'MAX_TOKENS'
@@ -496,7 +496,7 @@ def parse_answer(provider: Provider, raw: bytes) -> AIAnswer:
         if not text and not calls:
             raise AIError('AIから文章の応答を取得できませんでした。モデルIDや出力上限を確認してください。')
         return AIAnswer(text, incomplete, tuple(calls), native)
-    except (json.JSONDecodeError, UnicodeDecodeError, KeyError, TypeError, AttributeError) as exc:
+    except (json.JSONDecodeError, UnicodeDecodeError, KeyError, TypeError, AttributeError, RecursionError) as exc:
         raise AIError('AIからの応答を読み取れませんでした。') from exc
 
 

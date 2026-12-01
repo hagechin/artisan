@@ -1,6 +1,7 @@
 """Allowlisted, GUI-thread Artisan tools. No eval, shell, arbitrary paths or USB polling."""
 
 from copy import deepcopy
+import ast
 from datetime import datetime, UTC
 import json
 import math
@@ -99,8 +100,25 @@ class ArtisanTools:
     def list_tools(self, data_allowed: bool = True) -> list[dict[str, Any]]:
         if not data_allowed:
             return []
-        return deepcopy([tool for tool in TOOLS if tool['name'] in READ_TOOLS or
-                         (self.can_control() if tool['name'] == CONTROL_TOOL else self.can_edit())])
+        return deepcopy([tool for tool in TOOLS if self._supports(tool['name']) and
+                         (tool['name'] in READ_TOOLS or
+                          (self.can_control() if tool['name'] == CONTROL_TOOL else self.can_edit()))])
+
+    def _supports(self, name: str) -> bool:
+        qmc = self.aw.qmc
+        if name == 'set_curve_visibility':
+            return callable(getattr(qmc, 'showCurve', None))
+        if name == 'set_roast_properties':
+            return callable(getattr(qmc, 'setProfileTitle', None)) and hasattr(qmc, 'fileDirtySignal')
+        if name == 'create_target_profile':
+            return qmc.device in (83, 99)
+        if name == 'load_target_background':
+            return callable(getattr(self.aw, 'apply_ai_target', None)) or callable(getattr(self.aw, 'loadbackgroundRedraw', None))
+        if name == 'save_roast_copy':
+            return callable(getattr(self.aw, 'getProfile', None))
+        if name == CONTROL_TOOL:
+            return qmc.device in (83, 99) and getattr(getattr(self.aw, 'ser', None), 'R1', None) is not None
+        return name in READ_TOOLS
 
     def call_tool(self, call: ToolCall, allowed: set[str]) -> dict[str, Any]:
         try:
@@ -144,6 +162,7 @@ class ArtisanTools:
                 'armed_alarm_count': sum(bool(flag) for flag in getattr(qmc, 'alarmflag', [])),
                 'pid_active': bool(getattr(getattr(self.aw, 'pidcontrol', None), 'pidActive', False)),
                 'edit_allowed': self.can_edit(), 'control_allowed': self.can_control(),
+                'available_tools': [tool['name'] for tool in self.list_tools()],
                 'continuous_control': False}
 
     def _idle(self) -> None:
@@ -237,6 +256,12 @@ class ArtisanTools:
             raise AIError('このセッションで生成した目標IDを指定してください。')
         if self._target_devices[target_id] != self.aw.qmc.device:
             raise AIError('作成時から機器・センサーの設定が変わっています。目標を作り直してください。')
+        preview = getattr(self.aw, 'apply_ai_target', None)
+        if callable(preview):
+            preview(ast.literal_eval(self.targets[target_id].read_text(encoding='utf-8')))
+            if not self.aw.qmc.background or not self.aw.qmc.timeB:
+                raise AIError('目標を背景に読み込めませんでした。')
+            return {'target_id': target_id, 'background_loaded': True, 'event_replay': False}
         qmc, pid = self.aw.qmc, self.aw.pidcontrol
         saved = [(qmc, 'loadalarmsfrombackground'), (pid, 'loadRampSoakFromBackground'), (pid, 'loadpidfrombackground')]
         flags = [(obj, name, getattr(obj, name)) for obj, name in saved]
@@ -281,7 +306,9 @@ class ArtisanTools:
         age = controls.get('sample_age_s')
         if qmc.R1_TX <= 0 or age is None or age > 3 or state['current'].get('sample_age_s', math.inf) > 3:
             raise AIError('計測が3秒以上古いため操作しませんでした。')
-        if controls.get(control) != expected or (original.get('controls') or {}).get(control) != expected:
+        original_controls = original.get('controls') or {}
+        if controls.get(control) != expected or original_controls.get(control) != expected or any(
+                controls.get(name) != original_controls.get(name) for name in ('power', 'fan', 'drum')):
             raise AIError('確認後に操作値が変わりました。手動操作を優先し、状態を再確認してください。')
         if any(getattr(qmc, 'alarmflag', [])) or qmc.backgroundPlaybackEvents or self.aw.pidcontrol.pidActive:
             raise AIError('アラーム、イベント再生、PIDと競合するため操作しませんでした。')

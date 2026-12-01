@@ -57,6 +57,17 @@ class ToolTests(unittest.TestCase):
             self.assertFalse(self.call('set_curve_visibility', **args)['ok'])
         self.qmc.showCurve.assert_not_called()
 
+    def test_tool_catalog_matches_host_capabilities(self):
+        self.aw.getProfile = None
+        self.qmc.showCurve = None
+        self.qmc.setProfileTitle = None
+        self.aw.ser = None
+        names = {tool['name'] for tool in self.tools.list_tools()}
+        self.assertEqual(names, {'get_roast_state', 'get_artisan_settings', 'create_target_profile'})
+        result = self.call('get_artisan_settings')
+        self.assertEqual(set(result['result']['available_tools']), names)
+        self.assertFalse(self.call('save_roast_copy')['ok'])
+
     def test_visibility_dispatch_and_properties_unit_conversion(self):
         self.assertTrue(self.call('set_curve_visibility', curve='DeltaET', visible=True)['ok'])
         self.qmc.showCurve.assert_called_once_with('DeltaET', True)
@@ -169,6 +180,19 @@ class ToolTests(unittest.TestCase):
         self.assertFalse(self.call('set_roaster_control', **args)['ok'])
         self.driver.set_heater.assert_not_called()
 
+    def test_manual_fan_or_drum_change_blocks_a_pending_power_request(self):
+        for attribute in ('R1_FAN', 'R1_DRUM'):
+            with self.subTest(attribute=attribute):
+                state = self.call('get_roast_state')['result']
+                previous = getattr(self.qmc, attribute)
+                setattr(self.qmc, attribute, previous - 10)
+                result = self.call('set_roaster_control', control='power', value=5, expected=6,
+                                   control_token=state['control_token'])
+                self.assertFalse(result['ok'])
+                self.assertIn('手動操作', result['error'])
+                setattr(self.qmc, attribute, previous)
+        self.driver.set_heater.assert_not_called()
+
     def test_driver_failure_is_not_retried_and_does_not_leak_exception(self):
         self.driver.set_heater.side_effect = OSError('private USB credentials')
         result = self.command()
@@ -179,6 +203,21 @@ class ToolTests(unittest.TestCase):
 
 
 class ToolAdapterTests(unittest.TestCase):
+    def test_gemini_no_argument_call_can_omit_args(self):
+        payload = {'candidates': [{'content': {'role': 'model', 'parts': [
+            {'functionCall': {'name': 'get_roast_state'}, 'thoughtSignature': 'keep-this'}]}}]}
+        answer = parse_answer('gemini', json.dumps(payload).encode())
+        self.assertEqual(answer.calls[0].arguments, {})
+        request = build_request(AIConfig('gemini', 'test-model', 'fake-key'), [{'role': 'user', 'content': '確認'}], None,
+            tools=TOOLS[:1], steps=[ToolStep(answer, [{'ok': True, 'result': {}}])])
+        body = json.loads(request.body)
+        self.assertEqual(body['contents'][-2]['parts'][0]['thoughtSignature'], 'keep-this')
+        self.assertNotIn('id', body['contents'][-1]['parts'][0]['functionResponse'])
+
+    def test_deeply_nested_response_is_reported_as_an_ai_error(self):
+        with self.assertRaises(AIError):
+            parse_answer('openai', b'[' * 1500 + b']' * 1500)
+
     def test_native_tool_roundtrip_preserves_reasoning_signatures_for_four_providers(self):
         payloads = {
             'openai': {'status': 'completed', 'output': [{'type': 'reasoning', 'id': 'r', 'summary': []},

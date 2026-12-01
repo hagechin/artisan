@@ -1,6 +1,8 @@
 """Exercise the real Qt panel with a fake transport; no paid API calls."""
 
 import json
+from copy import deepcopy
+import hashlib
 import time
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -240,6 +242,94 @@ class BulletAIPanelTests(unittest.TestCase):
             window.load_path(str(path))
             self.assertEqual(window.qmc.title, old_title)
             self.assertIn('開けません', window.statusBar().currentMessage())
+        finally:
+            window.close()
+
+    def test_history_agent_creates_and_overlays_target_without_changing_source(self):
+        from artisanlib.bullet_ai_demo import HistoryDemoWindow
+        window = HistoryDemoWindow()
+        try:
+            source = Path(self.directory.name) / 'original.alog'
+            source.write_text(repr(window.profile.data), encoding='utf-8')
+            before_hash = hashlib.sha256(source.read_bytes()).hexdigest()
+            window.load_path(str(source))
+            original = deepcopy(window.profile.data)
+            original_curve = deepcopy(window.chart.snapshot['profile_curve'])
+            window.ai.tools._root = Path(self.directory.name) / 'targets'
+            window.ai.allow_edit.setChecked(True)
+            window.ai.api_key.setText('demo-test-key')
+            transport = FakeNetwork()
+            window.ai.network = cast(QNetworkAccessManager, transport)
+            window.ai.prompt.setPlainText('BT基準でFC6分、8分終了の目標を作って重ねてください')
+            window.ai.send_message()
+            transport.calls[-1][2].deliver(self.tool_answer('create_target_profile', {
+                'title': 'BT 8分の目標', 'sensor': 'BT', 'anchors': [
+                    {'seconds': 0, 'celsius': 200}, {'seconds': 60, 'celsius': 90},
+                    {'seconds': 360, 'celsius': 193}, {'seconds': 480, 'celsius': 210}],
+                'milestones': {'fc_start': 360}}, identity='create-target'))
+            result = json.loads(json.loads(transport.calls[-1][1])['input'][-1]['output'])
+            self.assertTrue(result['ok'], result)
+            identity = result['result']['target_id']
+            transport.calls[-1][2].deliver(self.tool_answer('load_target_background', {'target_id': identity}, identity='overlay-target'))
+            self.assertTrue(window.qmc.background)
+            self.assertEqual(window.qmc.temp1B[60], 90.)
+            self.assertEqual(window.chart.snapshot['reference_curve']['milestones_s']['fc_start'], 360.)
+            self.assertEqual(window.chart.snapshot['profile_curve'], original_curve)
+            self.assertIn('実測ではありません', window.target_label.text())
+            transport.calls[-1][2].deliver(self.tool_answer('set_curve_visibility', {'curve': 'DeltaBT', 'visible': False}, identity='hide-ror'))
+            self.assertFalse(window.chart.curve_visibility['DeltaBT'])
+            transport.calls[-1][2].deliver(self.answer('目標を背景に重ねました。'))
+            self.assertIn('背景に重ねました', window.ai.transcript.toPlainText())
+            self.assertEqual(window.profile.data, original)
+            self.assertEqual(hashlib.sha256(source.read_bytes()).hexdigest(), before_hash)
+            window.show()
+            _app.processEvents()
+            self.assertFalse(window.chart.grab().isNull())
+            window.load_sample()
+            self.assertFalse(window.qmc.background)
+            self.assertEqual(window.target_label.text(), '')
+        finally:
+            window.close()
+
+    def test_history_catalog_excludes_native_only_and_hardware_tools(self):
+        from artisanlib.bullet_ai_demo import HistoryDemoWindow
+        window = HistoryDemoWindow()
+        try:
+            window.ai.allow_edit.setChecked(True)
+            window.ai.allow_control.setChecked(True)
+            names = {tool['name'] for tool in window.ai.tools.list_tools()}
+            self.assertEqual(names, {'get_roast_state', 'get_artisan_settings', 'set_curve_visibility',
+                                     'create_target_profile', 'load_target_background'})
+        finally:
+            window.close()
+
+    def test_history_target_overlay_converts_units_once_and_retains_missing_channel(self):
+        from artisanlib.bullet_ai_demo import HistoryDemoWindow
+        window = HistoryDemoWindow()
+        try:
+            window.profile.data = deepcopy(window.profile.data)
+            window.profile.data['mode'] = 'F'
+            for channel in ('temp1', 'temp2'):
+                window.profile.data[channel] = [value * 1.8 + 32 if value != -1 else -1 for value in window.profile.data[channel]]
+            window._show_profile()
+            window.ai.allow_edit.setChecked(True)
+            window.ai.tools._root = Path(self.directory.name) / 'targets'
+            from artisanlib.bullet_ai import ToolCall
+            allowed = {tool['name'] for tool in window.ai.tools.list_tools()}
+            generated = window.ai.tools.call_tool(ToolCall('create', 'create_target_profile', {
+                'title': '摂氏の目標', 'sensor': 'BT', 'anchors': [
+                    {'seconds': 0, 'celsius': 200}, {'seconds': 60, 'celsius': 90}, {'seconds': 720, 'celsius': 210}]}), allowed)
+            loaded = window.ai.tools.call_tool(ToolCall('overlay', 'load_target_background',
+                {'target_id': generated['result']['target_id']}), allowed)
+            self.assertTrue(loaded['ok'], loaded)
+            self.assertEqual(window.qmc.temp1B[60], 194.)
+            self.assertEqual(set(window.qmc.temp2B), {-1.})
+            point = next(point for point in window.chart.snapshot['reference_curve']['points'] if point['time_s'] == 60.)
+            self.assertEqual(point['channel_1_c'], 90.)
+            self.assertIsNone(point['channel_2_c'])
+            window.show()
+            _app.processEvents()
+            self.assertFalse(window.chart.grab().isNull())
         finally:
             window.close()
 
