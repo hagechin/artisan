@@ -7,7 +7,7 @@ from typing import Any, cast
 
 from PyQt6.QtCore import QSettings, QTimer, QUrl, Qt
 from PyQt6.QtGui import QDesktopServices, QKeySequence, QShortcut
-from PyQt6.QtNetwork import QNetworkAccessManager, QNetworkReply, QNetworkRequest
+from PyQt6.QtNetwork import QNetworkAccessManager, QNetworkReply, QNetworkRequest, QSslSocket
 from PyQt6.QtWidgets import (
     QCheckBox, QComboBox, QDockWidget, QFormLayout, QHBoxLayout, QLabel,
     QLineEdit, QPlainTextEdit, QPushButton, QTabWidget, QVBoxLayout, QWidget,
@@ -568,10 +568,12 @@ class BulletAIDock(QDockWidget):
         self._set_busy(True)
         self.status.setText('モデル一覧を確認中です。' if kind == 'models' else 'AIが回答を作成中です。')
         try:
+            if not QSslSocket.supportsSsl():
+                raise AIError('アプリのHTTPS通信モジュールを読み込めません。TLS対応の修正版へ更新してください。')
             reply = self.network.get(request) if kind == 'models' else self.network.post(request, api.body)
-        except (RuntimeError, TypeError):
+        except (AIError, RuntimeError, TypeError) as exc:
             self._set_busy(False)
-            message = '通信を開始できませんでした。パネルを開き直してください。'
+            message = str(exc) if isinstance(exc, AIError) else '通信を開始できませんでした。パネルを開き直してください。'
             self.status.setText(message)
             self.settings_status.setText(message)
             if kind == 'chat':
@@ -592,6 +594,17 @@ class BulletAIDock(QDockWidget):
         self._response.extend(bytes(reply.readAll()))
         if len(self._response) > self.MAX_RESPONSE_BYTES:
             self.cancel_request('AIからの応答が大きすぎるため中止しました。')
+
+    @staticmethod
+    def _network_error_message(reply: QNetworkReply) -> str:
+        code = reply.error()
+        messages = {
+            QNetworkReply.NetworkError.SslHandshakeFailedError: 'HTTPSの安全な接続を確立できませんでした（TLS）。アプリの更新と接続環境を確認してください。',
+            QNetworkReply.NetworkError.HostNotFoundError: '接続先の名前を解決できませんでした。ネットワークとDNSを確認してください。',
+            QNetworkReply.NetworkError.TimeoutError: '接続がタイムアウトしました。時間を置いて再試行してください。',
+            QNetworkReply.NetworkError.ProxyAuthenticationRequiredError: 'プロキシの認証が必要です。接続環境の設定を確認してください。',
+        }
+        return messages.get(code, f'接続できませんでした。ネットワークと接続先を確認してください（通信エラー {code.value}）。')
 
     @staticmethod
     def _operation_message(name: str, result: dict[str, Any]) -> str:
@@ -632,7 +645,7 @@ class BulletAIDock(QDockWidget):
             if status is not None and not 200 <= int(status) < 300:
                 raise AIError(http_error_message(int(status)))
             if reply.error() != QNetworkReply.NetworkError.NoError:
-                raise AIError('接続できませんでした。ネットワークと接続先を確認してください。')
+                raise AIError(self._network_error_message(reply))
             answer = parse_answer(self._pending_provider, bytes(self._response))
             if answer.calls:
                 if self._closing or len(self._steps) >= 4 or self._tool_count + len(answer.calls) > 12:
@@ -687,7 +700,7 @@ class BulletAIDock(QDockWidget):
             if status is not None and not 200 <= int(status) < 300:
                 raise AIError(http_error_message(int(status)))
             if reply.error() != QNetworkReply.NetworkError.NoError:
-                raise AIError('モデル一覧に接続できませんでした。ネットワークを確認してください。')
+                raise AIError(self._network_error_message(reply))
             models, next_cursor = parse_models(self._pending_provider, bytes(self._response))
             self._model_pages.extend(models)
             if next_cursor:

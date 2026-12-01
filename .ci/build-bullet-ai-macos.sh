@@ -76,6 +76,7 @@ NOTICE
 # Test artifacts use an ad-hoc identity. Release signing/notarization is separate.
 codesign --force --deep --entitlements "$PROJECT_ROOT/src/Artisan.entitlements" --sign - "$APP_DIR"
 codesign --verify --deep --strict "$APP_DIR"
+python "$PROJECT_ROOT/.ci/check-bullet-ai-tls.py" "$APP_DIR"
 ARCHIVE="$OUTPUT_DIR/Artisan-Bullet-AI-mac-$BUILD_ARCH-test.zip"
 ditto -c -k --sequesterRsrc --keepParent "$APP_DIR" "$ARCHIVE"
 unzip -t "$ARCHIVE" | tail -1

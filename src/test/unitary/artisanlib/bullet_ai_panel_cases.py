@@ -93,6 +93,15 @@ class BulletAIPanelTests(unittest.TestCase):
         self.aw = QMainWindow()
         self.aw.qmc = make_qmc()
         self.store = FakeKeyStore()
+        # Organization/application constructors on macOS may still use native
+        # preferences. Never let nested demo windows open a user's real vault.
+        demo_settings = QSettings(str(Path(self.directory.name) / 'demo.ini'), QSettings.Format.IniFormat)
+        for target, value in (('artisanlib.bullet_ai_panel.QSettings', demo_settings),
+                              ('artisanlib.bullet_ai_panel.AIKeyStore', self.store),
+                              ('artisanlib.bullet_ai_panel.QSslSocket.supportsSsl', True)):
+            replacement = patch(target, return_value=value)
+            replacement.start()
+            self.addCleanup(replacement.stop)
         self.dock = BulletAIDock(self.aw, self.settings, self.store)
         self.transport = FakeNetwork()
         self.dock.network = cast(QNetworkAccessManager, self.transport)
@@ -207,6 +216,34 @@ class BulletAIPanelTests(unittest.TestCase):
         self.assertTrue(self.dock.send_button.isEnabled())
         self.assertEqual(self.dock.prompt.toPlainText(), '調整案を教えて')
         self.assertIn('通信を開始できません', self.dock.status.text())
+
+    def test_missing_tls_backend_keeps_draft_and_reports_distribution_problem(self):
+        self.dock.prompt.setPlainText('焙煎について相談したい')
+        with patch('artisanlib.bullet_ai_panel.QSslSocket.supportsSsl', return_value=False):
+            self.dock.send_message()
+            self.assertEqual(self.transport.calls, [])
+            self.assertEqual(self.dock.prompt.toPlainText(), '焙煎について相談したい')
+            self.assertIn('HTTPS通信モジュール', self.dock.status.text())
+            self.assertTrue(self.dock.send_button.isEnabled())
+            self.dock.refresh_models()
+            self.assertEqual(self.transport.calls, [])
+            self.assertIn('TLS', self.dock.settings_status.text())
+        self.assertEqual(self.dock._history, [])
+
+    def test_model_network_error_distinguishes_tls_from_dns_and_preserves_selection(self):
+        selected = self.dock.model.currentData()
+        self.dock.prompt.setPlainText('編集中の質問')
+        for error, label in ((QNetworkReply.NetworkError.SslHandshakeFailedError, 'TLS'),
+                             (QNetworkReply.NetworkError.HostNotFoundError, 'DNS')):
+            self.dock.refresh_models()
+            reply = self.transport.calls[-1][2]
+            reply.http_status = None
+            reply.error = lambda: error
+            reply.deliver(b'', status=None)
+            self.assertIn(label, self.dock.settings_status.text())
+            self.assertEqual(self.dock.model.currentData(), selected)
+            self.assertEqual(self.dock.prompt.toPlainText(), '編集中の質問')
+            self.assertNotIn('unit-test-secret', self.dock.settings_status.text())
 
     def test_history_demo_chart_and_question_use_the_full_sample(self) -> None:
         from artisanlib.bullet_ai_demo import HistoryDemoWindow
