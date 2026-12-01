@@ -113,7 +113,6 @@ class HistoryDemoWindow(QMainWindow):
         self.setCentralWidget(center)
         self.ai = BulletAIDock(self)
         self.addDockWidget(Qt.DockWidgetArea.RightDockWidgetArea, self.ai)
-        self.ai.goal.setCurrentIndex(self.ai.goal.findData('review'))
         toolbar = QToolBar('焙煎履歴')
         self.addToolBar(toolbar)
         for label, callback in [('ログを開く', self.fileLoad), ('RoasTimeの履歴', self.choose_roastime), ('合成サンプルに戻る', self.load_sample)]:

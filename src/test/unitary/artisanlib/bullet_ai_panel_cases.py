@@ -1,11 +1,12 @@
 """Exercise the real Qt panel with a fake transport; no paid API calls."""
 
 import json
+import time
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from typing import cast
 import unittest
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
 
 from PyQt6.QtCore import QByteArray, QObject, QSettings, QTimer, pyqtSignal
 from PyQt6.QtNetwork import QNetworkAccessManager, QNetworkReply, QNetworkRequest
@@ -15,6 +16,27 @@ from artisanlib.bullet_ai_panel import BulletAIDock
 from test_bullet_ai import make_qmc
 
 _app = QApplication.instance() or QApplication([])
+_preferences = TemporaryDirectory()
+QSettings.setDefaultFormat(QSettings.Format.IniFormat)
+QSettings.setPath(QSettings.Format.IniFormat, QSettings.Scope.UserScope, _preferences.name)
+
+
+class FakeKeyStore:
+    def __init__(self) -> None:
+        self.keys: dict[str, str] = {}
+        self.session = None
+
+    def get(self, provider: str) -> str:
+        return self.keys.get(provider, '')
+
+    def save(self, provider: str, key: str) -> None:
+        self.keys[provider] = key
+
+    def delete(self, provider: str) -> None:
+        self.keys.pop(provider, None)
+
+    def get_chatgpt_session(self):
+        return self.session
 
 
 class FakeReply(QObject):
@@ -58,6 +80,9 @@ class FakeNetwork:
         self.calls.append((request, body, reply))
         return cast(QNetworkReply, reply)
 
+    def get(self, request: QNetworkRequest) -> QNetworkReply:
+        return self.post(request, b'')
+
 
 class BulletAIPanelTests(unittest.TestCase):
     def setUp(self) -> None:
@@ -65,7 +90,8 @@ class BulletAIPanelTests(unittest.TestCase):
         self.settings = QSettings(str(Path(self.directory.name) / 'ai.ini'), QSettings.Format.IniFormat)
         self.aw = QMainWindow()
         self.aw.qmc = make_qmc()
-        self.dock = BulletAIDock(self.aw, self.settings)
+        self.store = FakeKeyStore()
+        self.dock = BulletAIDock(self.aw, self.settings, self.store)
         self.transport = FakeNetwork()
         self.dock.network = cast(QNetworkAccessManager, self.transport)
         self.dock.api_key.setText('unit-test-secret')
@@ -191,7 +217,7 @@ class BulletAIPanelTests(unittest.TestCase):
             transport = FakeNetwork()
             window.ai.network = cast(QNetworkAccessManager, transport)
             window.ai.api_key.setText('demo-test-key')
-            window.ai.review_buttons[1].click()
+            window.ai.prompt.setPlainText('1ハゼ前後のRoRと操作を振り返ってください。')
             self.assertIn('1ハゼ', window.ai.prompt.toPlainText())
             self.assertEqual(transport.calls, [])
             window.ai.send_message()
@@ -216,6 +242,187 @@ class BulletAIPanelTests(unittest.TestCase):
             self.assertIn('開けません', window.statusBar().currentMessage())
         finally:
             window.close()
+
+    def test_chat_and_settings_tabs_and_four_providers(self) -> None:
+        self.assertEqual([self.dock.tabs.tabText(i) for i in range(self.dock.tabs.count())], ['チャット', '設定'])
+        self.assertEqual([self.dock.provider.itemData(i) for i in range(4)], ['openai', 'anthropic', 'gemini', 'lolipop'])
+        self.assertFalse(self.dock.model.isEditable())
+        self.assertFalse(hasattr(self.dock, 'goal'))
+        self.assertEqual(self.transport.calls, [])
+
+    def test_key_save_reload_and_delete_use_vault_only(self) -> None:
+        self.dock.save_api_key()
+        self.assertEqual(self.store.keys, {'openai': 'unit-test-secret'})
+        second = BulletAIDock(self.aw, self.settings, self.store)
+        try:
+            self.assertEqual(second.api_key.text(), 'unit-test-secret')
+            second.delete_api_key()
+            self.assertEqual(self.store.keys, {})
+            self.assertEqual(second.api_key.text(), '')
+            self.settings.sync()
+            self.assertNotIn('unit-test-secret', Path(self.settings.fileName()).read_text())
+        finally:
+            second.shutdown()
+
+    def test_vault_failure_is_reported_without_persisting_or_exposing_the_key(self) -> None:
+        from artisanlib.bullet_ai import AIError
+        self.store.save = Mock(side_effect=AIError('保存できませんでした。'))
+        self.dock.save_api_key()
+        self.assertIn('保存できません', self.dock.settings_status.text())
+        self.assertFalse(self.settings.value('key_saved/openai', False, type=bool))
+        self.assertNotIn('unit-test-secret', self.dock.settings_status.text())
+
+    def test_gemini_model_discovery_is_paginated_and_uses_headers(self) -> None:
+        self.dock.provider.setCurrentIndex(self.dock.provider.findData('gemini'))
+        self.dock.api_key.setText('google-key')
+        self.dock.refresh_models()
+        request, body, reply = self.transport.calls[-1]
+        self.assertEqual(body, b'')
+        self.assertNotIn('google-key', request.url().toString())
+        self.assertEqual(bytes(request.rawHeader(b'x-goog-api-key')), b'google-key')
+        reply.deliver(json.dumps({'models': [{'name': 'models/gemini-text', 'supportedGenerationMethods': ['generateContent']}],
+                                 'nextPageToken': 'page2'}).encode())
+        self.assertIn('pageToken=page2', self.transport.calls[-1][0].url().toString())
+        self.assertFalse(self.dock.send_button.isEnabled())
+        self.transport.calls[-1][2].deliver(json.dumps({'models': [
+            {'name': 'models/embedding', 'supportedGenerationMethods': ['embedContent']},
+            {'name': 'models/gemini-second', 'supportedGenerationMethods': ['generateContent']}]}).encode())
+        self.assertEqual(self.dock.model.count(), 2)
+        self.assertEqual(self.dock.model.currentData(), 'gemini-text')
+        self.assertEqual(self.settings.value('models/gemini'), ['gemini-text', 'gemini-second'])
+        self.assertEqual(self.dock._history, [])
+        self.assertTrue(self.dock.send_button.isEnabled())
+
+    def test_model_discovery_error_preserves_selection_and_chat_input(self) -> None:
+        previous = self.dock.model.currentData()
+        self.dock.prompt.setPlainText('この豆の次の焙煎を相談したい')
+        self.dock.refresh_models()
+        self.transport.calls[-1][2].deliver(b'{"error":{"message":"unit-test-secret"}}', 401)
+        self.assertEqual(self.dock.model.currentData(), previous)
+        self.assertIn('相談したい', self.dock.prompt.toPlainText())
+        self.assertEqual(self.dock._history, [])
+        self.assertNotIn('unit-test-secret', self.dock.settings_status.text())
+
+    def test_model_discovery_cancel_preserves_draft(self) -> None:
+        self.dock.prompt.setPlainText('あとで送る')
+        self.dock.refresh_models()
+        self.dock.cancel_request()
+        self.assertEqual(self.dock.prompt.toPlainText(), 'あとで送る')
+        self.assertTrue(self.transport.calls[-1][2].aborted)
+        self.assertIsNone(self.dock._reply)
+
+    def test_api_keys_are_not_read_from_environment(self) -> None:
+        self.dock.api_key.clear()
+        with patch.dict('os.environ', {'OPENAI_API_KEY': 'environment-secret'}):
+            self.dock.prompt.setPlainText('調整案は？')
+            self.dock.send_message()
+        self.assertEqual(self.transport.calls, [])
+        self.assertIn('APIキー', self.dock.status.text())
+
+    def test_chatgpt_account_is_separate_from_api_key_and_streams(self) -> None:
+        account = {'client_id': 'oaiapp_test', 'email': 'test@example.test', 'subject': 'subject',
+                   'access_token': 'oauth-access', 'expires_at': time.time() + 3600}
+        self.store.session = {'accounts': [account], 'active_client_id': account['client_id']}
+        self.settings.setValue('chatgpt_saved', True)
+        self.dock._load_chatgpt_accounts()
+        self.dock.auth_mode.setCurrentIndex(self.dock.auth_mode.findData('chatgpt'))
+        self.assertEqual(self.dock.model.count(), 0)
+        self.dock.refresh_models()
+        self.transport.calls[-1][2].deliver(json.dumps({'models': [
+            {'slug': 'gpt-plan-test', 'visibility': 'list'}, {'slug': 'hidden', 'visibility': 'hidden'}]}).encode())
+        self.assertEqual(self.dock.model.currentData(), 'gpt-plan-test')
+        reply = self.send('プランで相談したい')
+        request, body, _ = self.transport.calls[-1]
+        self.assertEqual(bytes(request.rawHeader(b'Authorization')), b'Bearer oauth-access')
+        self.assertTrue(json.loads(body)['stream'])
+        response = json.loads(self.answer('ChatGPTの回答'))
+        reply.deliver(('event: response.completed\ndata: ' + json.dumps({'type': 'response.completed', 'response': response}) + '\n\n').encode())
+        self.assertIn('ChatGPTの回答', self.dock.transcript.toPlainText())
+        self.dock.auth_mode.setCurrentIndex(0)
+        self.assertEqual(self.dock.api_key.text(), 'unit-test-secret')
+        self.assertEqual(self.dock.model.currentData(), 'gpt-6.2-sol')
+        self.settings.sync()
+        self.assertNotIn('oauth-access', Path(self.settings.fileName()).read_text())
+
+
+    @staticmethod
+    def tool_answer(name='get_roast_state', args=None, identity='tool-1'):
+        return json.dumps({'status': 'completed', 'output': [{'type': 'function_call',
+            'call_id': identity, 'name': name, 'arguments': json.dumps(args or {})}]}).encode()
+
+    def test_tool_result_continuation_then_final_reply(self):
+        first = self.send('現在の状態を確認してください')
+        first.deliver(self.tool_answer())
+        self.assertEqual(len(self.transport.calls), 2)
+        body = json.loads(self.transport.calls[-1][1])
+        result = json.loads(body['input'][-1]['output'])
+        self.assertTrue(result['ok'])
+        self.assertEqual(result['result']['source'], 'recording')
+        self.assertIn('control_token', result['result'])
+        self.transport.calls[-1][2].deliver(self.answer('BTは122℃です'))
+        self.assertEqual(len(self.dock._history), 2)
+        self.assertIn('Artisan操作の結果', self.dock._history[-1]['content'])
+        self.assertTrue(self.dock.send_button.isEnabled())
+
+    def test_edit_permission_can_be_revoked_while_request_is_pending(self):
+        self.aw.qmc.showCurve = Mock()
+        self.dock.allow_edit.setChecked(True)
+        first = self.send('BTを非表示にして')
+        self.assertTrue(self.dock.allow_edit.isEnabled())
+        self.dock.allow_edit.setChecked(False)
+        first.deliver(self.tool_answer('set_curve_visibility', {'curve': 'BT', 'visible': False}))
+        self.aw.qmc.showCurve.assert_not_called()
+        result = json.loads(json.loads(self.transport.calls[-1][1])['input'][-1]['output'])
+        self.assertFalse(result['ok'])
+        self.transport.calls[-1][2].deliver(self.answer('変更は許可されていません'))
+
+    def test_data_attachment_off_also_disables_tool_data_access(self):
+        self.dock.attach_data.setChecked(False)
+        first = self.send()
+        self.assertNotIn('tools', json.loads(self.transport.calls[-1][1]))
+        first.deliver(self.tool_answer())
+        result = json.loads(json.loads(self.transport.calls[-1][1])['input'][-1]['output'])
+        self.assertFalse(result['ok'])
+        self.transport.calls[-1][2].deliver(self.answer())
+
+    def test_cancel_after_tool_keeps_record_of_completed_actions(self):
+        self.aw.qmc.showCurve = Mock()
+        self.dock.allow_edit.setChecked(True)
+        first = self.send('BTを非表示にして')
+        first.deliver(self.tool_answer('set_curve_visibility', {'curve': 'BT', 'visible': False}))
+        self.aw.qmc.showCurve.assert_called_once_with('BT', False)
+        self.dock.cancel_request()
+        self.assertEqual(len(self.dock._history), 2)
+        self.assertIn('set_curve_visibility', self.dock._history[-1]['content'])
+        self.assertIn('回答は完了しませんでした', self.dock._history[-1]['content'])
+
+    def test_repeated_call_identity_and_round_limit_stop_dispatch(self):
+        first = self.send()
+        first.deliver(self.tool_answer())
+        self.transport.calls[-1][2].deliver(self.tool_answer())
+        self.assertEqual(len(self.transport.calls), 2)
+        self.assertIn('重複', self.dock.status.text())
+        self.dock.clear_conversation()
+        self.send()
+        for index in range(4):
+            self.transport.calls[-1][2].deliver(self.tool_answer(identity='call-' + str(index)))
+        self.assertNotIn('tools', json.loads(self.transport.calls[-1][1]))
+        count = len(self.transport.calls)
+        self.transport.calls[-1][2].deliver(self.tool_answer(identity='call-5'))
+        self.assertEqual(len(self.transport.calls), count)
+        self.assertIn('上限', self.dock.status.text())
+
+    def test_permissions_are_session_only_and_default_off(self):
+        self.assertFalse(self.dock.allow_edit.isChecked())
+        self.assertFalse(self.dock.allow_control.isChecked())
+        self.dock.allow_edit.setChecked(True)
+        self.dock.allow_control.setChecked(True)
+        self.dock._save_preferences()
+        second = BulletAIDock(self.aw, self.settings, self.store)
+        self.assertFalse(second.allow_edit.isChecked())
+        self.assertFalse(second.allow_control.isChecked())
+        second.shutdown()
+        second.deleteLater()
 
 
 if __name__ == '__main__':

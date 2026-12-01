@@ -1,26 +1,48 @@
-"""Bounded roast snapshots and stateless AI API adapters. No machine commands."""
+"""Bounded roast snapshots and stateless AI API adapters."""
 
 from bisect import bisect_left
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
 import json
 import math
+import re
 from typing import Any, Literal
+from urllib.parse import urlencode
 
-Provider = Literal['openai', 'anthropic']
+Provider = Literal['openai', 'anthropic', 'gemini', 'lolipop']
+PROVIDER_NAMES = {
+    'openai': 'OpenAI', 'anthropic': 'Claude', 'gemini': 'Gemini',
+    'lolipop': 'ロリポップ！AIゲートウェイ',
+}
 DEFAULT_MODELS: dict[str, str] = {
     'openai': 'gpt-6.2-sol',
     'anthropic': 'claude-sonnet-5-5',
+    'gemini': '', 'lolipop': '',
+}
+MODEL_CHOICES = {
+    'openai': ['gpt-6.2-sol', 'gpt-6.2-astra'],
+    'anthropic': ['claude-sonnet-5-5', 'claude-opus-5-5'],
+    'gemini': [], 'lolipop': [],
+}
+API_BASES = {
+    'openai': 'https://api.openai.com/v1',
+    'anthropic': 'https://api.anthropic.com/v1',
+    'gemini': 'https://generativelanguage.googleapis.com/v1beta',
+    'lolipop': 'https://ai-gateway.lolipop.jp/v1',
 }
 GOALS = {
+    'chat': '会話の流れから目的を理解し、必要な豆・投入量・味の狙いを確認する。プロファイル作成、過去ログの比較、焙煎中の調整を相談に応じて支援する。',
     'assist': '目標カーブとの差とRoRの傾向を読み、次の火力・排気の調整案を理由とともに示す。',
     'reproduce': '参照プロファイルの再現に向け、現在との差、操作後の応答遅れ、調整案を示す。',
     'design': '会話から豆・投入量・狙いを確認し、目標カーブと火力・排気計画のベース案を作る。',
     'review': '読み込んだ過去の焙煎全体を振り返る。1ハゼ前後のRoR、操作履歴、各フェーズの時間から改善案を考える。',
 }
 SYSTEM_PROMPT = '''あなたはAillio Bulletの焙煎アシスタントです。日本語で簡潔に回答してください。
-現在の実装は会話と分析のみで、機械を操作する機能はありません。
-操作した、設定を変更した、自動制御を開始したとは言わないでください。
+使用できる操作は提供されたツールだけです。ツールがなければ相談と分析のみ行います。
+設定変更や機器操作はユーザーの依頼に沿って実行し、相談だけの段階で勝手に実行しないでください。
+操作したという説明には成功したツール結果が必要です。送信受付と実機の反映確認は区別してください。
+実機操作の前には必ずget_roast_stateで最新状態を確認し、そこで得た時刻と操作値を渡してください。
+連続自動制御はありません。予約操作や将来の操作を実行済みと説明しないでください。
 温度とRoRの傾向、直前の操作、熱応答の遅れ、目標との差を区別して考えてください。
 BTとIBTS、Artisanのチャンネル1と2を混同しないでください。
 温度は摂氏、RoRは摂氏/分です。時刻はCHARGE基準の秒です。
@@ -43,6 +65,7 @@ class AIConfig:
     provider: Provider
     model: str
     api_key: str = field(repr=False)
+    chatgpt_plan: bool = False
 
 
 @dataclass(frozen=True)
@@ -56,6 +79,21 @@ class APIRequest:
 class AIAnswer:
     text: str
     incomplete: bool = False
+    calls: tuple['ToolCall', ...] = ()
+    native: Any = field(default=None, repr=False)
+
+
+@dataclass(frozen=True)
+class ToolCall:
+    id: str
+    name: str
+    arguments: Any = field(repr=False)
+
+
+@dataclass(frozen=True)
+class ToolStep:
+    answer: AIAnswer
+    results: list[dict[str, Any]]
 
 
 def _number(value: Any) -> float | None:
@@ -252,15 +290,12 @@ def capture_roast_snapshot(qmc: Any) -> dict[str, Any]:
 
 
 def build_request(config: AIConfig, messages: list[dict[str, str]],
-                  snapshot: dict[str, Any] | None, goal: str = 'assist') -> APIRequest:
-    if config.provider not in DEFAULT_MODELS:
-        raise AIError('AIの接続先を選択してください。')
-    if not config.api_key.strip():
-        raise AIError('APIキーを入力してください。')
-    if '\r' in config.api_key or '\n' in config.api_key:
-        raise AIError('APIキーに改行が含まれています。入力内容を確認してください。')
-    if not config.model.strip():
-        raise AIError('モデルIDを入力してください。')
+                  snapshot: dict[str, Any] | None, goal: str = 'chat', *,
+                  tools: list[dict[str, Any]] | None = None,
+                  steps: list[ToolStep] | None = None) -> APIRequest:
+    headers = authentication_headers(config)
+    if not valid_model_id(config.model.strip()):
+        raise AIError('モデルを選択してください。設定タブから一覧を更新できます。')
     if not messages or messages[-1].get('role') != 'user' or not messages[-1].get('content', '').strip():
         raise AIError('相談内容を入力してください。')
     turns = [dict(message) for message in messages[-20:]]
@@ -270,39 +305,213 @@ def build_request(config: AIConfig, messages: list[dict[str, str]],
         raise AIError('会話が長すぎます。新しい会話を開始してください。')
     if snapshot is not None:
         turns[-1]['content'] += '\n\nroast_snapshot（送信時点の計測データ）:\n' + json.dumps(snapshot, ensure_ascii=False, allow_nan=False)
-    instructions = SYSTEM_PROMPT + '\n今回の相談: ' + GOALS.get(goal, GOALS['assist'])
-    body: dict[str, Any] = {'model': config.model.strip()}
-    headers = {'Content-Type': 'application/json'}
-    if config.provider == 'openai':
-        url = 'https://api.openai.com/v1/responses'
-        headers['Authorization'] = 'Bearer ' + config.api_key.strip()
-        body.update(instructions=instructions, input=turns, store=False, max_output_tokens=4096)
+    instructions = SYSTEM_PROMPT + '\n今回の相談: ' + GOALS.get(goal, GOALS['chat'])
+    model = config.model.strip()
+    body: dict[str, Any] = {'model': model}
+    base = API_BASES[config.provider]
+    if config.provider in ('openai', 'lolipop'):
+        url = base + '/responses'
+        body.update(instructions=instructions, input=turns, max_output_tokens=4096)
+        if config.provider == 'openai':
+            body['store'] = False
+            if config.chatgpt_plan:
+                body['stream'] = True
+    elif config.provider == 'anthropic':
+        url = base + '/messages'
+        body.update(system=instructions, messages=turns, max_tokens=4096)
     else:
-        url = 'https://api.anthropic.com/v1/messages'
+        if not re.fullmatch(r'[A-Za-z0-9_.-]+', model):
+            raise AIError('GeminiのモデルIDが正しくありません。モデル一覧を更新してください。')
+        url = base + '/models/' + model + ':generateContent'
+        body = {
+            'systemInstruction': {'parts': [{'text': instructions}]},
+            'contents': [{'role': 'model' if turn['role'] == 'assistant' else 'user',
+                          'parts': [{'text': turn['content']}]} for turn in turns],
+            'generationConfig': {'maxOutputTokens': 4096},
+        }
+    if tools:
+        if config.provider in ('openai', 'lolipop'):
+            body['tools'] = [{'type': 'function', **tool, 'strict': False} for tool in tools]
+            body['parallel_tool_calls'] = False
+        elif config.provider == 'anthropic':
+            body['tools'] = [{'name': tool['name'], 'description': tool['description'],
+                              'input_schema': tool['parameters']} for tool in tools]
+        else:
+            body['tools'] = [{'functionDeclarations': tools}]
+    for step in steps or []:
+        if config.provider in ('openai', 'lolipop'):
+            body['input'].extend(step.answer.native)
+            body['input'].extend({'type': 'function_call_output', 'call_id': call.id,
+                                  'output': json.dumps(result, ensure_ascii=False, allow_nan=False)}
+                                 for call, result in zip(step.answer.calls, step.results, strict=True))
+        elif config.provider == 'anthropic':
+            body['messages'].extend([
+                {'role': 'assistant', 'content': step.answer.native},
+                {'role': 'user', 'content': [
+                    {'type': 'tool_result', 'tool_use_id': call.id, 'is_error': not result['ok'],
+                     'content': json.dumps(result, ensure_ascii=False, allow_nan=False)}
+                    for call, result in zip(step.answer.calls, step.results, strict=True)]},
+            ])
+        else:
+            body['contents'].extend([
+                step.answer.native,
+                {'role': 'user', 'parts': [
+                    {'functionResponse': {'name': call.name, 'response': result,
+                                          **({'id': call.id} if call.id else {})}}
+                    for call, result in zip(step.answer.calls, step.results, strict=True)]},
+            ])
+    return APIRequest(url, headers, json.dumps(body, ensure_ascii=False, allow_nan=False).encode('utf-8'))
+
+
+def authentication_headers(config: AIConfig) -> dict[str, str]:
+    if config.provider not in API_BASES:
+        raise AIError('AIの接続先を選択してください。')
+    if not config.api_key.strip():
+        raise AIError('設定タブでAPIキーを入力してください。')
+    if '\r' in config.api_key or '\n' in config.api_key:
+        raise AIError('APIキーに改行が含まれています。入力内容を確認してください。')
+    if not config.api_key.strip().isascii() or any(ord(char) < 33 or ord(char) > 126 for char in config.api_key.strip()):
+        raise AIError('認証情報に使えない文字が含まれています。入力内容を確認してください。')
+    headers = {'Content-Type': 'application/json'}
+    if config.provider == 'anthropic':
         headers['x-api-key'] = config.api_key.strip()
         headers['anthropic-version'] = '2026-10-21'
-        body.update(system=instructions, messages=turns, max_tokens=4096)
-    return APIRequest(url, headers, json.dumps(body, ensure_ascii=False, allow_nan=False).encode('utf-8'))
+    elif config.provider == 'gemini':
+        headers['x-goog-api-key'] = config.api_key.strip()
+    else:
+        headers['Authorization'] = 'Bearer ' + config.api_key.strip()
+    return headers
+
+
+def valid_model_id(model: Any) -> bool:
+    return isinstance(model, str) and re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_./:-]{0,199}', model) is not None
+
+
+def build_models_request(config: AIConfig, cursor: str = '') -> APIRequest:
+    headers = authentication_headers(config)
+    params: dict[str, Any] = {}
+    if config.provider == 'gemini':
+        params['pageSize'] = 1000
+        if cursor:
+            params['pageToken'] = cursor
+    elif config.provider == 'anthropic':
+        params['limit'] = 1000
+        if cursor:
+            params['after_id'] = cursor
+    url = API_BASES[config.provider] + '/models'
+    if params:
+        url += '?' + urlencode(params)
+    return APIRequest(url, headers, b'')
+
+
+def parse_models(provider: Provider, raw: bytes) -> tuple[list[str], str]:
+    try:
+        data = json.loads(raw)
+        if not isinstance(data, dict) or data.get('error'):
+            raise AIError('モデル一覧を取得できませんでした。接続設定を確認してください。')
+        plan_catalog = provider == 'openai' and 'models' in data
+        entries = data.get('models' if provider == 'gemini' or plan_catalog else 'data')
+        if not isinstance(entries, list):
+            raise AIError('モデル一覧の形式を読み取れませんでした。')
+        models = []
+        for entry in entries:
+            if not isinstance(entry, dict):
+                continue
+            model = entry.get('name' if provider == 'gemini' else 'id', '')
+            if plan_catalog:
+                if entry.get('visibility') != 'list':
+                    continue
+                model = entry.get('slug', '')
+            if provider == 'gemini':
+                model = model.removeprefix('models/') if isinstance(model, str) else ''
+                if 'generateContent' not in entry.get('supportedGenerationMethods', []):
+                    continue
+            if not valid_model_id(model) or entry.get('lifecycle') == 'retired':
+                continue
+            if provider == 'openai':
+                if not model.startswith(('gpt-', 'chatgpt-', 'o1', 'o3', 'o4')):
+                    continue
+                if any(part in model for part in ('audio', 'realtime', 'image', 'transcrib', 'search', 'deep-research')):
+                    continue
+            if provider == 'lolipop' and entry.get('output_modality', 'text') != 'text':
+                continue
+            models.append(model)
+        cursor = ''
+        if provider == 'gemini':
+            cursor = data.get('nextPageToken', '')
+        elif data.get('has_more'):
+            cursor = data.get('last_id', '')
+        if not isinstance(cursor, str) or len(cursor) > 4096:
+            raise AIError('モデル一覧のページ情報を読み取れませんでした。')
+        return list(dict.fromkeys(models)), cursor
+    except (json.JSONDecodeError, UnicodeDecodeError, TypeError, AttributeError) as exc:
+        raise AIError('モデル一覧を読み取れませんでした。') from exc
 
 
 def parse_answer(provider: Provider, raw: bytes) -> AIAnswer:
     try:
+        if provider == 'openai' and raw.lstrip().startswith((b'event:', b'data:')):
+            raw = completed_stream_response(raw)
         data = json.loads(raw)
         if not isinstance(data, dict) or data.get('error'):
             raise AIError('AIサービスがエラーを返しました。接続設定を確認してください。')
-        if provider == 'openai':
+        calls = []
+        if provider in ('openai', 'lolipop'):
+            native = data.get('output', [])
+            if data.get('status') in ('failed', 'cancelled'):
+                raise AIError('AIサービスが処理を完了できませんでした。')
+            for item in native:
+                if item.get('type') == 'function_call':
+                    calls.append(ToolCall(item['call_id'], item['name'], item.get('arguments', '')))
             texts = [part['text'] for item in data.get('output', []) if item.get('type') == 'message'
                      for part in item.get('content', []) if part.get('type') == 'output_text']
             incomplete = data.get('status') == 'incomplete'
-        else:
+        elif provider == 'anthropic':
+            native = data.get('content', [])
+            for part in native:
+                if part.get('type') == 'tool_use':
+                    calls.append(ToolCall(part['id'], part['name'], part.get('input')))
             texts = [part['text'] for part in data.get('content', []) if part.get('type') == 'text']
             incomplete = data.get('stop_reason') == 'max_tokens'
+        elif provider == 'gemini':
+            candidates = data.get('candidates', [])
+            candidate = candidates[0] if candidates else {}
+            native = candidate.get('content', {})
+            for part in native.get('parts', []):
+                if 'functionCall' in part:
+                    call = part['functionCall']
+                    calls.append(ToolCall(call.get('id', ''), call['name'], call.get('args')))
+            texts = [part['text'] for part in candidate.get('content', {}).get('parts', [])
+                     if 'text' in part and not part.get('thought')]
+            incomplete = candidate.get('finishReason') == 'MAX_TOKENS'
+        else:
+            raise AIError('AIの接続先を選択してください。')
         text = '\n'.join(texts).strip()
-        if not text:
+        if len(calls) > 12 or any(not isinstance(call.name, str) or not isinstance(call.id, str) for call in calls):
+            raise AIError('AIの操作要求が上限または形式を満たしていません。')
+        if len({call.id for call in calls if call.id}) != sum(bool(call.id) for call in calls):
+            raise AIError('AIの操作要求IDが重複しています。')
+        if calls and incomplete:
+            raise AIError('AIの操作要求が途中で切れたため、操作しませんでした。')
+        if not text and not calls:
             raise AIError('AIから文章の応答を取得できませんでした。モデルIDや出力上限を確認してください。')
-        return AIAnswer(text, incomplete)
+        return AIAnswer(text, incomplete, tuple(calls), native)
     except (json.JSONDecodeError, UnicodeDecodeError, KeyError, TypeError, AttributeError) as exc:
         raise AIError('AIからの応答を読み取れませんでした。') from exc
+
+
+def completed_stream_response(raw: bytes) -> bytes:
+    """Keep only the final response event; never treat a broken stream as success."""
+    for event in raw.decode('utf-8').replace('\r\n', '\n').split('\n\n'):
+        payload = '\n'.join(line[5:].lstrip() for line in event.splitlines() if line.startswith('data:'))
+        if not payload or payload == '[DONE]':
+            continue
+        data = json.loads(payload)
+        if data.get('type') in ('response.completed', 'response.incomplete'):
+            return json.dumps(data['response']).encode('utf-8')
+        if data.get('type') in ('error', 'response.failed'):
+            raise AIError('ChatGPTの応答でエラーが発生しました。接続状態と利用枠を確認してください。')
+    raise AIError('ChatGPTの応答が途中で切れました。接続状態を確認してください。')
 
 
 def http_error_message(status: int) -> str:

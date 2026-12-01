@@ -1,13 +1,17 @@
 # Bullet AI開発の現状
 
-2026-11-30時点。
+2026-12-01。対象：Aillio Bullet R1 V2。既存フォークのArtisan安定版5.0.0に組み込む独立したh.coffee開発版。
 
-## 開発ベース
+## いま使える機能
 
-- 本家の安定版 `v5.0.0` を既存フォークへマージ。
-- 既存の `fuji-royal-acs13a-compass` ブランチを統合。
-- 開発ブランチ：`codex/bullet-ai-assistant`。
-- 元の作業フォルダとインストール済みアプリには変更を加えていない。
+`表示 → AI焙煎アシスト` に常駐パネルを追加した。UIは「チャット」「設定」の2タブ。カテゴリーを選ばず、豆や味の狙い、過去の焙煎、現在の調整を会話できる。
+
+- 接続先はOpenAI、Claude、Gemini、ロリポップ！AIゲートウェイ。
+- モデルはドロップダウンで選択。「モデル一覧を更新」で、その認証情報で利用できる会話モデルを取得する。初期候補は補助用で、サービスの権限や提供状況により使用できない場合がある。
+- APIキーは設定画面の「APIキーを保存」でOSの認証情報ストアへ保存。Macはキーチェーン、WindowsはCredential Manager、LinuxはSecret Serviceを使う。平文バックエンドへフォールバックしない。環境変数のAPIキーは読まない。
+- OpenAIは「ChatGPTアカウント → Continue with ChatGPT」でブラウザ連携するコードも追加。公式OSS向けSign in with ChatGPT、PKCE、state/nonce、署名済みID Token、トークン更新・接続解除を実装。アカウント・ワークスペースごとの接続とAPIキーを分離する。実アカウントでの疎通は未確認。
+- Claude、Gemini、ゲートウェイは現在APIキー接続。Claudeの組織向けOAuthを個人のClaudeログインと同一視しない。これらのブラウザ連携は未実装。
+- キーとトークンはArtisan設定、焙煎ファイル、会話ログへ保存しない。QSettingsに保存するのは接続先、モデル、公開のアカウント識別子等。
 
 ## 富士ローヤル対応の調整
 
@@ -15,136 +19,88 @@
 
 古い設定の機器番号209は、保存された機器名がShinkoの場合、または機器名がなく焙煎機名が `Fuji Royal(ACS)` の場合に212へ読み替える。新規に保存する設定には機器名も含め、SR900と区別する。機種を識別できない旧209設定は自動変換しないので、その場合は機器または機械プリセットを選び直す。
 
-## 確認
+## Artisanを操作する内部ツール
 
-- Shinko通信フレーム、タイマー接点、旧設定の読み替え、SR900およびBulletの機器番号を保つことを、依存ライブラリ不要のユニットテストで確認。
-- 統合したPythonソースの構文を確認。
-- `git diff --check` を本家5.0からの独自変更に対して確認。本家タグ自体が含む空白差分は変更対象にしていない。
-- 全体テスト、アプリのビルド・起動、実機接続は未確認。実行環境にはpytest、SciPy、Matplotlib等の依存ライブラリが不足している。
+[61パターンの操作一覧と仕様](operation-patterns.ja.md) に、公式ドキュメントとの対応、会話例、実装済み・未実装、実機試験の条件をまとめた。
 
-通信・互換性テストの実行方法（リポジトリ直下から）：
+`ArtisanTools.list_tools()` / `call_tool()` を共通入口とし、4接続先のfunction callingへ変換する。外部MCPサーバーはまだ公開しない。
+
+| 機能 | 現状 |
+| --- | --- |
+| 状態・温度・RoR・P/F/D、Artisan設定の参照 | 対応 |
+| 曲線の表示変更 | 編集許可を有効にした起動中に対応 |
+| 焙煎名・豆名・重量・メモの編集 | 編集許可＋計測停止中に対応 |
+| 会話から目標.alogを生成 | BT/IBTSを明示、アンカーを1秒間隔で直線補間、フェーズ目標を指定可能 |
+| 生成した目標を背景に表示 | 編集許可＋計測停止中。背景イベント再生を解除し、アラーム・PIDの自動読込を抑止 |
+| 現在の焙煎のコピー保存 | 編集許可＋計測停止中。UUIDによる新規保存で元ログを上書きしない |
+| P/F/Dの単発操作 | 実験的。起動ごとの明示的な実機操作許可が必要。実機検証は未実施 |
+| 連続自動追従、予約操作、ライブの主要イベント、アラーム・PIDの変更 | 未実装 |
+| RoasTimeへの逆変換・自動登録 | 未実装。現在は履歴の読込まで |
+
+データ添付をオフにすると、その送信で新しい焙煎データを送らず、ツールも使用不可になる。過去の会話に含まれるデータは履歴に残るため、完全に分ける場合は「新しい会話」を使う。
+
+単発の実機操作は機器83/99、焙煎・記録中、3秒以内のUSB計測、10秒以内の確認トークン、現在値の一致、通信ワーカーの存在を検証する。有効なアラーム・背景イベント再生・PIDがあれば拒否。1操作ずつ送り、新しい実測で反映を確認するまで次の送信を止める。実機操作の許可は返信待ち中にも解除できる。「中止」は送信済みの機器操作を取り消さない。
+
+生成・コピーした.alogはMacでは `~/Library/Application Support/h.coffee/ArtisanBulletAI/profiles/` に保存する。目標の背景読み込みは、そのセッションで生成したIDのみ受け付ける。任意のファイルパスやArtisanの任意コマンドをAIから実行できる機能はない。
+
+## 計測とAPI通信
+
+送信時に温度・RoR、P/F/D、直近120秒の最大61点、直近40イベント、背景の最大121点、豆・重量・焙煎名を添付する。過去ログでは焙煎全体の最大241点、FC、DTR、重量減少率も渡す。BT/IBTS、C/F、記録時の機器、ライブ・過去ログ、計測の古さを区別する。間引きデータだけで瞬間的なスパイクを断定しない。
+
+Qt Networkで非同期通信し、UIのローカル表示は1秒ごとに更新する。API呼び出しは送信ボタンから始まる会話、同じ送信内のツール往復、モデル更新、ログイン・トークン更新に限る。周期的な外部送信や連続制御はしない。1送信で最大4回のツール往復、12操作。60秒タイムアウト、応答1MiB上限、中止、重複要求・不正引数の拒否を設ける。
+
+OpenAIは `store=false`。会話は最大20メッセージ、アプリ終了時にはファイル保存しない。実行後にAPI通信を中止・失敗した場合も、操作の結果はその会話内に残す。APIの利用条件・料金は各サービスに従う。
+
+## 過去の焙煎と会話するデモ
+
+`表示 → AI焙煎アシスト → 履歴デモ` でグラフとAIパネルを並べる。起動直後は「Bullet 600g」の合成データ。実測ではない。「ログを開く」でArtisan .alog/JSONまたはRoasTime JSONを選択し、「RoasTimeの履歴」でMacの `~/Library/Application Support/roast-time/roasts` の最近100件から選べる。元ファイル・DBへ書き込まない。
 
 ```sh
-cd src
-python3 -m unittest discover -s test/unitary/artisanlib -p test_shinko_acs13a_protocol.py -v
+bash .ci/run-bullet-ai-demo.sh
+# または
+bash .ci/run-bullet-ai-demo.sh /path/to/roast.alog
 ```
 
-## 次の実装
+設定で接続先・認証情報・モデルを選び、チャットへ質問を入力する。キーなしでもグラフとローカル要約は使える。RoRのないログは前後15秒の温度差から近似し、近似であることをAIへ渡す。RoasTime読込のイベント時刻は旧インポーターの規則に基づき、1サンプル程度の差があり得る。実際の履歴はアプリへ同梱しない。
 
-1. 提供されるサンプルに基づいてRoasTime連携を実証する。変換ファイルの生成に加え、取り込み、一覧表示、焙煎番号、重複防止を確認する。
-2. 共通の目標プロファイルを基に、カーブ追従、既存プロファイル再現、会話から編集可能なプロファイルを生成する機能を実装する。
-3. BT／IBTS／RoRと直前の操作から応答遅れを評価し、ローカル制御処理が火力・排気を調整する。会話AIの応答待ちで計測や手動操作を止めない。
+履歴デモのウィンドウは実機ドライバーや本体の背景読込・保存処理を持たないため、操作対応の確認はArtisan本体で行う。デモで未提供の操作はエラーになり、実機操作は行えない。
 
-## AI常駐パネル（第一段階を実装）
+## 確認と残っている作業
 
-開発コピーのソースに、`表示 → AI焙煎アシスト` から開く常駐パネルを追加した。インストール済みのアプリにはまだ反映していない。
+模擬API・模擬ドライバーで、API形式、モデル一覧、鍵保存、ログインの検証処理、履歴読込、内部ツール、拒否条件、反映確認、Qtの中止・権限取消・回数制限をテストする。有料APIと実機を自動テストから呼び出さない。
 
-- OpenAIのResponses APIとAnthropicのMessages APIに対応。接続先、モデルID、APIキーをパネルで設定する。
-- 初期モデルは `gpt-6.2-sol` と `claude-sonnet-5-5`。モデルIDは変更できる。
-- キーは起動中のメモリにのみ保持する。代わりに `OPENAI_API_KEY` / `ANTHROPIC_API_KEY` を起動環境に設定してもよい。接続先とモデルの設定だけを専用のQSettingsに保存し、Artisan設定や焙煎プロファイルへAPIキーを保存しない。
-- 相談の目的として、カーブ追従、既存プロファイル再現、プロファイルのベース作成を選択できる。現在は文章での相談・提案までで、カーブファイルの生成や機械の自動操作は行わない。
-- 送信時にBT／IBTS／RoR、P/F/Dの取得値、直近120秒のカーブ（最大61点）、直近40件のイベント、参照カーブ（最大121点）、豆・重量・焙煎名を添付できる。添付をオフにすると新しい計測データは送らない。以前の会話に含まれた情報は会話履歴として送るので、完全に分けたい場合は「新しい会話」を使う。
-- 送信前にデータを確認できる。記録済みデータとライブ計測、BTとIBTS、摂氏と華氏を区別する。USBの値が更新されずグラフだけ進んだ場合も、取得値の古さを示す。
-- パネル上の表示は1秒ごとに更新する。外部APIへ送信するのは送信ボタン／送信ショートカットを押したときだけで、自動的なAPI呼び出しはしない。
-- Qt Networkによる非同期通信で、計測用スレッドやUSB接続は増やさない。データロックを即時に取得できないときは待たず、送信を見送る。
-- 通信中止、60秒のタイムアウト、応答サイズの制限、認証・利用枠のエラーに対応。失敗した質問は入力欄に戻し、成功していないターンを会話履歴に混ぜない。
-- OpenAIへのリクエストは `store=false` とし、会話履歴はアプリ側で最大20メッセージを送る。会話は終了時にファイル保存しない。
-
-### 確認できたことと残っている確認
-
-履歴デモ追加後は、データ・API形式・履歴読み込みの33件と、別プロセスで動かすQt画面の13件を確認した。API通信は偽のトランスポートを使い、有料のAPI呼び出しはしていない。画面単体の起動・表示も確認した。
-
-実APIでの応答、Artisan全体の起動・ビルド、実機接続、RoasTimeへの転送は未確認。実行環境で不足する依存パッケージの取得ができず、全体テストはまだ実行できていない。実APIの確認には、アプリ内でユーザーのAPIキーを入力する必要がある。
-
-テスト（`src` から。Qt画面は独立した子プロセスで確認し、既存のQtテストに影響させない）：
+Artisan本体をオフスクリーンで起動し、BTをチャンネル1とする目標481点の生成・背景読込、60秒位置の90℃、背景イベント再生の解除を確認した。模擬ウィンドウだけでなく、本体の実際の背景読込処理を通している。
 
 ```sh
-QT_QPA_PLATFORM=offscreen python3 -m unittest discover -s test/unitary/artisanlib -p 'test_bullet_ai*.py' -v
+PYTHONPATH=src QT_QPA_PLATFORM=offscreen .venv/bin/python -m unittest discover -s src/test/unitary/artisanlib -p 'test_bullet_ai*.py' -v
+PYTHONPATH=src .venv/bin/python -m unittest discover -s src/test/unitary/artisanlib -p 'test_shinko_acs13a_protocol.py' -v
 ```
 
-ソースからの起動は、プロジェクトの必要な依存パッケージを導入した環境で `src` に移動し、`python3 artisan.py` を実行する。今回追加したAI機能に専用SDKは不要だが、Artisan全体の起動には `requirements.txt` の依存ライブラリが必要。
+実APIの4接続先・モデル別互換性、ChatGPT実ログイン、キーチェーンの実保存、Bullet実機、RoasTimeへの転送は未確認。連続自動追従を使える状態にはしていない。次の優先順は、実APIの履歴会話と目標生成、実機の単発操作検証、RoasTimeの逆変換・登録、ローカル追従制御。
 
-### API仕様の参照（2026-11-30確認）
+## 開発とビルド
 
-- [OpenAI Responses API](https://developers.openai.com/api/reference/resources/responses/methods/create)
-- [GPT-6.2 Sol](https://developers.openai.com/api/docs/models/gpt-6.2-sol)
-- [Anthropic Messages API](https://platform.claude.com/docs/en/api/messages/create)
-- [Claude Sonnet 5.5](https://platform.claude.com/docs/en/models/sonnet-5-5/overview)
-
-次の段階は、会話から作る目標プロファイルのデータ形式と、ローカルのカーブ追従制御。RoasTime変換はサンプルの検証と並行して進める。
-
-## ビルドと開発環境
-
-以前のGitHub Actions設定は、既存の `h-coffee-intel-build` / `fuji-royal-build-test` ブランチに残っている。今回のAI開発用には、現在の5.0.0向けのビルド定義を別に用意した。
-
-### GitHub Actionsで確認用アプリを作る
-
-`.github/workflows/bullet-ai-macos.yml` は `codex/bullet-ai-*` ブランチへのpushで起動する。Apple Siliconは `macos-15`、Intelは `macos-15-intel` を使い、各環境のPython 3.14と `src/requirements.txt` で依存ライブラリを導入する。
-
-AIと富士ローヤルのテスト、アプリ本体のimport、QtのTLS対応を確認してからPyInstallerでビルドする。GitHubのビルドにAIのAPIキーやAppleの秘密鍵は不要。APIキーをCIのSecretsへ設定する必要はない。
-
-Actionsの実行結果のArtifactsから、各CPU向けのZIP、SHA-256、ソースのコミットと依存パッケージ一覧を取得できる。アプリ名は `Artisan Bullet AI.app`、Bundle IDは `jp.hatte.artisan.bulletai`。macOSの最低バージョンは、5.0.0のQt依存に合わせて14.4に設定した。
-
-これはアドホック署名の動作確認用アプリで、公証済みの配布版ではない。以前のDeveloper ID署名・公証の手順は、動作確認後の配布準備で再利用する。自動でGitHub Releaseを公開する処理は含めていない。
-
-最初のpushはこの開発コピーから行う：
+開発コピーのブランチは `codex/bullet-ai-assistant`。元の `/Users/hage/git_repos/artisan` とインストール済みアプリは変更対象にしない。ローカルの専用 `.venv` はPython 3.14 arm64で構築済み。
 
 ```sh
-git push -u origin codex/bullet-ai-assistant
-```
-
-手動実行用の `workflow_dispatch` も記述したが、新しいワークフローがデフォルトブランチにない段階ではActions画面からの手動実行ができない場合がある。初回は上記pushで起動する。
-
-### 手元のMacで開発・ビルドする
-
-日常の画面調整やBulletのUSB接続確認には、プロジェクト専用の `.venv` を使う。HomebrewのPythonや他のプロジェクトへ依存ライブラリを混ぜない。
-
-Python 3.14とlibusbが未導入の場合：
-
-```sh
+# 初回の環境作成
 brew install python@3.14 libusb
-```
-
-リポジトリ直下から環境作成と起動：
-
-```sh
 bash .ci/setup-bullet-ai-macos.sh
+# ソースから起動
 cd src
 ../.venv/bin/python artisan.py
 ```
 
-リポジトリ直下からアプリをビルド：
+リポジトリ直下から `bash .ci/build-bullet-ai-macos.sh` で現在のCPU向けにビルド。`BULLET_AI_VENV` と `BULLET_AI_OUTPUT_DIR` で環境・出力先を変更できる。出力は既定で `dist-bullet-ai/`。GitHub Actionsの `.github/workflows/bullet-ai-macos.yml` も同じビルドスクリプトを使う。
 
-```sh
-bash .ci/build-bullet-ai-macos.sh
-```
+成果物は `Artisan Bullet AI.app` のZIP、SHA-256、ソース識別情報、依存パッケージ一覧。Bundle IDは `jp.hatte.artisan.bulletai`、macOS 14.4以降向け。確認用のアドホック署名で、公証済み配布版ではない。GitHub Releaseの自動公開やAppleの秘密鍵は不要。ソースはAGPL-3.0-or-later。
 
-成果物は `dist-bullet-ai/` に出力する。GitHubと手元で同じビルドスクリプトを使い、実行中のPythonと同じCPU向けに作る。Apple SiliconからIntelへのクロスビルドは行わず、Intel版はGitHubのIntelランナーで作る。
+## 参照したAPI仕様
 
-環境の場所は `BULLET_AI_VENV`、環境作成に使うPythonは `BULLET_AI_PYTHON`、成果物の出力先は `BULLET_AI_OUTPUT_DIR` で変更できる。
+2026-12-01に確認。
 
-現時点ではスクリプトの構文、2つのCPU向けspec生成、ワークフローの構造をローカルで検証した段階。GitHubでの初回実行と成果物の動作確認はまだ。
-
-## 過去の焙煎と会話するデモ
-
-Artisan本体の `表示 → AI焙煎アシスト → 履歴デモ` から、グラフとAIパネルを並べた履歴ウィンドウを開ける。Artisanで通常の方法で開いたログについても、そのままAIパネルから質問できる。過去ログでは直近120秒に加え、焙煎全体の温度・RoR（最大241点）、投入・乾燥終了・1ハゼ・排出、DTR、重量減少率をAIへ渡す。
-
-Artisan全体の依存ライブラリがなくても、Python 3.12以上とPyQt6だけで同じ履歴デモを起動できる。現在のMacでは既存のPython 3.13環境を自動検出する。
-
-```sh
-bash .ci/run-bullet-ai-demo.sh
-```
-
-ファイルを指定して起動する場合：
-
-```sh
-bash .ci/run-bullet-ai-demo.sh /path/to/roast.alog
-```
-
-起動直後は「デモ：Bullet 600g（合成データ）」を表示する。これは実際の測定結果ではない。上部の「ログを開く」でArtisanの `.alog` / JSON、RoasTimeのJSONを選べる。「RoasTimeの履歴」では、このMacの `~/Library/Application Support/roast-time/roasts` にある最近更新された100件から選択できる。元のファイルやRoasTimeデータベースには書き込まない。実際の履歴はアプリへ同梱せず、リポジトリにも保存しない。
-
-右側でOpenAIまたはClaudeのAPIキーを入力し、「全体」「1ハゼ前後」「次の一釜」から質問例を選び、送信する。質問例を押しただけでは送信しない。APIキーなしでもグラフとローカルの数値要約を確認できるが、AIの回答にはAPI接続が必要。
-
-読み込んだログにRoRがなければ、前後15秒の温度差から近似値を計算し、近似であることをAIへ伝える。RoasTimeの時刻・イベントは旧Artisanインポーターのインデックス規則に合わせた読み込みで、元の表示に対して1サンプル程度の時刻差があり得る。RoasTimeへデータを登録・転送する機能ではない。
-
-実際のローカルRoasTimeログ1件について、1228サンプルの読み込み、全体カーブ、フェーズ集計を確認し、ファイルのハッシュが読み込み前後で変わらないことを確認した。デスクトップへの起動は、この実行環境のmacOS GUIサービス接続エラーで失敗したため、手元のターミナルから上記スクリプトで起動する。オフスクリーンでの画面描画とUIテストは通過している。
+- [OpenAI Responses](https://developers.openai.com/api/reference/resources/responses/methods/create)
+- [Sign in with ChatGPT（OSS）](https://developers.openai.com/siwc/token-sharing-open-source/sign-in)
+- [Claude Messages](https://platform.claude.com/docs/en/api/messages/create) / [Tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview)
+- [Gemini Models](https://ai.google.dev/api/models) / [Function calling](https://ai.google.dev/gemini-api/docs/function-calling)
+- [ロリポップ！Responses](https://ai-gateway.lolipop.jp/docs/api-reference/text/responses) / [モデル一覧](https://ai-gateway.lolipop.jp/docs/api-reference/models/list)

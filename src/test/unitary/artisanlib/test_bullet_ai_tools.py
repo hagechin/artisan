@@ -1,0 +1,217 @@
+"""Tool protocol and machine command gates; never connect to actual hardware."""
+
+import ast
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from types import SimpleNamespace
+import unittest
+from unittest.mock import Mock
+
+from artisanlib.bullet_ai import AIConfig, AIError, ToolCall, ToolStep, build_request, parse_answer
+from artisanlib.bullet_ai_tools import ArtisanTools, TOOLS
+from test_bullet_ai import make_qmc
+
+
+class ToolTests(unittest.TestCase):
+    def setUp(self):
+        self.directory = TemporaryDirectory()
+        self.qmc = make_qmc(R1_STATE=6, delay=1000, backgroundPlaybackEvents=False, alarmflag=[])
+        self.driver = SimpleNamespace(simulated=False, usbhandle=object(), parent_pipe=Mock(),
+            worker_thread=Mock(is_alive=Mock(return_value=True)), worker_thread_run=True,
+            set_heater=Mock(), set_fan=Mock(), set_drum=Mock())
+        self.qmc.eventRecordActionSignal = Mock()
+        self.qmc.eventsExternal2InternalValue = lambda value: (value + 10) / 10
+        self.qmc.showCurve = Mock()
+        self.qmc.setProfileTitle = Mock()
+        self.qmc.fileDirtySignal = Mock()
+        self.aw = SimpleNamespace(qmc=self.qmc, simulator=None, ser=SimpleNamespace(R1=self.driver),
+            pidcontrol=SimpleNamespace(pidActive=False, loadRampSoakFromBackground=True, loadpidfrombackground=True),
+            getProfile=Mock(return_value={'timex': [0., 1.], 'temp1': [100., 101.], 'temp2': [130., 131.]}))
+        self.edit, self.control = True, True
+        self.tools = ArtisanTools(self.aw, can_edit=lambda: self.edit, can_control=lambda: self.control, root=Path(self.directory.name))
+        self.allowed = {tool['name'] for tool in TOOLS}
+
+    def tearDown(self):
+        self.directory.cleanup()
+
+    def call(self, name, **args):
+        return self.tools.call_tool(ToolCall('call', name, args), self.allowed)
+
+    def command(self, **changes):
+        state = self.call('get_roast_state')['result']
+        return self.call('set_roaster_control', **dict(control='power', value=5, expected=6,
+                    control_token=state['control_token']) | changes)
+
+    def test_only_allowlisted_tools_and_session_permissions(self):
+        self.edit = self.control = False
+        self.assertEqual({tool['name'] for tool in self.tools.list_tools()}, {'get_roast_state', 'get_artisan_settings'})
+        self.assertEqual(self.tools.list_tools(False), [])
+        for name in ('eventaction', '__class__', 'set_roaster_control', 'set_curve_visibility'):
+            self.assertFalse(self.call(name)['ok'])
+        self.assertFalse(self.tools.call_tool(ToolCall('call', 'get_roast_state', {}), set())['ok'])
+
+    def test_argument_validation_is_independent_of_model_schema(self):
+        for args in ({'curve': 'BT', 'visible': 1}, {'curve': 'BT', 'visible': True, 'command': 'prs'},
+                     {'curve': 'BT'}, {'curve': 'shell', 'visible': True}):
+            self.assertFalse(self.call('set_curve_visibility', **args)['ok'])
+        self.qmc.showCurve.assert_not_called()
+
+    def test_visibility_dispatch_and_properties_unit_conversion(self):
+        self.assertTrue(self.call('set_curve_visibility', curve='DeltaET', visible=True)['ok'])
+        self.qmc.showCurve.assert_called_once_with('DeltaET', True)
+        self.qmc.flagon = self.qmc.flagstart = False
+        self.qmc.weight = (0.6, 0.52, 'Kg')
+        self.assertTrue(self.call('set_roast_properties', title='次の焙煎', green_g=630)['ok'])
+        self.assertEqual(self.qmc.weight, [630, 520., 'g'])
+        self.assertFalse(self.call('set_roast_properties', roasted_g=700)['ok'])
+        self.assertEqual(self.qmc.weight, [630, 520., 'g'])
+
+    def test_live_roast_cannot_be_overwritten_or_saved_mid_sample(self):
+        for name, args in (('set_roast_properties', {'title': 'overwrite'}), ('save_roast_copy', {})):
+            self.assertFalse(self.call(name, **args)['ok'])
+        self.assertEqual(list(Path(self.directory.name).iterdir()), [])
+        self.aw.getProfile.assert_not_called()
+
+    def test_target_uses_explicit_sensor_and_native_profile_format(self):
+        result = self.call('create_target_profile', title='600g甘さ重視', sensor='BT',
+            anchors=[{'seconds': 0, 'celsius': 260}, {'seconds': 60, 'celsius': 90}, {'seconds': 480, 'celsius': 210}],
+            milestones={'dry': 270, 'fc_start': 360})
+        self.assertTrue(result['ok'], result)
+        path = self.tools.targets[result['result']['target_id']]
+        data = ast.literal_eval(path.read_text())
+        self.assertEqual(data['temp1'][60], 90.)
+        self.assertEqual(set(data['temp2']), {-1.})
+        self.assertEqual(data['timeindex'], [0, 270, 360, 0, 0, 0, 480, 0])
+        self.assertEqual(data['specialevents'], [])
+        self.assertEqual(data['devices'], ['Aillio IBTS/BT'])
+
+    def test_target_rejects_invalid_order_nan_sensor_and_times(self):
+        good = [{'seconds': 0, 'celsius': 260}, {'seconds': 60, 'celsius': 90}, {'seconds': 480, 'celsius': 210}]
+        for anchors, milestones in ((list(reversed(good)), {}), (good, {'fc_start': 500}),
+                                    (good, {'dry': 400, 'fc_start': 360}),
+                                    ([*good[:2], {'seconds': 480, 'celsius': float('nan')}], {})):
+            self.assertFalse(self.call('create_target_profile', title='x', sensor='BT', anchors=anchors, milestones=milestones)['ok'])
+        self.qmc.device = 83
+        self.assertFalse(self.call('create_target_profile', title='x', sensor='IBTS', anchors=good)['ok'])
+        self.assertFalse(self.call('load_target_background', target_id='../../other.alog')['ok'])
+        self.assertEqual(list(Path(self.directory.name).iterdir()), [])
+
+    def test_loading_target_suppresses_indirect_automation_and_restores_flags(self):
+        identity = self.call('create_target_profile', title='x', sensor='BT', anchors=[
+            {'seconds': 0, 'celsius': 260}, {'seconds': 60, 'celsius': 90}, {'seconds': 480, 'celsius': 210}])['result']['target_id']
+        self.qmc.flagon = self.qmc.flagstart = False
+        self.qmc.loadalarmsfrombackground = True
+        self.qmc.backgroundPlaybackEvents = True
+        def load(*_args, **_kwargs):
+            self.assertFalse(self.qmc.loadalarmsfrombackground)
+            self.assertFalse(self.aw.pidcontrol.loadRampSoakFromBackground)
+            self.assertFalse(self.aw.pidcontrol.loadpidfrombackground)
+            self.assertFalse(self.qmc.backgroundPlaybackEvents)
+            self.qmc.background = True
+            self.qmc.timeB = [0., 1.]
+        self.aw.loadbackgroundRedraw = load
+        self.assertTrue(self.call('load_target_background', target_id=identity)['ok'])
+        self.assertTrue(self.qmc.loadalarmsfrombackground)
+        self.assertTrue(self.aw.pidcontrol.loadRampSoakFromBackground)
+        self.assertFalse(self.qmc.backgroundPlaybackEvents)
+        self.qmc.device = 83
+        self.assertFalse(self.call('load_target_background', target_id=identity)['ok'])
+
+    def test_copy_creates_two_new_files_without_overwrite(self):
+        self.qmc.flagon = self.qmc.flagstart = False
+        for _ in range(2):
+            self.assertTrue(self.call('save_roast_copy')['ok'])
+        paths = list(Path(self.directory.name).glob('*.alog'))
+        self.assertEqual(len(paths), 2)
+        self.assertEqual(ast.literal_eval(paths[0].read_text()), self.aw.getProfile.return_value)
+
+    def test_control_submitted_then_confirmed_only_by_new_readback(self):
+        result = self.command()
+        self.assertTrue(result['ok'], result)
+        self.assertEqual(result['result']['status'], 'submitted_not_confirmed')
+        self.driver.set_heater.assert_called_once_with(5)
+        self.qmc.eventRecordActionSignal.emit.assert_called_once_with(3, 6., 'AI power=5 (requested)', True)
+        self.assertFalse(self.command()['ok'])
+        self.qmc.R1_HEATER = 50
+        self.assertEqual(self.call('get_roast_state')['result']['last_control']['status'], 'awaiting_readback')
+        self.qmc.R1_TX = 3.1
+        self.qmc.timeclock.elapsedMilli = lambda: 3.2
+        self.assertEqual(self.call('get_roast_state')['result']['last_control']['status'], 'confirmed')
+        self.assertTrue(self.command(value=4, expected=5)['ok'])
+
+    def test_control_rejects_competing_automation_and_stale_disconnected_data(self):
+        cases = [('R1_STATE', 4), ('device', 176), ('R1_TX', 0.), ('alarmflag', [1]),
+                 ('backgroundPlaybackEvents', True), ('flagstart', False), ('R1_HEATER', 65)]
+        for attr, value in cases:
+            with self.subTest(attr=attr):
+                previous = getattr(self.qmc, attr)
+                setattr(self.qmc, attr, value)
+                self.assertFalse(self.command()['ok'])
+                setattr(self.qmc, attr, previous)
+        self.aw.pidcontrol.pidActive = True
+        self.assertFalse(self.command()['ok'])
+        self.aw.pidcontrol.pidActive = False
+        self.driver.worker_thread.is_alive.return_value = False
+        self.assertFalse(self.command()['ok'])
+        self.driver.set_heater.assert_not_called()
+
+    def test_control_detects_manual_override_revocation_and_expired_observation(self):
+        state = self.call('get_roast_state')['result']
+        self.qmc.R1_HEATER = 70
+        args = dict(control='power', value=5, expected=6, control_token=state['control_token'])
+        self.assertFalse(self.call('set_roaster_control', **args)['ok'])
+        self.qmc.R1_HEATER = 60
+        self.control = False
+        self.assertFalse(self.call('set_roaster_control', **args)['ok'])
+        self.control = True
+        self.qmc.timeclock.elapsedMilli = lambda: 14.
+        self.assertFalse(self.call('set_roaster_control', **args)['ok'])
+        self.driver.set_heater.assert_not_called()
+
+    def test_driver_failure_is_not_retried_and_does_not_leak_exception(self):
+        self.driver.set_heater.side_effect = OSError('private USB credentials')
+        result = self.command()
+        self.assertFalse(result['ok'])
+        self.assertNotIn('private', str(result))
+        self.assertFalse(self.command()['ok'])
+        self.driver.set_heater.assert_called_once()
+
+
+class ToolAdapterTests(unittest.TestCase):
+    def test_native_tool_roundtrip_preserves_reasoning_signatures_for_four_providers(self):
+        payloads = {
+            'openai': {'status': 'completed', 'output': [{'type': 'reasoning', 'id': 'r', 'summary': []},
+                {'type': 'function_call', 'call_id': 'c', 'name': 'get_roast_state', 'arguments': '{}'}]},
+            'anthropic': {'stop_reason': 'tool_use', 'content': [
+                {'type': 'tool_use', 'id': 'c', 'name': 'get_roast_state', 'input': {}}]},
+            'gemini': {'candidates': [{'content': {'role': 'model', 'parts': [
+                {'thoughtSignature': 'signature', 'functionCall': {'id': 'c', 'name': 'get_roast_state', 'args': {}}}]}}]},
+        }
+        payloads['lolipop'] = payloads['openai']
+        for provider, payload in payloads.items():
+            with self.subTest(provider=provider):
+                answer = parse_answer(provider, json.dumps(payload).encode())
+                self.assertEqual(answer.calls, (ToolCall('c', 'get_roast_state', '{}' if provider in ('openai', 'lolipop') else {}),))
+                request = build_request(AIConfig(provider, 'test-model', 'fake-key'), [{'role': 'user', 'content': '状態を確認'}], None,
+                    tools=TOOLS[:1], steps=[ToolStep(answer, [{'ok': True, 'result': {'source': 'recording'}}])])
+                body = json.loads(request.body)
+                self.assertIn('tools', body)
+                if provider in ('openai', 'lolipop'):
+                    self.assertEqual(body['input'][-1]['call_id'], 'c')
+                    self.assertEqual(body['input'][-3]['type'], 'reasoning')
+                elif provider == 'anthropic':
+                    self.assertEqual(body['messages'][-1]['content'][0]['tool_use_id'], 'c')
+                else:
+                    self.assertEqual(body['contents'][-2]['parts'][0]['thoughtSignature'], 'signature')
+                    self.assertEqual(body['contents'][-1]['parts'][0]['functionResponse']['id'], 'c')
+
+    def test_truncated_and_duplicate_calls_are_never_dispatched(self):
+        call = {'type': 'function_call', 'call_id': 'c', 'name': 'set_roaster_control', 'arguments': '{'}
+        for payload in ({'status': 'incomplete', 'output': [call]}, {'status': 'completed', 'output': [call, call]}):
+            with self.assertRaises(AIError):
+                parse_answer('openai', json.dumps(payload).encode())
+
+
+if __name__ == '__main__':
+    unittest.main()
