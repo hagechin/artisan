@@ -3,16 +3,23 @@
 import argparse
 import json
 from pathlib import Path
-
-from PyQt6.QtCore import QCoreApplication, QTimer, QUrl
+import sys
 
 
 def check(application: Path, probe_openai: bool = False) -> dict[str, object]:
-    app = QCoreApplication.instance() or QCoreApplication([])
-    plugins = application.resolve() / 'Contents/Frameworks/PyQt6/Qt6/plugins'
+    bindings = application.resolve() / 'Contents/Frameworks/PyQt6'
+    plugins = bindings / 'Qt6/plugins'
     backend = plugins / 'tls/libqsecuretransportbackend.dylib'
     if not backend.is_file():
         raise RuntimeError('Distributed macOS TLS plugin is missing')
+    if 'PyQt6.QtCore' in sys.modules:
+        raise RuntimeError('Run the distribution check in a fresh Python process')
+    import PyQt6
+    # Load both the bindings and the plugin from the same application. Mixing
+    # development Qt frameworks with a relocated plugin loads Qt twice.
+    PyQt6.__path__ = [str(bindings)]
+    from PyQt6.QtCore import QCoreApplication, QTimer, QUrl
+    app = QCoreApplication([])
     # Replace the search path entirely, so a developer installation cannot hide
     # missing plugins in the application shipped to users. Run in a fresh process.
     QCoreApplication.setLibraryPaths([str(plugins)])
