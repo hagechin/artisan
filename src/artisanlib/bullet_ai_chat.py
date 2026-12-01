@@ -88,8 +88,8 @@ class _MessageRow(QWidget):
             self.bubble.setFixedWidth(max(40, min(math.ceil(natural), int(width * .82))))
         self.body.fit_height()
 
-    def apply_colors(self) -> None:
-        palette = self.palette()
+    def apply_colors(self, palette: QPalette | None = None) -> None:
+        palette = palette if palette is not None else self.palette()
         ink = palette.color(QPalette.ColorRole.Text).name()
         red, green, blue, alpha = palette.color(QPalette.ColorRole.PlaceholderText).getRgb()
         muted = f'rgba({red}, {green}, {blue}, {alpha})'
@@ -178,5 +178,8 @@ class ChatTranscript(QScrollArea):
     def changeEvent(self, event: Any) -> None:
         super().changeEvent(event)
         if event.type() == QEvent.Type.PaletteChange and hasattr(self, '_messages'):
-            for message in self._messages:
-                message.apply_colors()
+            QTimer.singleShot(0, self._refresh_colors)
+
+    def _refresh_colors(self) -> None:
+        for message in self._messages:
+            message.apply_colors(self.palette())
