@@ -6,7 +6,7 @@ import uuid
 from typing import Any, cast
 
 from PyQt6.QtCore import QSettings, QTimer, QUrl, Qt
-from PyQt6.QtGui import QDesktopServices, QKeySequence, QShortcut
+from PyQt6.QtGui import QDesktopServices
 from PyQt6.QtNetwork import QNetworkAccessManager, QNetworkReply, QNetworkRequest, QSslSocket
 from PyQt6.QtWidgets import (
     QCheckBox, QComboBox, QDockWidget, QFormLayout, QHBoxLayout, QLabel,
@@ -21,6 +21,7 @@ from artisanlib.bullet_ai import (
 
 from artisanlib.bullet_ai_credentials import AIKeyStore
 from artisanlib.bullet_ai_chat import ChatTranscript
+from artisanlib.bullet_ai_input import ChatInput
 from artisanlib.bullet_ai_tools import ArtisanTools
 
 
@@ -96,10 +97,21 @@ class BulletAIDock(QDockWidget):
         self.state.setWordWrap(True)
         self.state.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
         chat_layout.addWidget(self.state)
-        self.prompt = QPlainTextEdit()
+        self.prompt = ChatInput()
         self.prompt.setMaximumHeight(100)
         self.prompt.setPlaceholderText('例：この豆を甘さ重視で焼きたい。600gのプロファイルを一緒に考えて')
         chat_layout.addWidget(self.prompt)
+        input_options = QHBoxLayout()
+        self.enter_newline = QCheckBox('Enterで改行')
+        self.enter_newline.setChecked(self.settings.value('chat/enter_for_newline', False, type=bool))
+        self.input_hint = QLabel()
+        self.input_hint.setWordWrap(True)
+        input_options.addWidget(self.enter_newline)
+        input_options.addWidget(self.input_hint, 1)
+        chat_layout.addLayout(input_options)
+        self._update_enter_mode(self.enter_newline.isChecked())
+        self.enter_newline.toggled.connect(self._update_enter_mode)
+        self.prompt.send_requested.connect(self.send_message)
         buttons = QHBoxLayout()
         self.clear_button = QPushButton('新しい会話')
         self.cancel_button = QPushButton('中止')
@@ -210,8 +222,6 @@ class BulletAIDock(QDockWidget):
         self.login_button.clicked.connect(self.login_chatgpt)
         self.disconnect_button.clicked.connect(self.disconnect_chatgpt)
         self.api_key.textEdited.connect(lambda: self.settings_status.setText('APIキーは未保存です。「APIキーを保存」で次回起動時にも利用できます。'))
-        self._shortcut = QShortcut(QKeySequence('Ctrl+Return'), self)
-        self._shortcut.activated.connect(self.send_message)
         self._timeout = QTimer(self)
         self._timeout.setSingleShot(True)
         self._timeout.timeout.connect(lambda: self.cancel_request('応答が60秒以内に届かなかったため中止しました。'))
@@ -221,6 +231,13 @@ class BulletAIDock(QDockWidget):
         self.visibilityChanged.connect(self._visibility_changed)
         self._change_provider()
         self.refresh_state()
+
+    def _update_enter_mode(self, newline: bool) -> None:
+        self.prompt.enter_inserts_newline = newline
+        hint = 'Enter: 改行 / Shift+Enter: 送信' if newline else 'Enter: 送信 / Shift+Enter: 改行'
+        self.input_hint.setText(hint)
+        self.prompt.setToolTip(hint + '\nIME変換の確定Enterでは送信しません。')
+        self.settings.setValue('chat/enter_for_newline', newline)
 
     def _change_provider(self, _index: int = 0) -> None:
         if self._provider:

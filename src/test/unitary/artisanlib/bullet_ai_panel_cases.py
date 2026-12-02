@@ -10,10 +10,13 @@ from typing import cast
 import unittest
 from unittest.mock import Mock, patch
 
-from PyQt6.QtCore import QByteArray, QObject, QSettings, QTimer, pyqtSignal
+from PyQt6.QtCore import QByteArray, QEvent, QObject, QSettings, QTimer, Qt, pyqtSignal
+from PyQt6.QtGui import QInputMethodEvent, QKeyEvent, QKeySequence, QShortcut
 from PyQt6.QtNetwork import QNetworkAccessManager, QNetworkReply, QNetworkRequest
+from PyQt6.QtTest import QTest
 from PyQt6.QtWidgets import QApplication, QMainWindow
 
+from artisanlib.bullet_ai_input import ChatInput
 from artisanlib.bullet_ai_panel import BulletAIDock
 from test_bullet_ai import make_qmc
 
@@ -21,6 +24,108 @@ _app = QApplication.instance() or QApplication([])
 _preferences = TemporaryDirectory()
 QSettings.setDefaultFormat(QSettings.Format.IniFormat)
 QSettings.setPath(QSettings.Format.IniFormat, QSettings.Scope.UserScope, _preferences.name)
+
+
+class ChatInputTests(unittest.TestCase):
+    def setUp(self):
+        self.input = ChatInput()
+        self.sent = []
+        self.input.send_requested.connect(lambda: self.sent.append(self.input.toPlainText()))
+        self.input.setPlainText('焙煎について相談')
+
+    def tearDown(self):
+        self.input.close()
+        self.input.deleteLater()
+        _app.processEvents()
+
+    def key(self, key=Qt.Key.Key_Return, modifiers=Qt.KeyboardModifier.NoModifier,
+            release=True, repeat=False):
+        _app.sendEvent(self.input, QKeyEvent(QEvent.Type.KeyPress, key, modifiers, '', repeat))
+        if release:
+            _app.sendEvent(self.input, QKeyEvent(QEvent.Type.KeyRelease, key, modifiers))
+
+    def ime(self, preedit='', commit=''):
+        event = QInputMethodEvent(preedit, [])
+        event.setCommitString(commit)
+        _app.sendEvent(self.input, event)
+
+    def test_enter_and_shift_enter_in_both_modes_including_keypad(self):
+        for newline in (False, True):
+            for key in (Qt.Key.Key_Return, Qt.Key.Key_Enter):
+                for shifted in (False, True):
+                    with self.subTest(newline=newline, key=key, shift=shifted):
+                        self.sent.clear()
+                        self.input.clear()
+                        self.input.enter_inserts_newline = newline
+                        modifiers = Qt.KeyboardModifier.ShiftModifier if shifted else Qt.KeyboardModifier.NoModifier
+                        if key == Qt.Key.Key_Enter:
+                            modifiers |= Qt.KeyboardModifier.KeypadModifier
+                        self.key(key, modifiers)
+                        send = shifted == newline
+                        self.assertEqual(len(self.sent), int(send))
+                        self.assertEqual(self.input.toPlainText(), '' if send else '\n')
+
+    def test_ime_confirm_key_before_and_after_commit_in_both_modes(self):
+        for newline in (False, True):
+            for commit_first in (False, True):
+                for shifted in (False, True):
+                    with self.subTest(newline=newline, commit_first=commit_first, shift=shifted):
+                        self.sent.clear()
+                        self.input.clear()
+                        self.input.enter_inserts_newline = newline
+                        self.ime('ばいせん')
+                        modifiers = Qt.KeyboardModifier.ShiftModifier if shifted else Qt.KeyboardModifier.NoModifier
+                        if commit_first:
+                            self.ime(commit='焙煎')
+                            self.key(modifiers=modifiers, release=False)
+                        else:
+                            self.key(modifiers=modifiers, release=False)
+                            self.ime(commit='焙煎')
+                        _app.processEvents()  # Commit timer must not clear a held confirmation key.
+                        self.key(modifiers=modifiers, release=False, repeat=True)
+                        _app.sendEvent(self.input, QKeyEvent(QEvent.Type.KeyRelease, Qt.Key.Key_Return, modifiers))
+                        self.assertEqual(self.sent, [])
+                        self.assertEqual(self.input.toPlainText(), '焙煎')
+                        self.key(modifiers=Qt.KeyboardModifier.ShiftModifier if newline else Qt.KeyboardModifier.NoModifier)
+                        self.assertEqual(self.sent, ['焙煎'])
+
+    def test_mouse_commit_does_not_swallow_later_enter(self):
+        self.input.clear()
+        self.ime('にほんご')
+        self.ime(commit='日本語')
+        _app.processEvents()
+        self.key()
+        self.assertEqual(self.sent, ['日本語'])
+
+    def test_other_shortcuts_and_auto_repeat_cannot_submit_during_composition(self):
+        for modifier in (Qt.KeyboardModifier.ControlModifier, Qt.KeyboardModifier.MetaModifier):
+            self.sent.clear()
+            self.ime('へんかん')
+            self.key(modifiers=modifier)
+            self.assertEqual(self.sent, [])
+            self.ime()
+            _app.processEvents()
+            self.key(modifiers=modifier)
+            self.assertEqual(len(self.sent), 1)
+        self.sent.clear()
+        self.key(repeat=True)
+        self.assertEqual(self.sent, [])
+
+    def test_enter_is_claimed_before_artisan_shortcuts(self):
+        self.input.show()
+        self.input.setFocus()
+        shortcut_calls = []
+        shortcut = QShortcut(QKeySequence('Shift+Return'), self.input)
+        shortcut.activated.connect(lambda: shortcut_calls.append(True))
+        _app.processEvents()
+        QTest.keyClick(self.input, Qt.Key.Key_Return, Qt.KeyboardModifier.ShiftModifier)
+        self.assertEqual(shortcut_calls, [])
+        self.assertEqual(self.input.toPlainText().count('\n'), 1)
+        for key in (Qt.Key.Key_Return, Qt.Key.Key_Enter):
+            event = QKeyEvent(QEvent.Type.ShortcutOverride, key, Qt.KeyboardModifier.ShiftModifier)
+            event.ignore()
+            _app.sendEvent(self.input, event)
+            self.assertTrue(event.isAccepted())
 
 
 class FakeKeyStore:
@@ -129,6 +234,27 @@ class BulletAIPanelTests(unittest.TestCase):
         self.assertEqual(self.transport.calls, [])
         self.assertIn('BT: 122.0', self.dock.state.text())
         self.assertIn('IBTS: 152.0', self.dock.state.text())
+
+    def test_keyboard_mode_persists_and_drives_real_send_path(self):
+        self.dock.prompt.setPlainText('Enter送信')
+        QTest.keyClick(self.dock.prompt, Qt.Key.Key_Return)
+        self.assertEqual(len(self.transport.calls), 1)
+        self.assertEqual(self.dock.prompt.toPlainText(), '')
+        self.transport.calls[-1][2].deliver(self.answer())
+        self.dock.enter_newline.setChecked(True)
+        self.assertTrue(self.settings.value('chat/enter_for_newline', False, type=bool))
+        self.dock.prompt.setPlainText('改行モード')
+        QTest.keyClick(self.dock.prompt, Qt.Key.Key_Return)
+        self.assertEqual(len(self.transport.calls), 1)
+        self.assertEqual(self.dock.prompt.toPlainText().count('\n'), 1)
+        QTest.keyClick(self.dock.prompt, Qt.Key.Key_Return, Qt.KeyboardModifier.ShiftModifier)
+        self.assertEqual(len(self.transport.calls), 2)
+        self.transport.calls[-1][2].deliver(self.answer())
+        second = BulletAIDock(self.aw, self.settings, self.store)
+        self.assertTrue(second.enter_newline.isChecked())
+        self.assertTrue(second.prompt.enter_inserts_newline)
+        second.shutdown()
+        second.deleteLater()
 
     def test_pending_request_keeps_qt_event_loop_responsive(self) -> None:
         reply = self.send()
