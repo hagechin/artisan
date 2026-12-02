@@ -235,6 +235,67 @@ class BulletAIPanelTests(unittest.TestCase):
         self.assertIn('BT: 122.0', self.dock.state.text())
         self.assertIn('IBTS: 152.0', self.dock.state.text())
 
+    def test_all_permissions_on_with_device_209_offers_and_executes_target_creation(self):
+        self.aw.qmc.device = 209
+        self.aw.qmc.flagon = self.aw.qmc.flagstart = False
+        self.aw.qmc.timex = self.aw.qmc.temp1 = self.aw.qmc.temp2 = []
+        self.dock.tools._root = Path(self.directory.name) / 'targets'
+        self.dock.allow_edit.setChecked(True)
+        self.dock.allow_control.setChecked(True)
+        self.dock.refresh_state()
+        self.assertIn('目標作成', self.dock.capability_label.text())
+        first = self.send('BTの目標を作って背景に表示してください')
+        payload = json.loads(self.transport.calls[-1][1])
+        self.assertIn('create_target_profile', {tool['name'] for tool in payload['tools']})
+        self.assertNotIn('set_roaster_control', {tool['name'] for tool in payload['tools']})
+        self.assertIn('target_design_requires_hardware', payload['input'][-1]['content'])
+        first.deliver(self.tool_answer('create_target_profile', {
+            'title': '手動機でも使えるBT目標', 'sensor': 'BT', 'anchors': [
+                {'seconds': 0, 'celsius': 230}, {'seconds': 60, 'celsius': 90}, {'seconds': 570, 'celsius': 210}]}, identity='manual-create'))
+        output = json.loads(json.loads(self.transport.calls[-1][1])['input'][-1]['output'])
+        self.assertTrue(output['ok'], output)
+        self.assertEqual(output['result']['channel'], 2)
+        self.assertIn('9:30', self.dock.transcript.toPlainText())
+        self.assertEqual(self.aw.qmc.device, 209)
+        self.transport.calls[-1][2].deliver(self.answer('目標を作成しました。'))
+
+    def test_manual_guidance_persists_and_notifies_locally_with_panel_hidden(self):
+        self.aw.qmc.device = 212
+        self.dock.allow_edit.setChecked(True)
+        first = self.send('2秒で火力を下げる目安を通知して')
+        first.deliver(self.tool_answer('set_roast_guidance', {'title': '手動機のガイド', 'steps': [
+            {'trigger': 'time', 'value': 2, 'message': '火力を一段下げる目安です。'}]}, identity='manual-guide'))
+        self.transport.calls[-1][2].deliver(self.answer('ガイドを設定しました。'))
+        count = len(self.transport.calls)
+        self.dock.hide()
+        with patch('artisanlib.bullet_ai_panel.QApplication.alert') as alert, patch('artisanlib.bullet_ai_panel.QApplication.beep') as beep:
+            self.dock._guidance_timer.timeout.emit()
+            self.dock._guidance_timer.timeout.emit()
+            alert.assert_called_once()
+            beep.assert_not_called()
+        self.assertIn('火力を一段', self.dock.guidance_notice.text())
+        self.assertTrue(self.dock._guidance_timer.isActive())
+        self.assertEqual(len(self.transport.calls), count)
+        self.assertEqual(self.dock.transcript.toPlainText().count('焙煎ガイド · 通知'), 1)
+        second = BulletAIDock(self.aw, self.settings, self.store)
+        self.assertEqual(second.tools.guidance.title, '手動機のガイド')
+        self.assertEqual(second.tools.guidance.device_id, 212)
+        second.guidance_enabled.setChecked(False)
+        self.assertFalse(second._guidance_timer.isActive())
+        second.clear_guidance_button.click()
+        self.assertFalse(second.settings.contains('guidance/plan'))
+        self.assertEqual(second.tools.guidance.steps, [])
+        second.shutdown()
+        second.deleteLater()
+
+    def test_notification_preview_does_not_change_plan_or_issue_any_request(self):
+        with patch('artisanlib.bullet_ai_panel.QApplication.alert') as alert:
+            self.dock.test_guidance_button.click()
+            alert.assert_called_once()
+        self.assertIn('テスト通知', self.dock.transcript.toPlainText())
+        self.assertEqual(self.transport.calls, [])
+        self.assertEqual(self.dock.tools.guidance.steps, [])
+
     def test_keyboard_mode_persists_and_drives_real_send_path(self):
         self.dock.prompt.setPlainText('Enter送信')
         QTest.keyClick(self.dock.prompt, Qt.Key.Key_Return)
@@ -462,7 +523,8 @@ class BulletAIPanelTests(unittest.TestCase):
             window.ai.allow_control.setChecked(True)
             names = {tool['name'] for tool in window.ai.tools.list_tools()}
             self.assertEqual(names, {'get_roast_state', 'get_artisan_settings', 'set_curve_visibility',
-                                     'create_target_profile', 'load_target_background'})
+                                     'create_target_profile', 'load_target_background',
+                                     'set_roast_guidance', 'get_roast_guidance', 'clear_roast_guidance'})
         finally:
             window.close()
 
@@ -665,14 +727,14 @@ class BulletAIPanelTests(unittest.TestCase):
         self.assertEqual(len(self.transport.calls), count)
         self.assertIn('上限', self.dock.status.text())
 
-    def test_permissions_are_session_only_and_default_off(self):
+    def test_edit_permission_persists_but_machine_control_is_session_only(self):
         self.assertFalse(self.dock.allow_edit.isChecked())
         self.assertFalse(self.dock.allow_control.isChecked())
         self.dock.allow_edit.setChecked(True)
         self.dock.allow_control.setChecked(True)
         self.dock._save_preferences()
         second = BulletAIDock(self.aw, self.settings, self.store)
-        self.assertFalse(second.allow_edit.isChecked())
+        self.assertTrue(second.allow_edit.isChecked())
         self.assertFalse(second.allow_control.isChecked())
         second.shutdown()
         second.deleteLater()

@@ -37,8 +37,15 @@ GOALS = {
     'design': '会話から豆・投入量・狙いを確認し、目標カーブと火力・排気計画のベース案を作る。',
     'review': '読み込んだ過去の焙煎全体を振り返る。1ハゼ前後のRoR、操作履歴、各フェーズの時間から改善案を考える。',
 }
-SYSTEM_PROMPT = '''あなたはAillio Bulletの焙煎アシスタントです。日本語で簡潔に回答してください。
+SYSTEM_PROMPT = '''あなたはArtisanの焙煎アシスタントです。日本語で簡潔に回答してください。Bulletに限定せず、富士ローヤルなどの手動機も支援します。
 使用できる操作は提供されたツールだけです。ツールがなければ相談と分析のみ行います。
+実行を依頼されたら、提供されたツールで実行できることを説明だけで終えず実行してください。
+「目標を作って表示」の依頼はcreate_target_profileの成功後、得られたIDでload_target_backgroundを実行します。
+目標カーブと焙煎ガイドは実機未接続でも作成できます。source=emptyは設計を禁止する理由になりません。
+手動機ではset_roast_guidanceで時間・温度・RoRに応じた操作の目安を通知できます。機器操作と通知は別です。
+ガイドの温度・RoR条件はArtisanのchannelを明示し、after_seconds/before_secondsでフェーズを絞ってください。
+通知はCHARGE後の新鮮な記録データだけで判定します。開始時に既に通過した時刻は通知せず、温度・RoRは条件への移行を検知します。
+roast_snapshot.artisan_capabilitiesの利用可能な操作と制限理由を参照し、権限や機器による制限を「機能が存在しない」と説明しないでください。
 設定変更や機器操作はユーザーの依頼に沿って実行し、相談だけの段階で勝手に実行しないでください。
 操作したという説明には成功したツール結果が必要です。送信受付と実機の反映確認は区別してください。
 実機操作の前には必ずget_roast_stateで最新状態を確認し、そこで得た時刻と操作値を渡してください。
@@ -306,6 +313,7 @@ def build_request(config: AIConfig, messages: list[dict[str, str]],
     if snapshot is not None:
         turns[-1]['content'] += '\n\nroast_snapshot（送信時点の計測データ）:\n' + json.dumps(snapshot, ensure_ascii=False, allow_nan=False)
     instructions = SYSTEM_PROMPT + '\n今回の相談: ' + GOALS.get(goal, GOALS['chat'])
+    instructions += '\nこのリクエストで提供されている操作ツール: ' + (', '.join(tool['name'] for tool in tools) if tools else 'なし')
     model = config.model.strip()
     body: dict[str, Any] = {'model': model}
     base = API_BASES[config.provider]

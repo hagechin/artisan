@@ -39,7 +39,7 @@ mv "$BUILD_SPEC_STEM" "$BUILD_SPEC"
 python "$PROJECT_ROOT/.ci/prepare-bullet-ai-spec.py" --arch "$BUILD_ARCH" artisan-mac.spec "$BUILD_SPEC"
 python -m PyInstaller --clean --noconfirm "$BUILD_SPEC"
 STAGE_DIR="$(mktemp -d "$OUTPUT_DIR/staging.XXXXXX")"
-APP_DIR="$STAGE_DIR/Artisan Bullet AI.app"
+APP_DIR="$STAGE_DIR/Artisan Roast AI.app"
 ditto "$PROJECT_ROOT/src/dist/artisan.app" "$APP_DIR"
 test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$APP_DIR/Contents/Info.plist")" = jp.hatte.artisan.bulletai
 file "$APP_DIR/Contents/MacOS/artisan" | grep -q "$BUILD_ARCH"
@@ -66,9 +66,11 @@ manifest = {
 (output / 'BUILD-SOURCE.json').write_text(json.dumps(manifest, indent=2) + '\n', encoding='utf-8')
 PY
 cp "$OUTPUT_DIR/BUILD-SOURCE.json" "$OUTPUT_DIR/BUILD-DEPENDENCIES.txt" "$APP_DIR/Contents/Resources/"
+cp "$PROJECT_ROOT/doc/bullet-ai/CLOSED-TEST.ja.md" "$OUTPUT_DIR/CLOSED-TEST.ja.md"
 cat > "$APP_DIR/Contents/Resources/BULLET-AI-NOTICE.txt" <<'NOTICE'
 Independent h.coffee development build of Artisan 5.0.0, with embedded AI
-conversation and retained Fuji Royal support. This is not an official Artisan
+conversation, all-roaster planning and guidance, and retained Fuji Royal support.
+This is not an official Artisan
 release. Source identity is recorded in BUILD-SOURCE.json. Licensed under
 AGPL-3.0-or-later; original copyright notices remain in the corresponding source.
 NOTICE
@@ -77,7 +79,7 @@ NOTICE
 codesign --force --deep --entitlements "$PROJECT_ROOT/src/Artisan.entitlements" --sign - "$APP_DIR"
 codesign --verify --deep --strict "$APP_DIR"
 python "$PROJECT_ROOT/.ci/check-bullet-ai-tls.py" "$APP_DIR"
-ARCHIVE="$OUTPUT_DIR/Artisan-Bullet-AI-mac-$BUILD_ARCH-test.zip"
+ARCHIVE="$OUTPUT_DIR/Artisan-Roast-AI-mac-$BUILD_ARCH-test.zip"
 ditto -c -k --sequesterRsrc --keepParent "$APP_DIR" "$ARCHIVE"
 unzip -t "$ARCHIVE" | tail -1
 shasum -a 256 "$ARCHIVE" > "$ARCHIVE.sha256"

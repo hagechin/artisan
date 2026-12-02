@@ -124,7 +124,7 @@ class HistoryDemoWindow(QMainWindow):
     def __init__(self, parent: QWidget | None = None, path: str | None = None) -> None:
         super().__init__(parent, Qt.WindowType.Window)
         self.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose, True)
-        self.setWindowTitle('Artisan Bullet AI — 過去の焙煎を振り返るデモ')
+        self.setWindowTitle('Artisan Roast AI — 過去の焙煎を振り返るデモ')
         self.resize(1260, 900)
         self.profile: HistoryProfile = sample_profile()
         self._reset_qmc()
@@ -273,7 +273,7 @@ class HistoryDemoWindow(QMainWindow):
 
 def main() -> int:
     app = QApplication(sys.argv)
-    app.setApplicationName('Artisan Bullet AI history demo')
+    app.setApplicationName('Artisan Roast AI history demo')
     window = HistoryDemoWindow(path=sys.argv[1] if len(sys.argv) > 1 else None)
     window.show()
     return app.exec()

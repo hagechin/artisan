@@ -9,7 +9,7 @@ from PyQt6.QtCore import QSettings, QTimer, QUrl, Qt
 from PyQt6.QtGui import QDesktopServices
 from PyQt6.QtNetwork import QNetworkAccessManager, QNetworkReply, QNetworkRequest, QSslSocket
 from PyQt6.QtWidgets import (
-    QCheckBox, QComboBox, QDockWidget, QFormLayout, QHBoxLayout, QLabel,
+    QApplication, QCheckBox, QComboBox, QDockWidget, QFormLayout, QGroupBox, QHBoxLayout, QLabel,
     QLineEdit, QPlainTextEdit, QPushButton, QTabWidget, QVBoxLayout, QWidget,
 )
 
@@ -22,7 +22,7 @@ from artisanlib.bullet_ai import (
 from artisanlib.bullet_ai_credentials import AIKeyStore
 from artisanlib.bullet_ai_chat import ChatTranscript
 from artisanlib.bullet_ai_input import ChatInput
-from artisanlib.bullet_ai_tools import ArtisanTools
+from artisanlib.bullet_ai_tools import ArtisanTools, TOOL_LABELS
 
 
 class BulletAIDock(QDockWidget):
@@ -82,6 +82,10 @@ class BulletAIDock(QDockWidget):
         settings_button.clicked.connect(lambda: self.tabs.setCurrentIndex(1))
         connection_row.addWidget(settings_button)
         chat_layout.addLayout(connection_row)
+        self.capability_label = QLabel()
+        self.capability_label.setWordWrap(True)
+        self.capability_label.setTextFormat(Qt.TextFormat.PlainText)
+        chat_layout.addWidget(self.capability_label)
         history_buttons = QHBoxLayout()
         self.open_history_button = QPushButton('過去ログを開く')
         self.demo_button = QPushButton('履歴デモ')
@@ -90,6 +94,24 @@ class BulletAIDock(QDockWidget):
         chat_layout.addLayout(history_buttons)
         self.open_history_button.clicked.connect(self.open_history)
         self.demo_button.clicked.connect(self.open_history_demo)
+
+        self.guidance_box = QGroupBox('焙煎ガイド')
+        guidance_layout = QVBoxLayout(self.guidance_box)
+        self.guidance_summary = QLabel()
+        self.guidance_summary.setWordWrap(True)
+        self.guidance_summary.setTextFormat(Qt.TextFormat.PlainText)
+        guidance_layout.addWidget(self.guidance_summary)
+        self.guidance_notice = QLabel()
+        self.guidance_notice.setWordWrap(True)
+        self.guidance_notice.setTextFormat(Qt.TextFormat.PlainText)
+        self.guidance_notice.setStyleSheet('QLabel { font-weight: 600; padding: 6px; }')
+        self.guidance_notice.hide()
+        guidance_layout.addWidget(self.guidance_notice)
+        self.clear_guidance_button = QPushButton('ガイドを解除')
+        self.clear_guidance_button.clicked.connect(self.clear_guidance)
+        guidance_layout.addWidget(self.clear_guidance_button)
+        self.guidance_box.hide()
+        chat_layout.addWidget(self.guidance_box)
 
         self.transcript = ChatTranscript()
         chat_layout.addWidget(self.transcript, 1)
@@ -187,14 +209,25 @@ class BulletAIDock(QDockWidget):
         self.attach_data = QCheckBox('送信時の焙煎データを添付（外部APIへ送信）')
         self.attach_data.setChecked(True)
         settings_layout.addWidget(self.attach_data)
+        self.guidance_enabled = QCheckBox('焙煎ガイドのアプリ内通知（AIパネルを閉じても継続）')
+        self.guidance_enabled.setChecked(self.settings.value('guidance/enabled', True, type=bool))
+        settings_layout.addWidget(self.guidance_enabled)
+        self.guidance_sound = QCheckBox('ガイドの通知音')
+        self.guidance_sound.setChecked(self.settings.value('guidance/sound', False, type=bool))
+        settings_layout.addWidget(self.guidance_sound)
+        self.test_guidance_button = QPushButton('ガイド通知をテスト')
+        self.test_guidance_button.clicked.connect(self.test_guidance_notification)
+        settings_layout.addWidget(self.test_guidance_button)
         self.allow_edit = QCheckBox('AIによる表示・焙煎情報・目標カーブの変更を許可')
+        self.allow_edit.setChecked(self.settings.value('agent/allow_edit', False, type=bool))
         settings_layout.addWidget(self.allow_edit)
         self.allow_control = QCheckBox('実験的：この起動中にAIの実機P/F/D操作を許可')
         settings_layout.addWidget(self.allow_control)
         control_note = QLabel('実機操作は単発の指示に対応します。連続自動追従は未実装です。機器への反映は実測で確認します。中止は今後の要求を止め、送信済みの操作は取り消しません。')
         control_note.setWordWrap(True)
         settings_layout.addWidget(control_note)
-        self.tools = ArtisanTools(aw, can_edit=self.allow_edit.isChecked, can_control=self.allow_control.isChecked)
+        self.tools = ArtisanTools(aw, can_edit=self.allow_edit.isChecked, can_control=self.allow_control.isChecked,
+                                  on_guidance_changed=self._guidance_changed)
         self.preview_button = QPushButton('送信データを確認')
         self.preview_button.setCheckable(True)
         settings_layout.addWidget(self.preview_button)
@@ -228,9 +261,94 @@ class BulletAIDock(QDockWidget):
         self._refresh = QTimer(self)
         self._refresh.setInterval(1000)
         self._refresh.timeout.connect(self.refresh_state)
+        self._guidance_timer = QTimer(self)
+        self._guidance_timer.setInterval(1000)
+        self._guidance_timer.timeout.connect(self._tick_guidance)
+        self.guidance_enabled.toggled.connect(self._save_guidance_options)
+        self.guidance_sound.toggled.connect(self._save_guidance_options)
+        for checkbox in (self.allow_edit, self.allow_control, self.attach_data):
+            checkbox.toggled.connect(self.refresh_state)
+        self.allow_edit.toggled.connect(self._save_edit_permission)
         self.visibilityChanged.connect(self._visibility_changed)
         self._change_provider()
+        stored_plan = self.settings.value('guidance/plan', '')
+        if stored_plan:
+            try:
+                self.tools.guidance.install(**json.loads(str(stored_plan)))
+                self._guidance_changed()
+            except (AIError, TypeError, ValueError):
+                self.status.setText('保存された焙煎ガイドを読み込めませんでした。会話から設定し直してください。')
         self.refresh_state()
+
+    def _save_guidance_options(self, _checked: bool = False) -> None:
+        self.settings.setValue('guidance/enabled', self.guidance_enabled.isChecked())
+        self.settings.setValue('guidance/sound', self.guidance_sound.isChecked())
+        self._guidance_changed()
+
+    def _save_edit_permission(self, checked: bool) -> None:
+        self.settings.setValue('agent/allow_edit', checked)
+        self.settings.sync()
+
+    def _guidance_changed(self) -> None:
+        plan = self.tools.guidance
+        if plan.steps:
+            self.settings.setValue('guidance/plan', json.dumps(plan.export(), ensure_ascii=False))
+        else:
+            self.settings.remove('guidance/plan')
+        self.guidance_notice.clear()
+        self.guidance_notice.hide()
+        if plan.steps and self.guidance_enabled.isChecked():
+            self._guidance_timer.start()
+        else:
+            self._guidance_timer.stop()
+        self._update_guidance_summary()
+
+    def clear_guidance(self) -> None:
+        self.tools.guidance.clear()
+        self._guidance_changed()
+
+    def test_guidance_notification(self) -> None:
+        self.transcript.append_message('status', 'ガイド通知のテストです。焙煎機の操作は行っていません。', '焙煎ガイド · テスト通知')
+        self.tabs.setCurrentIndex(0)
+        QApplication.alert(self.aw, 3000)
+        if self.guidance_sound.isChecked():
+            QApplication.beep()
+
+    def _update_guidance_summary(self) -> None:
+        plan = self.tools.guidance
+        self.guidance_box.setVisible(bool(plan.steps))
+        if not plan.steps:
+            return
+        state = plan.status if self.guidance_enabled.isChecked() else '通知を一時停止しています。'
+        lines = [plan.title, state]
+        pending = [(step, status) for step, status in zip(plan.steps, plan.states, strict=True) if status == 'pending']
+        lines.extend(plan.condition_label(step) + '：' + step['message'][:100] + ('…' if len(step['message']) > 100 else '')
+                     for step, _ in pending[:3])
+        self.guidance_summary.setText('\n'.join(lines))
+
+    def _tick_guidance(self) -> None:
+        if self._closing or not self.guidance_enabled.isChecked():
+            return
+        try:
+            snapshot = capture_roast_snapshot(self.aw.qmc)
+            max_age = max(5., float(getattr(self.aw.qmc, 'delay', 1000)) / 1000 * 3)
+            notices = self.tools.guidance.evaluate(snapshot, max_age_s=max_age)
+        except (AIError, ValueError, TypeError, IndexError, AttributeError):
+            self.guidance_notice.setText('計測データを確認できません。ガイド通知を待機しています。')
+            self.guidance_notice.show()
+            return
+        self._update_guidance_summary()
+        for notice in notices:
+            elapsed = int(notice['elapsed_s'])
+            text = f'{elapsed // 60}:{elapsed % 60:02d} · {notice["condition"]}\n{notice["message"]}'
+            self.guidance_notice.setText(text[:200] + ('…' if len(text) > 200 else ''))
+            self.guidance_notice.setToolTip(text)
+            self.guidance_notice.show()
+            self.transcript.append_message('status', text, '焙煎ガイド · 通知')
+        if notices:
+            QApplication.alert(self.aw, 3000)
+            if self.guidance_sound.isChecked():
+                QApplication.beep()
 
     def _update_enter_mode(self, newline: bool) -> None:
         self.prompt.enter_inserts_newline = newline
@@ -481,6 +599,12 @@ class BulletAIDock(QDockWidget):
     def refresh_state(self) -> None:
         try:
             snapshot = capture_roast_snapshot(self.aw.qmc)
+            capabilities = self.tools.capabilities(self.attach_data.isChecked())
+            snapshot['artisan_capabilities'] = capabilities
+            names = [TOOL_LABELS[name] for name in capabilities['available_tools']]
+            self.capability_label.setText('Artisan操作：' + ('・'.join(names) if names else 'データ添付がオフです'))
+            self.capability_label.setToolTip('\n'.join(TOOL_LABELS[name] + '：' + reason
+                                                       for name, reason in capabilities['unavailable_tools'].items()))
             current = snapshot['current']
             labels = snapshot['sensor_mapping']
             parts = [{'recording': '記録中', 'monitoring': 'モニター中', 'profile': '記録済みデータ', 'empty': '計測データなし'}[snapshot['source']]]
@@ -552,6 +676,8 @@ class BulletAIDock(QDockWidget):
         self._pending_history = [*self._history, {'role': 'user', 'content': text}]
         try:
             snapshot = capture_roast_snapshot(self.aw.qmc) if self.attach_data.isChecked() else None
+            if snapshot is not None:
+                snapshot['artisan_capabilities'] = self.tools.capabilities()
             self._steps = []
             self._tool_count = 0
             self._tool_audit = []
@@ -633,7 +759,17 @@ class BulletAIDock(QDockWidget):
             'create_target_profile': '目標カーブを新しいファイルに保存しました。',
             'load_target_background': '目標カーブを背景に表示しました。',
             'save_roast_copy': '焙煎ログを別のファイルに保存しました。',
+            'set_roast_guidance': '焙煎計画とガイド通知を設定しました。',
+            'get_roast_guidance': '焙煎ガイドの計画と通知の状態を確認しました。',
+            'clear_roast_guidance': '焙煎ガイドを解除しました。',
         }
+        if name == 'create_target_profile':
+            value = result['result']
+            duration = value['duration_s']
+            return f'目標「{value["title"]}」を作成しました。\n{value["sensor"]} · ch{value["channel"]} · {duration // 60}:{duration % 60:02d} · {len(value["anchors"])}点のアンカー'
+        if name == 'set_roast_guidance':
+            value = result['result']
+            return f'焙煎計画「{value["title"]}」を設定しました。\nガイド通知 {len(value["steps"])}件。'
         if name == 'set_roaster_control':
             value = result['result']
             setting = {'power': 'P', 'fan': 'F', 'drum': 'D'}[value['control']] + str(value['requested'])
@@ -670,8 +806,11 @@ class BulletAIDock(QDockWidget):
                     raise AIError('重複した操作要求を停止しました。')
                 self._call_ids.update(ids)
                 allowed = {tool['name'] for tool in self._turn_tools} if self.attach_data.isChecked() else set()
+                if answer.text:
+                    self.transcript.append_message('assistant', answer.text, 'Artisanを操作')
                 results = []
                 for call in answer.calls:
+                    self.status.setText('Artisanを操作中：' + TOOL_LABELS.get(call.name, call.name))
                     result = self.tools.call_tool(call, allowed)
                     results.append(result)
                     audit = call.name + ': ' + json.dumps(result, ensure_ascii=False, allow_nan=False)[:1600]
@@ -761,6 +900,7 @@ class BulletAIDock(QDockWidget):
         if self._demo_window is not None:
             self._demo_window.close()
         self._refresh.stop()
+        self._guidance_timer.stop()
         self.cancel_request()
         self._timeout.stop()
         self._save_preferences()

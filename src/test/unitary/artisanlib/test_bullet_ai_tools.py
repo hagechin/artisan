@@ -45,7 +45,7 @@ class ToolTests(unittest.TestCase):
 
     def test_only_allowlisted_tools_and_session_permissions(self):
         self.edit = self.control = False
-        self.assertEqual({tool['name'] for tool in self.tools.list_tools()}, {'get_roast_state', 'get_artisan_settings'})
+        self.assertEqual({tool['name'] for tool in self.tools.list_tools()}, {'get_roast_state', 'get_artisan_settings', 'get_roast_guidance'})
         self.assertEqual(self.tools.list_tools(False), [])
         for name in ('eventaction', '__class__', 'set_roaster_control', 'set_curve_visibility'):
             self.assertFalse(self.call(name)['ok'])
@@ -63,7 +63,8 @@ class ToolTests(unittest.TestCase):
         self.qmc.setProfileTitle = None
         self.aw.ser = None
         names = {tool['name'] for tool in self.tools.list_tools()}
-        self.assertEqual(names, {'get_roast_state', 'get_artisan_settings', 'create_target_profile'})
+        self.assertEqual(names, {'get_roast_state', 'get_artisan_settings', 'create_target_profile',
+                                 'set_roast_guidance', 'get_roast_guidance', 'clear_roast_guidance'})
         result = self.call('get_artisan_settings')
         self.assertEqual(set(result['result']['available_tools']), names)
         self.assertFalse(self.call('save_roast_copy')['ok'])
@@ -97,6 +98,37 @@ class ToolTests(unittest.TestCase):
         self.assertEqual(data['specialevents'], [])
         self.assertEqual(data['devices'], ['Aillio IBTS/BT'])
 
+    def test_manual_and_unconnected_roasters_can_create_targets_and_guidance(self):
+        for device in (0, 18, 209, 212):
+            with self.subTest(device=device):
+                self.qmc.device = device
+                self.aw.ser = None
+                capabilities = self.tools.capabilities()
+                self.assertIn('create_target_profile', capabilities['available_tools'])
+                self.assertIn('set_roast_guidance', capabilities['available_tools'])
+                self.assertNotIn('set_roaster_control', capabilities['available_tools'])
+                result = self.call('create_target_profile', title='手動機BT設計', sensor='BT', anchors=[
+                    {'seconds': 0, 'celsius': 230}, {'seconds': 60, 'celsius': 90}, {'seconds': 570, 'celsius': 210}])
+                self.assertTrue(result['ok'], result)
+                profile = ast.literal_eval(self.tools.targets[result['result']['target_id']].read_text())
+                self.assertEqual(profile['temp2'][570], 210)
+                self.assertEqual(set(profile['temp1']), {-1.})
+                self.assertEqual(profile['devices'], ['Unknown'])
+                plan = self.call('set_roast_guidance', title='火力の目安', steps=[
+                    {'trigger': 'time', 'value': 240, 'message': '火力を下げる目安です。'}])
+                self.assertTrue(plan['ok'], plan)
+                self.assertTrue(self.call('get_roast_guidance')['result']['notification_only'])
+                self.assertTrue(self.call('clear_roast_guidance')['ok'])
+                self.driver.set_heater.assert_not_called()
+
+    def test_unknown_ibts_mapping_requires_explicit_channel_but_does_not_require_bullet(self):
+        self.qmc.device = 212
+        anchors = [{'seconds': 0, 'celsius': 230}, {'seconds': 60, 'celsius': 90}, {'seconds': 570, 'celsius': 210}]
+        self.assertFalse(self.call('create_target_profile', title='IBTS設計', sensor='IBTS', anchors=anchors)['ok'])
+        result = self.call('create_target_profile', title='IBTS設計', sensor='IBTS', channel=1, anchors=anchors)
+        self.assertTrue(result['ok'], result)
+        self.assertEqual(result['result']['channel'], 1)
+
     def test_target_rejects_invalid_order_nan_sensor_and_times(self):
         good = [{'seconds': 0, 'celsius': 260}, {'seconds': 60, 'celsius': 90}, {'seconds': 480, 'celsius': 210}]
         for anchors, milestones in ((list(reversed(good)), {}), (good, {'fc_start': 500}),
@@ -122,7 +154,11 @@ class ToolTests(unittest.TestCase):
             self.qmc.background = True
             self.qmc.timeB = [0., 1.]
         self.aw.loadbackgroundRedraw = load
+        self.aw.dashboard = SimpleNamespace(hide_dashboard=Mock())
+        self.aw.autoAdjustAxis = Mock()
         self.assertTrue(self.call('load_target_background', target_id=identity)['ok'])
+        self.aw.dashboard.hide_dashboard.assert_called_once()
+        self.aw.autoAdjustAxis.assert_called_once_with(background=True)
         self.assertTrue(self.qmc.loadalarmsfrombackground)
         self.assertTrue(self.aw.pidcontrol.loadRampSoakFromBackground)
         self.assertFalse(self.qmc.backgroundPlaybackEvents)

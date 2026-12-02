@@ -1,4 +1,4 @@
-name: Bullet AI macOS test builds
+name: Artisan Roast AI macOS test builds
 
 on:
   push:
@@ -62,11 +62,12 @@ jobs:
       - name: Upload test application and build provenance
         uses: actions/upload-artifact@v7
         with:
-          name: Artisan-Bullet-AI-mac-${{ matrix.arch }}-${{ github.sha }}
+          name: Artisan-Roast-AI-mac-${{ matrix.arch }}-${{ github.sha }}
           path: |
             dist-bullet-ai/*.zip
             dist-bullet-ai/*.sha256
             dist-bullet-ai/BUILD-SOURCE.json
             dist-bullet-ai/BUILD-DEPENDENCIES.txt
+            dist-bullet-ai/CLOSED-TEST.ja.md
           if-no-files-found: error
           retention-days: 7
