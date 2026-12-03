@@ -6,7 +6,7 @@
 
 [実行 #12](https://github.com/hagechin/artisan/actions/runs/47106035496) では Intel ジョブが成功し、ARM ジョブだけが実行ステップなしで Cancelled になりました。GitHub の注記は `The job was not acquired by Runner of type hosted even after multiple attempts` と、macOS ARM Runner の収容能力不足を示しています。`macos-15` は [GitHub が公開する正式な ARM Runner ラベル](https://docs.github.com/en/actions/reference/runners/github-hosted-runners)であり、このブランチの実行 #11 では成功しています。
 
-この場合はコードの失敗と扱わず、Actions の実行ページから対象の失敗ジョブだけを再実行します。CLI なら、実行 ID と ARM ジョブ ID を実行ページで確認してから `gh run rerun <実行ID> --repo hagechin/artisan --job <ARMジョブID>` を使います。実行 #12 の2回目も同じ理由で Cancelled になったため、次のビルドでは正式な Apple Silicon Runner の別ラベル `macos-26` を試します。これは収容能力不足の解消を保証するものではなく、実際にジョブが完了するまで検証中です。Intel が成功していれば、その成果物を先に利用できます。ARM の CI 成功を報告するのは、ARM ジョブが実際にテスト・ビルド・アップロードを完了した後です。
+この場合はコードの失敗と扱わず、Actions の実行ページから対象の失敗ジョブだけを再実行します。CLI なら、実行 ID と ARM ジョブ ID を実行ページで確認してから `gh run rerun <実行ID> --repo hagechin/artisan --job <ARMジョブID>` を使います。実行 #12 の再実行も同じ理由で Cancelled になりました。[実行 #13](https://github.com/hagechin/artisan/actions/runs/47114356408) では別の正式な Apple Silicon Runner ラベル `macos-26` を試しましたが、これも同じ収容能力不足で Cancelled になりました。Runner ラベルの変更だけでは解消していません。別の時間帯の再試行で確保できる可能性はありますが、確実な ARM CI が必要なら、GitHub の有料 macOS ARM ラージ Runner など、別の実行基盤を検討します。Intel が成功していれば、その成果物を先に利用できます。ARM の CI 成功を報告するのは、ARM ジョブが実際にテスト・ビルド・アップロードを完了した後です。
 
 ## 配布前の署名
 
