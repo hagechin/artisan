@@ -2,6 +2,7 @@
 
 
 import math
+from datetime import UTC, datetime
 from typing import Any
 
 from PyQt6.QtCore import QEvent, QTimer, Qt
@@ -109,10 +110,13 @@ class _MessageRow(QWidget):
 
 class ChatTranscript(QScrollArea):
     MAX_MESSAGES = 200
+    MAX_EXPORT_MESSAGES = 2000
 
     def __init__(self, parent: QWidget | None = None) -> None:
         super().__init__(parent)
         self._messages: list[_MessageRow] = []
+        self._export_entries: list[tuple[str, str, str, str, str]] = []
+        self._export_dropped = 0
         self._follow_tail = True
         self.setWidgetResizable(True)
         self.setFrameShape(QFrame.Shape.NoFrame)
@@ -135,8 +139,13 @@ class ChatTranscript(QScrollArea):
         self.verticalScrollBar().valueChanged.connect(self._scroll_changed)
         self.verticalScrollBar().rangeChanged.connect(self._range_changed)
 
-    def append_message(self, role: str, text: str, metadata: str = '') -> None:
+    def append_message(self, role: str, text: str, metadata: str = '', debug_detail: str = '') -> None:
         message = _MessageRow(role, text, metadata, self._content)
+        message.created_at = datetime.now(UTC).isoformat(timespec='seconds')
+        self._export_entries.append((role, text, metadata, message.created_at, debug_detail))
+        if len(self._export_entries) > self.MAX_EXPORT_MESSAGES:
+            self._export_entries.pop(0)
+            self._export_dropped += 1
         self._messages.append(message)
         self._placeholder.hide()
         self._layout.insertWidget(self._layout.count() - 1, message)
@@ -152,11 +161,29 @@ class ChatTranscript(QScrollArea):
             self._layout.removeWidget(message)
             message.deleteLater()
         self._messages.clear()
+        self._export_entries.clear()
+        self._export_dropped = 0
         self._placeholder.show()
         self._follow_tail = True
 
     def toPlainText(self) -> str:
         return '\n\n'.join((message.metadata + '\n' if message.metadata else '') + message.text for message in self._messages)
+
+    def has_messages(self) -> bool:
+        return bool(self._export_entries)
+
+    def export_markdown(self) -> str:
+        lines = ['# Artisan Roast AI conversation', '',
+                 'This file may contain private chat text and roast information. Review before sharing.', '']
+        if self._export_dropped:
+            lines.extend((f'{self._export_dropped} earlier entries were omitted because the conversation exceeded the export limit.', ''))
+        for index, (role, text, metadata, created_at, debug_detail) in enumerate(self._export_entries, 1):
+            label = metadata or role
+            lines.extend((f'## {index}. {label} ({role})', '',
+                          f'Time (UTC): {created_at}', '', text, ''))
+            if debug_detail:
+                lines.extend(('Artisan tool result:', '', '```text', debug_detail, '```', ''))
+        return '\n'.join(lines)
 
     def resizeEvent(self, event: Any) -> None:
         super().resizeEvent(event)

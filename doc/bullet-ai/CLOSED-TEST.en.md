@@ -26,6 +26,12 @@ Choose **Config → Language → English / Japanese** and restart Artisan. The A
 
 ## Feedback
 
+**Export conversation** saves the current chat and Artisan action results as a local Markdown file. It is never sent automatically. Review it before sharing because it may include private chat or roast information.
+
+To let AI find and open an existing roast log, choose a log folder in Settings and enable **Attach roast data when sending**. Search is limited to `.alog` files directly in that folder, with up to 500 recently modified files scanned. File paths stay local. Opening a log also requires permission for AI changes; Artisan handles any unsaved-data prompt.
+
 Please include the exact request, expected result, actual result and AI reply. **Settings → Copy feedback info** copies the version, model, device setting, and permissions. It excludes credentials, chat text, and roast-log contents. Review what you share and report one problem per issue. Reports are not submitted automatically.
+
+Track each report in a [public issue](https://github.com/hagechin/artisan/issues). Keep private details out of the issue. To share them, use the [hatte contact form](https://www.hatte.co.jp/) and include the public issue URL. Arrange file transfer in the reply. Never send API keys or tokens.
 
 Actual machine testing is still in progress. RoasTime import is available; reverse conversion and automatic registration are not yet implemented. This is an independent h.coffee test build, not an official Artisan release. Signing is ad-hoc and the app is not notarized. Source identity is recorded in BUILD-SOURCE.json. Licensed under AGPL-3.0-or-later.

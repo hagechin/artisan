@@ -8,8 +8,8 @@ body:
         Please report one problem per issue. / 1件の問題につき1つのIssueでお願いします。
         Remove API keys, tokens, account details, and private roast/customer information before submitting.
         APIキー・トークン・個人情報・公開したくない焙煎情報は削除してください。
-        If private details are needed, request a private contact channel from the maintainer before sharing them.
-        非公開資料が必要な場合は、内容を貼り付けず、開発者に非公開の連絡方法を確認してください。
+        If private details are needed, use the hatte contact form (https://www.hatte.co.jp/) and include this public issue's URL. The form starts a private conversation; arrange how to send files in the reply.
+        非公開資料が必要な場合は、hatteの問い合わせフォーム（https://www.hatte.co.jp/）から公開IssueのURLを添えて連絡してください。ファイルの送付方法は返信で相談してください。
   - type: dropdown
     id: problem_type
     attributes:

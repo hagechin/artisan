@@ -53,6 +53,24 @@ class ToolTests(unittest.TestCase):
             self.assertFalse(self.call(name)['ok'])
         self.assertFalse(self.tools.call_tool(ToolCall('call', 'get_roast_state', {}), set())['ok'])
 
+    def test_log_search_and_open_use_selected_folder_and_verify_result(self):
+        folder = Path(self.directory.name)
+        self.qmc.flagon = self.qmc.flagstart = False
+        (folder / 'roast.alog').write_text(repr({'title': 'パカスH', 'roastepoch': 200}))
+        self.aw.curFile = None
+        self.aw.loadFile = Mock(side_effect=lambda path: setattr(self.aw, 'curFile', path))
+        self.tools.set_log_folder(folder)
+        result = self.call('search_roast_logs', query='パカスH')
+        self.assertTrue(result['ok'])
+        self.assertEqual(len(result['result']['candidates']), 1)
+        self.assertNotIn(str(folder), str(result['result']))
+        identity = result['result']['candidates'][0]['log_id']
+        self.assertTrue(self.call('open_roast_log', log_id=identity)['ok'])
+        self.aw.loadFile.assert_called_once()
+        self.aw.curFile = None
+        self.aw.loadFile = Mock()
+        self.assertFalse(self.call('open_roast_log', log_id=identity)['ok'])
+
     def test_argument_validation_is_independent_of_model_schema(self):
         for args in ({'curve': 'BT', 'visible': 1}, {'curve': 'BT', 'visible': True, 'command': 'prs'},
                      {'curve': 'BT'}, {'curve': 'shell', 'visible': True}):

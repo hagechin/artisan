@@ -6,13 +6,14 @@ import platform
 import sys
 import time
 import uuid
+from pathlib import Path
 from typing import Any, cast
 
 from PyQt6.QtCore import QSettings, QTimer, QUrl, Qt
 from PyQt6.QtGui import QDesktopServices
 from PyQt6.QtNetwork import QNetworkAccessManager, QNetworkReply, QNetworkRequest, QSslSocket
 from PyQt6.QtWidgets import (
-    QApplication, QCheckBox, QComboBox, QDockWidget, QFormLayout, QFrame, QGroupBox, QHBoxLayout, QLabel,
+    QApplication, QCheckBox, QComboBox, QDockWidget, QFileDialog, QFormLayout, QFrame, QGroupBox, QHBoxLayout, QLabel,
     QLineEdit, QPlainTextEdit, QPushButton, QScrollArea, QTabWidget, QVBoxLayout, QWidget,
 )
 
@@ -147,10 +148,12 @@ class BulletAIDock(QDockWidget):
         self.prompt.send_requested.connect(self.send_message)
         buttons = QHBoxLayout()
         self.clear_button = QPushButton(tr('New chat'))
+        self.export_button = QPushButton(tr('Export conversation'))
         self.cancel_button = QPushButton(tr('Cancel'))
         self.cancel_button.setEnabled(False)
         self.send_button = QPushButton(tr('Send'))
         buttons.addWidget(self.clear_button)
+        buttons.addWidget(self.export_button)
         buttons.addStretch()
         buttons.addWidget(self.cancel_button)
         buttons.addWidget(self.send_button)
@@ -243,7 +246,15 @@ class BulletAIDock(QDockWidget):
         control_note.setWordWrap(True)
         settings_layout.addWidget(control_note)
         self.tools = ArtisanTools(aw, can_edit=self.allow_edit.isChecked, can_control=self.allow_control.isChecked,
-                                  on_guidance_changed=self._guidance_changed)
+                                  on_guidance_changed=self._guidance_changed,
+                                  log_folder=Path(str(self.settings.value('logs/folder'))) if self.settings.value('logs/folder') else None)
+        self.log_folder_button = QPushButton(tr('Choose roast log folder'))
+        self.log_folder_button.clicked.connect(self.choose_log_folder)
+        self.log_folder_label = QLabel(str(self.tools.log_folder or tr('No roast log folder selected.')))
+        self.log_folder_label.setWordWrap(True)
+        self.log_folder_label.setTextFormat(Qt.TextFormat.PlainText)
+        settings_layout.addWidget(self.log_folder_button)
+        settings_layout.addWidget(self.log_folder_label)
         self.preview_button = QPushButton(tr('Preview data to send'))
         self.preview_button.setCheckable(True)
         settings_layout.addWidget(self.preview_button)
@@ -261,6 +272,7 @@ class BulletAIDock(QDockWidget):
         self.send_button.clicked.connect(self.send_message)
         self.cancel_button.clicked.connect(lambda: self.cancel_request())
         self.clear_button.clicked.connect(self.clear_conversation)
+        self.export_button.clicked.connect(self.export_conversation)
         self.provider.currentIndexChanged.connect(self._change_provider)
         self.model.currentIndexChanged.connect(self._save_preferences)
         self.save_key_button.clicked.connect(self.save_api_key)
@@ -344,6 +356,16 @@ class BulletAIDock(QDockWidget):
         ]
         QApplication.clipboard().setText('\n'.join(lines))
         self.settings_status.setText(tr('Test information copied. Review it before sharing.'))
+
+    def choose_log_folder(self) -> None:
+        folder = QFileDialog.getExistingDirectory(self, tr('Choose roast log folder'),
+                                                  str(self.tools.log_folder or Path.home()))
+        if not folder:
+            return
+        self.tools.set_log_folder(Path(folder))
+        self.settings.setValue('logs/folder', folder)
+        self.log_folder_label.setText(folder)
+        self.refresh_state()
 
     def _update_guidance_summary(self) -> None:
         plan = self.tools.guidance
@@ -663,6 +685,7 @@ class BulletAIDock(QDockWidget):
                        self.attach_data, self.prompt, self.send_button, self.clear_button,
                        self.open_history_button, self.demo_button):
             widget.setEnabled(not busy)
+        self.log_folder_button.setEnabled(not busy)
         self.cancel_button.setEnabled(busy)
         if not busy:
             self._update_account_status()
@@ -785,6 +808,8 @@ class BulletAIDock(QDockWidget):
         messages = {
             'get_roast_state': tr('Checked the roast state.'),
             'get_artisan_settings': tr('Checked Artisan settings.'),
+            'search_roast_logs': tr('Searched the selected roast log folder.'),
+            'open_roast_log': tr('Opened the selected roast log in Artisan.'),
             'set_curve_visibility': tr('Changed curve visibility.'),
             'set_roast_properties': tr('Updated roast details.'),
             'create_target_profile': tr('Saved the target curve to a new file.'),
@@ -851,7 +876,7 @@ class BulletAIDock(QDockWidget):
                     results.append(result)
                     audit = call.name + ': ' + json.dumps(result, ensure_ascii=False, allow_nan=False)[:1600]
                     self._tool_audit.append(audit)
-                    self.transcript.append_message('status', self._operation_message(call.name, result), 'Artisan')
+                    self.transcript.append_message('status', self._operation_message(call.name, result), 'Artisan', audit)
                 self._tool_count += len(answer.calls)
                 self._steps.append(ToolStep(answer, results))
                 continuation = build_request(self._config(), self._pending_history, self._turn_snapshot,
@@ -931,6 +956,22 @@ class BulletAIDock(QDockWidget):
             self._history.clear()
             self.transcript.clear()
             self.status.setText(tr('Started a new chat.'))
+
+    def export_conversation(self) -> None:
+        if not self.transcript.has_messages():
+            self.status.setText(tr('There is no conversation to export.'))
+            return
+        filename, _ = QFileDialog.getSaveFileName(
+            self, tr('Export conversation'), 'artisan-roast-ai-conversation.md',
+            tr('Markdown files (*.md)'))
+        if not filename:
+            return
+        try:
+            Path(filename).write_text(self.transcript.export_markdown(), encoding='utf-8')
+        except OSError:
+            self.status.setText(tr('Could not save the conversation. Check the destination.'))
+            return
+        self.status.setText(tr('Conversation saved. Review private details before sharing.'))
 
     def shutdown(self) -> None:
         self._closing = True

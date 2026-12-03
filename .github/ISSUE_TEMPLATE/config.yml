@@ -3,3 +3,6 @@ contact_links:
   - name: Roast AI beta guide / テスト手順
     url: https://github.com/hagechin/artisan/blob/codex/bullet-ai-assistant/doc/bullet-ai/CLOSED-TEST.en.md
     about: Setup, language settings, guidance, and feedback instructions.
+  - name: Private details / 非公開情報
+    url: https://www.hatte.co.jp/
+    about: Include the public issue URL in the hatte contact form. Do not post private details in an issue.

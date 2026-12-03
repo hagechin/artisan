@@ -1,4 +1,9 @@
-# Feedback state synchronization
+# Legacy feedback state synchronization
+
+The beta now tracks each report in one public issue. Private details go through
+the hatte contact form with that issue URL; no private issue or state
+synchronization is needed. The script below is retained only for earlier
+private-issue experiments and must not be used for the current beta workflow.
 
 Public bug reports are the source of truth. Private issues contain supporting
 details, with an optional **Public issue URL** form field linking their parent.

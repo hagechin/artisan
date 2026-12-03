@@ -15,6 +15,7 @@ from artisanlib.bullet_ai_guidance import RoastGuidance
 
 
 from artisanlib.bullet_ai_i18n import tr
+from artisanlib.bullet_ai_logs import MAX_FILES, search_logs
 
 def _object(properties: dict[str, Any], required: list[str] | None = None) -> dict[str, Any]:
     return {'type': 'object', 'properties': properties,
@@ -36,6 +37,10 @@ def _tool(name: str, description: str, parameters: dict[str, Any]) -> dict[str, 
 TOOLS = [
     _tool('get_roast_state', '現在の温度、RoR、背景、P/F/D、計測の鮮度を取得する。実機操作の直前に必須。', _object({})),
     _tool('get_artisan_settings', '機器、センサー表示、記録、イベント再生、アラーム、PIDの状態を参照する。', _object({})),
+    _tool('search_roast_logs', '設定で選んだログフォルダ内の.alogをファイル名・豆名・焙煎名で検索する。空のqueryは直近一覧。ファイルは変更しない。',
+          _object({'query': _text(200)})),
+    _tool('open_roast_log', 'search_roast_logsが返したIDの既存焙煎ログをArtisanに表示する。未保存データはArtisanが確認する。計測停止中のみ。',
+          _object({'log_id': _text(36)})),
     _tool('set_curve_visibility', '指定したArtisanチャンネルの表示を変更する。BTという表示名がBulletの物理BTとは限らない。',
           _object({'curve': _enum('ET', 'BT', 'DeltaET', 'DeltaBT', 'BackgroundET', 'BackgroundBT'), 'visible': {'type': 'boolean'}})),
     _tool('set_roast_properties', '計測停止中の焙煎名、豆名、重量(g)、焙煎メモを変更する。未指定項目は維持する。',
@@ -72,10 +77,10 @@ TOOLS = [
           _object({'control': _enum('power', 'fan', 'drum'), 'value': {'type': 'integer', 'minimum': 0, 'maximum': 12},
                    'expected': {'type': 'integer', 'minimum': 0, 'maximum': 12}, 'control_token': _text(36)})),
 ]
-READ_TOOLS = {'get_roast_state', 'get_artisan_settings', 'get_roast_guidance'}
+READ_TOOLS = {'get_roast_state', 'get_artisan_settings', 'get_roast_guidance', 'search_roast_logs'}
 CONTROL_TOOL = 'set_roaster_control'
 TOOL_LABELS = dict(zip((tool['name'] for tool in TOOLS), (
-    'Read state', 'Read settings', 'Curve visibility', 'Roast details', 'Create target', 'Show background', 'Background visibility', 'Remove background', 'Save copy',
+    'Read state', 'Read settings', 'Search roast logs', 'Open roast log', 'Curve visibility', 'Roast details', 'Create target', 'Show background', 'Background visibility', 'Remove background', 'Save copy',
     'Plan and notifications', 'Read plan', 'Clear plan', 'Machine commands'), strict=True))
 
 
@@ -108,17 +113,24 @@ def _validate(value: Any, schema: dict[str, Any]) -> None:
 
 class ArtisanTools:
     def __init__(self, aw: Any, *, can_edit: Callable[[], bool], can_control: Callable[[], bool],
-                 root: Path | None = None, on_guidance_changed: Callable[[], None] | None = None) -> None:
+                 root: Path | None = None, on_guidance_changed: Callable[[], None] | None = None,
+                 log_folder: Path | None = None) -> None:
         self.aw = aw
         self.can_edit = can_edit
         self.can_control = can_control
         self._root = root
+        self.log_folder = log_folder
+        self._log_matches: dict[str, tuple[Path, int, int]] = {}
         self.targets: dict[str, Path] = {}
         self._target_devices: dict[str, int] = {}
         self._observation: tuple[str, float, dict[str, Any]] | None = None
         self._pending: tuple[str, int, float] | None = None
         self.guidance = RoastGuidance()
         self._on_guidance_changed = on_guidance_changed
+
+    def set_log_folder(self, folder: Path) -> None:
+        self.log_folder = folder
+        self._log_matches.clear()
 
     def list_tools(self, data_allowed: bool = True) -> list[dict[str, Any]]:
         if not data_allowed:
@@ -129,6 +141,8 @@ class ArtisanTools:
 
     def _supports(self, name: str) -> bool:
         qmc = self.aw.qmc
+        if name in ('search_roast_logs', 'open_roast_log'):
+            return self.log_folder is not None and (name == 'search_roast_logs' or callable(getattr(self.aw, 'loadFile', None)))
         if name == 'set_curve_visibility':
             return callable(getattr(qmc, 'showCurve', None))
         if name == 'set_roast_properties':
@@ -156,6 +170,8 @@ class ArtisanTools:
                 continue
             if not data_allowed:
                 reason = tr('Attach roast data is turned off in Settings.')
+            elif name in ('search_roast_logs', 'open_roast_log') and self.log_folder is None:
+                reason = tr('Choose a roast log folder in Settings first.')
             elif not self._supports(name):
                 reason = tr('Machine commands are unavailable for the selected device or connection. Planning and notifications remain available.') if name == CONTROL_TOOL else tr('This action is not supported in this window.')
             else:
@@ -196,6 +212,43 @@ class ArtisanTools:
             if confirmed:
                 self._pending = None
         return result
+
+    def _search_roast_logs(self, query: str) -> dict[str, Any]:
+        if self.log_folder is None:
+            raise AIError(tr('Choose a roast log folder in Settings first.'))
+        self._log_matches.clear()
+        try:
+            matches = search_logs(self.log_folder, query, limit=10)
+        except (OSError, ValueError):
+            raise AIError(tr('The selected roast log folder is unavailable. Choose it again in Settings.')) from None
+        candidates = []
+        for path, metadata in matches:
+            stat = path.stat()
+            identity = str(uuid.uuid4())
+            self._log_matches[identity] = (path, stat.st_mtime_ns, stat.st_size)
+            candidates.append({'log_id': identity, **metadata})
+        scanned_limit = sum(1 for _ in self.log_folder.glob('*.alog')) > MAX_FILES
+        return {'candidates': candidates, 'count': len(candidates), 'paths_shared': False,
+                'scan_limited_to_recently_modified_files': scanned_limit, 'scan_limit': MAX_FILES}
+
+    def _open_roast_log(self, log_id: str) -> dict[str, Any]:
+        self._idle()
+        match = self._log_matches.get(log_id)
+        if match is None or self.log_folder is None:
+            raise AIError(tr('Search for the roast log again before opening it.'))
+        path, modified, size = match
+        try:
+            resolved = path.resolve(strict=True)
+            stat = resolved.stat()
+            if resolved.parent != self.log_folder.resolve(strict=True) or stat.st_mtime_ns != modified or stat.st_size != size:
+                raise AIError(tr('The roast log changed. Search again before opening it.'))
+        except OSError:
+            raise AIError(tr('The roast log is no longer available. Search again.')) from None
+        if getattr(self.aw, 'curFile', None) != str(resolved):
+            self.aw.loadFile(str(resolved))
+        if getattr(self.aw, 'curFile', None) != str(resolved):
+            raise AIError(tr('The roast log was not opened. It may have been canceled or could not be read.'))
+        return {'opened': True, 'filename': resolved.name, 'verified': True}
 
     def _get_artisan_settings(self) -> dict[str, Any]:
         qmc = self.aw.qmc

@@ -221,6 +221,19 @@ class BulletAIPanelTests(unittest.TestCase):
         self.directory.cleanup()
         set_language('ja')
 
+    def test_export_conversation_writes_visible_messages_only(self) -> None:
+        self.dock.transcript.append_message('user', '焙煎を比較して')
+        self.dock.transcript.append_message('assistant', '# 提案', 'Model')
+        self.dock.transcript.append_message('status', 'Opened', 'Artisan', 'open_roast_log: {"ok": true}')
+        output = Path(self.directory.name) / 'conversation.md'
+        with patch('artisanlib.bullet_ai_panel.QFileDialog.getSaveFileName', return_value=(str(output), '')):
+            self.dock.export_conversation()
+        contents = output.read_text()
+        self.assertIn('焙煎を比較して', contents)
+        self.assertIn('# 提案', contents)
+        self.assertNotIn('unit-test-secret', contents)
+        self.assertIn('open_roast_log', contents)
+
     def test_english_panel_settings_errors_notifications_and_model_language(self):
         self.dock.shutdown()
         self.dock.deleteLater()
