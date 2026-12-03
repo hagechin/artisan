@@ -1,0 +1,73 @@
+name: Roast AI beta feedback / βフィードバック
+description: Report a request the AI could not handle, a wrong action, or an action that was not reflected.
+title: '[Roast AI beta] '
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please report one problem per issue. / 1件の問題につき1つのIssueでお願いします。
+        Remove API keys, tokens, account details, and private roast/customer information before submitting.
+        APIキー・トークン・個人情報・公開したくない焙煎情報は削除してください。
+        If private details are needed, request a private contact channel from the maintainer before sharing them.
+        非公開資料が必要な場合は、内容を貼り付けず、開発者に非公開の連絡方法を確認してください。
+  - type: dropdown
+    id: problem_type
+    attributes:
+      label: Problem type / 問題の種類
+      options:
+        - Refused a supported request / できるはずの依頼を断った
+        - Claimed success without effect / 実行したと言ったのに反映されない
+        - Performed the wrong action / 違う操作をした
+        - Unhelpful answer or roast guidance / 回答・ガイド通知が適切でない
+        - Missing capability / 必要な操作が未対応
+        - UI, language, connection or other / UI・言語・接続・その他
+    validations:
+      required: true
+  - type: textarea
+    id: request
+    attributes:
+      label: Exact request / 入力した依頼文
+      description: Include earlier context only if needed to reproduce. / 再現に必要なら直前の会話も添えてください。
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result / 期待した動作
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual result and AI reply / 実際の動作とAIの返答
+      description: Include the Artisan operation messages and a screenshot if helpful. / Artisanの操作記録や画面もあると助かります。
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Test environment / 利用環境
+      placeholder: |
+        Build / ビルド:
+        OS and CPU / OS・CPU:
+        AI provider and model / AI接続先・モデル:
+        Roaster and Artisan device setting / 焙煎機・機器設定:
+        UI language / UI言語:
+        Permissions / 許可設定:
+    validations:
+      required: true
+  - type: dropdown
+    id: roast_state
+    attributes:
+      label: Artisan state / 発生時の状態
+      options:
+        - Idle or offline / 停止中・未接続
+        - Monitoring / モニター中
+        - Recording a roast / 焙煎記録中
+        - Reviewing history / 過去ログを閲覧中
+        - History demo / 履歴デモ
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction steps and frequency / 再現手順・発生頻度
+      description: Does the same request fail again? / 同じ依頼で繰り返し発生しますか？
