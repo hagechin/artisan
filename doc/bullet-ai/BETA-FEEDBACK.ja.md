@@ -8,4 +8,8 @@
 
 採用した報告は、再現確認 → 原因分類 → 修正 → 元の依頼を模した回帰テスト → 新ビルドで再確認、の順で処理する。回答の文言を固定して試すのではなく、要求された操作とArtisanの状態変化を検証する。
 
-フォームは `.github/ISSUE_TEMPLATE/roast_ai_beta.yml`。専用の非公開リポジトリでもこのファイルを利用できる。公開フォークは現時点でIssuesが無効。報告先の決定・有効化が済むまで、公開先への自動投稿やログ送信は行わない。
+公開受付は `https://github.com/hagechin/artisan/issues`。Issuesを有効にし、既定ブランチに `.github/ISSUE_TEMPLATE/roast_ai_beta.yml` を配置する。非公開資料の受付窓口はまだ公開していない。別途公開を承認された窓口で受け取り、開発側が別の非公開Issueに記録する。報告者を一律に非公開リポジトリへ招待しない。
+
+公開Issueを親にし、非公開Issueの `Public issue URL` 欄に対応する公開URLを設定する。`tools/feedback/sync_issue_state.py` は、公開のOpen/Closedだけを非公開側へ反映する。初期動作はプレビューで、`--apply` を明示したときだけ非公開側の状態を変更する。本文・タイトル・コメント・添付・ラベルは転記せず、公開側には書き込まない。
+
+手元のGitHub CLI認証で同期できる。常時自動実行する設定やトークン保存は行っていない。GitHub Actionsで自動化する場合は、対象2リポジトリに限定したGitHub App等の追加認証を別途設定する。
