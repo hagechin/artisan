@@ -22,7 +22,9 @@ class ToolTests(unittest.TestCase):
             set_heater=Mock(), set_fan=Mock(), set_drum=Mock())
         self.qmc.eventRecordActionSignal = Mock()
         self.qmc.eventsExternal2InternalValue = lambda value: (value + 10) / 10
-        self.qmc.showCurve = Mock()
+        attributes = dict(zip(('ET', 'BT', 'DeltaET', 'DeltaBT', 'BackgroundET', 'BackgroundBT'),
+                              ('ETcurve', 'BTcurve', 'DeltaETflag', 'DeltaBTflag', 'backgroundETcurve', 'backgroundBTcurve'), strict=True))
+        self.qmc.showCurve = Mock(side_effect=lambda curve, value: setattr(self.qmc, attributes[curve], value))
         self.qmc.setProfileTitle = Mock()
         self.qmc.fileDirtySignal = Mock()
         self.aw = SimpleNamespace(qmc=self.qmc, simulator=None, ser=SimpleNamespace(R1=self.driver),
@@ -84,6 +86,35 @@ class ToolTests(unittest.TestCase):
             self.assertFalse(self.call(name, **args)['ok'])
         self.assertEqual(list(Path(self.directory.name).iterdir()), [])
         self.aw.getProfile.assert_not_called()
+
+    def test_visibility_does_not_report_success_when_host_ignores_request(self):
+        self.qmc.backgroundBTcurve = True
+        self.qmc.showCurve.side_effect = None
+        result = self.call('set_curve_visibility', curve='BackgroundBT', visible=False)
+        self.assertFalse(result['ok'])
+        self.assertTrue(self.qmc.backgroundBTcurve)
+
+    def test_background_hide_show_and_clear_are_distinct_and_verified(self):
+        self.qmc.flagon = self.qmc.flagstart = False
+        self.qmc.timeB, self.qmc.temp1B, self.qmc.temp2B = [0, 1], [100, 101], [120, 121]
+        self.qmc.background = True
+        self.qmc.redraw = Mock()
+        original = list(self.qmc.temp2B)
+        self.assertTrue(self.call('set_background_visibility', visible=False)['ok'])
+        self.assertFalse(self.qmc.background)
+        self.assertEqual(self.qmc.temp2B, original)
+        self.assertTrue(self.call('set_background_visibility', visible=True)['ok'])
+        self.assertTrue(self.qmc.background)
+        self.aw.clearbackgroundRedraw = Mock()  # A no-op must not be called success.
+        self.assertFalse(self.call('clear_background')['ok'])
+        def clear():
+            self.qmc.background = False
+            self.qmc.titleB = ''
+            self.qmc.timeB, self.qmc.temp1B, self.qmc.temp2B = [], [], []
+        self.aw.clearbackgroundRedraw.side_effect = clear
+        self.assertTrue(self.call('clear_background')['ok'])
+        self.assertFalse(self.qmc.backgroundPlaybackEvents)
+        self.assertFalse(self.call('set_background_visibility', visible=True)['ok'])
 
     def test_target_uses_explicit_sensor_and_native_profile_format(self):
         result = self.call('create_target_profile', title='600g甘さ重視', sensor='BT',

@@ -17,6 +17,7 @@ from PyQt6.QtTest import QTest
 from PyQt6.QtWidgets import QApplication, QMainWindow
 
 from artisanlib.bullet_ai_input import ChatInput
+from artisanlib.bullet_ai_i18n import set_language
 from artisanlib.bullet_ai_panel import BulletAIDock
 from test_bullet_ai import make_qmc
 
@@ -193,6 +194,7 @@ class FakeNetwork:
 
 class BulletAIPanelTests(unittest.TestCase):
     def setUp(self) -> None:
+        set_language('ja')
         self.directory = TemporaryDirectory()
         self.settings = QSettings(str(Path(self.directory.name) / 'ai.ini'), QSettings.Format.IniFormat)
         self.aw = QMainWindow()
@@ -217,6 +219,67 @@ class BulletAIPanelTests(unittest.TestCase):
         self.aw.close()
         self.aw.deleteLater()
         self.directory.cleanup()
+        set_language('ja')
+
+    def test_english_panel_settings_errors_notifications_and_model_language(self):
+        self.dock.shutdown()
+        self.dock.deleteLater()
+        self.aw.locale_str = 'en'
+        self.dock = BulletAIDock(self.aw, self.settings, self.store)
+        self.dock.network = cast(QNetworkAccessManager, self.transport)
+        self.assertEqual(self.dock.tabs.tabText(0), 'Chat')
+        self.assertEqual(self.dock.tabs.tabText(1), 'Settings')
+        self.assertEqual(self.dock.send_button.text(), 'Send')
+        self.assertIn('Shift+Enter: new line', self.dock.input_hint.text())
+        self.assertIn('Allow AI changes', self.dock.allow_edit.text())
+        self.assertIn('Read state', self.dock.capability_label.text())
+        self.dock.api_key.clear()
+        self.dock.prompt.setPlainText('Create a target')
+        self.dock.send_message()
+        self.assertIn('Enter an API key', self.dock.status.text())
+        with patch('artisanlib.bullet_ai_panel.QApplication.alert'):
+            self.dock.test_guidance_button.click()
+        self.assertIn('Test notification', self.dock.transcript.toPlainText())
+
+    def test_feedback_info_is_local_and_excludes_credentials_chat_and_roast_contents(self):
+        self.dock.prompt.setPlainText('private draft')
+        self.aw.qmc.beans = 'private beans'
+        self.dock.feedback_button.click()
+        info = QApplication.clipboard().text()
+        self.assertIn('Artisan device ID: 99', info)
+        self.assertIn('Available tools:', info)
+        for secret in ('unit-test-secret', 'private draft', 'private beans'):
+            self.assertNotIn(secret, info)
+        self.assertEqual(self.transport.calls, [])
+
+    def test_demo_background_hide_clear_and_reload_preserve_the_source_file(self):
+        from artisanlib.bullet_ai_demo import HistoryDemoWindow
+        from artisanlib.bullet_ai import ToolCall
+        window = HistoryDemoWindow()
+        try:
+            window.ai.allow_edit.setChecked(True)
+            window.ai.tools._root = Path(self.directory.name) / 'targets'
+            allowed = {tool['name'] for tool in window.ai.tools.list_tools()}
+            def call(name, **args):
+                return window.ai.tools.call_tool(ToolCall(name, name, args), allowed)
+            result = call('create_target_profile', title='目標', sensor='BT', anchors=[
+                {'seconds': 0, 'celsius': 230}, {'seconds': 60, 'celsius': 90}, {'seconds': 480, 'celsius': 210}])
+            target = result['result']['target_id']
+            path = window.ai.tools.targets[target]
+            original = path.read_bytes()
+            self.assertTrue(call('load_target_background', target_id=target)['ok'])
+            self.assertTrue(call('set_background_visibility', visible=False)['ok'])
+            self.assertIsNone(window.chart.snapshot['reference_curve'])
+            self.assertTrue(window.qmc.timeB)
+            self.assertTrue(call('set_background_visibility', visible=True)['ok'])
+            self.assertTrue(window.chart.snapshot['reference_curve'])
+            self.assertTrue(call('clear_background')['ok'])
+            self.assertFalse(window.qmc.timeB)
+            self.assertEqual(window.target_label.text(), '')
+            self.assertEqual(path.read_bytes(), original)
+            self.assertTrue(call('load_target_background', target_id=target)['ok'])
+        finally:
+            window.close()
 
     def send(self, text: str = 'いまのRoRを見てください') -> FakeReply:
         self.dock.prompt.setPlainText(text)
@@ -524,6 +587,7 @@ class BulletAIPanelTests(unittest.TestCase):
             names = {tool['name'] for tool in window.ai.tools.list_tools()}
             self.assertEqual(names, {'get_roast_state', 'get_artisan_settings', 'set_curve_visibility',
                                      'create_target_profile', 'load_target_background',
+                                     'set_background_visibility', 'clear_background',
                                      'set_roast_guidance', 'get_roast_guidance', 'clear_roast_guidance'})
         finally:
             window.close()

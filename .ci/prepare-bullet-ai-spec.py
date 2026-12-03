@@ -16,7 +16,7 @@ def prepare_spec(source: str, architecture: str) -> str:
         ("LICENSE = 'GNU General Public License (GPL)'", "LICENSE = 'GNU Affero General Public License v3 or later; independent h.coffee build'", 1),
         ('entitlements_file=None', "entitlements_file='Artisan.entitlements'", 1),
         ("hiddenimports=['babel.numbers']", "hiddenimports=['babel.numbers', 'artisanlib.bullet_ai', 'artisanlib.bullet_ai_panel', 'artisanlib.bullet_ai_chat', 'artisanlib.bullet_ai_input', 'artisanlib.bullet_ai_guidance', 'artisanlib.bullet_ai_demo', 'artisanlib.bullet_ai_history', 'artisanlib.bullet_ai_credentials', 'artisanlib.bullet_ai_login', 'artisanlib.bullet_ai_tools', 'keyring.backends.macOS', 'PyQt6.QtNetwork']", 1),
-        ("a = Analysis(['artisan.py'],", "BINARIES.append((os.environ['BULLET_AI_LIBUSB_PATH'], '.'))\n\na = Analysis(['artisan.py'],", 1),
+        ("a = Analysis(['artisan.py'],", "BINARIES.append((os.environ['BULLET_AI_LIBUSB_PATH'], '.'))\nDATA_FILES.append(('artisanlib/roast_ai_locales.json', 'artisanlib'))\n\na = Analysis(['artisan.py'],", 1),
         ("    'styles'\n]", "    'styles',\n    'tls'\n]", 1),
         ("    'libqmacstyle.dylib'\n]", "    'libqmacstyle.dylib',\n    'libqsecuretransportbackend.dylib'\n]", 1),
     ]

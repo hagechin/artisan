@@ -67,6 +67,7 @@ manifest = {
 PY
 cp "$OUTPUT_DIR/BUILD-SOURCE.json" "$OUTPUT_DIR/BUILD-DEPENDENCIES.txt" "$APP_DIR/Contents/Resources/"
 cp "$PROJECT_ROOT/doc/bullet-ai/CLOSED-TEST.ja.md" "$OUTPUT_DIR/CLOSED-TEST.ja.md"
+cp "$PROJECT_ROOT/doc/bullet-ai/CLOSED-TEST.en.md" "$OUTPUT_DIR/CLOSED-TEST.en.md"
 cat > "$APP_DIR/Contents/Resources/BULLET-AI-NOTICE.txt" <<'NOTICE'
 Independent h.coffee development build of Artisan 5.0.0, with embedded AI
 conversation, all-roaster planning and guidance, and retained Fuji Royal support.
@@ -79,8 +80,10 @@ NOTICE
 codesign --force --deep --entitlements "$PROJECT_ROOT/src/Artisan.entitlements" --sign - "$APP_DIR"
 codesign --verify --deep --strict "$APP_DIR"
 python "$PROJECT_ROOT/.ci/check-bullet-ai-tls.py" "$APP_DIR"
+python "$PROJECT_ROOT/.ci/check-roast-ai-locales.py" "$APP_DIR"
 ARCHIVE="$OUTPUT_DIR/Artisan-Roast-AI-mac-$BUILD_ARCH-test.zip"
 ditto -c -k --sequesterRsrc --keepParent "$APP_DIR" "$ARCHIVE"
+(cd "$OUTPUT_DIR" && zip -q -j "$ARCHIVE" CLOSED-TEST.ja.md CLOSED-TEST.en.md BUILD-SOURCE.json BUILD-DEPENDENCIES.txt)
 unzip -t "$ARCHIVE" | tail -1
 shasum -a 256 "$ARCHIVE" > "$ARCHIVE.sha256"
 echo "Created test application: $ARCHIVE"

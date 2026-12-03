@@ -1,5 +1,6 @@
 """Bounded roast snapshots and stateless AI API adapters."""
 
+
 from bisect import bisect_left
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
@@ -9,10 +10,12 @@ import re
 from typing import Any, Literal
 from urllib.parse import urlencode
 
+from artisanlib.bullet_ai_i18n import get_language, tr
+
 Provider = Literal['openai', 'anthropic', 'gemini', 'lolipop']
 PROVIDER_NAMES = {
     'openai': 'OpenAI', 'anthropic': 'Claude', 'gemini': 'Gemini',
-    'lolipop': 'ロリポップ！AIゲートウェイ',
+    'lolipop': 'Lolipop! AI Gateway',
 }
 DEFAULT_MODELS: dict[str, str] = {
     'openai': 'gpt-6.2-sol',
@@ -37,10 +40,11 @@ GOALS = {
     'design': '会話から豆・投入量・狙いを確認し、目標カーブと火力・排気計画のベース案を作る。',
     'review': '読み込んだ過去の焙煎全体を振り返る。1ハゼ前後のRoR、操作履歴、各フェーズの時間から改善案を考える。',
 }
-SYSTEM_PROMPT = '''あなたはArtisanの焙煎アシスタントです。日本語で簡潔に回答してください。Bulletに限定せず、富士ローヤルなどの手動機も支援します。
+SYSTEM_PROMPT = '''あなたはArtisanの焙煎アシスタントです。ユーザーの使う言語で簡潔に回答し、指定がなければUI言語を使ってください。Bulletに限定せず、富士ローヤルなどの手動機も支援します。
 使用できる操作は提供されたツールだけです。ツールがなければ相談と分析のみ行います。
 実行を依頼されたら、提供されたツールで実行できることを説明だけで終えず実行してください。
 「目標を作って表示」の依頼はcreate_target_profileの成功後、得られたIDでload_target_backgroundを実行します。
+「背景を削除・消す」はclear_background、「背景全体を非表示」はset_background_visibilityを使い分けてください。単独のBT/ET曲線の非表示で背景の解除を代用しないでください。
 目標カーブと焙煎ガイドは実機未接続でも作成できます。source=emptyは設計を禁止する理由になりません。
 手動機ではset_roast_guidanceで時間・温度・RoRに応じた操作の目安を通知できます。機器操作と通知は別です。
 ガイドの温度・RoR条件はArtisanのchannelを明示し、after_seconds/before_secondsでフェーズを絞ってください。
@@ -191,7 +195,7 @@ def _summary(qmc: Any, curve: dict[str, Any]) -> dict[str, Any]:
 def capture_roast_snapshot(qmc: Any) -> dict[str, Any]:
     """Copy cached Artisan data without waiting on sampling or polling USB."""
     if not qmc.profileDataSemaphore.tryAcquire(1):
-        raise AIError('計測データを更新中です。少し待ってから送信してください。')
+        raise AIError(tr('Measurements are being updated. Wait a moment and try again.'))
     try:
         live = bool(qmc.flagon)
         curve = _curve(qmc)
@@ -302,18 +306,19 @@ def build_request(config: AIConfig, messages: list[dict[str, str]],
                   steps: list[ToolStep] | None = None) -> APIRequest:
     headers = authentication_headers(config)
     if not valid_model_id(config.model.strip()):
-        raise AIError('モデルを選択してください。設定タブから一覧を更新できます。')
+        raise AIError(tr('Select a model. You can refresh the list in Settings.'))
     if not messages or messages[-1].get('role') != 'user' or not messages[-1].get('content', '').strip():
-        raise AIError('相談内容を入力してください。')
+        raise AIError(tr('Enter a message.'))
     turns = [dict(message) for message in messages[-20:]]
     while turns and turns[0].get('role') != 'user':
         turns.pop(0)
     if any(m.get('role') not in ('user', 'assistant') or len(m.get('content', '')) > 32000 for m in turns):
-        raise AIError('会話が長すぎます。新しい会話を開始してください。')
+        raise AIError(tr('The conversation is too long. Start a new chat.'))
     if snapshot is not None:
-        turns[-1]['content'] += '\n\nroast_snapshot（送信時点の計測データ）:\n' + json.dumps(snapshot, ensure_ascii=False, allow_nan=False)
-    instructions = SYSTEM_PROMPT + '\n今回の相談: ' + GOALS.get(goal, GOALS['chat'])
-    instructions += '\nこのリクエストで提供されている操作ツール: ' + (', '.join(tool['name'] for tool in tools) if tools else 'なし')
+        turns[-1]['content'] += tr('\n\nroast_snapshot (measurements captured when sending):\n') + json.dumps(snapshot, ensure_ascii=False, allow_nan=False)
+    instructions = SYSTEM_PROMPT + tr('\nConversation goal: ') + GOALS.get(goal, GOALS['chat'])
+    instructions += '\nUser interface language: ' + get_language()
+    instructions += tr('\nTools provided for this request: ') + (', '.join(tool['name'] for tool in tools) if tools else tr('none'))
     model = config.model.strip()
     body: dict[str, Any] = {'model': model}
     base = API_BASES[config.provider]
@@ -329,7 +334,7 @@ def build_request(config: AIConfig, messages: list[dict[str, str]],
         body.update(system=instructions, messages=turns, max_tokens=4096)
     else:
         if not re.fullmatch(r'[A-Za-z0-9_.-]+', model):
-            raise AIError('GeminiのモデルIDが正しくありません。モデル一覧を更新してください。')
+            raise AIError(tr('Invalid Gemini model ID. Refresh the model list.'))
         url = base + '/models/' + model + ':generateContent'
         body = {
             'systemInstruction': {'parts': [{'text': instructions}]},
@@ -373,13 +378,13 @@ def build_request(config: AIConfig, messages: list[dict[str, str]],
 
 def authentication_headers(config: AIConfig) -> dict[str, str]:
     if config.provider not in API_BASES:
-        raise AIError('AIの接続先を選択してください。')
+        raise AIError(tr('Select an AI provider.'))
     if not config.api_key.strip():
-        raise AIError('設定タブでAPIキーを入力してください。')
+        raise AIError(tr('Enter an API key in Settings.'))
     if '\r' in config.api_key or '\n' in config.api_key:
-        raise AIError('APIキーに改行が含まれています。入力内容を確認してください。')
+        raise AIError(tr('The API key contains a line break. Check the value.'))
     if not config.api_key.strip().isascii() or any(ord(char) < 33 or ord(char) > 126 for char in config.api_key.strip()):
-        raise AIError('認証情報に使えない文字が含まれています。入力内容を確認してください。')
+        raise AIError(tr('The credentials contain unsupported characters. Check the value.'))
     headers = {'Content-Type': 'application/json'}
     if config.provider == 'anthropic':
         headers['x-api-key'] = config.api_key.strip()
@@ -416,11 +421,11 @@ def parse_models(provider: Provider, raw: bytes) -> tuple[list[str], str]:
     try:
         data = json.loads(raw)
         if not isinstance(data, dict) or data.get('error'):
-            raise AIError('モデル一覧を取得できませんでした。接続設定を確認してください。')
+            raise AIError(tr('Could not fetch models. Check your connection settings.'))
         plan_catalog = provider == 'openai' and 'models' in data
         entries = data.get('models' if provider == 'gemini' or plan_catalog else 'data')
         if not isinstance(entries, list):
-            raise AIError('モデル一覧の形式を読み取れませんでした。')
+            raise AIError(tr('Could not read the model list format.'))
         models = []
         for entry in entries:
             if not isinstance(entry, dict):
@@ -450,10 +455,10 @@ def parse_models(provider: Provider, raw: bytes) -> tuple[list[str], str]:
         elif data.get('has_more'):
             cursor = data.get('last_id', '')
         if not isinstance(cursor, str) or len(cursor) > 4096:
-            raise AIError('モデル一覧のページ情報を読み取れませんでした。')
+            raise AIError(tr('Could not read model pagination information.'))
         return list(dict.fromkeys(models)), cursor
     except (json.JSONDecodeError, UnicodeDecodeError, TypeError, AttributeError) as exc:
-        raise AIError('モデル一覧を読み取れませんでした。') from exc
+        raise AIError(tr('Could not read the model list.')) from exc
 
 
 def parse_answer(provider: Provider, raw: bytes) -> AIAnswer:
@@ -462,12 +467,12 @@ def parse_answer(provider: Provider, raw: bytes) -> AIAnswer:
             raw = completed_stream_response(raw)
         data = json.loads(raw)
         if not isinstance(data, dict) or data.get('error'):
-            raise AIError('AIサービスがエラーを返しました。接続設定を確認してください。')
+            raise AIError(tr('The AI service returned an error. Check your connection settings.'))
         calls = []
         if provider in ('openai', 'lolipop'):
             native = data.get('output', [])
             if data.get('status') in ('failed', 'cancelled'):
-                raise AIError('AIサービスが処理を完了できませんでした。')
+                raise AIError(tr('The AI service could not complete the request.'))
             for item in native:
                 if item.get('type') == 'function_call':
                     calls.append(ToolCall(item['call_id'], item['name'], item.get('arguments', '')))
@@ -493,19 +498,19 @@ def parse_answer(provider: Provider, raw: bytes) -> AIAnswer:
                      if 'text' in part and not part.get('thought')]
             incomplete = candidate.get('finishReason') == 'MAX_TOKENS'
         else:
-            raise AIError('AIの接続先を選択してください。')
+            raise AIError(tr('Select an AI provider.'))
         text = '\n'.join(texts).strip()
         if len(calls) > 12 or any(not isinstance(call.name, str) or not isinstance(call.id, str) for call in calls):
-            raise AIError('AIの操作要求が上限または形式を満たしていません。')
+            raise AIError(tr('The AI tool request exceeds the limit or has an invalid format.'))
         if len({call.id for call in calls if call.id}) != sum(bool(call.id) for call in calls):
-            raise AIError('AIの操作要求IDが重複しています。')
+            raise AIError(tr('The AI tool request ID is duplicated.'))
         if calls and incomplete:
-            raise AIError('AIの操作要求が途中で切れたため、操作しませんでした。')
+            raise AIError(tr('The tool request was incomplete, so no action was taken.'))
         if not text and not calls:
-            raise AIError('AIから文章の応答を取得できませんでした。モデルIDや出力上限を確認してください。')
+            raise AIError(tr('No text response was returned. Check the model ID and output limit.'))
         return AIAnswer(text, incomplete, tuple(calls), native)
     except (json.JSONDecodeError, UnicodeDecodeError, KeyError, TypeError, AttributeError, RecursionError) as exc:
-        raise AIError('AIからの応答を読み取れませんでした。') from exc
+        raise AIError(tr('Could not read the AI response.')) from exc
 
 
 def completed_stream_response(raw: bytes) -> bytes:
@@ -518,13 +523,13 @@ def completed_stream_response(raw: bytes) -> bytes:
         if data.get('type') in ('response.completed', 'response.incomplete'):
             return json.dumps(data['response']).encode('utf-8')
         if data.get('type') in ('error', 'response.failed'):
-            raise AIError('ChatGPTの応答でエラーが発生しました。接続状態と利用枠を確認してください。')
-    raise AIError('ChatGPTの応答が途中で切れました。接続状態を確認してください。')
+            raise AIError(tr('ChatGPT returned an error. Check your connection and usage limits.'))
+    raise AIError(tr('The ChatGPT response was interrupted. Check your connection.'))
 
 
 def http_error_message(status: int) -> str:
     if status in (401, 403):
-        return 'APIキーまたはモデルの利用権限を確認してください。'
+        return tr('Check your API key and model access permissions.')
     if status == 429:
-        return '利用上限に達しました。残高・利用枠を確認するか、時間を置いて送信してください。'
-    return f'AIサービスとの通信に失敗しました（HTTP {status}）。'
+        return tr('Usage limit reached. Check your balance or quota, or try again later.')
+    return tr('AI service request failed (HTTP {v0}).', v0=status)

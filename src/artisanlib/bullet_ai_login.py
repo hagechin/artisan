@@ -1,5 +1,6 @@
 """OpenAI's public-client Sign in with ChatGPT flow for a local OSS app."""
 
+
 import base64
 import hashlib
 import json
@@ -15,6 +16,8 @@ from PyQt6.QtCore import QObject, QLockFile, QStandardPaths, pyqtSignal
 
 from artisanlib.bullet_ai import AIError
 from artisanlib.bullet_ai_credentials import AIKeyStore
+
+from artisanlib.bullet_ai_i18n import tr
 
 ISSUER = 'https://auth.openai.com'
 TOKEN_URL = ISSUER + '/api/accounts/oauth/token'
@@ -45,7 +48,7 @@ def authorization_url(host_id: str, callback: str, state: str, nonce: str,
         if previous.get('id_token'):
             params['id_token_hint'] = previous['id_token']
     else:
-        params['agent_name_hint'] = 'Artisan Bullet AI'
+        params['agent_name_hint'] = 'Artisan Roast AI'
     return ISSUER + '/api/accounts/authorize?' + urlencode(params)
 
 
@@ -53,20 +56,20 @@ def callback_result(target: str, state: str, previous_client: str = '') -> tuple
     """Validate the transaction before accepting a code or an OAuth error."""
     parsed = urlsplit(target)
     if parsed.path != '/auth/callback' or len(target) > 16000:
-        raise AIError('認証の戻り先が正しくありません。')
+        raise AIError(tr('The authentication callback address is invalid.'))
     values = parse_qs(parsed.query, keep_blank_values=True, max_num_fields=12)
     if any(len(value) != 1 for value in values.values()):
-        raise AIError('認証の応答が正しくありません。')
+        raise AIError(tr('The authentication response is invalid.'))
     if not secrets.compare_digest(values.get('state', [''])[0].encode('utf-8'), state.encode('utf-8')):
-        raise AIError('認証の確認情報が一致しません。')
+        raise AIError(tr('The authentication verification data does not match.'))
     if values.get('error'):
-        raise AIError('ChatGPTとの接続が承認されませんでした。アプリから再接続できます。')
+        raise AIError(tr('The ChatGPT connection was not authorized. You can reconnect from the app.'))
     code = values.get('code', [''])[0]
     client = values.get('client_id', [previous_client])[0]
     if not code or not client or client == 'dynamic_agent_client':
-        raise AIError('ChatGPTのアプリ登録が完了していません。もう一度接続してください。')
+        raise AIError(tr('ChatGPT app registration is incomplete. Connect again.'))
     if previous_client and client != previous_client:
-        raise AIError('接続先のアカウント登録が一致しません。')
+        raise AIError(tr('The account registration does not match.'))
     return code, client
 
 
@@ -109,7 +112,7 @@ def validate_identity(token: str, jwks: dict[str, Any], client: str,
             raise ValueError('Missing subject')
         return claims
     except Exception as exc:
-        raise AIError('ChatGPTのアカウント情報を検証できませんでした。接続をやり直してください。') from exc
+        raise AIError(tr('Could not verify the ChatGPT account. Reconnect your account.')) from exc
 
 
 def token_session(data: dict[str, Any], client: str, previous: dict[str, Any],
@@ -118,21 +121,21 @@ def token_session(data: dict[str, Any], client: str, previous: dict[str, Any],
             not isinstance(data.get('access_token'), str) or not data['access_token'] or
             not isinstance(data.get('refresh_token', ''), str) or
             not isinstance(data.get('scope', ''), str)):
-        raise AIError('ChatGPTの認証情報を取得できませんでした。')
+        raise AIError(tr('Could not obtain ChatGPT credentials.'))
     scopes = data.get('scope', ' '.join(previous.get('scopes', []))).split()
     if 'chatgpt.tokens.use.direct' not in scopes:
-        raise AIError('ChatGPTプランの利用が許可されていません。接続画面で利用を承認してください。')
+        raise AIError(tr('ChatGPT plan access is not authorized. Approve access on the connection screen.'))
     result = {**previous, 'client_id': client}
     if data.get('id_token'):
         identity = validate_identity(data['id_token'], jwks, client, nonce)
         if previous.get('subject') and identity['sub'] != previous['subject']:
-            raise AIError('選択したChatGPTアカウントと認証結果が一致しません。')
+            raise AIError(tr('The selected ChatGPT account does not match the authentication result.'))
         result.update(subject=identity['sub'], email=identity.get('email', ''), id_token=data['id_token'])
     elif nonce is not None:
-        raise AIError('ChatGPTのアカウント情報が返されませんでした。')
+        raise AIError(tr('No ChatGPT account information was returned.'))
     lifetime = float(data.get('expires_in', 0))
     if not 0 < lifetime <= 86400:
-        raise AIError('ChatGPTの認証期限を読み取れませんでした。')
+        raise AIError(tr('Could not read the ChatGPT credential expiry time.'))
     result.update(access_token=data['access_token'], refresh_token=data.get('refresh_token', previous.get('refresh_token', '')),
                   scopes=scopes, expires_at=time.time() + lifetime)
     return result
@@ -165,10 +168,10 @@ class ChatGPTLogin(QObject):
     def _json(response: Any) -> dict[str, Any]:
         response.raise_for_status()
         if len(response.content) > 1024 * 1024:
-            raise AIError('認証サービスの応答が大きすぎます。')
+            raise AIError(tr('The authentication service response is too large.'))
         data = response.json()
         if not isinstance(data, dict) or data.get('error'):
-            raise AIError('ChatGPTとの接続に失敗しました。再接続してください。')
+            raise AIError(tr('Could not connect to ChatGPT. Reconnect your account.'))
         return data
 
     def _run(self) -> None:
@@ -178,7 +181,7 @@ class ChatGPTLogin(QObject):
             directory.mkdir(parents=True, exist_ok=True, mode=0o700)
             lock = QLockFile(str(directory / 'chatgpt-session.lock'))
             if not lock.tryLock(0):
-                raise AIError('別のウィンドウでChatGPTの接続を更新中です。少し待ってから再試行してください。')
+                raise AIError(tr('Another window is refreshing the ChatGPT connection. Wait and try again.'))
             try:
                 # Re-read under the lock to avoid racing a rotating refresh token
                 # with another dock, app instance, or standalone history demo.
@@ -199,17 +202,17 @@ class ChatGPTLogin(QObject):
                         result = self._authorize(http, previous) if self.action == 'login' else self._refresh(http, previous)
                     if self.cancelled.is_set() and self.action == 'login':
                         self._revoke(http, result)
-                        raise AIError('ChatGPTとの接続を中止しました。')
+                        raise AIError(tr('The ChatGPT connection was canceled.'))
                     self._save_account(vault, result)
                     if self.cancelled.is_set():
-                        raise AIError('ChatGPTとの接続を中止しました。')
+                        raise AIError(tr('The ChatGPT connection was canceled.'))
                     self.succeeded.emit(result)
             finally:
                 lock.unlock()
         except AIError as exc:
             self._emit_error(str(exc))
         except Exception:
-            self._emit_error('ChatGPTに接続できませんでした。ネットワークを確認して再接続してください。')
+            self._emit_error(tr('Could not connect to ChatGPT. Check your network and reconnect.'))
 
     def _emit_error(self, message: str) -> None:
         try:
@@ -236,17 +239,17 @@ class ChatGPTLogin(QObject):
                 expected_host = '127.0.0.1:' + str(self.server.server_port)
                 try:
                     if self.headers.get('Host') != expected_host:
-                        raise AIError('認証の戻り先が正しくありません。')
+                        raise AIError(tr('The authentication callback address is invalid.'))
                     accepted = callback_result(self.path, state, previous.get('client_id', ''))
                     if not result:
                         result.append(accepted)
-                    message = '認証を確認しています。Artisan Bullet AIに戻ってください。'
+                    message = tr('Checking authentication. Return to Artisan Roast AI.')
                     status = 200
                 except (AIError, ValueError):
                     values = parse_qs(urlsplit(self.path).query)
                     if secrets.compare_digest(values.get('state', [''])[0].encode('utf-8'), state.encode('utf-8')) and values.get('error'):
-                        errors.append('ChatGPTとの接続が承認されませんでした。')
-                    message, status = '認証を完了できませんでした。アプリから再接続してください。', 400
+                        errors.append(tr('The ChatGPT connection was not authorized.'))
+                    message, status = tr('Could not finish authentication. Reconnect from the app.'), 400
                 encoded = message.encode('utf-8')
                 self.send_response(status)
                 self.send_header('Content-Type', 'text/plain; charset=utf-8')
@@ -271,9 +274,9 @@ class ChatGPTLogin(QObject):
             if errors:
                 raise AIError(errors[0])
             if owner.cancelled.is_set():
-                raise AIError('ChatGPTとの接続を中止しました。')
+                raise AIError(tr('The ChatGPT connection was canceled.'))
             if not result:
-                raise AIError('ブラウザでの接続が3分以内に完了しませんでした。もう一度接続してください。')
+                raise AIError(tr('Browser authentication did not finish within 3 minutes. Connect again.'))
         code, client = result[0]
         data = self._json(http.post(TOKEN_URL, data={
             'grant_type': 'authorization_code', 'client_id': client, 'code': code,
@@ -284,7 +287,7 @@ class ChatGPTLogin(QObject):
 
     def _refresh(self, http: Any, previous: dict[str, Any]) -> dict[str, Any]:
         if not previous.get('refresh_token'):
-            raise AIError('ChatGPTとの再接続が必要です。設定タブから接続してください。')
+            raise AIError(tr('Reconnect to ChatGPT from Settings.'))
         data = self._json(http.post(TOKEN_URL, data={
             'grant_type': 'refresh_token', 'client_id': previous['client_id'],
             'refresh_token': previous['refresh_token'], 'resource': RESOURCE,

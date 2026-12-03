@@ -1,12 +1,13 @@
 """History demo using Artisan's actual AI dock; PyQt6 is its only dependency."""
 
+
 from datetime import datetime
 import json
 from pathlib import Path
 import sys
 from typing import Any
 
-from PyQt6.QtCore import QPointF, QRectF, Qt
+from PyQt6.QtCore import QLocale, QPointF, QRectF, Qt
 from PyQt6.QtGui import QAction, QColor, QPainter, QPainterPath, QPen
 from PyQt6.QtWidgets import (
     QApplication, QFileDialog, QInputDialog, QLabel, QMainWindow, QToolBar,
@@ -16,6 +17,8 @@ from PyQt6.QtWidgets import (
 from artisanlib.bullet_ai import AIError, capture_roast_snapshot
 from artisanlib.bullet_ai_history import HistoryProfile, read_history, sample_profile
 from artisanlib.bullet_ai_panel import BulletAIDock
+
+from artisanlib.bullet_ai_i18n import set_language, tr
 
 CURVE_ATTRIBUTES = {
     'ET': 'ETcurve', 'BT': 'BTcurve', 'DeltaET': 'DeltaETflag', 'DeltaBT': 'DeltaBTflag',
@@ -37,7 +40,7 @@ class HistoryChart(QWidget):
         points = self.snapshot.get('profile_curve', {}).get('points', [])
         points = [point for point in points if point['time_s'] is not None]
         if not points:
-            painter.drawText(self.rect(), Qt.AlignmentFlag.AlignCenter, '投入イベント（CHARGE）のあるログを開いてください')
+            painter.drawText(self.rect(), Qt.AlignmentFlag.AlignCenter, tr('Open a log with a CHARGE event'))
             return
         markers = self.snapshot['profile_curve']['milestones_s']
         end = markers.get('drop', points[-1]['time_s'])
@@ -57,7 +60,7 @@ class HistoryChart(QWidget):
         for rect, kind, low, high in panels:
             painter.setPen(QColor('#475569'))
             painter.drawText(QPointF(rect.left(), rect.top() - 12),
-                             ('温度 ℃（実線：履歴／破線：目標）' if target_points else '温度 ℃') if kind == 'temperature' else 'RoR ℃/min')
+                             (tr('Temperature °C (solid: history / dashed: target)') if target_points else tr('Temperature °C')) if kind == 'temperature' else 'RoR ℃/min')
             for tick in range(5):
                 value = low + (high - low) * tick / 4
                 y = rect.bottom() - rect.height() * tick / 4
@@ -107,7 +110,7 @@ class HistoryChart(QWidget):
                     if kind == 'temperature':
                         painter.drawText(QPointF(min(x + 3, rect.right() - 35), rect.top() + 15), label)
             if kind == 'temperature':
-                for marker, label in (('dry', '目標DRY'), ('fc_start', '目標FC'), ('drop', '目標DROP')):
+                for marker, label in (('dry', tr('Target DRY')), ('fc_start', tr('Target FC')), ('drop', tr('Target DROP'))):
                     target_time = reference.get('milestones_s', {}).get(marker)
                     if target_time is not None and 0 <= target_time <= end:
                         x = rect.left() + target_time / end * rect.width()
@@ -124,7 +127,7 @@ class HistoryDemoWindow(QMainWindow):
     def __init__(self, parent: QWidget | None = None, path: str | None = None) -> None:
         super().__init__(parent, Qt.WindowType.Window)
         self.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose, True)
-        self.setWindowTitle('Artisan Roast AI — 過去の焙煎を振り返るデモ')
+        self.setWindowTitle(tr('Artisan Roast AI — Roast history demo'))
         self.resize(1260, 900)
         self.profile: HistoryProfile = sample_profile()
         self._reset_qmc()
@@ -146,9 +149,9 @@ class HistoryDemoWindow(QMainWindow):
         self.setCentralWidget(center)
         self.ai = BulletAIDock(self)
         self.addDockWidget(Qt.DockWidgetArea.RightDockWidgetArea, self.ai)
-        toolbar = QToolBar('焙煎履歴')
+        toolbar = QToolBar(tr('Roast history'))
         self.addToolBar(toolbar)
-        for label, callback in [('ログを開く', self.fileLoad), ('RoasTimeの履歴', self.choose_roastime), ('合成サンプルに戻る', self.load_sample)]:
+        for label, callback in [(tr('Open log'), self.fileLoad), (tr('RoasTime history'), self.choose_roastime), (tr('Reset to sample data'), self.load_sample)]:
             action = QAction(label, self)
             action.triggered.connect(callback)
             toolbar.addAction(action)
@@ -172,14 +175,14 @@ class HistoryDemoWindow(QMainWindow):
 
     def _show_curve(self, name: str, visible: bool) -> None:
         if name not in CURVE_ATTRIBUTES:
-            raise AIError('未対応の曲線です。')
+            raise AIError(tr('Unsupported curve.'))
         setattr(self.qmc, CURVE_ATTRIBUTES[name], visible)
         self._update_chart()
 
     def apply_ai_target(self, profile: dict[str, Any]) -> None:
         """Display a generated target in memory; keep the source history untouched."""
         if profile['mode'] != 'C' or self.qmc.flagon or self.qmc.flagstart:
-            raise AIError('停止中の履歴に、摂氏で生成した目標カーブを指定してください。')
+            raise AIError(tr('Use a target generated in Celsius with a stopped history view.'))
         def temperatures(values: list[float]) -> list[float]:
             return [value if value == -1 or self.qmc.mode == 'C' else value * 1.8 + 32 for value in values]
         self.qmc.timeB = list(profile['timex'])
@@ -188,32 +191,52 @@ class HistoryDemoWindow(QMainWindow):
         self.qmc.timeindexB = list(profile['timeindex'])
         self.qmc.titleB = str(profile['title'])
         self.qmc.background = True
+        for attribute in ('backgroundETcurve', 'backgroundBTcurve'):
+            setattr(self.qmc, attribute, True)
         self._update_chart()
-        self.target_label.setText('目標（設計用・実測ではありません）：' + self.qmc.titleB)
-        self.statusBar().showMessage('生成した目標を破線で重ねています。元の焙煎ログは変更しません。')
+        self.target_label.setText(tr('Target (design only, not measured): ') + self.qmc.titleB)
+        self.target_label.show()
+        self.statusBar().showMessage(tr('The target is shown as a dashed overlay. The original roast log is unchanged.'))
+
+    def set_ai_background_visibility(self, visible: bool) -> None:
+        self.qmc.background = visible
+        if visible:
+            self.qmc.backgroundETcurve = self.qmc.backgroundBTcurve = True
+        self.target_label.setVisible(visible)
+        self._update_chart()
+
+    def clear_ai_background(self) -> None:
+        self.qmc.background = False
+        self.qmc.backgroundpath, self.qmc.backgroundprofile = '', None
+        self.qmc.titleB = ''
+        self.qmc.timeB, self.qmc.temp1B, self.qmc.temp2B = [], [], []
+        self.qmc.timeindexB = [-1, 0, 0, 0, 0, 0, 0, 0]
+        self.target_label.clear()
+        self._update_chart()
+        self.statusBar().showMessage(tr('Removed the background from Artisan. The source file is preserved.'))
 
     def _show_profile(self) -> None:
         self._reset_qmc()
         self.target_label.clear()
         snapshot = self._update_chart()
-        kind = {'synthetic': 'デモ用の合成データ', 'roastime': 'RoasTimeの記録（読み取り専用）', 'artisan': 'Artisanの記録（読み取り専用）'}[self.profile.source_kind]
+        kind = {'synthetic': tr('Synthetic demo data'), 'roastime': tr('RoasTime record (read-only)'), 'artisan': tr('Artisan record (read-only)')}[self.profile.source_kind]
         self.title_label.setText(f'{kind}\n{snapshot["title"]}')
         summary = snapshot['summary']
         def display(value: float | None, suffix: str) -> str:
             return '--' if value is None else f'{value:g}{suffix}'
         self.summary_label.setText(' / '.join([
-            '焙煎時間 ' + display(summary['roast_duration_s'], '秒'),
-            '1ハゼ ' + display(summary['first_crack_s'], '秒'),
+            tr('Roast time ') + display(summary['roast_duration_s'], tr('s')),
+            tr('First crack ') + display(summary['first_crack_s'], tr('s')),
             'DTR ' + display(summary['dtr_pct'], '%'),
-            '重量減少 ' + display(summary['weight_loss_pct'], '%'),
+            tr('Weight loss ') + display(summary['weight_loss_pct'], '%'),
         ]))
         self.ai.clear_conversation()
         self.ai.refresh_state()
-        self.statusBar().showMessage('ファイルやRoasTimeの記録は変更しません。質問を送信するとAIにデータを渡します。')
+        self.statusBar().showMessage(tr('Files and RoasTime records are not modified. Sending a question shares the data with your AI provider.'))
 
     def load_path(self, path: str) -> None:
         if self.ai._reply is not None:
-            self.statusBar().showMessage('AIの応答待ちです。応答を受け取るか中止してからログを切り替えてください。')
+            self.statusBar().showMessage(tr('Waiting for the AI response. Wait or cancel before changing the log.'))
             return
         try:
             profile = read_history(path)
@@ -221,11 +244,11 @@ class HistoryDemoWindow(QMainWindow):
             self.profile = profile
             self._show_profile()
         except (AIError, OSError, ValueError, TypeError, AttributeError) as exc:
-            self.statusBar().showMessage(f'ログを開けませんでした: {exc}')
+            self.statusBar().showMessage(tr('Could not open the log: {v0}', v0=exc))
 
     def fileLoad(self, _checked: bool = False) -> None:
-        path, _ = QFileDialog.getOpenFileName(self, '過去の焙煎ログを開く', '',
-            '焙煎ログ (*.alog *.json);;すべてのファイル (*)')
+        path, _ = QFileDialog.getOpenFileName(self, tr('Open a roast log'), '',
+            tr('Roast logs (*.alog *.json);;All files (*)'))
         if path:
             self.load_path(path)
 
@@ -237,14 +260,14 @@ class HistoryDemoWindow(QMainWindow):
     def choose_roastime(self, _checked: bool = False) -> None:
         root = Path.home() / 'Library/Application Support/roast-time/roasts'
         if not root.is_dir():
-            self.statusBar().showMessage('このMacにRoasTimeの履歴フォルダが見つかりません。ログを開くからファイルを選択してください。')
+            self.statusBar().showMessage(tr('No RoasTime history folder was found on this Mac. Use Open log to select a file.'))
             return
         choices: list[str] = []
         paths: list[Path] = []
         try:
             files = sorted((p for p in root.iterdir() if p.is_file()), key=lambda p: p.stat().st_mtime, reverse=True)
         except OSError:
-            self.statusBar().showMessage('RoasTimeの履歴フォルダを読み取れませんでした。')
+            self.statusBar().showMessage(tr('Could not read the RoasTime history folder.'))
             return
         for path in files[:100]:
             try:
@@ -255,14 +278,14 @@ class HistoryDemoWindow(QMainWindow):
                     continue
                 epoch = float(data.get('dateTime', 0))
                 date = datetime.fromtimestamp(epoch / 1000 if epoch > 100_000_000_000 else epoch).astimezone().strftime('%Y-%m-%d %H:%M')
-                choices.append(f'{len(paths)+1}. {date} — {str(data.get("roastName", "名称なし"))[:150]}')
+                choices.append(f'{len(paths)+1}. {date} — {str(data.get("roastName", tr('Untitled')))[:150]}')
                 paths.append(path)
             except (ValueError, OSError, TypeError, OverflowError):
                 continue
         if not choices:
-            self.statusBar().showMessage('読み取れる焙煎記録が見つかりませんでした。')
+            self.statusBar().showMessage(tr('No readable roast records were found.'))
             return
-        selected, ok = QInputDialog.getItem(self, 'RoasTimeの過去ログ', '最近更新された100件から選択', choices, 0, False)
+        selected, ok = QInputDialog.getItem(self, tr('RoasTime roast history'), tr('Choose from the 100 most recently updated records'), choices, 0, False)
         if ok:
             self.load_path(str(paths[choices.index(selected)]))
 
@@ -272,6 +295,7 @@ class HistoryDemoWindow(QMainWindow):
 
 
 def main() -> int:
+    set_language(QLocale.system().name())
     app = QApplication(sys.argv)
     app.setApplicationName('Artisan Roast AI history demo')
     window = HistoryDemoWindow(path=sys.argv[1] if len(sys.argv) > 1 else None)

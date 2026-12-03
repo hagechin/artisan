@@ -1,5 +1,6 @@
 """Selectable chat messages with right-aligned user bubbles and unframed replies."""
 
+
 import math
 from typing import Any
 
@@ -10,6 +11,8 @@ from PyQt6.QtWidgets import (
     QVBoxLayout, QWidget,
 )
 
+
+from artisanlib.bullet_ai_i18n import tr
 
 class _MessageText(QTextBrowser):
     def __init__(self, text: str, markdown: bool, parent: QWidget) -> None:
@@ -122,7 +125,7 @@ class ChatTranscript(QScrollArea):
         self._layout = QVBoxLayout(self._content)
         self._layout.setContentsMargins(14, 14, 14, 14)
         self._layout.setSpacing(22)
-        self._placeholder = QLabel('豆や味の狙い、過去の焙煎、いま気になる点を自由に話してください。')
+        self._placeholder = QLabel(tr('Talk about your beans, flavor goals, past roasts, or current adjustments.'))
         self._placeholder.setWordWrap(True)
         self._placeholder.setMinimumHeight(100)
         self._placeholder.setAlignment(Qt.AlignmentFlag.AlignCenter)

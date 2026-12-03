@@ -1,6 +1,9 @@
 """Docked conversation UI; Qt Network keeps API calls off the sampling path."""
 
+
 import json
+import platform
+import sys
 import time
 import uuid
 from typing import Any, cast
@@ -9,8 +12,8 @@ from PyQt6.QtCore import QSettings, QTimer, QUrl, Qt
 from PyQt6.QtGui import QDesktopServices
 from PyQt6.QtNetwork import QNetworkAccessManager, QNetworkReply, QNetworkRequest, QSslSocket
 from PyQt6.QtWidgets import (
-    QApplication, QCheckBox, QComboBox, QDockWidget, QFormLayout, QGroupBox, QHBoxLayout, QLabel,
-    QLineEdit, QPlainTextEdit, QPushButton, QTabWidget, QVBoxLayout, QWidget,
+    QApplication, QCheckBox, QComboBox, QDockWidget, QFormLayout, QFrame, QGroupBox, QHBoxLayout, QLabel,
+    QLineEdit, QPlainTextEdit, QPushButton, QScrollArea, QTabWidget, QVBoxLayout, QWidget,
 )
 
 from artisanlib.bullet_ai import (
@@ -23,14 +26,18 @@ from artisanlib.bullet_ai_credentials import AIKeyStore
 from artisanlib.bullet_ai_chat import ChatTranscript
 from artisanlib.bullet_ai_input import ChatInput
 from artisanlib.bullet_ai_tools import ArtisanTools, TOOL_LABELS
+from artisanlib import __version__, __revision__
 
+
+from artisanlib.bullet_ai_i18n import get_language, set_language, tr
 
 class BulletAIDock(QDockWidget):
     MAX_RESPONSE_BYTES = 1024 * 1024
 
     def __init__(self, aw: Any, settings: QSettings | None = None,
                  key_store: AIKeyStore | None = None) -> None:
-        super().__init__('AI焙煎アシスト', aw)
+        set_language(getattr(aw, 'locale_str', getattr(aw.qmc, 'locale_str', get_language())))
+        super().__init__(tr('AI Roast Assistant'), aw)
         self.setObjectName('bulletAIDock')
         self.setAllowedAreas(Qt.DockWidgetArea.LeftDockWidgetArea | Qt.DockWidgetArea.RightDockWidgetArea)
         self.aw = aw
@@ -70,15 +77,19 @@ class BulletAIDock(QDockWidget):
         chat_layout = QVBoxLayout(chat)
         settings_page = QWidget()
         settings_layout = QVBoxLayout(settings_page)
-        self.tabs.addTab(chat, 'チャット')
-        self.tabs.addTab(settings_page, '設定')
+        self.tabs.addTab(chat, tr('Chat'))
+        settings_scroll = QScrollArea()
+        settings_scroll.setWidgetResizable(True)
+        settings_scroll.setFrameShape(QFrame.Shape.NoFrame)
+        settings_scroll.setWidget(settings_page)
+        self.tabs.addTab(settings_scroll, tr('Settings'))
         layout.addWidget(self.tabs)
 
         connection_row = QHBoxLayout()
         self.connection_label = QLabel()
         self.connection_label.setWordWrap(True)
         connection_row.addWidget(self.connection_label, 1)
-        settings_button = QPushButton('接続設定')
+        settings_button = QPushButton(tr('Connection settings'))
         settings_button.clicked.connect(lambda: self.tabs.setCurrentIndex(1))
         connection_row.addWidget(settings_button)
         chat_layout.addLayout(connection_row)
@@ -87,15 +98,15 @@ class BulletAIDock(QDockWidget):
         self.capability_label.setTextFormat(Qt.TextFormat.PlainText)
         chat_layout.addWidget(self.capability_label)
         history_buttons = QHBoxLayout()
-        self.open_history_button = QPushButton('過去ログを開く')
-        self.demo_button = QPushButton('履歴デモ')
+        self.open_history_button = QPushButton(tr('Open roast log'))
+        self.demo_button = QPushButton(tr('History demo'))
         history_buttons.addWidget(self.open_history_button)
         history_buttons.addWidget(self.demo_button)
         chat_layout.addLayout(history_buttons)
         self.open_history_button.clicked.connect(self.open_history)
         self.demo_button.clicked.connect(self.open_history_demo)
 
-        self.guidance_box = QGroupBox('焙煎ガイド')
+        self.guidance_box = QGroupBox(tr('Roast guidance'))
         guidance_layout = QVBoxLayout(self.guidance_box)
         self.guidance_summary = QLabel()
         self.guidance_summary.setWordWrap(True)
@@ -107,7 +118,7 @@ class BulletAIDock(QDockWidget):
         self.guidance_notice.setStyleSheet('QLabel { font-weight: 600; padding: 6px; }')
         self.guidance_notice.hide()
         guidance_layout.addWidget(self.guidance_notice)
-        self.clear_guidance_button = QPushButton('ガイドを解除')
+        self.clear_guidance_button = QPushButton(tr('Clear guidance'))
         self.clear_guidance_button.clicked.connect(self.clear_guidance)
         guidance_layout.addWidget(self.clear_guidance_button)
         self.guidance_box.hide()
@@ -121,10 +132,10 @@ class BulletAIDock(QDockWidget):
         chat_layout.addWidget(self.state)
         self.prompt = ChatInput()
         self.prompt.setMaximumHeight(100)
-        self.prompt.setPlaceholderText('例：この豆を甘さ重視で焼きたい。600gのプロファイルを一緒に考えて')
+        self.prompt.setPlaceholderText(tr('Example: I want more sweetness from these beans. Help me design a 600 g profile.'))
         chat_layout.addWidget(self.prompt)
         input_options = QHBoxLayout()
-        self.enter_newline = QCheckBox('Enterで改行')
+        self.enter_newline = QCheckBox(tr('Enter inserts a new line'))
         self.enter_newline.setChecked(self.settings.value('chat/enter_for_newline', False, type=bool))
         self.input_hint = QLabel()
         self.input_hint.setWordWrap(True)
@@ -135,50 +146,50 @@ class BulletAIDock(QDockWidget):
         self.enter_newline.toggled.connect(self._update_enter_mode)
         self.prompt.send_requested.connect(self.send_message)
         buttons = QHBoxLayout()
-        self.clear_button = QPushButton('新しい会話')
-        self.cancel_button = QPushButton('中止')
+        self.clear_button = QPushButton(tr('New chat'))
+        self.cancel_button = QPushButton(tr('Cancel'))
         self.cancel_button.setEnabled(False)
-        self.send_button = QPushButton('送信')
+        self.send_button = QPushButton(tr('Send'))
         buttons.addWidget(self.clear_button)
         buttons.addStretch()
         buttons.addWidget(self.cancel_button)
         buttons.addWidget(self.send_button)
         chat_layout.addLayout(buttons)
-        self.status = QLabel('送信時点の焙煎データを参照して相談できます。')
+        self.status = QLabel(tr('Ask questions using the roast data captured when you send a message.'))
         self.status.setWordWrap(True)
         chat_layout.addWidget(self.status)
 
         form = QFormLayout()
         self.provider = QComboBox()
         for provider, label in PROVIDER_NAMES.items():
-            self.provider.addItem(label, provider)
+            self.provider.addItem(tr(label), provider)
         index = self.provider.findData(self.settings.value('provider', 'openai'))
         self.provider.setCurrentIndex(max(0, index))
         self.model = QComboBox()
-        self.model.setPlaceholderText('モデル一覧を更新してください')
+        self.model.setPlaceholderText(tr('Refresh the model list'))
         self.model.setMinimumContentsLength(18)
         self.model.setSizeAdjustPolicy(QComboBox.SizeAdjustPolicy.AdjustToMinimumContentsLengthWithIcon)
-        self.model.setToolTip('このAPIキーで利用できるモデルを一覧から選びます。')
-        self.refresh_models_button = QPushButton('モデル一覧を更新')
+        self.model.setToolTip(tr('Choose from the models available with this API key.'))
+        self.refresh_models_button = QPushButton(tr('Refresh models'))
         model_row = QHBoxLayout()
         model_row.addWidget(self.model, 1)
         model_row.addWidget(self.refresh_models_button)
         self.api_key = QLineEdit()
         self.api_key.setEchoMode(QLineEdit.EchoMode.Password)
-        self.api_key.setPlaceholderText('選択したサービスのAPIキー')
+        self.api_key.setPlaceholderText(tr('API key for the selected service'))
         self.auth_mode = QComboBox()
-        self.auth_mode.addItem('APIキー', 'api')
-        self.auth_mode.addItem('ChatGPTアカウント', 'chatgpt')
+        self.auth_mode.addItem(tr('API key'), 'api')
+        self.auth_mode.addItem(tr('ChatGPT account'), 'chatgpt')
         self.auth_mode.setCurrentIndex(max(0, self.auth_mode.findData(self.settings.value('auth/openai', 'api'))))
-        form.addRow('接続先', self.provider)
-        form.addRow('認証方法', self.auth_mode)
-        form.addRow('モデル', model_row)
-        form.addRow('APIキー', self.api_key)
+        form.addRow(tr('Provider'), self.provider)
+        form.addRow(tr('Authentication'), self.auth_mode)
+        form.addRow(tr('Model'), model_row)
+        form.addRow(tr('API key'), self.api_key)
         self.connection_form = form
         settings_layout.addLayout(form)
         key_buttons = QHBoxLayout()
-        self.save_key_button = QPushButton('APIキーを保存')
-        self.delete_key_button = QPushButton('保存したキーを削除')
+        self.save_key_button = QPushButton(tr('Save API key'))
+        self.delete_key_button = QPushButton(tr('Delete saved key'))
         key_buttons.addWidget(self.save_key_button)
         key_buttons.addWidget(self.delete_key_button)
         self.key_buttons = QWidget()
@@ -188,11 +199,11 @@ class BulletAIDock(QDockWidget):
         chatgpt_layout = QVBoxLayout(self.chatgpt_box)
         chatgpt_layout.setContentsMargins(0, 0, 0, 0)
         self.account = QComboBox()
-        self.account.setAccessibleName('ChatGPTアカウント')
+        self.account.setAccessibleName(tr('ChatGPT account'))
         chatgpt_layout.addWidget(self.account)
         login_buttons = QHBoxLayout()
         self.login_button = QPushButton('Continue with ChatGPT')
-        self.disconnect_button = QPushButton('接続を解除')
+        self.disconnect_button = QPushButton(tr('Disconnect'))
         login_buttons.addWidget(self.login_button)
         login_buttons.addWidget(self.disconnect_button)
         chatgpt_layout.addLayout(login_buttons)
@@ -203,32 +214,37 @@ class BulletAIDock(QDockWidget):
         self.settings_status = QLabel()
         self.settings_status.setWordWrap(True)
         settings_layout.addWidget(self.settings_status)
-        note = QLabel('認証情報はOSの認証情報ストアに保存します。Macではキーチェーンを使います。利用条件・料金は各接続先に従います。')
+        note = QLabel(tr("Credentials are saved in the OS credential store (Keychain on Mac). Each provider's terms and fees apply."))
         note.setWordWrap(True)
         settings_layout.addWidget(note)
-        self.attach_data = QCheckBox('送信時の焙煎データを添付（外部APIへ送信）')
+        self.attach_data = QCheckBox(tr('Attach roast data when sending (shared with your AI provider)'))
         self.attach_data.setChecked(True)
         settings_layout.addWidget(self.attach_data)
-        self.guidance_enabled = QCheckBox('焙煎ガイドのアプリ内通知（AIパネルを閉じても継続）')
+        self.guidance_enabled = QCheckBox(tr('Roast guidance notifications'))
+        self.guidance_enabled.setToolTip(tr('Notifications continue while the app is running, even when this panel is closed.'))
         self.guidance_enabled.setChecked(self.settings.value('guidance/enabled', True, type=bool))
         settings_layout.addWidget(self.guidance_enabled)
-        self.guidance_sound = QCheckBox('ガイドの通知音')
+        self.guidance_sound = QCheckBox(tr('Guidance notification sound'))
         self.guidance_sound.setChecked(self.settings.value('guidance/sound', False, type=bool))
         settings_layout.addWidget(self.guidance_sound)
-        self.test_guidance_button = QPushButton('ガイド通知をテスト')
+        self.test_guidance_button = QPushButton(tr('Test guidance notification'))
         self.test_guidance_button.clicked.connect(self.test_guidance_notification)
         settings_layout.addWidget(self.test_guidance_button)
-        self.allow_edit = QCheckBox('AIによる表示・焙煎情報・目標カーブの変更を許可')
+        self.feedback_button = QPushButton(tr('Copy feedback info'))
+        self.feedback_button.setToolTip(tr('Copies version, AI model, device and permissions. Chat text, roast logs and credentials are excluded.'))
+        self.feedback_button.clicked.connect(self.copy_feedback_info)
+        settings_layout.addWidget(self.feedback_button)
+        self.allow_edit = QCheckBox(tr('Allow AI changes to curves, roast details, targets, and guidance'))
         self.allow_edit.setChecked(self.settings.value('agent/allow_edit', False, type=bool))
         settings_layout.addWidget(self.allow_edit)
-        self.allow_control = QCheckBox('実験的：この起動中にAIの実機P/F/D操作を許可')
+        self.allow_control = QCheckBox(tr('Experimental: allow AI P/F/D machine commands for this session'))
         settings_layout.addWidget(self.allow_control)
-        control_note = QLabel('実機操作は単発の指示に対応します。連続自動追従は未実装です。機器への反映は実測で確認します。中止は今後の要求を止め、送信済みの操作は取り消しません。')
+        control_note = QLabel(tr('Machine commands are single actions, not continuous tracking. Changes require measurement readback. Cancel stops future requests but cannot undo commands already sent.'))
         control_note.setWordWrap(True)
         settings_layout.addWidget(control_note)
         self.tools = ArtisanTools(aw, can_edit=self.allow_edit.isChecked, can_control=self.allow_control.isChecked,
                                   on_guidance_changed=self._guidance_changed)
-        self.preview_button = QPushButton('送信データを確認')
+        self.preview_button = QPushButton(tr('Preview data to send'))
         self.preview_button.setCheckable(True)
         settings_layout.addWidget(self.preview_button)
         self.preview = QPlainTextEdit()
@@ -254,10 +270,10 @@ class BulletAIDock(QDockWidget):
         self.account.currentIndexChanged.connect(self._change_account)
         self.login_button.clicked.connect(self.login_chatgpt)
         self.disconnect_button.clicked.connect(self.disconnect_chatgpt)
-        self.api_key.textEdited.connect(lambda: self.settings_status.setText('APIキーは未保存です。「APIキーを保存」で次回起動時にも利用できます。'))
+        self.api_key.textEdited.connect(lambda: self.settings_status.setText(tr('The API key is not saved. Choose Save API key to use it next time.')))
         self._timeout = QTimer(self)
         self._timeout.setSingleShot(True)
-        self._timeout.timeout.connect(lambda: self.cancel_request('応答が60秒以内に届かなかったため中止しました。'))
+        self._timeout.timeout.connect(lambda: self.cancel_request(tr('Stopped because no response arrived within 60 seconds.')))
         self._refresh = QTimer(self)
         self._refresh.setInterval(1000)
         self._refresh.timeout.connect(self.refresh_state)
@@ -277,7 +293,7 @@ class BulletAIDock(QDockWidget):
                 self.tools.guidance.install(**json.loads(str(stored_plan)))
                 self._guidance_changed()
             except (AIError, TypeError, ValueError):
-                self.status.setText('保存された焙煎ガイドを読み込めませんでした。会話から設定し直してください。')
+                self.status.setText(tr('Could not load the saved roast guidance. Set it again through chat.'))
         self.refresh_state()
 
     def _save_guidance_options(self, _checked: bool = False) -> None:
@@ -308,18 +324,33 @@ class BulletAIDock(QDockWidget):
         self._guidance_changed()
 
     def test_guidance_notification(self) -> None:
-        self.transcript.append_message('status', 'ガイド通知のテストです。焙煎機の操作は行っていません。', '焙煎ガイド · テスト通知')
+        self.transcript.append_message('status', tr('This is a guidance notification test. No roaster command was sent.'), tr('Roast guidance · Test notification'))
         self.tabs.setCurrentIndex(0)
         QApplication.alert(self.aw, 3000)
         if self.guidance_sound.isChecked():
             QApplication.beep()
+
+    def copy_feedback_info(self) -> None:
+        qmc = self.aw.qmc
+        revision = __revision__ or getattr(sys.modules.get('artisanlib.main'), '__revision__', '') or 'source checkout'
+        lines = [
+            'Artisan Roast AI', f'Artisan: {__version__}; revision: {revision}',
+            f'OS: {platform.system()} {platform.release()}; CPU: {platform.machine()}',
+            f'Provider: {self._provider}; model: {self.model.currentData() or "unset"}',
+            f'UI language: {get_language()}; Artisan device ID: {qmc.device}',
+            f'Window: {type(self.aw).__name__}; monitoring: {qmc.flagon}; recording: {qmc.flagstart}',
+            f'Attach data: {self.attach_data.isChecked()}; AI changes: {self.allow_edit.isChecked()}; machine commands: {self.allow_control.isChecked()}',
+            'Available tools: ' + ', '.join(self.tools.capabilities(self.attach_data.isChecked())['available_tools']),
+        ]
+        QApplication.clipboard().setText('\n'.join(lines))
+        self.settings_status.setText(tr('Test information copied. Review it before sharing.'))
 
     def _update_guidance_summary(self) -> None:
         plan = self.tools.guidance
         self.guidance_box.setVisible(bool(plan.steps))
         if not plan.steps:
             return
-        state = plan.status if self.guidance_enabled.isChecked() else '通知を一時停止しています。'
+        state = plan.status if self.guidance_enabled.isChecked() else tr('Notifications are paused.')
         lines = [plan.title, state]
         pending = [(step, status) for step, status in zip(plan.steps, plan.states, strict=True) if status == 'pending']
         lines.extend(plan.condition_label(step) + '：' + step['message'][:100] + ('…' if len(step['message']) > 100 else '')
@@ -334,7 +365,7 @@ class BulletAIDock(QDockWidget):
             max_age = max(5., float(getattr(self.aw.qmc, 'delay', 1000)) / 1000 * 3)
             notices = self.tools.guidance.evaluate(snapshot, max_age_s=max_age)
         except (AIError, ValueError, TypeError, IndexError, AttributeError):
-            self.guidance_notice.setText('計測データを確認できません。ガイド通知を待機しています。')
+            self.guidance_notice.setText(tr('Could not read measurements. Guidance notifications are waiting.'))
             self.guidance_notice.show()
             return
         self._update_guidance_summary()
@@ -344,7 +375,7 @@ class BulletAIDock(QDockWidget):
             self.guidance_notice.setText(text[:200] + ('…' if len(text) > 200 else ''))
             self.guidance_notice.setToolTip(text)
             self.guidance_notice.show()
-            self.transcript.append_message('status', text, '焙煎ガイド · 通知')
+            self.transcript.append_message('status', text, tr('Roast guidance · Notification'))
         if notices:
             QApplication.alert(self.aw, 3000)
             if self.guidance_sound.isChecked():
@@ -352,9 +383,9 @@ class BulletAIDock(QDockWidget):
 
     def _update_enter_mode(self, newline: bool) -> None:
         self.prompt.enter_inserts_newline = newline
-        hint = 'Enter: 改行 / Shift+Enter: 送信' if newline else 'Enter: 送信 / Shift+Enter: 改行'
+        hint = tr('Enter: new line / Shift+Enter: send') if newline else tr('Enter: send / Shift+Enter: new line')
         self.input_hint.setText(hint)
-        self.prompt.setToolTip(hint + '\nIME変換の確定Enterでは送信しません。')
+        self.prompt.setToolTip(hint + tr('\nIME confirmation Enter does not send the message.'))
         self.settings.setValue('chat/enter_for_newline', newline)
 
     def _change_provider(self, _index: int = 0) -> None:
@@ -364,16 +395,16 @@ class BulletAIDock(QDockWidget):
         self._update_auth_visibility()
         self._load_chatgpt_accounts()
         self._load_models()
-        self.settings_status.setText('APIキーを入力して保存し、モデル一覧を更新してください。')
+        self.settings_status.setText(tr('Enter and save an API key, then refresh the model list.'))
         if self._provider not in self._keys and self.settings.value('key_saved/' + self._provider, False, type=bool):
             try:
                 self._keys[self._provider] = self.key_store.get(self._provider)
-                self.settings_status.setText('保存済みのAPIキーを読み込みました。')
+                self.settings_status.setText(tr('Loaded the saved API key.'))
             except AIError as exc:
                 self.settings_status.setText(str(exc))
         self.api_key.setText(self._keys.get(self._provider, ''))
         if self._uses_chatgpt():
-            self.settings_status.setText('ブラウザでChatGPTアカウントを接続し、モデル一覧を更新できます。')
+            self.settings_status.setText(tr('Connect your ChatGPT account in the browser, then refresh the model list.'))
         self._save_preferences()
 
     def _uses_chatgpt(self) -> bool:
@@ -410,7 +441,7 @@ class BulletAIDock(QDockWidget):
         model = str(self.model.currentData() or '')
         self.settings.setValue('model/' + self._model_scope(), model)
         self.settings.setValue('chatgpt_selected_client', str(self.account.currentData() or ''))
-        self.connection_label.setText(PROVIDER_NAMES[self._provider] + (' · ' + model if model else ' · モデルを設定してください'))
+        self.connection_label.setText(tr(PROVIDER_NAMES[self._provider]) + (' · ' + model if model else tr(' · Select a model')))
 
     def _update_auth_visibility(self) -> None:
         self.connection_form.setRowVisible(self.auth_mode, self._provider == 'openai')
@@ -433,14 +464,14 @@ class BulletAIDock(QDockWidget):
             for item in self._chatgpt_accounts:
                 label = str(item.get('email') or 'ChatGPT') + ' · ' + item['client_id'][-6:]
                 self.account.addItem(label, item['client_id'])
-            self.account.addItem('別のアカウントを接続', '')
+            self.account.addItem(tr('Connect another account'), '')
             selected = selected or str(self.settings.value('chatgpt_selected_client', '')) or (vault or {}).get('active_client_id', '')
             self.account.setCurrentIndex(max(0, self.account.findData(selected)))
             self._update_account_status()
         except (AIError, TypeError, KeyError):
             self._chatgpt_accounts = []
-            self.account.addItem('ChatGPTアカウントを接続', '')
-            self.account_status.setText('保存済みの接続を読み取れませんでした。再接続してください。')
+            self.account.addItem(tr('Connect a ChatGPT account'), '')
+            self.account_status.setText(tr('Could not read the saved connection. Reconnect your account.'))
         self.account.blockSignals(False)
 
     def _selected_account(self) -> dict[str, Any]:
@@ -449,7 +480,7 @@ class BulletAIDock(QDockWidget):
     def _update_account_status(self) -> None:
         account = self._selected_account()
         connected = bool(account.get('access_token'))
-        self.account_status.setText('ChatGPTに接続済みです。' if connected else 'ブラウザでChatGPTとの接続を承認してください。')
+        self.account_status.setText(tr('ChatGPT is connected.') if connected else tr('Approve the ChatGPT connection in your browser.'))
         self.disconnect_button.setEnabled(connected)
 
     def _change_account(self, _index: int = 0) -> None:
@@ -480,7 +511,7 @@ class BulletAIDock(QDockWidget):
         worker.failed.connect(self._login_failed)
         worker.disconnected.connect(self._login_disconnected)
         self._set_busy(True)
-        message = 'ChatGPTとの接続を確認しています。'
+        message = tr('Checking the ChatGPT connection.')
         self.settings_status.setText(message)
         self.status.setText(message)
         worker.start()
@@ -505,7 +536,7 @@ class BulletAIDock(QDockWidget):
         self._load_chatgpt_accounts(session['client_id'])
         self._load_models()
         self._save_preferences()
-        self.settings_status.setText('ChatGPTに接続しました。')
+        self.settings_status.setText(tr('Connected to ChatGPT.'))
         resume, self._resume_action = self._resume_action, ''
         if resume == 'chat':
             self.send_message()
@@ -525,9 +556,9 @@ class BulletAIDock(QDockWidget):
             return
         self._load_chatgpt_accounts()
         self._update_account_status()
-        message = 'ChatGPTとの接続を解除しました。'
+        message = tr('Disconnected from ChatGPT.')
         if not confirmed:
-            message += 'サーバー側の解除は確認できませんでした。ChatGPTの設定でもアプリの接続を確認してください。'
+            message += tr('Server-side disconnection could not be confirmed. Also check the app connection in ChatGPT settings.')
         self.settings_status.setText(message)
 
     def _ready_for_chatgpt(self, resume: str) -> bool:
@@ -535,8 +566,8 @@ class BulletAIDock(QDockWidget):
             return True
         account = self._selected_account()
         if not account.get('access_token'):
-            self.settings_status.setText('Continue with ChatGPTからアカウントを接続してください。')
-            self.status.setText('設定タブでChatGPTアカウントを接続してください。')
+            self.settings_status.setText(tr('Use Continue with ChatGPT to connect your account.'))
+            self.status.setText(tr('Connect a ChatGPT account in Settings.'))
             return False
         if account.get('expires_at', 0) <= time.time() + 60:
             self._start_login('refresh', resume)
@@ -554,7 +585,7 @@ class BulletAIDock(QDockWidget):
             self._keys[self._provider] = config.api_key
             self.settings.setValue('key_saved/' + self._provider, True)
             self.settings.sync()
-            self.settings_status.setText('APIキーを保存しました。次回起動時にも利用できます。')
+            self.settings_status.setText(tr('Saved the API key for future sessions.'))
         except AIError as exc:
             self.settings_status.setText(str(exc))
 
@@ -565,7 +596,7 @@ class BulletAIDock(QDockWidget):
             self.api_key.clear()
             self.settings.remove('key_saved/' + self._provider)
             self.settings.sync()
-            self.settings_status.setText('保存したAPIキーを削除しました。')
+            self.settings_status.setText(tr('Deleted the saved API key.'))
         except AIError as exc:
             self.settings_status.setText(str(exc))
 
@@ -586,7 +617,7 @@ class BulletAIDock(QDockWidget):
         self._pending_provider = cast(Provider, self._provider)
         self._model_pages = []
         self._model_cursors = set()
-        self.settings_status.setText('利用できるモデルを確認しています…')
+        self.settings_status.setText(tr('Checking available models…'))
         self._start_request(api, 'models')
 
     def _visibility_changed(self, visible: bool) -> None:
@@ -601,13 +632,13 @@ class BulletAIDock(QDockWidget):
             snapshot = capture_roast_snapshot(self.aw.qmc)
             capabilities = self.tools.capabilities(self.attach_data.isChecked())
             snapshot['artisan_capabilities'] = capabilities
-            names = [TOOL_LABELS[name] for name in capabilities['available_tools']]
-            self.capability_label.setText('Artisan操作：' + ('・'.join(names) if names else 'データ添付がオフです'))
-            self.capability_label.setToolTip('\n'.join(TOOL_LABELS[name] + '：' + reason
+            names = [tr(TOOL_LABELS[name]) for name in capabilities['available_tools']]
+            self.capability_label.setText(tr('Artisan actions: ') + (tr(' · ').join(names) if names else tr('Data attachment is off')))
+            self.capability_label.setToolTip('\n'.join(tr(TOOL_LABELS[name]) + ': ' + reason
                                                        for name, reason in capabilities['unavailable_tools'].items()))
             current = snapshot['current']
             labels = snapshot['sensor_mapping']
-            parts = [{'recording': '記録中', 'monitoring': 'モニター中', 'profile': '記録済みデータ', 'empty': '計測データなし'}[snapshot['source']]]
+            parts = [{'recording': tr('Recording'), 'monitoring': tr('Monitoring'), 'profile': tr('Recorded data'), 'empty': tr('No measurements')}[snapshot['source']]]
             for channel in (1, 2):
                 name = labels[f'channel_{channel}']
                 value = current.get(f'channel_{channel}_c')
@@ -617,12 +648,12 @@ class BulletAIDock(QDockWidget):
             if controls is not None:
                 parts.append(f'P {controls["power"]} / F {controls["fan"]} / D {controls["drum"]}')
             if current.get('sample_age_s') is not None:
-                parts.append(f'最終サンプルから {current["sample_age_s"]} 秒')
+                parts.append(tr('Last sample: {v0} s ago', v0=current['sample_age_s']))
             self.state.setText('\n'.join(parts))
             if self.preview_button.isChecked():
                 self.preview.setPlainText(json.dumps(snapshot, ensure_ascii=False, indent=2))
         except (AIError, ValueError, IndexError, AttributeError):
-            self.state.setText('計測データを更新中です。')
+            self.state.setText(tr('Updating measurements.'))
             self.preview.clear()
 
     def _set_busy(self, busy: bool) -> None:
@@ -640,7 +671,7 @@ class BulletAIDock(QDockWidget):
         if self._reply is not None:
             return
         if self.aw.qmc.flagon:
-            self.status.setText('計測を停止してから過去ログを開いてください。')
+            self.status.setText(tr('Stop monitoring before opening a roast log.'))
             return
         callback = getattr(self.aw, 'fileLoad', None)
         if callable(callback):
@@ -668,7 +699,7 @@ class BulletAIDock(QDockWidget):
             return
         text = self.prompt.toPlainText().strip()
         if len(text) > 8000:
-            self.status.setText('相談内容は8000文字以内にしてください。')
+            self.status.setText(tr('Keep your message within 8,000 characters.'))
             return
         if not self._ready_for_chatgpt('chat'):
             return
@@ -686,11 +717,11 @@ class BulletAIDock(QDockWidget):
             self._turn_tools = self.tools.list_tools(self.attach_data.isChecked())
             api = build_request(config, self._pending_history, snapshot, tools=self._turn_tools)
         except (AIError, ValueError, IndexError, AttributeError) as exc:
-            self.status.setText(str(exc) if isinstance(exc, AIError) else '焙煎データを取得できませんでした。')
+            self.status.setText(str(exc) if isinstance(exc, AIError) else tr('Could not capture roast data.'))
             return
         self._pending_provider = config.provider
         self._pending_model = config.model
-        self._pending_timestamp = snapshot['captured_at'] if snapshot else 'データ添付なし'
+        self._pending_timestamp = snapshot['captured_at'] if snapshot else tr('No data attached')
         self.transcript.append_message('user', text)
         self.prompt.clear()
         self._save_preferences()
@@ -707,21 +738,21 @@ class BulletAIDock(QDockWidget):
         self._response.clear()
         self._abort_reason = ''
         self._set_busy(True)
-        self.status.setText('モデル一覧を確認中です。' if kind == 'models' else 'AIが回答を作成中です。')
+        self.status.setText(tr('Fetching the model list.') if kind == 'models' else tr('The AI is preparing a response.'))
         try:
             if not QSslSocket.supportsSsl():
-                raise AIError('アプリのHTTPS通信モジュールを読み込めません。TLS対応の修正版へ更新してください。')
+                raise AIError(tr("The app's HTTPS module could not be loaded. Update to a build with TLS support."))
             reply = self.network.get(request) if kind == 'models' else self.network.post(request, api.body)
         except (AIError, RuntimeError, TypeError) as exc:
             self._set_busy(False)
-            message = str(exc) if isinstance(exc, AIError) else '通信を開始できませんでした。パネルを開き直してください。'
+            message = str(exc) if isinstance(exc, AIError) else tr('Could not start the request. Reopen the panel.')
             self.status.setText(message)
             self.settings_status.setText(message)
             if kind == 'chat':
                 self.prompt.setPlainText(self._pending_history[-1]['content'])
                 if self._tool_audit:
                     self._history = [*self._pending_history, {'role': 'assistant', 'content':
-                        '通信を開始できませんでした。実行済みのArtisan操作の結果:\n' + '\n'.join(self._tool_audit)}][-20:]
+                        tr('Could not start the request. Artisan actions already performed:\n') + '\n'.join(self._tool_audit)}][-20:]
                 self._pending_history = []
             return
         self._reply = reply
@@ -734,47 +765,52 @@ class BulletAIDock(QDockWidget):
             return
         self._response.extend(bytes(reply.readAll()))
         if len(self._response) > self.MAX_RESPONSE_BYTES:
-            self.cancel_request('AIからの応答が大きすぎるため中止しました。')
+            self.cancel_request(tr('Stopped because the AI response was too large.'))
 
     @staticmethod
     def _network_error_message(reply: QNetworkReply) -> str:
         code = reply.error()
         messages = {
-            QNetworkReply.NetworkError.SslHandshakeFailedError: 'HTTPSの安全な接続を確立できませんでした（TLS）。アプリの更新と接続環境を確認してください。',
-            QNetworkReply.NetworkError.HostNotFoundError: '接続先の名前を解決できませんでした。ネットワークとDNSを確認してください。',
-            QNetworkReply.NetworkError.TimeoutError: '接続がタイムアウトしました。時間を置いて再試行してください。',
-            QNetworkReply.NetworkError.ProxyAuthenticationRequiredError: 'プロキシの認証が必要です。接続環境の設定を確認してください。',
+            QNetworkReply.NetworkError.SslHandshakeFailedError: tr('Could not establish a secure HTTPS connection (TLS). Check your app version and connection.'),
+            QNetworkReply.NetworkError.HostNotFoundError: tr('Could not resolve the server name. Check your network and DNS.'),
+            QNetworkReply.NetworkError.TimeoutError: tr('The connection timed out. Wait and try again.'),
+            QNetworkReply.NetworkError.ProxyAuthenticationRequiredError: tr('Proxy authentication is required. Check your connection settings.'),
         }
-        return messages.get(code, f'接続できませんでした。ネットワークと接続先を確認してください（通信エラー {code.value}）。')
+        return messages.get(code, tr('Could not connect. Check your network and provider (network error {v0}).', v0=code.value))
 
     @staticmethod
     def _operation_message(name: str, result: dict[str, Any]) -> str:
         if not result['ok']:
             return result['error']
         messages = {
-            'get_roast_state': '焙煎の状態を確認しました。',
-            'get_artisan_settings': 'Artisanの設定を確認しました。',
-            'set_curve_visibility': '曲線の表示を変更しました。',
-            'set_roast_properties': '焙煎情報を更新しました。',
-            'create_target_profile': '目標カーブを新しいファイルに保存しました。',
-            'load_target_background': '目標カーブを背景に表示しました。',
-            'save_roast_copy': '焙煎ログを別のファイルに保存しました。',
-            'set_roast_guidance': '焙煎計画とガイド通知を設定しました。',
-            'get_roast_guidance': '焙煎ガイドの計画と通知の状態を確認しました。',
-            'clear_roast_guidance': '焙煎ガイドを解除しました。',
+            'get_roast_state': tr('Checked the roast state.'),
+            'get_artisan_settings': tr('Checked Artisan settings.'),
+            'set_curve_visibility': tr('Changed curve visibility.'),
+            'set_roast_properties': tr('Updated roast details.'),
+            'create_target_profile': tr('Saved the target curve to a new file.'),
+            'load_target_background': tr('Displayed the target curve as the background.'),
+            'clear_background': tr('Removed the background from Artisan. The source file is preserved.'),
+            'save_roast_copy': tr('Saved a copy of the roast log.'),
+            'set_roast_guidance': tr('Set the roast plan and guidance notifications.'),
+            'get_roast_guidance': tr('Checked the guidance plan and notification state.'),
+            'clear_roast_guidance': tr('Cleared roast guidance.'),
         }
+        if name == 'set_background_visibility':
+            return tr('Showed the entire background.') if result['result']['visible'] else tr('Hid the entire background. Its data is preserved.')
+        if name == 'set_curve_visibility':
+            return result['result']['curve'] + (tr(' shown.') if result['result']['visible'] else tr(' hidden.'))
         if name == 'create_target_profile':
             value = result['result']
             duration = value['duration_s']
-            return f'目標「{value["title"]}」を作成しました。\n{value["sensor"]} · ch{value["channel"]} · {duration // 60}:{duration % 60:02d} · {len(value["anchors"])}点のアンカー'
+            return tr('Created target “{v0}”.\n{v1} · ch{v2} · {v3}:{v4:02d} · {v5} anchors', v0=value['title'], v1=value['sensor'], v2=value['channel'], v3=duration // 60, v4=duration % 60, v5=len(value['anchors']))
         if name == 'set_roast_guidance':
             value = result['result']
-            return f'焙煎計画「{value["title"]}」を設定しました。\nガイド通知 {len(value["steps"])}件。'
+            return tr('Set roast plan “{v0}”.\n{v1} guidance notifications.', v0=value['title'], v1=len(value['steps']))
         if name == 'set_roaster_control':
             value = result['result']
             setting = {'power': 'P', 'fan': 'F', 'drum': 'D'}[value['control']] + str(value['requested'])
-            return setting + (' に設定済みです。' if value['status'] == 'already_at_value' else ' の操作要求を送信しました。実測での反映確認はまだです。')
-        return messages.get(name, '操作の結果を確認しました。')
+            return setting + (tr(' is already set.') if value['status'] == 'already_at_value' else tr(' command sent. Measurement readback is still pending.'))
+        return messages.get(name, tr('Checked the operation result.'))
 
     def _finish_response(self, reply: QNetworkReply) -> None:
         if self._reply is not reply:
@@ -800,17 +836,17 @@ class BulletAIDock(QDockWidget):
             answer = parse_answer(self._pending_provider, bytes(self._response))
             if answer.calls:
                 if self._closing or len(self._steps) >= 4 or self._tool_count + len(answer.calls) > 12:
-                    raise AIError('この送信での操作回数の上限に達しました。操作記録を確認してから次の指示を送ってください。')
+                    raise AIError(tr('The operation limit for this message was reached. Check the operation log before sending another request.'))
                 ids = {call.id for call in answer.calls if call.id}
                 if ids & self._call_ids:
-                    raise AIError('重複した操作要求を停止しました。')
+                    raise AIError(tr('Stopped a duplicate tool request.'))
                 self._call_ids.update(ids)
                 allowed = {tool['name'] for tool in self._turn_tools} if self.attach_data.isChecked() else set()
                 if answer.text:
-                    self.transcript.append_message('assistant', answer.text, 'Artisanを操作')
+                    self.transcript.append_message('assistant', answer.text, tr('Artisan actions'))
                 results = []
                 for call in answer.calls:
-                    self.status.setText('Artisanを操作中：' + TOOL_LABELS.get(call.name, call.name))
+                    self.status.setText(tr('Running an Artisan action: ') + tr(TOOL_LABELS.get(call.name, call.name)))
                     result = self.tools.call_tool(call, allowed)
                     results.append(result)
                     audit = call.name + ': ' + json.dumps(result, ensure_ascii=False, allow_nan=False)[:1600]
@@ -822,18 +858,18 @@ class BulletAIDock(QDockWidget):
                                              tools=self._turn_tools if len(self._steps) < 4 and self._tool_count < 12 else [],
                                              steps=self._steps)
                 return
-            text = answer.text + ('\n（出力上限に達したため、回答は途中までです。）' if answer.incomplete else '')
-            self.transcript.append_message('assistant', text, f'{PROVIDER_NAMES[self._pending_provider]} · {self._pending_model}')
-            audit = ('\nArtisan操作の結果:\n' + '\n'.join(self._tool_audit)) if self._tool_audit else ''
+            text = answer.text + (tr('\n(Output limit reached; the response is incomplete.)') if answer.incomplete else '')
+            self.transcript.append_message('assistant', text, f'{tr(PROVIDER_NAMES[self._pending_provider])} · {self._pending_model}')
+            audit = (tr('\nArtisan operation results:\n') + '\n'.join(self._tool_audit)) if self._tool_audit else ''
             self._history = [*self._pending_history, {'role': 'assistant', 'content': text + audit}][-20:]
-            self.status.setText('回答を受信しました。次の送信には、その時点の焙煎データを添付します。')
+            self.status.setText(tr('Response received. The next message will attach the latest roast data.'))
         except AIError as exc:
             self.status.setText(str(exc))
-            self.transcript.append_message('error', str(exc), '接続')
+            self.transcript.append_message('error', str(exc), tr('Connection'))
             self.prompt.setPlainText(self._pending_history[-1]['content'])
             if self._tool_audit:
                 self._history = [*self._pending_history, {'role': 'assistant', 'content':
-                    '回答は完了しませんでした。実行済みのArtisan操作の結果:\n' + '\n'.join(self._tool_audit)}][-20:]
+                    tr('The response did not finish. Artisan actions already performed:\n') + '\n'.join(self._tool_audit)}][-20:]
         finally:
             self._response.clear()
             reply.deleteLater()
@@ -859,19 +895,19 @@ class BulletAIDock(QDockWidget):
             self._model_pages.extend(models)
             if next_cursor:
                 if next_cursor in self._model_cursors or len(self._model_cursors) >= 10:
-                    raise AIError('モデル一覧のページ取得を中止しました。時間を置いて更新してください。')
+                    raise AIError(tr('Stopped fetching model pages. Wait and refresh again.'))
                 self._model_cursors.add(next_cursor)
             else:
                 models = list(dict.fromkeys(self._model_pages))
                 if not models:
-                    raise AIError('利用できる会話モデルがありません。APIキーの利用権限を確認してください。')
+                    raise AIError(tr("No chat models are available. Check the API key's access permissions."))
                 selected = str(self.model.currentData() or '')
                 self._populate_models(models, selected)
                 self.settings.setValue('models/' + self._model_scope(), models)
                 self._save_preferences()
                 self.settings.sync()
-                self.settings_status.setText(f'モデル一覧を更新しました（{len(models)}件）。')
-                self.status.setText('接続を確認しました。チャットを送信できます。')
+                self.settings_status.setText(tr('Updated the model list ({v0} models).', v0=len(models)))
+                self.status.setText(tr('Connection verified. You can send a chat message.'))
         except AIError as exc:
             self.settings_status.setText(str(exc))
             self.status.setText(str(exc))
@@ -882,7 +918,8 @@ class BulletAIDock(QDockWidget):
         if next_cursor:
             self._start_request(build_models_request(self._config(), next_cursor), 'models')
 
-    def cancel_request(self, reason: str = '送信を中止しました。') -> None:
+    def cancel_request(self, reason: str | None = None) -> None:
+        reason = reason if reason is not None else tr('Sending canceled.')
         if self._auth_worker is not None:
             self._auth_worker.cancel()
         if self._reply is not None:
@@ -893,7 +930,7 @@ class BulletAIDock(QDockWidget):
         if self._reply is None:
             self._history.clear()
             self.transcript.clear()
-            self.status.setText('新しい会話を開始しました。')
+            self.status.setText(tr('Started a new chat.'))
 
     def shutdown(self) -> None:
         self._closing = True

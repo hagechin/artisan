@@ -1,11 +1,14 @@
 """AI credentials in the operating system's credential vault."""
 
+
 import sys
 import json
 from typing import Any
 
 from artisanlib.bullet_ai import AIError, PROVIDER_NAMES
 
+
+from artisanlib.bullet_ai_i18n import tr
 
 class AIKeyStore:
     SERVICE = 'jp.hatte.artisan.bulletai'
@@ -31,22 +34,22 @@ class AIKeyStore:
     @staticmethod
     def _account(provider: str) -> str:
         if provider not in PROVIDER_NAMES:
-            raise AIError('AIの接続先を選択してください。')
+            raise AIError(tr('Select an AI provider.'))
         return 'api-key/' + provider
 
     def get(self, provider: str) -> str:
         try:
             return self._vault().get_password(self.SERVICE, self._account(provider)) or ''
         except Exception as exc:  # Backends raise platform-specific exceptions.
-            raise AIError('保存済みAPIキーを読み出せませんでした。OSの認証情報ストアを確認してください。') from exc
+            raise AIError(tr('Could not read the saved API key. Check your OS credential store.')) from exc
 
     def save(self, provider: str, key: str) -> None:
         if not key.strip():
-            raise AIError('保存するAPIキーを入力してください。')
+            raise AIError(tr('Enter the API key you want to save.'))
         try:
             self._vault().set_password(self.SERVICE, self._account(provider), key.strip())
         except Exception as exc:
-            raise AIError('APIキーを保存できませんでした。OSの認証情報ストアへのアクセスを確認してください。') from exc
+            raise AIError(tr('Could not save the API key. Check access to your OS credential store.')) from exc
 
     def delete(self, provider: str) -> None:
         try:
@@ -55,7 +58,7 @@ class AIKeyStore:
             if vault.get_password(self.SERVICE, account) is not None:
                 vault.delete_password(self.SERVICE, account)
         except Exception as exc:
-            raise AIError('APIキーを削除できませんでした。OSの認証情報ストアを確認してください。') from exc
+            raise AIError(tr('Could not delete the API key. Check your OS credential store.')) from exc
 
     def get_chatgpt_session(self) -> dict[str, Any] | None:
         try:
@@ -72,13 +75,13 @@ class AIKeyStore:
                     raise ValueError('Invalid expiry')
             return session
         except Exception as exc:
-            raise AIError('ChatGPTの保存済み接続を読み出せませんでした。再接続してください。') from exc
+            raise AIError(tr('Could not read the saved ChatGPT connection. Reconnect your account.')) from exc
 
     def save_chatgpt_session(self, session: dict[str, Any]) -> None:
         try:
             self._vault().set_password(self.SERVICE, 'chatgpt-oauth', json.dumps(session))
         except Exception as exc:
-            raise AIError('ChatGPTの接続を保存できませんでした。キーチェーンへのアクセスを確認してください。') from exc
+            raise AIError(tr('Could not save the ChatGPT connection. Check Keychain access.')) from exc
 
     def delete_chatgpt_session(self) -> None:
         try:
@@ -86,4 +89,4 @@ class AIKeyStore:
             if vault.get_password(self.SERVICE, 'chatgpt-oauth') is not None:
                 vault.delete_password(self.SERVICE, 'chatgpt-oauth')
         except Exception as exc:
-            raise AIError('ChatGPTの保存済み接続を削除できませんでした。') from exc
+            raise AIError(tr('Could not delete the saved ChatGPT connection.')) from exc

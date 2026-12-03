@@ -69,5 +69,6 @@ jobs:
             dist-bullet-ai/BUILD-SOURCE.json
             dist-bullet-ai/BUILD-DEPENDENCIES.txt
             dist-bullet-ai/CLOSED-TEST.ja.md
+            dist-bullet-ai/CLOSED-TEST.en.md
           if-no-files-found: error
           retention-days: 7

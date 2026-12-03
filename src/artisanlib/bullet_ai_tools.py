@@ -1,5 +1,6 @@
 """Allowlisted, GUI-thread Artisan tools. No eval, shell, arbitrary paths or USB polling."""
 
+
 from copy import deepcopy
 import ast
 from datetime import datetime, UTC
@@ -12,6 +13,8 @@ import uuid
 from artisanlib.bullet_ai import AIError, ToolCall, capture_roast_snapshot
 from artisanlib.bullet_ai_guidance import RoastGuidance
 
+
+from artisanlib.bullet_ai_i18n import tr
 
 def _object(properties: dict[str, Any], required: list[str] | None = None) -> dict[str, Any]:
     return {'type': 'object', 'properties': properties,
@@ -50,6 +53,9 @@ TOOLS = [
                   ['title', 'sensor', 'anchors'])),
     _tool('load_target_background', 'この会話で生成した目標IDを背景に表示する。計測停止中のみ。既存の背景を置換し、背景のイベント再生を解除する。',
           _object({'target_id': _text(36)})),
+    _tool('set_background_visibility', '計測停止中に背景全体を表示・非表示にする。データは保持する。「背景を削除」はclear_backgroundを使う。',
+          _object({'visible': {'type': 'boolean'}})),
+    _tool('clear_background', '計測停止中にArtisanから背景プロファイルを取り除く。「背景を削除／消す」はこの操作。元の.alogファイルは削除せず、現在の焙煎データも維持する。', _object({})),
     _tool('save_roast_copy', '計測停止中の現在の焙煎を、新しい.alogファイルとして保存する。既存ファイルは上書きしない。', _object({})),
     _tool('set_roast_guidance', '全機種対応の焙煎計画とアプリ内通知を設定する。既存のガイドを置換。時間はCHARGEからの秒、温度はC、RoRはC/min。温度・RoRはArtisanのchannelを明示し、after_seconds/before_secondsで有効時間帯を絞る。手動機も通知で支援できる。機器は操作しない。',
           _object({'title': _text(200), 'steps': {'type': 'array', 'minItems': 1, 'maxItems': 30,
@@ -69,8 +75,8 @@ TOOLS = [
 READ_TOOLS = {'get_roast_state', 'get_artisan_settings', 'get_roast_guidance'}
 CONTROL_TOOL = 'set_roaster_control'
 TOOL_LABELS = dict(zip((tool['name'] for tool in TOOLS), (
-    '状態参照', '設定参照', '曲線表示', '焙煎情報編集', '目標作成', '背景表示', 'コピー保存',
-    '計画・通知設定', '計画参照', '計画解除', '実機操作'), strict=True))
+    'Read state', 'Read settings', 'Curve visibility', 'Roast details', 'Create target', 'Show background', 'Background visibility', 'Remove background', 'Save copy',
+    'Plan and notifications', 'Read plan', 'Clear plan', 'Machine commands'), strict=True))
 
 
 def _validate(value: Any, schema: dict[str, Any]) -> None:
@@ -79,25 +85,25 @@ def _validate(value: Any, schema: dict[str, Any]) -> None:
              'string': isinstance(value, str), 'boolean': isinstance(value, bool),
              'number': type(value) in (float, int), 'integer': type(value) is int}[kind]
     if not valid:
-        raise AIError('操作の引数の型が正しくありません。')
+        raise AIError(tr('Invalid tool argument type.'))
     if kind == 'object':
         if set(value) - set(schema['properties']) or set(schema['required']) - set(value):
-            raise AIError('操作の引数に不足または未対応の項目があります。')
+            raise AIError(tr('Tool arguments are missing or contain unsupported fields.'))
         for key, item in value.items():
             _validate(item, schema['properties'][key])
     elif kind == 'array':
         if not schema.get('minItems', 0) <= len(value) <= schema.get('maxItems', 100):
-            raise AIError('操作の配列の長さが範囲外です。')
+            raise AIError(tr('The tool argument array length is out of range.'))
         for item in value:
             _validate(item, schema['items'])
     elif kind == 'string':
         if len(value) > schema.get('maxLength', 4000) or '\x00' in value:
-            raise AIError('操作の文字列が長すぎるか、不正な文字を含みます。')
+            raise AIError(tr('The tool argument string is too long or contains invalid characters.'))
     elif kind in ('number', 'integer'):
         if not math.isfinite(value) or not schema.get('minimum', -math.inf) <= value <= schema.get('maximum', math.inf):
-            raise AIError('操作の数値が範囲外です。')
+            raise AIError(tr('The tool argument value is out of range.'))
     if 'enum' in schema and value not in schema['enum']:
-        raise AIError('未対応の操作値です。')
+        raise AIError(tr('Unsupported tool argument value.'))
 
 
 class ArtisanTools:
@@ -131,6 +137,10 @@ class ArtisanTools:
             return True
         if name == 'load_target_background':
             return callable(getattr(self.aw, 'apply_ai_target', None)) or callable(getattr(self.aw, 'loadbackgroundRedraw', None))
+        if name == 'set_background_visibility':
+            return callable(getattr(self.aw, 'set_ai_background_visibility', None)) or callable(getattr(qmc, 'redraw', None))
+        if name == 'clear_background':
+            return callable(getattr(self.aw, 'clear_ai_background', None)) or callable(getattr(self.aw, 'clearbackgroundRedraw', None))
         if name == 'save_roast_copy':
             return callable(getattr(self.aw, 'getProfile', None))
         if name == CONTROL_TOOL:
@@ -145,11 +155,11 @@ class ArtisanTools:
             if name in available:
                 continue
             if not data_allowed:
-                reason = '設定の「送信時の焙煎データを添付」がオフです。'
+                reason = tr('Attach roast data is turned off in Settings.')
             elif not self._supports(name):
-                reason = 'この機種では実機操作に未対応です。計画・通知は利用できます。' if name == CONTROL_TOOL else 'このウィンドウでは未対応です。'
+                reason = tr('Machine commands are unavailable for the selected device or connection. Planning and notifications remain available.') if name == CONTROL_TOOL else tr('This action is not supported in this window.')
             else:
-                reason = '設定の実機P/F/D操作の許可がオフです。' if name == CONTROL_TOOL else '設定のAIによる変更の許可がオフです。'
+                reason = tr('Machine P/F/D commands are not allowed in Settings.') if name == CONTROL_TOOL else tr('AI changes are not allowed in Settings.')
             unavailable[name] = reason
         return {'available_tools': [tool['name'] for tool in TOOLS if tool['name'] in available], 'unavailable_tools': unavailable,
                 'target_design_requires_hardware': False, 'guidance_is_notification_only': True,
@@ -160,7 +170,7 @@ class ArtisanTools:
         try:
             definitions = {tool['name']: tool for tool in self.list_tools()}
             if call.name not in allowed or call.name not in definitions:
-                raise AIError('この操作は許可されていません。設定タブで操作範囲を確認してください。')
+                raise AIError(tr('This action is not allowed. Check permissions in Settings.'))
             args = json.loads(call.arguments) if isinstance(call.arguments, str) else call.arguments
             _validate(args, definitions[call.name]['parameters'])
             result = getattr(self, '_' + call.name)(**args)
@@ -169,7 +179,7 @@ class ArtisanTools:
             return {'ok': False, 'error': str(exc)}
         except (ValueError, TypeError, AttributeError, IndexError, OSError, RuntimeError):
             # Never send arbitrary exception text, paths or driver internals to the API.
-            return {'ok': False, 'error': 'Artisanの操作を完了できませんでした。アプリの状態を確認してください。'}
+            return {'ok': False, 'error': tr('Could not complete the Artisan action. Check the app state.')}
 
     def _get_roast_state(self) -> dict[str, Any]:
         result = capture_roast_snapshot(self.aw.qmc)
@@ -195,6 +205,7 @@ class ArtisanTools:
                     ('ET', 'ETcurve'), ('BT', 'BTcurve'), ('DeltaET', 'DeltaETflag'), ('DeltaBT', 'DeltaBTflag'),
                     ('BackgroundET', 'backgroundETcurve'), ('BackgroundBT', 'backgroundBTcurve'))},
                 'background_event_replay': bool(getattr(qmc, 'backgroundPlaybackEvents', False)),
+                'background_loaded': bool(qmc.timeB), 'background_visible': bool(qmc.background),
                 'armed_alarm_count': sum(bool(flag) for flag in getattr(qmc, 'alarmflag', [])),
                 'pid_active': bool(getattr(getattr(self.aw, 'pidcontrol', None), 'pidActive', False)),
                 'edit_allowed': self.can_edit(), 'control_allowed': self.can_control(),
@@ -218,27 +229,64 @@ class ArtisanTools:
 
     def _idle(self) -> None:
         if self.aw.qmc.flagon or self.aw.qmc.flagstart:
-            raise AIError('計測と記録を停止してから実行してください。')
+            raise AIError(tr('Stop monitoring and recording before this action.'))
 
     def _set_curve_visibility(self, curve: str, visible: bool) -> dict[str, Any]:
         self.aw.qmc.showCurve(curve, visible)
-        return {'curve': curve, 'visible': visible}
+        attributes = dict(zip(('ET', 'BT', 'DeltaET', 'DeltaBT', 'BackgroundET', 'BackgroundBT'),
+                              ('ETcurve', 'BTcurve', 'DeltaETflag', 'DeltaBTflag', 'backgroundETcurve', 'backgroundBTcurve'), strict=True))
+        actual = getattr(self.aw.qmc, attributes[curve], None)
+        if actual is not visible:
+            raise AIError(tr('Could not verify the curve visibility change. It was not treated as successful.'))
+        return {'curve': curve, 'visible': actual, 'verified': True}
+
+    def _set_background_visibility(self, visible: bool) -> dict[str, Any]:
+        self._idle()
+        qmc = self.aw.qmc
+        if visible and not qmc.timeB:
+            raise AIError(tr('No background is loaded. Load a target or profile first.'))
+        callback = getattr(self.aw, 'set_ai_background_visibility', None)
+        if callable(callback):
+            callback(visible)
+        else:
+            qmc.background = visible
+            if visible:
+                for attribute, values in (('backgroundETcurve', qmc.temp1B), ('backgroundBTcurve', qmc.temp2B)):
+                    if any(type(value) in (int, float) and math.isfinite(value) and value >= 0 for value in values):
+                        setattr(qmc, attribute, True)
+            qmc.redraw()
+        if qmc.background is not visible:
+            raise AIError(tr('Could not verify background visibility. It was not treated as successful.'))
+        return {'visible': visible, 'background_loaded': bool(qmc.timeB), 'verified': True}
+
+    def _clear_background(self) -> dict[str, Any]:
+        self._idle()
+        self.aw.qmc.backgroundPlaybackEvents = False
+        callback = getattr(self.aw, 'clear_ai_background', None)
+        if not callable(callback):
+            callback = self.aw.clearbackgroundRedraw
+        callback()
+        qmc = self.aw.qmc
+        if (qmc.background or qmc.timeB or qmc.temp1B or qmc.temp2B or qmc.titleB
+                or getattr(qmc, 'backgroundpath', '') or getattr(qmc, 'backgroundprofile', None) is not None):
+            raise AIError(tr('Could not verify background removal. It was not treated as successful.'))
+        return {'background_loaded': False, 'visible': False, 'source_file_deleted': False, 'verified': True}
 
     def _set_roast_properties(self, **args: Any) -> dict[str, Any]:
         self._idle()
         if not args:
-            raise AIError('変更する項目を指定してください。')
+            raise AIError(tr('Specify the fields to change.'))
         qmc = self.aw.qmc
         # Convert current weights before changing anything; one invalid item aborts the operation.
         factors = {'g': 1., 'Kg': 1000., 'lb': 453.59237, 'oz': 28.349523125}
         weight = list(qmc.weight)
         if 'green_g' in args or 'roasted_g' in args:
             if len(weight) < 3 or weight[2] not in factors:
-                raise AIError('現在の重量の単位を確認できませんでした。')
+                raise AIError(tr('Could not determine the current weight unit.'))
             factor = factors[weight[2]]
             green, roasted = args.get('green_g', weight[0] * factor), args.get('roasted_g', weight[1] * factor)
             if roasted > green:
-                raise AIError('焙煎後重量が投入量を超えています。')
+                raise AIError(tr('Roasted weight cannot exceed green weight.'))
             weight = [green, roasted, 'g']
         for name in ('title', 'beans'):
             if name in args:
@@ -270,15 +318,15 @@ class ArtisanTools:
         from bisect import bisect_right
         times = [point['seconds'] for point in anchors]
         if times[0] != 0 or times[-1] < 60 or any(b <= a for a, b in zip(times, times[1:])):
-            raise AIError('目標の時刻は0秒から、重複なく昇順に並べ、終了は60秒以降にしてください。')
+            raise AIError(tr('Target times must start at 0, increase without duplicates, and end at 60 seconds or later.'))
         markers = [0, *[(milestones or {}).get(name, 0) for name in ('dry', 'fc_start', 'fc_end', 'sc_start', 'sc_end')], times[-1], 0]
         recorded = [time for time in markers[:7] if time > 0]
         if any(b <= a for a, b in zip(recorded, recorded[1:])):
-            raise AIError('フェーズの時刻は乾燥終了、1ハゼ、2ハゼ、終了の順で指定してください。')
+            raise AIError(tr('Phase times must follow drying end, first crack, second crack, and drop.'))
         qmc = self.aw.qmc
         if channel is None:
             if sensor == 'IBTS' and qmc.device not in (99, 176):
-                raise AIError('IBTSの目標を表示するArtisanのchannel（1か2）を明示してください。')
+                raise AIError(tr('Specify Artisan channel 1 or 2 for the IBTS target.'))
             channel = (1 if qmc.device in (99, 176) else 2) if sensor == 'BT' else 1 if sensor == 'ET' else 2
         temperatures = []
         for second in range(times[-1] + 1):
@@ -303,14 +351,14 @@ class ArtisanTools:
     def _load_target_background(self, target_id: str) -> dict[str, Any]:
         self._idle()
         if target_id not in self.targets:
-            raise AIError('このセッションで生成した目標IDを指定してください。')
+            raise AIError(tr('Use a target ID generated during this session.'))
         if self._target_devices[target_id] != self.aw.qmc.device:
-            raise AIError('作成時から機器・センサーの設定が変わっています。目標を作り直してください。')
+            raise AIError(tr('The device or sensor setting changed after creation. Create the target again.'))
         preview = getattr(self.aw, 'apply_ai_target', None)
         if callable(preview):
             preview(ast.literal_eval(self.targets[target_id].read_text(encoding='utf-8')))
             if not self.aw.qmc.background or not self.aw.qmc.timeB:
-                raise AIError('目標を背景に読み込めませんでした。')
+                raise AIError(tr('Could not load the target as the background.'))
             return {'target_id': target_id, 'background_loaded': True, 'event_replay': False}
         qmc, pid = self.aw.qmc, self.aw.pidcontrol
         saved = [(qmc, 'loadalarmsfrombackground'), (pid, 'loadRampSoakFromBackground'), (pid, 'loadpidfrombackground')]
@@ -321,7 +369,7 @@ class ArtisanTools:
             qmc.backgroundPlaybackEvents = False
             self.aw.loadbackgroundRedraw(str(self.targets[target_id]), quiet=True, force_show=True)
             if not qmc.background or not qmc.timeB:
-                raise AIError('目標を背景に読み込めませんでした。')
+                raise AIError(tr('Could not load the target as the background.'))
         finally:
             for obj, name, flag in flags:
                 setattr(obj, name, flag)
@@ -355,7 +403,7 @@ class ArtisanTools:
     def _save_roast_copy(self) -> dict[str, Any]:
         self._idle()
         if not self.aw.qmc.timex:
-            raise AIError('保存する焙煎データがありません。')
+            raise AIError(tr('There is no roast data to save.'))
         identity, path = self._write_profile(self.aw.getProfile(copy=True))
         return {'copy_id': identity, 'filename': path.name, 'saved': True}
 
@@ -364,33 +412,33 @@ class ArtisanTools:
         limits = {'power': (0, 9, 'set_heater', 3), 'fan': (1, 12, 'set_fan', 0), 'drum': (1, 9, 'set_drum', 1)}
         low, high, method, event_type = limits[control]
         if not low <= value <= high or not low <= expected <= high:
-            raise AIError('Bulletの操作値が範囲外です。')
+            raise AIError(tr('The Bullet control value is out of range.'))
         if self._pending is not None:
-            raise AIError('前の操作の実測反映をget_roast_stateで確認してから操作してください。')
+            raise AIError(tr('Confirm the previous command with get_roast_state before another command.'))
         if self._observation is None or self._observation[0] != control_token:
-            raise AIError('get_roast_stateで最新の状態を確認してください。')
+            raise AIError(tr('Use get_roast_state to get the latest state.'))
         _token, observed, original = self._observation
         now = qmc.timeclock.elapsedMilli()
         if now < observed or now - observed > 10:
-            raise AIError('操作前の確認から10秒を超えました。状態を再確認してください。')
+            raise AIError(tr('More than 10 seconds passed since the state check. Check the state again.'))
         state = capture_roast_snapshot(qmc)
         controls = state.get('controls') or {}
         if (qmc.device not in (83, 99) or not qmc.flagon or not qmc.flagstart or
                 getattr(qmc, 'R1_STATE', None) != 6 or getattr(self.aw, 'simulator', None) is not None):
-            raise AIError('この操作は実機Bullet R1の焙煎・記録中に限られます。')
+            raise AIError(tr('This command requires a real Bullet R1 that is roasting and recording.'))
         age = controls.get('sample_age_s')
         if qmc.R1_TX <= 0 or age is None or age > 3 or state['current'].get('sample_age_s', math.inf) > 3:
-            raise AIError('計測が3秒以上古いため操作しませんでした。')
+            raise AIError(tr('No command was sent because measurements are more than 3 seconds old.'))
         original_controls = original.get('controls') or {}
         if controls.get(control) != expected or original_controls.get(control) != expected or any(
                 controls.get(name) != original_controls.get(name) for name in ('power', 'fan', 'drum')):
-            raise AIError('確認後に操作値が変わりました。手動操作を優先し、状態を再確認してください。')
+            raise AIError(tr('Control values changed after the state check. Manual control takes priority; check the state again.'))
         if any(getattr(qmc, 'alarmflag', [])) or qmc.backgroundPlaybackEvents or self.aw.pidcontrol.pidActive:
-            raise AIError('アラーム、イベント再生、PIDと競合するため操作しませんでした。')
+            raise AIError(tr('No command was sent because alarms, event replay, or PID are active.'))
         driver = self.aw.ser.R1
         if (driver.simulated or driver.usbhandle is None or driver.parent_pipe is None or
                 driver.worker_thread is None or not driver.worker_thread.is_alive() or not driver.worker_thread_run):
-            raise AIError('BulletのUSB接続を確認できませんでした。')
+            raise AIError(tr('Could not verify the Bullet USB connection.'))
         # Consume the observation before any side effect, including a partially failed send.
         self._observation = None
         if value == expected:
@@ -399,7 +447,7 @@ class ArtisanTools:
         try:
             getattr(driver, method)(value)
         except (OSError, RuntimeError, ValueError):
-            raise AIError('操作の送信結果を確認できません。実機を確認してください。重複送信は停止しました。') from None
+            raise AIError(tr('Could not confirm the command result. Check the machine. Duplicate sending has been stopped.')) from None
         recorded = False
         try:
             qmc.eventRecordActionSignal.emit(event_type, qmc.eventsExternal2InternalValue(value * 10),

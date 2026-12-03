@@ -1,11 +1,14 @@
 """Local, notification-only roast plans. No network or machine commands."""
 
+
 from copy import deepcopy
 import math
 from typing import Any
 
 from artisanlib.bullet_ai import AIError
 
+
+from artisanlib.bullet_ai_i18n import tr
 
 class RoastGuidance:
     TRIGGERS = {'time', 'temperature_above', 'temperature_below', 'ror_above', 'ror_below'}
@@ -18,37 +21,37 @@ class RoastGuidance:
         self._previous: list[bool | None] = []
         self._elapsed: float | None = None
         self._recording = False
-        self.status = '計画がありません。'
+        self.status = tr('No plan is set.')
 
     def install(self, title: str, steps: list[dict[str, Any]], device_id: int | None = None) -> None:
         if not isinstance(title, str) or not title.strip() or len(title) > 200:
-            raise AIError('計画名を200文字以内で指定してください。')
+            raise AIError(tr('Enter a plan title of up to 200 characters.'))
         if not isinstance(steps, list) or not 1 <= len(steps) <= 30:
-            raise AIError('通知は1〜30件で指定してください。')
+            raise AIError(tr('Specify between 1 and 30 notifications.'))
         for step in steps:
             if not isinstance(step, dict) or set(step) - {'trigger', 'value', 'channel', 'after_seconds', 'before_seconds', 'message'}:
-                raise AIError('通知の指定が正しくありません。')
+                raise AIError(tr('The notification definition is invalid.'))
             trigger, value = step.get('trigger'), step.get('value')
             if not isinstance(trigger, str) or trigger not in self.TRIGGERS or type(value) not in (int, float) or not math.isfinite(value):
-                raise AIError('通知の条件と数値を指定してください。')
+                raise AIError(tr('Specify a valid notification condition and value.'))
             low, high = (0, 1800) if trigger == 'time' else (-50, 100) if trigger.startswith('ror_') else (0, 350)
             if not low <= value <= high:
-                raise AIError('通知条件の数値が範囲外です。')
+                raise AIError(tr('The notification threshold is out of range.'))
             if trigger != 'time' and (type(step.get('channel')) is not int or step['channel'] not in (1, 2)):
-                raise AIError('温度・RoR通知にはArtisanのチャンネル1か2を明示してください。')
+                raise AIError(tr('Specify Artisan channel 1 or 2 for temperature and RoR notifications.'))
             after, before = step.get('after_seconds', 0), step.get('before_seconds', 3600)
             if type(after) is not int or type(before) is not int or not 0 <= after < before <= 3600:
-                raise AIError('通知の有効時間帯をCHARGEからの秒数で指定してください。')
+                raise AIError(tr('Specify the notification window in seconds from CHARGE.'))
             if trigger == 'time' and not after <= value <= before:
-                raise AIError('時刻の通知は有効時間帯の中に指定してください。')
+                raise AIError(tr('The notification time must be within its active window.'))
             message = step.get('message')
             if not isinstance(message, str) or not message.strip() or len(message) > 600 or '\x00' in message:
-                raise AIError('通知内容を600文字以内で指定してください。')
+                raise AIError(tr('Enter a notification message of up to 600 characters.'))
         if device_id is not None and type(device_id) is not int:
-            raise AIError('計画の機器設定が正しくありません。')
+            raise AIError(tr('The plan device setting is invalid.'))
         self.title, self.steps, self.device_id = title.strip(), deepcopy(steps), device_id
         self._reset()
-        self.status = '記録開始とCHARGEを待っています。'
+        self.status = tr('Waiting for recording and CHARGE.')
 
     def _reset(self) -> None:
         self.states = ['pending'] * len(self.steps)
@@ -60,7 +63,7 @@ class RoastGuidance:
         self.title, self.steps = '', []
         self.device_id = None
         self._reset()
-        self.status = '計画を解除しました。'
+        self.status = tr('The plan has been cleared.')
 
     def export(self) -> dict[str, Any]:
         return {'title': self.title, 'steps': deepcopy(self.steps), 'device_id': self.device_id}
@@ -76,31 +79,31 @@ class RoastGuidance:
             seconds = int(value)
             return f'{seconds // 60}:{seconds % 60:02d}'
         channel = step['channel']
-        comparison = '以上' if trigger.endswith('above') else '以下'
-        unit = '℃/分' if trigger.startswith('ror_') else '℃'
+        comparison = tr(' or above') if trigger.endswith('above') else tr(' or below')
+        unit = tr('°C/min') if trigger.startswith('ror_') else '℃'
         label = f'ch{channel} ' + ('RoR ' if trigger.startswith('ror_') else '') + f'{value:g}{unit}{comparison}'
         if step.get('after_seconds'):
-            label += f'（{step["after_seconds"]}秒以降）'
+            label += tr(' (after {v0} s)', v0=step['after_seconds'])
         return label
 
     def evaluate(self, snapshot: dict[str, Any], *, max_age_s: float = 5.) -> list[dict[str, Any]]:
         if not self.steps:
             return []
         if self.device_id is not None and snapshot.get('device_id') != self.device_id:
-            self.status = '機器設定が変わっています。チャンネルを確認して計画を設定し直してください。'
+            self.status = tr('The device setting changed. Check the channels and set the plan again.')
             return []
         if snapshot.get('source') != 'recording':
             self._recording = False
-            self.status = '記録開始とCHARGEを待っています。'
+            self.status = tr('Waiting for recording and CHARGE.')
             return []
         if not snapshot.get('recent_curve', {}).get('charge_recorded'):
-            self.status = 'CHARGEを待っています。'
+            self.status = tr('Waiting for CHARGE.')
             return []
         current = snapshot.get('current', {})
         elapsed, age = current.get('time_s'), current.get('sample_age_s')
         if (type(elapsed) not in (int, float) or not math.isfinite(elapsed) or elapsed < 0
                 or type(age) not in (int, float) or not math.isfinite(age) or not 0 <= age <= max_age_s):
-            self.status = '新しい計測データを待っています。'
+            self.status = tr('Waiting for fresh measurements.')
             return []
         if not self._recording or (self._elapsed is not None and elapsed < self._elapsed - 2):
             self._reset()
@@ -137,5 +140,5 @@ class RoastGuidance:
                                       'condition': self.condition_label(step), 'elapsed_s': elapsed})
         self._elapsed = elapsed
         remaining = self.states.count('pending')
-        self.status = f'ガイド中：残り{remaining}件' if remaining else 'この焙煎のガイドは完了しました。'
+        self.status = tr('Guidance active: {v0} remaining', v0=remaining) if remaining else tr('Guidance for this roast is complete.')
         return notifications

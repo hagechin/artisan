@@ -26,6 +26,7 @@ import time as libtime
 startup_time = libtime.process_time()
 
 from artisanlib import __version__, __revision__, __build__, __signature__
+from artisanlib.bullet_ai_i18n import set_language as set_roast_ai_language, tr as roast_ai_tr
 
 import os
 import sys  # @UnusedImport
@@ -1507,7 +1508,7 @@ class ApplicationWindow(QMainWindow):
     nLCDS: Final[int] = 10 # maximum number of LCDs and extra devices (2x10 => 20 in total!)
 
     def __init__(self, parent:QWidget|None = None, *, locale:str, artisanviewerFirstStart:bool) -> None:
-
+        set_roast_ai_language(locale)
         self.defaultSettings: dict[str, Any] = {}
                 # holds default values of all app QSettings
                 # filled on app start by calling self.saveAllSettings(QSettings(), self.defaultSettings) before self.settingsLoad()
@@ -2033,7 +2034,7 @@ class ApplicationWindow(QMainWindow):
         self.viewMenu: QMenu|None = None
         self.helpMenu: QMenu|None = None
         self.bullet_ai_dock:QDockWidget|None = None
-        self.bullet_ai_action = QAction('AI焙煎アシスト', self)
+        self.bullet_ai_action = QAction(roast_ai_tr('AI Roast Assistant'), self)
         self.bullet_ai_action.setCheckable(True)
         self.bullet_ai_action.triggered.connect(self.toggleBulletAI)
 
