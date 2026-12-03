@@ -71,6 +71,44 @@ class ToolTests(unittest.TestCase):
         self.aw.loadFile = Mock()
         self.assertFalse(self.call('open_roast_log', log_id=identity)['ok'])
 
+    def test_selected_logs_can_be_inspected_and_loaded_as_background(self):
+        folder = Path(self.directory.name)
+        self.qmc.flagon = self.qmc.flagstart = False
+        self.qmc.loadalarmsfrombackground = True
+        self.qmc.setBatchSizeFromBackground = True
+        self.qmc.backgroundPlaybackEvents = True
+        (folder / 'sample.alog').write_text(repr({
+            'title': 'パカスH', 'timex': [0, 10, 20, 30],
+            'temp1': [50, 80, 120, 160], 'temp2': [60, 90, 130, 170],
+            'timeindex': [0, 1, 2, 0, 0, 0, 3, 0]}))
+        self.tools.set_log_folder(folder)
+        identity = self.call('search_roast_logs', query='パカスH')['result']['candidates'][0]['log_id']
+        inspected = self.call('inspect_roast_logs', log_ids=[identity])
+        self.assertTrue(inspected['ok'], inspected)
+        self.assertFalse(inspected['result']['sensor_mapping_verified'])
+        self.assertEqual(inspected['result']['profiles'][0]['events_seconds_from_charge']['drop'], 30)
+        self.assertFalse(self.call('inspect_roast_logs', log_ids=[identity, identity])['ok'])
+
+        def load(path, *, quiet, force_show):
+            self.assertTrue(quiet and force_show)
+            self.assertFalse(self.qmc.loadalarmsfrombackground)
+            self.assertFalse(self.qmc.setBatchSizeFromBackground)
+            self.assertFalse(self.aw.pidcontrol.loadpidfrombackground)
+            self.assertFalse(self.qmc.backgroundPlaybackEvents)
+            self.qmc.backgroundpath = path
+            self.qmc.background = True
+            self.qmc.timeB = [0, 1]
+        self.aw.loadbackgroundRedraw = load
+        loaded = self.call('load_roast_log_background', log_id=identity)
+        self.assertTrue(loaded['ok'], loaded)
+        self.assertTrue(self.qmc.loadalarmsfrombackground)
+        self.assertTrue(self.qmc.setBatchSizeFromBackground)
+        self.assertFalse(self.qmc.backgroundPlaybackEvents)
+        self.qmc.backgroundpath = 'another-background.alog'
+        self.aw.loadbackgroundRedraw = Mock()
+        self.assertFalse(self.call('load_roast_log_background', log_id=identity)['ok'])
+        self.assertTrue(self.qmc.loadalarmsfrombackground)
+
     def test_argument_validation_is_independent_of_model_schema(self):
         for args in ({'curve': 'BT', 'visible': 1}, {'curve': 'BT', 'visible': True, 'command': 'prs'},
                      {'curve': 'BT'}, {'curve': 'shell', 'visible': True}):

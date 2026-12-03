@@ -4,7 +4,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from artisanlib.bullet_ai_logs import search_logs
+from artisanlib.bullet_ai_logs import inspect_log, search_logs
 
 
 class LogSearchTests(unittest.TestCase):
@@ -29,3 +29,20 @@ class LogSearchTests(unittest.TestCase):
             outside.write_text(repr({'title': 'private'}))
             (allowed / 'link.alog').symlink_to(outside)
             self.assertEqual(search_logs(allowed, 'private'), [])
+
+    def test_inspection_uses_charge_relative_events_without_claiming_sensor_identity(self) -> None:
+        with TemporaryDirectory() as directory:
+            path = Path(directory) / 'sample.alog'
+            path.write_text(repr({'timex': [0, 10, 20, 30, 40, 50],
+                                  'temp1': [50, 80, 100, 120, 140, 160],
+                                  'temp2': [60, 90, 110, 130, 150, 170],
+                                  'timeindex': [1, 2, 3, 0, 0, 0, 5, 0],
+                                  'mode': 'C', 'roastertype': 'sample',
+                                  'weight': [1000, 850, 'g']}))
+            detail = inspect_log(path)
+            self.assertEqual(detail['events_seconds_from_charge']['first_crack_start'], 20)
+            self.assertEqual(detail['development_seconds'], 20)
+            self.assertEqual(detail['development_ratio_percent'], 50)
+            self.assertEqual(detail['weight_loss_percent'], 15)
+            self.assertIsNone(detail['sensor_mapping'])
+            self.assertEqual(detail['channel_curves'][0]['samples'][0], [0, 80])

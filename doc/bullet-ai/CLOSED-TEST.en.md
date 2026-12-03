@@ -30,6 +30,8 @@ Choose **Config → Language → English / Japanese** and restart Artisan. The A
 
 To let AI find and open an existing roast log, choose a log folder in Settings and enable **Attach roast data when sending**. Search is limited to `.alog` files directly in that folder, with up to 500 recently modified files scanned. File paths stay local. Opening a log also requires permission for AI changes; Artisan handles any unsaved-data prompt.
 
+Ask to show a found log as the background to replace the current background. Background event replay and automatic settings import are disabled; stop monitoring and recording and allow AI changes first. Ask to compare up to three found logs to read event times, DTR, weights and sampled per-channel temperature curves without changing the files. Curves with unknown sensor mappings are not treated as equivalent sensors.
+
 Please include the exact request, expected result, actual result and AI reply. **Settings → Copy feedback info** copies the version, model, device setting, and permissions. It excludes credentials, chat text, and roast-log contents. Review what you share and report one problem per issue. Reports are not submitted automatically.
 
 Track each report in a [public issue](https://github.com/hagechin/artisan/issues). Keep private details out of the issue. To share them, use the [hatte contact form](https://www.hatte.co.jp/) and include the public issue URL. Arrange file transfer in the reply. Never send API keys or tokens.

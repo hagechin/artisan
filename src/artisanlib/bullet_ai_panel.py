@@ -810,6 +810,8 @@ class BulletAIDock(QDockWidget):
             'get_artisan_settings': tr('Checked Artisan settings.'),
             'search_roast_logs': tr('Searched the selected roast log folder.'),
             'open_roast_log': tr('Opened the selected roast log in Artisan.'),
+            'inspect_roast_logs': tr('Read the selected roast logs for comparison.'),
+            'load_roast_log_background': tr('Displayed the selected roast log as the background.'),
             'set_curve_visibility': tr('Changed curve visibility.'),
             'set_roast_properties': tr('Updated roast details.'),
             'create_target_profile': tr('Saved the target curve to a new file.'),

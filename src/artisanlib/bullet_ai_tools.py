@@ -15,7 +15,7 @@ from artisanlib.bullet_ai_guidance import RoastGuidance
 
 
 from artisanlib.bullet_ai_i18n import tr
-from artisanlib.bullet_ai_logs import MAX_FILES, search_logs
+from artisanlib.bullet_ai_logs import MAX_FILES, inspect_log, search_logs
 
 def _object(properties: dict[str, Any], required: list[str] | None = None) -> dict[str, Any]:
     return {'type': 'object', 'properties': properties,
@@ -40,6 +40,10 @@ TOOLS = [
     _tool('search_roast_logs', '設定で選んだログフォルダ内の.alogをファイル名・豆名・焙煎名で検索する。空のqueryは直近一覧。ファイルは変更しない。',
           _object({'query': _text(200)})),
     _tool('open_roast_log', 'search_roast_logsが返したIDの既存焙煎ログをArtisanに表示する。未保存データはArtisanが確認する。計測停止中のみ。',
+          _object({'log_id': _text(36)})),
+    _tool('inspect_roast_logs', '検索結果のIDを1～3件指定し、既存ログの主要イベント、DTR、間引いた温度曲線を読み取る。画面と元ファイルは変更しない。センサー対応は未確認として返す。',
+          _object({'log_ids': {'type': 'array', 'minItems': 1, 'maxItems': 3, 'items': _text(36)}})),
+    _tool('load_roast_log_background', '検索結果のIDの既存.alogを背景に表示する。既存背景を置き換え、背景イベント再生と背景からの自動設定取り込みを無効にする。計測停止中のみ。',
           _object({'log_id': _text(36)})),
     _tool('set_curve_visibility', '指定したArtisanチャンネルの表示を変更する。BTという表示名がBulletの物理BTとは限らない。',
           _object({'curve': _enum('ET', 'BT', 'DeltaET', 'DeltaBT', 'BackgroundET', 'BackgroundBT'), 'visible': {'type': 'boolean'}})),
@@ -77,10 +81,10 @@ TOOLS = [
           _object({'control': _enum('power', 'fan', 'drum'), 'value': {'type': 'integer', 'minimum': 0, 'maximum': 12},
                    'expected': {'type': 'integer', 'minimum': 0, 'maximum': 12}, 'control_token': _text(36)})),
 ]
-READ_TOOLS = {'get_roast_state', 'get_artisan_settings', 'get_roast_guidance', 'search_roast_logs'}
+READ_TOOLS = {'get_roast_state', 'get_artisan_settings', 'get_roast_guidance', 'search_roast_logs', 'inspect_roast_logs'}
 CONTROL_TOOL = 'set_roaster_control'
 TOOL_LABELS = dict(zip((tool['name'] for tool in TOOLS), (
-    'Read state', 'Read settings', 'Search roast logs', 'Open roast log', 'Curve visibility', 'Roast details', 'Create target', 'Show background', 'Background visibility', 'Remove background', 'Save copy',
+    'Read state', 'Read settings', 'Search roast logs', 'Open roast log', 'Inspect roast logs', 'Show roast log as background', 'Curve visibility', 'Roast details', 'Create target', 'Show background', 'Background visibility', 'Remove background', 'Save copy',
     'Plan and notifications', 'Read plan', 'Clear plan', 'Machine commands'), strict=True))
 
 
@@ -141,8 +145,10 @@ class ArtisanTools:
 
     def _supports(self, name: str) -> bool:
         qmc = self.aw.qmc
-        if name in ('search_roast_logs', 'open_roast_log'):
-            return self.log_folder is not None and (name == 'search_roast_logs' or callable(getattr(self.aw, 'loadFile', None)))
+        if name in ('search_roast_logs', 'open_roast_log', 'inspect_roast_logs', 'load_roast_log_background'):
+            return self.log_folder is not None and (
+                name in ('search_roast_logs', 'inspect_roast_logs')
+                or callable(getattr(self.aw, 'loadFile' if name == 'open_roast_log' else 'loadbackgroundRedraw', None)))
         if name == 'set_curve_visibility':
             return callable(getattr(qmc, 'showCurve', None))
         if name == 'set_roast_properties':
@@ -170,7 +176,7 @@ class ArtisanTools:
                 continue
             if not data_allowed:
                 reason = tr('Attach roast data is turned off in Settings.')
-            elif name in ('search_roast_logs', 'open_roast_log') and self.log_folder is None:
+            elif name in ('search_roast_logs', 'open_roast_log', 'inspect_roast_logs', 'load_roast_log_background') and self.log_folder is None:
                 reason = tr('Choose a roast log folder in Settings first.')
             elif not self._supports(name):
                 reason = tr('Machine commands are unavailable for the selected device or connection. Planning and notifications remain available.') if name == CONTROL_TOOL else tr('This action is not supported in this window.')
@@ -231,8 +237,7 @@ class ArtisanTools:
         return {'candidates': candidates, 'count': len(candidates), 'paths_shared': False,
                 'scan_limited_to_recently_modified_files': scanned_limit, 'scan_limit': MAX_FILES}
 
-    def _open_roast_log(self, log_id: str) -> dict[str, Any]:
-        self._idle()
+    def _checked_log_path(self, log_id: str) -> Path:
         match = self._log_matches.get(log_id)
         if match is None or self.log_folder is None:
             raise AIError(tr('Search for the roast log again before opening it.'))
@@ -244,11 +249,52 @@ class ArtisanTools:
                 raise AIError(tr('The roast log changed. Search again before opening it.'))
         except OSError:
             raise AIError(tr('The roast log is no longer available. Search again.')) from None
+        return resolved
+
+    def _open_roast_log(self, log_id: str) -> dict[str, Any]:
+        self._idle()
+        resolved = self._checked_log_path(log_id)
         if getattr(self.aw, 'curFile', None) != str(resolved):
             self.aw.loadFile(str(resolved))
         if getattr(self.aw, 'curFile', None) != str(resolved):
             raise AIError(tr('The roast log was not opened. It may have been canceled or could not be read.'))
         return {'opened': True, 'filename': resolved.name, 'verified': True}
+
+    def _inspect_roast_logs(self, log_ids: list[str]) -> dict[str, Any]:
+        if len(set(log_ids)) != len(log_ids):
+            raise AIError(tr('Choose different roast logs for comparison.'))
+        profiles = []
+        for log_id in log_ids:
+            path = self._checked_log_path(log_id)
+            try:
+                detail = inspect_log(path)
+            except (OSError, UnicodeError, SyntaxError, ValueError, TypeError, OverflowError, RecursionError):
+                raise AIError(tr('Could not read one of the selected roast logs. Search again.')) from None
+            profiles.append({'log_id': log_id, 'filename': path.name, **detail})
+        return {'profiles': profiles, 'sensor_mapping_verified': False,
+                'comparison_note': 'Channel curves must not be treated as equivalent sensors until mapping is verified.'}
+
+    def _load_roast_log_background(self, log_id: str) -> dict[str, Any]:
+        self._idle()
+        resolved = self._checked_log_path(log_id)
+        qmc, pid = self.aw.qmc, self.aw.pidcontrol
+        replaced = bool(getattr(qmc, 'backgroundpath', '') or qmc.timeB)
+        flags = [(obj, name, getattr(obj, name)) for obj, name in (
+            (qmc, 'loadalarmsfrombackground'), (qmc, 'setBatchSizeFromBackground'),
+            (pid, 'loadRampSoakFromBackground'), (pid, 'loadpidfrombackground'))]
+        try:
+            for obj, name, _flag in flags:
+                setattr(obj, name, False)
+            qmc.backgroundPlaybackEvents = False
+            self.aw.loadbackgroundRedraw(str(resolved), quiet=True, force_show=True)
+            qmc.backgroundPlaybackEvents = False
+            if qmc.backgroundpath != str(resolved) or not qmc.background or not qmc.timeB:
+                raise AIError(tr('The selected roast log was not loaded as the background.'))
+        finally:
+            for obj, name, flag in flags:
+                setattr(obj, name, flag)
+        return {'background_loaded': True, 'filename': resolved.name, 'event_replay': False,
+                'replaced_previous_background': replaced}
 
     def _get_artisan_settings(self) -> dict[str, Any]:
         qmc = self.aw.qmc
