@@ -1,0 +1,98 @@
+name: Artisan Roast AI Windows test build
+
+on:
+  push:
+    branches: ['codex/bullet-ai-assistant']
+    paths: ['.github/workflows/bullet-ai-windows.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Windows x64 installer
+    runs-on: windows-2025
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.14'
+          architecture: x64
+          cache: pip
+          cache-dependency-path: src/requirements.txt
+      - name: Install build tools
+        shell: pwsh
+        run: |
+          choco install nsis 7zip -y --no-progress
+          if ($LASTEXITCODE -ne 0) { throw 'Chocolatey install failed' }
+          $pythonPath = (python -c 'import sys; print(sys.prefix)').Trim()
+          $packages = (python -c 'import sysconfig; print(sysconfig.get_paths()["purelib"])').Trim()
+          "PYTHON_PATH=$pythonPath" >> $env:GITHUB_ENV
+          "PYQT=6" >> $env:GITHUB_ENV
+          "PYUIC=pyuic6.exe" >> $env:GITHUB_ENV
+          "QT_TRANSL=$packages\PyQt6\Qt6\translations" >> $env:GITHUB_ENV
+          python -m pip install wheel
+          python -m pip install -r src/requirements.txt
+          python -m pip install pyinstaller==6.22.3
+          python -m pip check
+          if ($LASTEXITCODE -ne 0) { throw 'Python dependencies failed' }
+          if (-not (Test-Path "$packages\libusb_package\libusb-1.0.dll")) { throw 'libusb DLL missing' }
+          Invoke-WebRequest 'https://github.com/thurask/Qt-Linguist/releases/download/20260425/linguist_6.11.0.zip' -OutFile linguist.zip
+          Expand-Archive linguist.zip -DestinationPath QtLinguist
+          if (-not (Test-Path QtLinguist\lrelease.exe)) { throw 'Qt Linguist missing' }
+          Invoke-WebRequest 'https://aka.ms/vc14/vc_redist.x64.exe' -OutFile vc_redist.x64.exe
+      - name: Build Windows installer
+        shell: pwsh
+        run: |
+          $initPath = 'src/artisanlib/__init__.py'
+          $init = Get-Content $initPath -Raw
+          $revision = $env:GITHUB_SHA.Substring(0, 7)
+          $init = $init -replace "(?m)^__revision__ = '.*'$", "__revision__ = '$revision'"
+          $init = $init -replace "(?m)^__signature__ = '.*'$", "__signature__ = ''"
+          [System.IO.File]::WriteAllText((Resolve-Path $initPath), $init)
+          Set-Location src
+          $metadata = (Get-Content version-metadata.yml -Raw).Replace('yyyy', (Get-Date).Year.ToString())
+          [System.IO.File]::WriteAllText((Resolve-Path version-metadata.yml), $metadata)
+          cmd /c build-derived-win.bat
+          if ($LASTEXITCODE -ne 0) { throw 'Derived files failed' }
+          $version = (python -c 'import artisanlib; print(artisanlib.__version__)').Trim()
+          $build = (python -c 'import artisanlib; print(artisanlib.__build__)').Trim()
+          create-version-file version-metadata.yml --outfile version_info-win.txt --version "$version.$build"
+          if ($LASTEXITCODE -ne 0) { throw 'Version file failed' }
+          $spec = Get-Content artisan-win.spec -Raw
+          $oldPath = "ARTISAN_SRC = r'C:\projects\artisan\src'"
+          if (-not $spec.Contains($oldPath)) { throw 'Expected AppVeyor source path missing from spec' }
+          $spec = $spec.Replace($oldPath, 'ARTISAN_SRC = os.getcwd()')
+          [System.IO.File]::WriteAllText((Resolve-Path artisan-win.spec), $spec)
+          $env:APPVEYOR = 'True'
+          pyinstaller --noconfirm --log-level=WARN artisan-win.spec
+          if ($LASTEXITCODE -ne 0) { throw 'PyInstaller failed' }
+          $nsis = (Get-Command makensis.exe -ErrorAction Stop).Source
+          & $nsis "/DPRODUCT_VERSION=$version" "/DPRODUCT_BUILD=$build" setup-install3-pi.nsi
+          if ($LASTEXITCODE -ne 0) { throw 'NSIS failed' }
+          $installer = Get-ChildItem 'artisan-win-x64-*-setup.exe' | Select-Object -First 1
+          if (-not $installer -or $installer.Length -lt 140000000) { throw 'Installer missing or unexpectedly small' }
+          $hash = (Get-FileHash $installer.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
+          "$hash  $($installer.Name)" | Set-Content "$($installer.FullName).sha256"
+      - name: Upload installer artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: Artisan-Roast-AI-Windows-x64-${{ github.sha }}
+          path: |
+            src/artisan-win-x64-*-setup.exe
+            src/artisan-win-x64-*-setup.exe.sha256
+          if-no-files-found: error
+          retention-days: 14
+      - name: Attach to draft prerelease
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tag = "bullet-ai-beta-$($env:GITHUB_SHA.Substring(0, 7))"
+          $installer = (Get-ChildItem 'src/artisan-win-x64-*-setup.exe' | Select-Object -First 1).FullName
+          gh release create $tag --draft --prerelease --target $env:GITHUB_SHA --title "Artisan Roast AI beta $tag" --notes "Windows x64 test build from commit $env:GITHUB_SHA. This is a draft release pending installation checks." $installer "$installer.sha256"
+          if ($LASTEXITCODE -ne 0) { throw 'Draft release upload failed' }
