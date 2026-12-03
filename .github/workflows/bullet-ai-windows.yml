@@ -71,7 +71,8 @@ jobs:
           $env:APPVEYOR = 'True'
           pyinstaller --noconfirm --log-level=WARN artisan-win.spec
           if ($LASTEXITCODE -ne 0) { throw 'PyInstaller failed' }
-          $nsis = (Get-Command makensis.exe -ErrorAction Stop).Source
+          $nsis = @("${env:ProgramFiles(x86)}\NSIS\makensis.exe", "$env:ProgramFiles\NSIS\makensis.exe") | Where-Object { Test-Path $_ } | Select-Object -First 1
+          if (-not $nsis) { throw 'NSIS makensis.exe missing' }
           & $nsis "/DPRODUCT_VERSION=$version" "/DPRODUCT_BUILD=$build" setup-install3-pi.nsi
           if ($LASTEXITCODE -ne 0) { throw 'NSIS failed' }
           $installer = Get-ChildItem 'artisan-win-x64-*-setup.exe' | Select-Object -First 1
