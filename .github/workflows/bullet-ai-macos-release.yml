@@ -176,7 +176,9 @@ jobs:
           cd release-assets
           test -s Artisan-Roast-AI-mac-arm64-signed.zip
           test -s Artisan-Roast-AI-mac-x86_64-signed.zip
-          shasum -a 256 -c ./*.sha256
+          for checksum in ./*.sha256; do
+            sed 's#dist-bullet-ai/##' "$checksum" | shasum -a 256 -c
+          done
           tag="bullet-ai-beta-${GITHUB_SHA:0:7}"
           if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             gh release upload "$tag" ./*.zip ./*.sha256 --clobber --repo "$GITHUB_REPOSITORY"
