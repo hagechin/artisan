@@ -26424,15 +26424,15 @@ class ApplicationWindow(QMainWindow):
     #   eventsExternal2InternalValue: Callable[[int],float]
     def importExternal(self, extractor:  Callable[[str, list[str], list[str], list[str], Callable[[int],float]],
             'ProfileData'], message:str, extension:str, filename:str|None = None,
-            configure_profile: Callable[[], Callable[['ProfileData'], None]|None]|None = None) -> None:
+            configure_profile: Callable[[], Callable[['ProfileData'], None]|None]|None = None) -> bool:
         try:
             if filename is None:
                 filename = self.ArtisanOpenFileDialog(msg=message,ext=extension)
             if len(filename) == 0:
-                return
+                return False
             transform = configure_profile() if configure_profile is not None else None
             if configure_profile is not None and transform is None:
-                return
+                return False
             res = self.qmc.reset(redraw=False,soundOn=False)
             if res:
                 obj:ProfileData = extractor(filename,
@@ -26459,6 +26459,7 @@ class ApplicationWindow(QMainWindow):
                 self.qmc.redraw()
                 message = QApplication.translate('Message','{0} imported').format(filename)
                 self.sendmessage(message)
+                return True
 
         except OSError as ex:
             self.qmc.adderror((QApplication.translate('Error Message','IO Error:') + ' {1}: {0}').format(str(ex),message))
@@ -26468,6 +26469,7 @@ class ApplicationWindow(QMainWindow):
             _log.exception(ex)
             _, _, exc_tb = sys.exc_info()
             self.qmc.adderror((QApplication.translate('Error Message','Exception:') + ' {1} {0}').format(str(ex),message),getattr(exc_tb, 'tb_lineno', '?'))
+        return False
 
 
     @pyqtSlot()

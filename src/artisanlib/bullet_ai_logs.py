@@ -89,7 +89,7 @@ def search_logs(folder: Path, query: str, limit: int = 10) -> list[tuple[Path, d
     if not root.is_dir():
         raise ValueError('Log folder is not a directory')
     matches: list[tuple[Path, dict[str, Any], float]] = []
-    paths = list(root.glob('*.alog'))
+    paths = list(root.rglob('*.alog'))
     def modified(path: Path) -> float:
         try:
             return path.stat().st_mtime
@@ -99,7 +99,7 @@ def search_logs(folder: Path, query: str, limit: int = 10) -> list[tuple[Path, d
     for path in paths[:MAX_FILES]:
         try:
             resolved = path.resolve(strict=True)
-            if resolved.parent != root or not resolved.is_file():
+            if not resolved.is_relative_to(root) or not resolved.is_file():
                 continue
             stat = resolved.stat()
             if stat.st_size > MAX_PROFILE_BYTES:

@@ -30,6 +30,19 @@ class LogSearchTests(unittest.TestCase):
             (allowed / 'link.alog').symlink_to(outside)
             self.assertEqual(search_logs(allowed, 'private'), [])
 
+    def test_searches_subfolders_without_following_links_outside_root(self) -> None:
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            allowed = root / 'allowed'
+            nested = allowed / 'year' / 'month'
+            nested.mkdir(parents=True)
+            (nested / 'sample.alog').write_text(repr({'title': 'パカスH', 'roastepoch': 200}))
+            outside = root / 'private.alog'
+            outside.write_text(repr({'title': 'secret', 'roastepoch': 300}))
+            (nested / 'outside.alog').symlink_to(outside)
+            results = search_logs(allowed, '')
+            self.assertEqual([path.name for path, _ in results], ['sample.alog'])
+
     def test_inspection_uses_charge_relative_events_without_claiming_sensor_identity(self) -> None:
         with TemporaryDirectory() as directory:
             path = Path(directory) / 'sample.alog'

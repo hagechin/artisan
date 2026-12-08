@@ -71,6 +71,40 @@ class ToolTests(unittest.TestCase):
         self.aw.loadFile = Mock()
         self.assertFalse(self.call('open_roast_log', log_id=identity)['ok'])
 
+    def test_nested_log_and_csv_are_scoped_to_selected_folder(self):
+        folder = Path(self.directory.name)
+        nested = folder / '2026' / 'December'
+        nested.mkdir(parents=True)
+        (nested / 'roast.alog').write_text(repr({'title': 'パカスH', 'roastepoch': 200}))
+        (nested / 'ikawa.csv').write_text('sample csv')
+        self.qmc.flagon = self.qmc.flagstart = False
+        self.aw.importExternal = Mock(return_value=True)
+        self.tools.set_log_folder(folder)
+        roast = self.call('search_roast_logs', query='パカスH')['result']['candidates'][0]
+        self.assertEqual(roast['filename'], 'roast.alog')
+        csv_file = self.call('search_import_files', query='ikawa')['result']['candidates'][0]
+        self.assertEqual(csv_file['filename'], 'ikawa.csv')
+        self.assertFalse(self.call('open_roast_log', log_id=csv_file['file_id'])['ok'])
+        result = self.call('import_roast_csv', file_id=csv_file['file_id'], format='ikawa')
+        self.assertTrue(result['ok'], result)
+        self.aw.importExternal.assert_called_once()
+        self.aw.importExternal.return_value = False
+        self.assertFalse(self.call('import_roast_csv', file_id=csv_file['file_id'], format='ikawa')['ok'])
+
+    def test_monitoring_uses_artisan_toggle_and_refuses_recording_stop(self):
+        self.qmc.flagon = False
+        self.qmc.flagstart = False
+        self.qmc.flagsamplingthreadrunning = False
+        self.qmc.ToggleMonitor = Mock(side_effect=lambda: setattr(self.qmc, 'flagon', not self.qmc.flagon))
+        self.assertTrue(self.call('set_monitoring', enabled=True)['ok'])
+        self.qmc.flagstart = True
+        self.assertFalse(self.call('set_monitoring', enabled=False)['ok'])
+        self.qmc.ToggleMonitor.assert_called_once()
+        self.qmc.flagstart = False
+        self.assertTrue(self.call('set_monitoring', enabled=False)['ok'])
+        self.qmc.ToggleMonitor = Mock()
+        self.assertFalse(self.call('set_monitoring', enabled=True)['ok'])
+
     def test_selected_logs_can_be_inspected_and_loaded_as_background(self):
         folder = Path(self.directory.name)
         self.qmc.flagon = self.qmc.flagstart = False

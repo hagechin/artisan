@@ -4,6 +4,7 @@
 from copy import deepcopy
 import ast
 from datetime import datetime, UTC
+import importlib
 import json
 import math
 from pathlib import Path
@@ -37,8 +38,14 @@ def _tool(name: str, description: str, parameters: dict[str, Any]) -> dict[str, 
 TOOLS = [
     _tool('get_roast_state', '現在の温度、RoR、背景、P/F/D、計測の鮮度を取得する。実機操作の直前に必須。', _object({})),
     _tool('get_artisan_settings', '機器、センサー表示、記録、イベント再生、アラーム、PIDの状態を参照する。', _object({})),
-    _tool('search_roast_logs', '設定で選んだログフォルダ内の.alogをファイル名・豆名・焙煎名で検索する。空のqueryは直近一覧。ファイルは変更しない。',
+    _tool('search_roast_logs', '設定で選んだログフォルダとサブフォルダ内の.alogをファイル名・豆名・焙煎名で検索する。空のqueryは直近一覧。ファイルは変更しない。',
           _object({'query': _text(200)})),
+    _tool('search_import_files', '設定で選んだログフォルダとサブフォルダ内の外部CSVをファイル名で検索する。形式は未判定。',
+          _object({'query': _text(200)})),
+    _tool('import_roast_csv', 'search_import_filesのIDとCSV形式を指定し、Artisanの既存インポーターで表示する。元ファイルは変更しない。未保存データはArtisanが確認する。計測停止中のみ。',
+          _object({'file_id': _text(36), 'format': _enum('artisan', 'aillio', 'giesen', 'ikawa', 'kaleido', 'loring', 'petroncini', 'roasting_compass', 'roest', 'rubasse')})),
+    _tool('set_monitoring', 'ArtisanのON/OFFボタンと同じ計測通信を開始・停止する。記録中のOFFは実行しない。',
+          _object({'enabled': {'type': 'boolean'}})),
     _tool('open_roast_log', 'search_roast_logsが返したIDの既存焙煎ログをArtisanに表示する。未保存データはArtisanが確認する。計測停止中のみ。',
           _object({'log_id': _text(36)})),
     _tool('inspect_roast_logs', '検索結果のIDを1～3件指定し、既存ログの主要イベント、DTR、間引いた温度曲線を読み取る。画面と元ファイルは変更しない。センサー対応は未確認として返す。',
@@ -81,10 +88,10 @@ TOOLS = [
           _object({'control': _enum('power', 'fan', 'drum'), 'value': {'type': 'integer', 'minimum': 0, 'maximum': 12},
                    'expected': {'type': 'integer', 'minimum': 0, 'maximum': 12}, 'control_token': _text(36)})),
 ]
-READ_TOOLS = {'get_roast_state', 'get_artisan_settings', 'get_roast_guidance', 'search_roast_logs', 'inspect_roast_logs'}
+READ_TOOLS = {'get_roast_state', 'get_artisan_settings', 'get_roast_guidance', 'search_roast_logs', 'search_import_files', 'inspect_roast_logs'}
 CONTROL_TOOL = 'set_roaster_control'
 TOOL_LABELS = dict(zip((tool['name'] for tool in TOOLS), (
-    'Read state', 'Read settings', 'Search roast logs', 'Open roast log', 'Inspect roast logs', 'Show roast log as background', 'Curve visibility', 'Roast details', 'Create target', 'Show background', 'Background visibility', 'Remove background', 'Save copy',
+    'Read state', 'Read settings', 'Search roast logs', 'Search import files', 'Import roast CSV', 'Monitoring ON/OFF', 'Open roast log', 'Inspect roast logs', 'Show roast log as background', 'Curve visibility', 'Roast details', 'Create target', 'Show background', 'Background visibility', 'Remove background', 'Save copy',
     'Plan and notifications', 'Read plan', 'Clear plan', 'Machine commands'), strict=True))
 
 
@@ -145,10 +152,16 @@ class ArtisanTools:
 
     def _supports(self, name: str) -> bool:
         qmc = self.aw.qmc
-        if name in ('search_roast_logs', 'open_roast_log', 'inspect_roast_logs', 'load_roast_log_background'):
-            return self.log_folder is not None and (
-                name in ('search_roast_logs', 'inspect_roast_logs')
-                or callable(getattr(self.aw, 'loadFile' if name == 'open_roast_log' else 'loadbackgroundRedraw', None)))
+        if name in ('search_roast_logs', 'search_import_files', 'import_roast_csv', 'open_roast_log', 'inspect_roast_logs', 'load_roast_log_background'):
+            if self.log_folder is None:
+                return False
+            if name in ('search_roast_logs', 'search_import_files', 'inspect_roast_logs'):
+                return True
+            if name == 'import_roast_csv':
+                return callable(getattr(self.aw, 'importExternal', None))
+            return callable(getattr(self.aw, 'loadFile' if name == 'open_roast_log' else 'loadbackgroundRedraw', None))
+        if name == 'set_monitoring':
+            return callable(getattr(qmc, 'ToggleMonitor', None))
         if name == 'set_curve_visibility':
             return callable(getattr(qmc, 'showCurve', None))
         if name == 'set_roast_properties':
@@ -176,7 +189,7 @@ class ArtisanTools:
                 continue
             if not data_allowed:
                 reason = tr('Attach roast data is turned off in Settings.')
-            elif name in ('search_roast_logs', 'open_roast_log', 'inspect_roast_logs', 'load_roast_log_background') and self.log_folder is None:
+            elif name in ('search_roast_logs', 'search_import_files', 'import_roast_csv', 'open_roast_log', 'inspect_roast_logs', 'load_roast_log_background') and self.log_folder is None:
                 reason = tr('Choose a roast log folder in Settings first.')
             elif not self._supports(name):
                 reason = tr('Machine commands are unavailable for the selected device or connection. Planning and notifications remain available.') if name == CONTROL_TOOL else tr('This action is not supported in this window.')
@@ -233,7 +246,7 @@ class ArtisanTools:
             identity = str(uuid.uuid4())
             self._log_matches[identity] = (path, stat.st_mtime_ns, stat.st_size)
             candidates.append({'log_id': identity, **metadata})
-        scanned_limit = sum(1 for _ in self.log_folder.glob('*.alog')) > MAX_FILES
+        scanned_limit = sum(1 for _ in self.log_folder.rglob('*.alog')) > MAX_FILES
         return {'candidates': candidates, 'count': len(candidates), 'paths_shared': False,
                 'scan_limited_to_recently_modified_files': scanned_limit, 'scan_limit': MAX_FILES}
 
@@ -245,15 +258,92 @@ class ArtisanTools:
         try:
             resolved = path.resolve(strict=True)
             stat = resolved.stat()
-            if resolved.parent != self.log_folder.resolve(strict=True) or stat.st_mtime_ns != modified or stat.st_size != size:
+            if not resolved.is_relative_to(self.log_folder.resolve(strict=True)) or stat.st_mtime_ns != modified or stat.st_size != size:
                 raise AIError(tr('The roast log changed. Search again before opening it.'))
         except OSError:
             raise AIError(tr('The roast log is no longer available. Search again.')) from None
         return resolved
 
+    def _search_import_files(self, query: str) -> dict[str, Any]:
+        if self.log_folder is None:
+            raise AIError(tr('Choose a roast log folder in Settings first.'))
+        self._log_matches.clear()
+        try:
+            root = self.log_folder.resolve(strict=True)
+            paths = list(root.rglob('*.csv'))
+            def modified(path: Path) -> float:
+                try:
+                    return path.stat().st_mtime
+                except OSError:
+                    return 0
+            paths.sort(key=modified, reverse=True)
+        except OSError:
+            raise AIError(tr('The selected roast log folder is unavailable. Choose it again in Settings.')) from None
+        candidates = []
+        for path in paths[:MAX_FILES]:
+            try:
+                resolved = path.resolve(strict=True)
+                if not resolved.is_relative_to(root) or not resolved.is_file() or query.casefold() not in path.name.casefold():
+                    continue
+                stat = resolved.stat()
+                if stat.st_size > 24 * 1024 * 1024:
+                    continue
+                identity = str(uuid.uuid4())
+                self._log_matches[identity] = (resolved, stat.st_mtime_ns, stat.st_size)
+                candidates.append({'file_id': identity, 'filename': path.name,
+                    'subfolder': str(path.parent.relative_to(root)) if path.parent != root else None,
+                    'modified_at_utc': datetime.fromtimestamp(stat.st_mtime, UTC).isoformat(timespec='minutes'),
+                    'format': 'unknown'})
+                if len(candidates) == 10:
+                    break
+            except OSError:
+                continue
+        return {'candidates': candidates, 'count': len(candidates), 'paths_shared': False,
+                'scan_limited_to_recently_modified_files': len(paths) > MAX_FILES, 'scan_limit': MAX_FILES}
+
+    def _import_roast_csv(self, file_id: str, format: str) -> dict[str, Any]:
+        self._idle()
+        path = self._checked_log_path(file_id)
+        if path.suffix.lower() != '.csv':
+            raise AIError(tr('Search for the CSV file again before importing it.'))
+        if format == 'artisan':
+            if not self.aw.qmc.reset(True, False) or not self.aw.importCSV(str(path)):
+                raise AIError(tr('The CSV was not imported. Check its format and try again.'))
+        else:
+            importers = {'aillio': ('aillio_r1', 'extractProfileAillioCSV'),
+                'giesen': ('giesen', 'extractProfileGiesenCSV'), 'ikawa': ('ikawa', 'extractProfileIkawaCSV'),
+                'kaleido': ('kaleido', 'extractProfileKaleidoCSV'), 'loring': ('loring', 'extractProfileLoringCSV'),
+                'petroncini': ('petroncini', 'extractProfilePetronciniCSV'),
+                'roasting_compass': ('roasting_compass', 'extractProfileRoastingCompassCSV'),
+                'roest': ('roest', 'extractProfileRoestCSV'), 'rubasse': ('rubasse', 'extractProfileRubasseCSV')}
+            module, function = importers[format]
+            extractor = getattr(importlib.import_module('artisanlib.' + module), function)
+            options = ({'configure_profile': self.aw.configureRoastingCompassCheckpoints}
+                       if format == 'roasting_compass' else {})
+            if not self.aw.importExternal(extractor, 'Import ' + format + ' CSV', '*.csv', str(path), **options):
+                raise AIError(tr('The CSV was not imported. Check its format and try again.'))
+        return {'imported': True, 'filename': path.name, 'format': format,
+                'saved_as_alog': False, 'next_step': 'Use save_roast_copy to create an .alog copy if needed.'}
+
+    def _set_monitoring(self, enabled: bool) -> dict[str, Any]:
+        qmc = self.aw.qmc
+        if bool(qmc.flagon) == enabled:
+            return {'monitoring': enabled, 'changed': False}
+        if not enabled and qmc.flagstart:
+            raise AIError(tr('Recording is active. Stop recording in Artisan before turning monitoring off.'))
+        if enabled and getattr(qmc, 'flagsamplingthreadrunning', False):
+            raise AIError(tr('The previous sampling thread is still stopping. Try again shortly.'))
+        qmc.ToggleMonitor()
+        if bool(qmc.flagon) != enabled:
+            raise AIError(tr('Monitoring did not change. The operation may have been canceled or the connection failed.'))
+        return {'monitoring': enabled, 'changed': True,
+                'connection_verified': False if enabled else None}
+
     def _open_roast_log(self, log_id: str) -> dict[str, Any]:
         self._idle()
         resolved = self._checked_log_path(log_id)
+        if resolved.suffix.lower() != '.alog':
+            raise AIError(tr('Search for the roast log again before opening it.'))
         if getattr(self.aw, 'curFile', None) != str(resolved):
             self.aw.loadFile(str(resolved))
         if getattr(self.aw, 'curFile', None) != str(resolved):
@@ -266,6 +356,8 @@ class ArtisanTools:
         profiles = []
         for log_id in log_ids:
             path = self._checked_log_path(log_id)
+            if path.suffix.lower() != '.alog':
+                raise AIError(tr('Search for the roast log again before inspecting it.'))
             try:
                 detail = inspect_log(path)
             except (OSError, UnicodeError, SyntaxError, ValueError, TypeError, OverflowError, RecursionError):
@@ -277,6 +369,8 @@ class ArtisanTools:
     def _load_roast_log_background(self, log_id: str) -> dict[str, Any]:
         self._idle()
         resolved = self._checked_log_path(log_id)
+        if resolved.suffix.lower() != '.alog':
+            raise AIError(tr('Search for the roast log again before loading it as a background.'))
         qmc, pid = self.aw.qmc, self.aw.pidcontrol
         replaced = bool(getattr(qmc, 'backgroundpath', '') or qmc.timeB)
         flags = [(obj, name, getattr(obj, name)) for obj, name in (
