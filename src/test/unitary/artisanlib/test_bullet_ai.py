@@ -115,6 +115,17 @@ class SnapshotTests(unittest.TestCase):
         self.assertEqual(len(reference['points']), 121)
         self.assertEqual(reference['points'][-1]['time_s'], 779)
 
+    def test_background_events_include_recorded_temperature(self) -> None:
+        snapshot = capture_roast_snapshot(make_qmc(background=True,
+            timeB=[10., 20., 30.], temp1B=[-1., -1., -1.],
+            temp2B=[100., 150., 180.], timeindexB=[0, 0, 0, 0, 0, 0, 0, 0],
+            backgroundEvents=[1], backgroundEtypes=[3], backgroundEvalues=[1.6],
+            backgroundEStrings=['gas 16'], Betypes=['Air', 'Drum', 'Damper', 'Burner']))
+        self.assertEqual(snapshot['reference_curve']['events'], [{
+            'time_s': 10., 'type': 'Burner', 'label': 'gas 16', 'value': 6,
+            'channel_1_c': None, 'channel_2_c': 150.,
+        }])
+
     def test_busy_sampler_is_never_waited_on(self) -> None:
         qmc = make_qmc()
         qmc.profileDataSemaphore.available = False

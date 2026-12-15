@@ -13,13 +13,13 @@ from PyQt6.QtCore import QSettings, QTimer, QUrl, Qt
 from PyQt6.QtGui import QDesktopServices
 from PyQt6.QtNetwork import QNetworkAccessManager, QNetworkReply, QNetworkRequest, QSslSocket
 from PyQt6.QtWidgets import (
-    QApplication, QCheckBox, QComboBox, QDockWidget, QFileDialog, QFormLayout, QFrame, QGroupBox, QHBoxLayout, QLabel,
-    QLineEdit, QPlainTextEdit, QPushButton, QScrollArea, QTabWidget, QVBoxLayout, QWidget,
+    QApplication, QCheckBox, QComboBox, QDockWidget, QFileDialog, QFormLayout, QFrame, QHBoxLayout, QLabel,
+    QLineEdit, QPlainTextEdit, QPushButton, QScrollArea, QTabWidget, QToolButton, QVBoxLayout, QWidget,
 )
 
 from artisanlib.bullet_ai import (
     AIConfig, AIError, DEFAULT_MODELS, MODEL_CHOICES, PROVIDER_NAMES, Provider, ToolStep,
-    build_models_request, build_request, capture_roast_snapshot,
+    build_models_request, build_request,
     http_error_message, parse_answer, parse_models, valid_model_id,
 )
 
@@ -69,6 +69,9 @@ class BulletAIDock(QDockWidget):
         self._tool_count = 0
         self._tool_audit: list[str] = []
         self._call_ids: set[str] = set()
+        self._auto_check_pending = False
+        self._check_context = None
+        self._plan_batch = None
 
         body = QWidget(self)
         layout = QVBoxLayout(body)
@@ -86,28 +89,29 @@ class BulletAIDock(QDockWidget):
         self.tabs.addTab(settings_scroll, tr('Settings'))
         layout.addWidget(self.tabs)
 
-        connection_row = QHBoxLayout()
         self.connection_label = QLabel()
         self.connection_label.setWordWrap(True)
-        connection_row.addWidget(self.connection_label, 1)
-        settings_button = QPushButton(tr('Connection settings'))
-        settings_button.clicked.connect(lambda: self.tabs.setCurrentIndex(1))
-        connection_row.addWidget(settings_button)
-        chat_layout.addLayout(connection_row)
+        settings_layout.addWidget(self.connection_label)
         self.capability_label = QLabel()
         self.capability_label.setWordWrap(True)
         self.capability_label.setTextFormat(Qt.TextFormat.PlainText)
-        chat_layout.addWidget(self.capability_label)
         history_buttons = QHBoxLayout()
         self.open_history_button = QPushButton(tr('Open roast log'))
         self.demo_button = QPushButton(tr('History demo'))
         history_buttons.addWidget(self.open_history_button)
         history_buttons.addWidget(self.demo_button)
-        chat_layout.addLayout(history_buttons)
         self.open_history_button.clicked.connect(self.open_history)
         self.demo_button.clicked.connect(self.open_history_demo)
 
-        self.guidance_box = QGroupBox(tr('Roast guidance'))
+        self.guidance_toggle = QToolButton()
+        self.guidance_toggle.setText(tr('Roast guidance'))
+        self.guidance_toggle.setToolButtonStyle(Qt.ToolButtonStyle.ToolButtonTextBesideIcon)
+        self.guidance_toggle.setArrowType(Qt.ArrowType.RightArrow)
+        self.guidance_toggle.setCheckable(True)
+        self.guidance_toggle.setChecked(False)
+        self.guidance_toggle.hide()
+        chat_layout.addWidget(self.guidance_toggle)
+        self.guidance_box = QWidget()
         guidance_layout = QVBoxLayout(self.guidance_box)
         self.guidance_summary = QLabel()
         self.guidance_summary.setWordWrap(True)
@@ -124,25 +128,22 @@ class BulletAIDock(QDockWidget):
         guidance_layout.addWidget(self.clear_guidance_button)
         self.guidance_box.hide()
         chat_layout.addWidget(self.guidance_box)
+        self.guidance_toggle.toggled.connect(self.guidance_box.setVisible)
+        self.guidance_toggle.toggled.connect(lambda checked: self.guidance_toggle.setArrowType(
+            Qt.ArrowType.DownArrow if checked else Qt.ArrowType.RightArrow))
 
         self.transcript = ChatTranscript()
         chat_layout.addWidget(self.transcript, 1)
-        self.state = QLabel()
-        self.state.setWordWrap(True)
-        self.state.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
-        chat_layout.addWidget(self.state)
         self.prompt = ChatInput()
-        self.prompt.setMaximumHeight(100)
+        self.prompt.setMaximumHeight(72)
         self.prompt.setPlaceholderText(tr('Example: I want more sweetness from these beans. Help me design a 600 g profile.'))
         chat_layout.addWidget(self.prompt)
-        input_options = QHBoxLayout()
         self.enter_newline = QCheckBox(tr('Enter inserts a new line'))
         self.enter_newline.setChecked(self.settings.value('chat/enter_for_newline', False, type=bool))
         self.input_hint = QLabel()
         self.input_hint.setWordWrap(True)
-        input_options.addWidget(self.enter_newline)
-        input_options.addWidget(self.input_hint, 1)
-        chat_layout.addLayout(input_options)
+        settings_layout.addWidget(self.enter_newline)
+        settings_layout.addWidget(self.input_hint)
         self._update_enter_mode(self.enter_newline.isChecked())
         self.enter_newline.toggled.connect(self._update_enter_mode)
         self.prompt.send_requested.connect(self.send_message)
@@ -151,6 +152,7 @@ class BulletAIDock(QDockWidget):
         self.export_button = QPushButton(tr('Export conversation'))
         self.cancel_button = QPushButton(tr('Cancel'))
         self.cancel_button.setEnabled(False)
+        self.cancel_button.setFocusPolicy(Qt.FocusPolicy.NoFocus)
         self.send_button = QPushButton(tr('Send'))
         buttons.addWidget(self.clear_button)
         buttons.addWidget(self.export_button)
@@ -158,8 +160,9 @@ class BulletAIDock(QDockWidget):
         buttons.addWidget(self.cancel_button)
         buttons.addWidget(self.send_button)
         chat_layout.addLayout(buttons)
-        self.status = QLabel(tr('Ask questions using the roast data captured when you send a message.'))
+        self.status = QLabel()
         self.status.setWordWrap(True)
+        self.status.hide()
         chat_layout.addWidget(self.status)
 
         form = QFormLayout()
@@ -255,6 +258,8 @@ class BulletAIDock(QDockWidget):
         self.log_folder_label.setTextFormat(Qt.TextFormat.PlainText)
         settings_layout.addWidget(self.log_folder_button)
         settings_layout.addWidget(self.log_folder_label)
+        settings_layout.addLayout(history_buttons)
+        settings_layout.addWidget(self.capability_label)
         self.preview_button = QPushButton(tr('Preview data to send'))
         self.preview_button.setCheckable(True)
         settings_layout.addWidget(self.preview_button)
@@ -269,6 +274,7 @@ class BulletAIDock(QDockWidget):
         self.setWidget(body)
         self.setMinimumWidth(390)
         self.resize(470, 800)
+        self.send_button.clicked.connect(lambda: self.prompt.setFocus())
         self.send_button.clicked.connect(self.send_message)
         self.cancel_button.clicked.connect(lambda: self.cancel_request())
         self.clear_button.clicked.connect(self.clear_conversation)
@@ -302,11 +308,18 @@ class BulletAIDock(QDockWidget):
         stored_plan = self.settings.value('guidance/plan', '')
         if stored_plan:
             try:
-                self.tools.guidance.install(**json.loads(str(stored_plan)))
+                saved = json.loads(str(stored_plan))
+                if saved.get('ai_check'):
+                    saved.update(title=tr('Periodic roast check'), steps=self._periodic_steps())
+                self.tools.guidance.install(**saved)
                 self._guidance_changed()
             except (AIError, TypeError, ValueError):
-                self.status.setText(tr('Could not load the saved roast guidance. Set it again through chat.'))
+                self._set_status(tr('Could not load the saved roast guidance. Set it again through chat.'))
         self.refresh_state()
+
+    def _set_status(self, message: str) -> None:
+        self.status.setText(message)
+        self.status.setVisible(bool(message))
 
     def _save_guidance_options(self, _checked: bool = False) -> None:
         self.settings.setValue('guidance/enabled', self.guidance_enabled.isChecked())
@@ -317,8 +330,21 @@ class BulletAIDock(QDockWidget):
         self.settings.setValue('agent/allow_edit', checked)
         self.settings.sync()
 
+    @staticmethod
+    def _periodic_steps() -> list[dict[str, Any]]:
+        return [{'trigger': 'time', 'value': t, 'message': tr('Periodic roast check')}
+                for t in [30, *range(60, 1800, 60)]]
+
+    def _batch_context(self) -> tuple[Any, ...]:
+        q = self.aw.qmc
+        return (self.tools.background_key(), getattr(q, 'roastepoch', None), id(q.timex))
+
     def _guidance_changed(self) -> None:
         plan = self.tools.guidance
+        self._auto_check_pending = False
+        self._check_context = None
+        self._plan_background = self.tools.background_key()
+        self._plan_batch = self._batch_context() if self.aw.qmc.flagstart and not self.aw.qmc.timeindex[6] else None
         if plan.steps:
             self.settings.setValue('guidance/plan', json.dumps(plan.export(), ensure_ascii=False))
         else:
@@ -369,11 +395,14 @@ class BulletAIDock(QDockWidget):
 
     def _update_guidance_summary(self) -> None:
         plan = self.tools.guidance
-        self.guidance_box.setVisible(bool(plan.steps))
+        self.guidance_toggle.setVisible(bool(plan.steps))
+        self.guidance_box.setVisible(bool(plan.steps) and self.guidance_toggle.isChecked())
         if not plan.steps:
             return
         state = plan.status if self.guidance_enabled.isChecked() else tr('Notifications are paused.')
         lines = [plan.title, state]
+        if plan.ai_check:
+            lines.append(tr('AI checks are enabled for guidance notifications.'))
         pending = [(step, status) for step, status in zip(plan.steps, plan.states, strict=True) if status == 'pending']
         lines.extend(plan.condition_label(step) + '：' + step['message'][:100] + ('…' if len(step['message']) > 100 else '')
                      for step, _ in pending[:3])
@@ -383,14 +412,32 @@ class BulletAIDock(QDockWidget):
         if self._closing or not self.guidance_enabled.isChecked():
             return
         try:
-            snapshot = capture_roast_snapshot(self.aw.qmc)
+            snapshot = self.tools.snapshot()
             max_age = max(5., float(getattr(self.aw.qmc, 'delay', 1000)) / 1000 * 3)
-            notices = self.tools.guidance.evaluate(snapshot, max_age_s=max_age)
+            plan = self.tools.guidance
+            if plan.ai_check:
+                if snapshot['source'] != 'recording' or 'drop' in snapshot['recent_curve']['milestones_s']:
+                    self._auto_check_pending = False
+                    self._check_context = None
+                    return
+                context = self._batch_context()
+                if plan.device_id == self.aw.qmc.device and (self._plan_background != context[0] or
+                        (self._plan_batch is not None and self._plan_batch != context)):
+                    plan.install(tr('Periodic roast check'), self._periodic_steps(), self.aw.qmc.device, True)
+                    self._guidance_changed()
+                self._plan_batch = context
+            notices = plan.evaluate(snapshot, max_age_s=max_age)
         except (AIError, ValueError, TypeError, IndexError, AttributeError):
             self.guidance_notice.setText(tr('Could not read measurements. Guidance notifications are waiting.'))
             self.guidance_notice.show()
             return
         self._update_guidance_summary()
+        if plan.ai_check:
+            if notices:
+                self._auto_check_pending = True
+            if self._auto_check_pending and self._reply is None and self._auth_worker is None:
+                self._start_auto_check()
+            return
         for notice in notices:
             elapsed = int(notice['elapsed_s'])
             text = f'{elapsed // 60}:{elapsed % 60:02d} · {notice["condition"]}\n{notice["message"]}'
@@ -402,6 +449,45 @@ class BulletAIDock(QDockWidget):
             QApplication.alert(self.aw, 3000)
             if self.guidance_sound.isChecked():
                 QApplication.beep()
+
+    def _start_auto_check(self) -> None:
+        if (self._closing or not self.tools.guidance.ai_check or not self.guidance_enabled.isChecked()
+                or not self.attach_data.isChecked() or not self.allow_edit.isChecked()):
+            self._auto_check_pending = False
+            return
+        try:
+            config = self._config()
+            if not config.api_key or (self._uses_chatgpt() and
+                                      self._selected_account().get('expires_at', 0) <= time.time() + 60):
+                self._auto_check_pending = False
+                self._set_status(tr('Automatic AI check needs an active connection in Settings.'))
+                return
+            snapshot = self.tools.snapshot()
+            age = snapshot.get('current', {}).get('sample_age_s')
+            if snapshot.get('source') != 'recording' or type(age) not in (int, float) or age > 5:
+                self._auto_check_pending = False
+                return
+            prompt = ('定期チェック。今回の最新記録と直近の操作後の経過、RoR、現在の背景だけで判断。'
+                      '以前のバッチの設定や目標を引き継がない。機器操作は禁止。'
+                      '注意や対応が不要なら QUIET の一語だけ。必要時のみ直近の会話の言語で一文。')
+            self._pending_history = [*self._history, {'role': 'user', 'content': prompt}]
+            self._steps = []
+            self._tool_count = 0
+            self._tool_audit = []
+            self._call_ids.clear()
+            self._turn_snapshot = snapshot
+            self._turn_tools = []
+            api = build_request(config, self._pending_history, snapshot, tools=[])
+        except (AIError, ValueError, IndexError, AttributeError):
+            self._auto_check_pending = False
+            self._set_status(tr('Automatic AI check could not start.'))
+            return
+        self._auto_check_pending = False
+        self._pending_provider = config.provider
+        self._pending_model = config.model
+        self._pending_timestamp = snapshot['captured_at']
+        self._check_context = self._batch_context()
+        self._start_request(api, 'auto')
 
     def _update_enter_mode(self, newline: bool) -> None:
         self.prompt.enter_inserts_newline = newline
@@ -526,6 +612,7 @@ class BulletAIDock(QDockWidget):
             self.settings.setValue('chatgpt_host_id', host)
             self.settings.sync()
         self._resume_action = resume
+        self._resume_revision = self.prompt.document().revision()
         worker = ChatGPTLogin(self.key_store, host, self._selected_account(), action, self)
         self._auth_worker = worker
         worker.browser_requested.connect(self._open_login_browser)
@@ -535,7 +622,7 @@ class BulletAIDock(QDockWidget):
         self._set_busy(True)
         message = tr('Checking the ChatGPT connection.')
         self.settings_status.setText(message)
-        self.status.setText(message)
+        self._set_status(message)
         worker.start()
 
     def _open_login_browser(self, url: str) -> None:
@@ -561,7 +648,9 @@ class BulletAIDock(QDockWidget):
         self.settings_status.setText(tr('Connected to ChatGPT.'))
         resume, self._resume_action = self._resume_action, ''
         if resume == 'chat':
-            self.send_message()
+            # Never send edits made while refreshing the account.
+            if self.prompt.document().revision() == self._resume_revision and not self.prompt.composing:
+                self.send_message()
         else:
             self.refresh_models()
 
@@ -570,7 +659,7 @@ class BulletAIDock(QDockWidget):
         self._resume_action = ''
         if not self._closing:
             self.settings_status.setText(message)
-            self.status.setText(message)
+            self._set_status(message)
 
     def _login_disconnected(self, confirmed: bool) -> None:
         self._release_login()
@@ -589,7 +678,7 @@ class BulletAIDock(QDockWidget):
         account = self._selected_account()
         if not account.get('access_token'):
             self.settings_status.setText(tr('Use Continue with ChatGPT to connect your account.'))
-            self.status.setText(tr('Connect a ChatGPT account in Settings.'))
+            self._set_status(tr('Connect a ChatGPT account in Settings.'))
             return False
         if account.get('expires_at', 0) <= time.time() + 60:
             self._start_login('refresh', resume)
@@ -651,38 +740,23 @@ class BulletAIDock(QDockWidget):
 
     def refresh_state(self) -> None:
         try:
-            snapshot = capture_roast_snapshot(self.aw.qmc)
+            snapshot = self.tools.snapshot()
             capabilities = self.tools.capabilities(self.attach_data.isChecked())
             snapshot['artisan_capabilities'] = capabilities
             names = [tr(TOOL_LABELS[name]) for name in capabilities['available_tools']]
             self.capability_label.setText(tr('Artisan actions: ') + (tr(' · ').join(names) if names else tr('Data attachment is off')))
             self.capability_label.setToolTip('\n'.join(tr(TOOL_LABELS[name]) + ': ' + reason
                                                        for name, reason in capabilities['unavailable_tools'].items()))
-            current = snapshot['current']
-            labels = snapshot['sensor_mapping']
-            parts = [{'recording': tr('Recording'), 'monitoring': tr('Monitoring'), 'profile': tr('Recorded data'), 'empty': tr('No measurements')}[snapshot['source']]]
-            for channel in (1, 2):
-                name = labels[f'channel_{channel}']
-                value = current.get(f'channel_{channel}_c')
-                ror = current.get(f'channel_{channel}_ror_c_per_min')
-                parts.append(f'{name}: {value if value is not None else "--"} ℃ / RoR {ror if ror is not None else "--"}')
-            controls = snapshot['controls']
-            if controls is not None:
-                parts.append(f'P {controls["power"]} / F {controls["fan"]} / D {controls["drum"]}')
-            if current.get('sample_age_s') is not None:
-                parts.append(tr('Last sample: {v0} s ago', v0=current['sample_age_s']))
-            self.state.setText('\n'.join(parts))
             if self.preview_button.isChecked():
                 self.preview.setPlainText(json.dumps(snapshot, ensure_ascii=False, indent=2))
         except (AIError, ValueError, IndexError, AttributeError):
-            self.state.setText(tr('Updating measurements.'))
             self.preview.clear()
 
     def _set_busy(self, busy: bool) -> None:
         for widget in (self.provider, self.model, self.api_key,
                        self.auth_mode, self.account, self.login_button, self.disconnect_button,
                        self.save_key_button, self.delete_key_button, self.refresh_models_button,
-                       self.attach_data, self.prompt, self.send_button, self.clear_button,
+                       self.attach_data, self.send_button, self.clear_button,
                        self.open_history_button, self.demo_button):
             widget.setEnabled(not busy)
         self.log_folder_button.setEnabled(not busy)
@@ -694,7 +768,7 @@ class BulletAIDock(QDockWidget):
         if self._reply is not None:
             return
         if self.aw.qmc.flagon:
-            self.status.setText(tr('Stop monitoring before opening a roast log.'))
+            self._set_status(tr('Stop monitoring before opening a roast log.'))
             return
         callback = getattr(self.aw, 'fileLoad', None)
         if callable(callback):
@@ -717,19 +791,23 @@ class BulletAIDock(QDockWidget):
     def _demo_closed(self, _object: Any = None) -> None:
         self._demo_window = None
 
+    def _restore_unsent_message(self) -> None:
+        if self.prompt.document().isEmpty() and not self.prompt.composing:
+            self.prompt.setPlainText(self._pending_history[-1]['content'])
+
     def send_message(self) -> None:
         if self._reply is not None or self._auth_worker is not None:
             return
         text = self.prompt.toPlainText().strip()
         if len(text) > 8000:
-            self.status.setText(tr('Keep your message within 8,000 characters.'))
+            self._set_status(tr('Keep your message within 8,000 characters.'))
             return
         if not self._ready_for_chatgpt('chat'):
             return
         config = self._config()
         self._pending_history = [*self._history, {'role': 'user', 'content': text}]
         try:
-            snapshot = capture_roast_snapshot(self.aw.qmc) if self.attach_data.isChecked() else None
+            snapshot = self.tools.snapshot() if self.attach_data.isChecked() else None
             if snapshot is not None:
                 snapshot['artisan_capabilities'] = self.tools.capabilities()
             self._steps = []
@@ -740,7 +818,7 @@ class BulletAIDock(QDockWidget):
             self._turn_tools = self.tools.list_tools(self.attach_data.isChecked())
             api = build_request(config, self._pending_history, snapshot, tools=self._turn_tools)
         except (AIError, ValueError, IndexError, AttributeError) as exc:
-            self.status.setText(str(exc) if isinstance(exc, AIError) else tr('Could not capture roast data.'))
+            self._set_status(str(exc) if isinstance(exc, AIError) else tr('Could not capture roast data.'))
             return
         self._pending_provider = config.provider
         self._pending_model = config.model
@@ -761,7 +839,7 @@ class BulletAIDock(QDockWidget):
         self._response.clear()
         self._abort_reason = ''
         self._set_busy(True)
-        self.status.setText(tr('Fetching the model list.') if kind == 'models' else tr('The AI is preparing a response.'))
+        self._set_status('' if kind == 'auto' else tr('Fetching the model list.') if kind == 'models' else tr('The AI is preparing a response.'))
         try:
             if not QSslSocket.supportsSsl():
                 raise AIError(tr("The app's HTTPS module could not be loaded. Update to a build with TLS support."))
@@ -769,10 +847,10 @@ class BulletAIDock(QDockWidget):
         except (AIError, RuntimeError, TypeError) as exc:
             self._set_busy(False)
             message = str(exc) if isinstance(exc, AIError) else tr('Could not start the request. Reopen the panel.')
-            self.status.setText(message)
+            self._set_status(message)
             self.settings_status.setText(message)
             if kind == 'chat':
-                self.prompt.setPlainText(self._pending_history[-1]['content'])
+                self._restore_unsent_message()
                 if self._tool_audit:
                     self._history = [*self._pending_history, {'role': 'assistant', 'content':
                         tr('Could not start the request. Artisan actions already performed:\n') + '\n'.join(self._tool_audit)}][-20:]
@@ -811,7 +889,7 @@ class BulletAIDock(QDockWidget):
             'search_roast_logs': tr('Searched the selected roast log folder.'),
             'search_import_files': tr('Searched CSV files in the selected roast log folder.'),
             'import_roast_csv': tr('Imported the selected CSV into Artisan.'),
-            'set_monitoring': tr('Changed Artisan monitoring.'),
+            'set_monitoring': tr('Checked Artisan monitoring.'),
             'open_roast_log': tr('Opened the selected roast log in Artisan.'),
             'inspect_roast_logs': tr('Read the selected roast logs for comparison.'),
             'load_roast_log_background': tr('Displayed the selected roast log as the background.'),
@@ -824,6 +902,14 @@ class BulletAIDock(QDockWidget):
             'set_roast_guidance': tr('Set the roast plan and guidance notifications.'),
             'get_roast_guidance': tr('Checked the guidance plan and notification state.'),
             'clear_roast_guidance': tr('Cleared roast guidance.'),
+            'get_ui_actions': tr('Checked available Artisan menu actions.'),
+            'set_view_option': tr('Changed an Artisan View menu option.'),
+            'open_menu_dialog': tr('Opened an Artisan menu dialog.'),
+            'show_full_curve': tr('Returned to the full curve view.'),
+            'set_graph_follow': tr('Graph follow'),
+            'shift_background': tr('Shift background'),
+            'record_roast_event': tr('Record event'),
+            'confirm_background_sensor': tr('Confirm sensor'),
         }
         if name == 'set_background_visibility':
             return tr('Showed the entire background.') if result['result']['visible'] else tr('Hid the entire background. Its data is preserved.')
@@ -864,6 +950,18 @@ class BulletAIDock(QDockWidget):
             if reply.error() != QNetworkReply.NetworkError.NoError:
                 raise AIError(self._network_error_message(reply))
             answer = parse_answer(self._pending_provider, bytes(self._response))
+            if self._request_kind == 'auto':
+                q = self.aw.qmc
+                if (self._check_context == self._batch_context() and q.flagstart and q.flagon and not q.timeindex[6]
+                        and self.guidance_enabled.isChecked() and self.attach_data.isChecked()
+                        and self.allow_edit.isChecked() and not answer.calls and not answer.incomplete
+                        and answer.text.strip() and answer.text.strip().upper() != 'QUIET'):
+                    self.transcript.append_message('assistant', answer.text.strip(), tr('Periodic roast check'))
+                    QApplication.alert(self.aw, 3000)
+                    if self.guidance_sound.isChecked():
+                        QApplication.beep()
+                self._set_status('')
+                return
             if answer.calls:
                 if self._closing or len(self._steps) >= 4 or self._tool_count + len(answer.calls) > 12:
                     raise AIError(tr('The operation limit for this message was reached. Check the operation log before sending another request.'))
@@ -876,7 +974,7 @@ class BulletAIDock(QDockWidget):
                     self.transcript.append_message('assistant', answer.text, tr('Artisan actions'))
                 results = []
                 for call in answer.calls:
-                    self.status.setText(tr('Running an Artisan action: ') + tr(TOOL_LABELS.get(call.name, call.name)))
+                    self._set_status(tr('Running an Artisan action: ') + tr(TOOL_LABELS.get(call.name, call.name)))
                     result = self.tools.call_tool(call, allowed)
                     results.append(result)
                     audit = call.name + ': ' + json.dumps(result, ensure_ascii=False, allow_nan=False)[:1600]
@@ -892,11 +990,13 @@ class BulletAIDock(QDockWidget):
             self.transcript.append_message('assistant', text, f'{tr(PROVIDER_NAMES[self._pending_provider])} · {self._pending_model}')
             audit = (tr('\nArtisan operation results:\n') + '\n'.join(self._tool_audit)) if self._tool_audit else ''
             self._history = [*self._pending_history, {'role': 'assistant', 'content': text + audit}][-20:]
-            self.status.setText(tr('Response received. The next message will attach the latest roast data.'))
+            self._set_status('')
         except AIError as exc:
-            self.status.setText(str(exc))
+            self._set_status(str(exc))
             self.transcript.append_message('error', str(exc), tr('Connection'))
-            self.prompt.setPlainText(self._pending_history[-1]['content'])
+            if self._request_kind == 'auto':
+                return
+            self._restore_unsent_message()
             if self._tool_audit:
                 self._history = [*self._pending_history, {'role': 'assistant', 'content':
                     tr('The response did not finish. Artisan actions already performed:\n') + '\n'.join(self._tool_audit)}][-20:]
@@ -937,10 +1037,10 @@ class BulletAIDock(QDockWidget):
                 self._save_preferences()
                 self.settings.sync()
                 self.settings_status.setText(tr('Updated the model list ({v0} models).', v0=len(models)))
-                self.status.setText(tr('Connection verified. You can send a chat message.'))
+                self._set_status(tr('Connection verified. You can send a chat message.'))
         except AIError as exc:
             self.settings_status.setText(str(exc))
-            self.status.setText(str(exc))
+            self._set_status(str(exc))
             next_cursor = ''
         finally:
             self._response.clear()
@@ -960,11 +1060,11 @@ class BulletAIDock(QDockWidget):
         if self._reply is None:
             self._history.clear()
             self.transcript.clear()
-            self.status.setText(tr('Started a new chat.'))
+            self._set_status('')
 
     def export_conversation(self) -> None:
         if not self.transcript.has_messages():
-            self.status.setText(tr('There is no conversation to export.'))
+            self._set_status(tr('There is no conversation to export.'))
             return
         filename, _ = QFileDialog.getSaveFileName(
             self, tr('Export conversation'), 'artisan-roast-ai-conversation.md',
@@ -974,9 +1074,9 @@ class BulletAIDock(QDockWidget):
         try:
             Path(filename).write_text(self.transcript.export_markdown(), encoding='utf-8')
         except OSError:
-            self.status.setText(tr('Could not save the conversation. Check the destination.'))
+            self._set_status(tr('Could not save the conversation. Check the destination.'))
             return
-        self.status.setText(tr('Conversation saved. Review private details before sharing.'))
+        self._set_status(tr('Conversation saved. Review private details before sharing.'))
 
     def shutdown(self) -> None:
         self._closing = True

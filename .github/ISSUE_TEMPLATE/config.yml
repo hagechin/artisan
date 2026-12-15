@@ -1,8 +1,11 @@
 blank_issues_enabled: false
 contact_links:
-  - name: Roast AI beta guide / テスト手順
-    url: https://github.com/hagechin/artisan/blob/codex/bullet-ai-assistant/doc/bullet-ai/CLOSED-TEST.en.md
-    about: Setup, language settings, guidance, and feedback instructions.
+  - name: はじめてのArtisan Roast AI
+    url: https://github.com/hagechin/artisan/blob/HEAD/doc/bullet-ai/PUBLIC-BETA.ja.md
+    about: ダウンロード、AI接続、過去ログの検索、定期チェック
+  - name: Artisan Roast AI quick start
+    url: https://github.com/hagechin/artisan/blob/HEAD/doc/bullet-ai/PUBLIC-BETA.en.md
+    about: Choose a build, connect your AI provider and try a saved roast.
   - name: Private details / 非公開情報
     url: https://www.hatte.co.jp/
     about: Include the public issue URL in the hatte contact form. Do not post private details in an issue.

@@ -26471,6 +26471,89 @@ class ApplicationWindow(QMainWindow):
             self.qmc.adderror((QApplication.translate('Error Message','Exception:') + ' {1} {0}').format(str(ex),message),getattr(exc_tb, 'tb_lineno', '?'))
         return False
 
+    @staticmethod
+    def validAICSVProfile(profile:'ProfileData') -> bool:
+        if not isinstance(profile, dict):
+            return False
+        times = profile.get('timex')
+        et = profile.get('temp1')
+        bt = profile.get('temp2')
+        if not all(isinstance(values, (list, tuple)) for values in (times, et, bt)):
+            return False
+        if not 2 <= len(times) == len(et) == len(bt) <= 100000:
+            return False
+        if any(type(value) not in (int, float) or not math.isfinite(value) for value in times):
+            return False
+        if any(later <= earlier for earlier, later in zip(times, times[1:])):
+            return False
+        for values in (et, bt):
+            if any(type(value) not in (int, float) or not math.isfinite(value) for value in values):
+                return False
+        indices = profile.get('timeindex')
+        if indices is not None and (not isinstance(indices, (list, tuple)) or len(indices) < 7 or
+                any(type(index) is not int or index < -1 or index >= len(times) for index in indices)):
+            return False
+        return True
+
+    def importCSVAI(self, filename:str,
+            extractor:Callable[[str, list[str], list[str], list[str], Callable[[int],float]], 'ProfileData']|None = None,
+            configure_profile:Callable[[], Callable[['ProfileData'], None]|None]|None = None) -> bool:
+        """AI import: parse before touching the graph and never fire the RESET action."""
+        try:
+            if extractor is None:
+                with open(filename, encoding='utf-8') as infile:
+                    profile = csv_load(infile)
+            else:
+                profile = extractor(filename, self.qmc.etypesdefault,
+                    self.qmc.alt_etypesdefault, self.qmc.artisanflavordefaultlabels,
+                    self.qmc.eventsExternal2InternalValue)
+            if not self.validAICSVProfile(profile):
+                return False
+            if configure_profile is not None:
+                transform = configure_profile()
+                if transform is None:
+                    return False
+                transform(profile)
+                if not self.validAICSVProfile(profile):
+                    return False
+            if not self.qmc.checkSaved(allow_discard=False):
+                return False
+            previous_profile = self.getProfile()
+            previous_file = self.curFile
+            previous_dirty = self.qmc.safesaveflag
+            if not self.qmc.reset(redraw=False, soundOn=False, fireResetAction=False):
+                return False
+            imported = False
+            try:
+                if not self.setProfile(filename, profile, reset=False):
+                    return False
+                self.etypeComboBox.clear()
+                self.etypeComboBox.addItems(self.qmc.etypes)
+                self.qmc.fileDirtySignal.emit()
+                self.curFile = None
+                self.qmc.l_annotations_dict = {}
+                self.qmc.l_event_flags_dict = {}
+                self.orderEvents()
+                self.qmc.redraw()
+                self.sendmessage(QApplication.translate('Message','{0} imported').format(filename))
+                imported = True
+                return True
+            finally:
+                if not imported:
+                    try:
+                        self.qmc.safesaveflag = False
+                        self.qmc.reset(redraw=False, soundOn=False, fireResetAction=False)
+                        self.setProfile(previous_file, previous_profile, reset=False)
+                        self.curFile = previous_file
+                        self.qmc.redraw()
+                    except Exception as restore_error: # pylint: disable=broad-except
+                        _log.exception(restore_error)
+                    finally:
+                        self.qmc.safesaveflag = previous_dirty
+        except Exception as ex: # pylint: disable=broad-except
+            _log.exception(ex)
+            return False
+
 
     @pyqtSlot()
     @pyqtSlot(bool)

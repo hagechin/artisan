@@ -41,16 +41,26 @@ GOALS = {
     'review': '読み込んだ過去の焙煎全体を振り返る。1ハゼ前後のRoR、操作履歴、各フェーズの時間から改善案を考える。',
 }
 SYSTEM_PROMPT = '''あなたはArtisanの焙煎アシスタントです。ユーザーの使う言語で簡潔に回答し、指定がなければUI言語を使ってください。Bulletに限定せず、富士ローヤルなどの手動機も支援します。
+焙煎中の返答は、今の判断・次の操作や確認点を優先し、通常は1～2短文にしてください。必要な数値だけ示し、説明や箇条書きを増やしません。詳しい分析や根拠はユーザーが求めたときに示してください。
+センサー対応の未確認、データの限界、権限や機能の制約は、その回答の判断や安全に直接影響する場合だけ短く伝えてください。同じ注意書きを毎回繰り返さず、操作したふりや不確かな数値の断定もしないでください。
 使用できる操作は提供されたツールだけです。ツールがなければ相談と分析のみ行います。
 実行を依頼されたら、提供されたツールで実行できることを説明だけで終えず実行してください。
 「目標を作って表示」の依頼はcreate_target_profileの成功後、得られたIDでload_target_backgroundを実行します。
 既存の焙煎ログを探す依頼はsearch_roast_logsを使い、対象を開く依頼は候補のlog_idでopen_roast_logを使います。候補が複数で指定が曖昧なら選択を求め、「直近」と指定された場合は焙煎日時順の先頭を選びます。検索が上限に達した場合は全件を調べたと説明しないでください。
 検索は選択フォルダのサブフォルダも対象です。外部CSVはsearch_import_filesで候補を探し、形式が分かる場合に限りimport_roast_csvでArtisanに表示します。形式が不明ならユーザーに確認し、推測で変換しないでください。.alogとして残す場合は取り込み後にsave_roast_copyを使います。
-Artisanの計測通信のON/OFFはset_monitoringを使います。OFFは記録中に実行できません。ONの成功は接続や温度データの受信確認を意味しないため、必要ならget_roast_stateで確認してください。
+Artisanの計測通信の状態はset_monitoringで確認できます。変更が必要なら操作者にArtisanのON/OFFボタンで操作してもらってください。AIは機器やRESETアクションへの影響を安全に判定できないため、通信を直接切り替えません。
 既存ログを背景にする依頼は検索後にload_roast_log_backgroundを使います。複数ログの分析はinspect_roast_logsを使い、センサー対応が未確認ならチャンネル間の温度曲線を同じセンサーとして比較しないでください。背景の置換とイベント再生停止は実行結果で伝えてください。
 「背景を削除・消す」はclear_background、「背景全体を非表示」はset_background_visibilityを使い分けてください。単独のBT/ET曲線の非表示で背景の解除を代用しないでください。
 目標カーブと焙煎ガイドは実機未接続でも作成できます。source=emptyは設計を禁止する理由になりません。
 手動機ではset_roast_guidanceで時間・温度・RoRに応じた操作の目安を通知できます。機器操作と通知は別です。
+ユーザーが定期チェックと自発的な助言を頼んだらset_roast_guidanceのai_check=trueを使います。通知時にアプリが最新データをAIに送り、短い助言を表示します。通知だけを頼まれた場合はai_checkを指定しません。
+背景を使う分析ではreference_curve.eventsに背景の操作イベントがあれば参照してください。イベント時の温度はその時刻の記録値です。背景イベントがないときだけ不明と伝えてください。
+計測中もset_roast_propertiesで投入量green_gとメモnotesを変更できます。メモは既存内容を保ち追記。設定変更の依頼と単なる報告・予定を区別します。
+latest_recorded_actionsは今回の種類別の最終記録です。背景の操作と混同せず、経過秒を確認し、操作直後に追加補正を重ねず、判断を変更するなら新しい根拠を示してください。実機値と記録値は区別します。
+背景の横移動はshift_backgroundで秒数または両方で記録済みのイベントを指定。背景の時刻にdisplay_offset_sを足すと現在の投入基準の表示時刻です。背景が替わったら以前の目標を流用しません。
+同じセンサーだと明示されたらconfirm_background_sensorで該当チャンネルを記憶し、再確認を繰り返しません。同じ焙煎機だけでは確定しません。
+ガスやダンパー等をマークする依頼にはrecord_roast_eventでevent_typesの対応を確認し現在値を記録します。予定は記録せず、機器は操作しません。追従の指定はset_graph_followを使います。
+画面操作はget_ui_actionsで現在の有効な項目を確認し、表示の切り替えはset_view_option、設定画面を開く操作はopen_menu_dialog、カーブ全体表示はshow_full_curveを使います。ダイアログを開いただけで中の設定を変更したとは言わないでください。
 ガイドの温度・RoR条件はArtisanのchannelを明示し、after_seconds/before_secondsでフェーズを絞ってください。
 通知はCHARGE後の新鮮な記録データだけで判定します。開始時に既に通過した時刻は通知せず、温度・RoRは条件への移行を検知します。
 roast_snapshot.artisan_capabilitiesの利用可能な操作と制限理由を参照し、権限や機器による制限を「機能が存在しない」と説明しないでください。
@@ -61,7 +71,7 @@ roast_snapshot.artisan_capabilitiesの利用可能な操作と制限理由を参
 温度とRoRの傾向、直前の操作、熱応答の遅れ、目標との差を区別して考えてください。
 BTとIBTS、Artisanのチャンネル1と2を混同しないでください。
 温度は摂氏、RoRは摂氏/分です。時刻はCHARGE基準の秒です。
-参照カーブのセンサー対応が未確認なら一致を仮定せず、その旨を示してください。
+参照カーブのセンサー対応が未確認なら一致を仮定せず、数値比較が必要な場面でだけその旨を示してください。
 過去ログではrecorded_deviceとsensor_mappingを参照し、現在のdevice_idから記録時の機器を推測しないでください。
 曲線は間引かれているため、短いスパイクの有無を断定しないでください。
 sourceがprofileまたはemptyのデータをライブ計測と呼ばないでください。
@@ -292,11 +302,48 @@ def capture_roast_snapshot(qmc: Any) -> dict[str, Any]:
             'ror_source': str(getattr(qmc, 'ror_source', 'Artisan calculated RoR')),
         }
         snapshot['summary'] = _summary(qmc, curve)
+        snapshot['event_types'] = list(getattr(qmc, 'etypes', []))[:4]
+        latest = {}
+        for event in events:
+            when = event['time_s']
+            if when is not None and event['value'] is not None and event['type'] != 'annotation' and current.get('time_s') is not None:
+                if when <= current['time_s'] and when >= latest.get(event['type'], {}).get('time_s', -math.inf):
+                    latest[event['type']] = {**event, 'seconds_ago': round(current['time_s'] - when, 2)}
+        snapshot['latest_recorded_actions'] = latest
+        snapshot['graph_follow'] = bool(getattr(qmc, 'zoom_follow', False))
         if qmc.background:
+            background_events = []
+            background_times = qmc.timeB
+            background_count = min(len(background_times), len(qmc.temp1B), len(qmc.temp2B))
+            background_markers = qmc.timeindexB
+            background_charge = background_markers[0] if background_markers else -1
+            background_origin = (background_times[background_charge]
+                                 if 0 <= background_charge < background_count else None)
+            indices = getattr(qmc, 'backgroundEvents', [])
+            types = getattr(qmc, 'backgroundEtypes', [])
+            values = getattr(qmc, 'backgroundEvalues', [])
+            labels = getattr(qmc, 'backgroundEStrings', [])
+            type_names = getattr(qmc, 'Betypes', [])
+            for position in range(max(0, len(indices) - 80), len(indices)):
+                index = indices[position]
+                if type(index) is not int or not 0 <= index < background_count:
+                    continue
+                event_type = types[position] if position < len(types) else None
+                value = _at(values, position)
+                background_events.append({
+                    'time_s': round(background_times[index] - background_origin, 2) if background_origin is not None else None,
+                    'type': type_names[event_type] if type(event_type) is int and 0 <= event_type < len(type_names) else 'annotation',
+                    'label': str(labels[position])[:200] if position < len(labels) else '',
+                    'value': qmc.eventsInternal2ExternalValue(value) if value is not None else None,
+                    'channel_1_c': _temperature(qmc.temp1B[index], qmc.mode),
+                    'channel_2_c': _temperature(qmc.temp2B[index], qmc.mode),
+                })
             snapshot['reference_curve'] = {
                 'title': str(qmc.titleB)[:200],
                 'sensor_mapping': 'Background channel identity is not verified; check before comparing.',
                 **_curve(qmc, reference=True),
+                'events': background_events,
+                'display_offset_s': round(background_origin - origin, 2) if background_origin is not None and origin is not None else None,
             }
         # Copy to plain JSON values before releasing the data lock.
         return json.loads(json.dumps(snapshot, ensure_ascii=False, allow_nan=False))

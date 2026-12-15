@@ -246,6 +246,10 @@ class BulletAIPanelTests(unittest.TestCase):
         self.assertIn('Shift+Enter: new line', self.dock.input_hint.text())
         self.assertIn('Allow AI changes', self.dock.allow_edit.text())
         self.assertIn('Read state', self.dock.capability_label.text())
+        chat_layout = self.dock.tabs.widget(0).layout()
+        self.assertEqual(chat_layout.indexOf(self.dock.capability_label), -1)
+        self.assertEqual(chat_layout.indexOf(self.dock.open_history_button), -1)
+        self.assertFalse(hasattr(self.dock, 'state'))
         self.dock.api_key.clear()
         self.dock.prompt.setPlainText('Create a target')
         self.dock.send_message()
@@ -305,11 +309,13 @@ class BulletAIPanelTests(unittest.TestCase):
             {'type': 'message', 'content': [{'type': 'output_text', 'text': text}]}]}).encode()
 
     def test_refresh_is_local_and_does_not_send_any_api_request(self) -> None:
+        self.dock.preview_button.click()
         self.dock.refresh_state()
         self.dock._refresh.timeout.emit()
         self.assertEqual(self.transport.calls, [])
-        self.assertIn('BT: 122.0', self.dock.state.text())
-        self.assertIn('IBTS: 152.0', self.dock.state.text())
+        snapshot = json.loads(self.dock.preview.toPlainText())
+        self.assertEqual(snapshot['current']['channel_1_c'], 122.0)
+        self.assertEqual(snapshot['current']['channel_2_c'], 152.0)
 
     def test_all_permissions_on_with_device_209_offers_and_executes_target_creation(self):
         self.aw.qmc.device = 209
@@ -356,6 +362,12 @@ class BulletAIPanelTests(unittest.TestCase):
         second = BulletAIDock(self.aw, self.settings, self.store)
         self.assertEqual(second.tools.guidance.title, '手動機のガイド')
         self.assertEqual(second.tools.guidance.device_id, 212)
+        self.assertFalse(second.guidance_toggle.isHidden())
+        self.assertTrue(second.guidance_box.isHidden())
+        second.guidance_toggle.click()
+        self.assertFalse(second.guidance_box.isHidden())
+        second.guidance_toggle.click()
+        self.assertTrue(second.guidance_box.isHidden())
         second.guidance_enabled.setChecked(False)
         self.assertFalse(second._guidance_timer.isActive())
         second.clear_guidance_button.click()
@@ -364,6 +376,43 @@ class BulletAIPanelTests(unittest.TestCase):
         second.shutdown()
         second.deleteLater()
 
+    def test_quiet_and_obsolete_checks_are_silent(self):
+        self.dock.allow_edit.setChecked(True)
+        plan = self.dock.tools.guidance
+        for reply in ('QUIET', 'stale advice'):
+            plan.install('old', [{'trigger': 'time', 'value': 2, 'message': 'old'}],
+                         device_id=self.aw.qmc.device, ai_check=True)
+            self.dock._guidance_changed()
+            self.dock._tick_guidance()
+            if reply != 'QUIET':
+                self.aw.qmc.titleB = 'New background'
+            self.transport.calls[-1][2].deliver(self.answer(reply))
+            self.assertNotIn(reply, self.dock.transcript.toPlainText())
+        self.dock._tick_guidance()
+        self.assertNotEqual(plan.title, 'old')
+        self.assertEqual(len(self.transport.calls), 2)
+
+    def test_requested_ai_check_sends_fresh_snapshot_from_guidance_timer(self):
+        self.dock.allow_edit.setChecked(True)
+        self.dock.tools.guidance.install('定期チェック', [
+            {'trigger': 'time', 'value': 2, 'message': '状態を確認'}],
+            device_id=self.aw.qmc.device, ai_check=True)
+        self.dock._guidance_changed()
+        with patch('artisanlib.bullet_ai_panel.QApplication.alert'):
+            self.dock._tick_guidance()
+        self.assertEqual(len(self.transport.calls), 1)
+        body = json.loads(self.transport.calls[0][1])
+        self.assertTrue(self.dock.prompt.isEnabled())
+        self.dock.prompt.insertPlainText('自動チェック中')
+        self.assertIn('定期', str(body))
+        self.assertIn('roast_snapshot', str(body))
+        self.assertEqual(self.dock._turn_tools, [])
+        self.transport.calls[0][2].deliver(self.answer('現状維持で大丈夫です。'))
+        self.assertEqual(self.dock.prompt.toPlainText(), '自動チェック中')
+        self.assertIn('現状維持', self.dock.transcript.toPlainText())
+        self.dock._tick_guidance()
+        self.assertEqual(len(self.transport.calls), 1)
+
     def test_notification_preview_does_not_change_plan_or_issue_any_request(self):
         with patch('artisanlib.bullet_ai_panel.QApplication.alert') as alert:
             self.dock.test_guidance_button.click()
@@ -371,6 +420,53 @@ class BulletAIPanelTests(unittest.TestCase):
         self.assertIn('テスト通知', self.dock.transcript.toPlainText())
         self.assertEqual(self.transport.calls, [])
         self.assertEqual(self.dock.tools.guidance.steps, [])
+
+    def test_pending_chat_keeps_typing_local_and_respects_manual_focus(self):
+        self.aw.addDockWidget(Qt.DockWidgetArea.RightDockWidgetArea, self.dock)
+        self.aw.show()
+        self.aw.activateWindow()
+        field = self.dock.prompt
+        field.setFocus()
+        QApplication.processEvents()
+        triggered = []
+        shortcut = QShortcut(QKeySequence('D'), self.aw)
+        shortcut.activated.connect(lambda: triggered.append(True))
+        field.setPlainText('質問')
+        QTest.keyClick(field, Qt.Key.Key_Return)
+        self.assertTrue(field.hasFocus())
+        QTest.keyClicks(QApplication.focusWidget(), 'draft')
+        QTest.keyClick(field, Qt.Key.Key_Return)
+        self.assertEqual(len(self.transport.calls), 1)
+        self.assertEqual(triggered, [])
+        self.assertEqual(field.toPlainText(), 'draft')
+        self.transport.calls[-1][2].deliver(self.answer('確認'))
+        self.assertTrue(field.hasFocus())
+        self.assertEqual(field.toPlainText(), 'draft')
+        QTest.mouseClick(self.dock.send_button, Qt.MouseButton.LeftButton)
+        self.assertTrue(field.hasFocus())
+        field.insertPlainText('次の質問')
+        self.dock.transcript.setFocus()
+        self.transport.calls[-1][2].deliver(b'', 500)
+        self.assertTrue(self.dock.transcript.hasFocus())
+        self.assertEqual(field.toPlainText(), '次の質問')
+
+    def test_failure_during_ime_preedit_keeps_composition(self):
+        reply = self.send('元の質問')
+        field = self.dock.prompt
+        QApplication.sendEvent(field, QInputMethodEvent('はいせん', []))
+        reply.deliver(b'', 500)
+        self.assertTrue(field.composing)
+        commit = QInputMethodEvent()
+        commit.setCommitString('焙煎')
+        QApplication.sendEvent(field, commit)
+        self.assertEqual(field.toPlainText(), '焙煎')
+
+    def test_cancel_preserves_new_draft(self):
+        self.dock.prompt.setPlainText('元の質問')
+        self.dock.send_message()
+        self.dock.prompt.insertPlainText('新しい下書き')
+        self.dock.cancel_button.click()
+        self.assertEqual(self.dock.prompt.toPlainText(), '新しい下書き')
 
     def test_keyboard_mode_persists_and_drives_real_send_path(self):
         self.dock.prompt.setPlainText('Enter送信')
@@ -601,7 +697,8 @@ class BulletAIPanelTests(unittest.TestCase):
             self.assertEqual(names, {'get_roast_state', 'get_artisan_settings', 'set_curve_visibility',
                                      'create_target_profile', 'load_target_background',
                                      'set_background_visibility', 'clear_background',
-                                     'set_roast_guidance', 'get_roast_guidance', 'clear_roast_guidance'})
+                                     'set_roast_guidance', 'get_roast_guidance', 'clear_roast_guidance',
+                                     'get_ui_actions'})
         finally:
             window.close()
 
@@ -755,6 +852,7 @@ class BulletAIPanelTests(unittest.TestCase):
         self.assertEqual(len(self.dock._history), 2)
         self.assertIn('Artisan操作の結果', self.dock._history[-1]['content'])
         self.assertTrue(self.dock.send_button.isEnabled())
+        self.assertTrue(self.dock.status.isHidden())
 
     def test_edit_permission_can_be_revoked_while_request_is_pending(self):
         self.aw.qmc.showCurve = Mock()

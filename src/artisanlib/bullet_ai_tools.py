@@ -42,19 +42,19 @@ TOOLS = [
           _object({'query': _text(200)})),
     _tool('search_import_files', '設定で選んだログフォルダとサブフォルダ内の外部CSVをファイル名で検索する。形式は未判定。',
           _object({'query': _text(200)})),
-    _tool('import_roast_csv', 'search_import_filesのIDとCSV形式を指定し、Artisanの既存インポーターで表示する。元ファイルは変更しない。未保存データはArtisanが確認する。計測停止中のみ。',
+    _tool('import_roast_csv', 'search_import_filesのIDとCSV形式を指定し、解析・検証後にArtisanで表示する。元ファイルは変更しない。未保存データの保存確認を行う。計測停止中のみ。',
           _object({'file_id': _text(36), 'format': _enum('artisan', 'aillio', 'giesen', 'ikawa', 'kaleido', 'loring', 'petroncini', 'roasting_compass', 'roest', 'rubasse')})),
-    _tool('set_monitoring', 'ArtisanのON/OFFボタンと同じ計測通信を開始・停止する。記録中のOFFは実行しない。',
+    _tool('set_monitoring', '計測通信の状態を確認する。状態を変更する必要がある場合は操作者にArtisanのON/OFFボタンでの操作を依頼する。記録中のOFFは拒否。',
           _object({'enabled': {'type': 'boolean'}})),
     _tool('open_roast_log', 'search_roast_logsが返したIDの既存焙煎ログをArtisanに表示する。未保存データはArtisanが確認する。計測停止中のみ。',
           _object({'log_id': _text(36)})),
     _tool('inspect_roast_logs', '検索結果のIDを1～3件指定し、既存ログの主要イベント、DTR、間引いた温度曲線を読み取る。画面と元ファイルは変更しない。センサー対応は未確認として返す。',
           _object({'log_ids': {'type': 'array', 'minItems': 1, 'maxItems': 3, 'items': _text(36)}})),
-    _tool('load_roast_log_background', '検索結果のIDの既存.alogを背景に表示する。既存背景を置き換え、背景イベント再生と背景からの自動設定取り込みを無効にする。計測停止中のみ。',
+    _tool('load_roast_log_background', '検索結果のIDの既存.alogを背景に表示する。計測中・記録中も利用できる。既存背景を置き換え、背景イベント再生と背景からの自動設定取り込みを無効にする。',
           _object({'log_id': _text(36)})),
     _tool('set_curve_visibility', '指定したArtisanチャンネルの表示を変更する。BTという表示名がBulletの物理BTとは限らない。',
           _object({'curve': _enum('ET', 'BT', 'DeltaET', 'DeltaBT', 'BackgroundET', 'BackgroundBT'), 'visible': {'type': 'boolean'}})),
-    _tool('set_roast_properties', '計測停止中の焙煎名、豆名、重量(g)、焙煎メモを変更する。未指定項目は維持する。',
+    _tool('set_roast_properties', '焙煎名、豆名、重量(g)、焙煎メモを変更する。計測中・記録中も投入量とメモを変更できる。未指定項目は維持する。',
           _object({'title': _text(200), 'beans': _text(500), 'notes': _text(4000),
                    'green_g': {'type': 'number', 'minimum': 1, 'maximum': 1000},
                    'roasted_g': {'type': 'number', 'minimum': 0, 'maximum': 1000}}, [])),
@@ -67,32 +67,59 @@ TOOLS = [
                    'milestones': _object({name: {'type': 'integer', 'minimum': 1, 'maximum': 1800}
                                           for name in ('dry', 'fc_start', 'fc_end', 'sc_start', 'sc_end')}, [])},
                   ['title', 'sensor', 'anchors'])),
-    _tool('load_target_background', 'この会話で生成した目標IDを背景に表示する。計測停止中のみ。既存の背景を置換し、背景のイベント再生を解除する。',
+    _tool('load_target_background', 'この会話で生成した目標IDを背景に表示する。計測中・記録中も利用できる。既存の背景を置換し、背景のイベント再生を解除する。',
           _object({'target_id': _text(36)})),
-    _tool('set_background_visibility', '計測停止中に背景全体を表示・非表示にする。データは保持する。「背景を削除」はclear_backgroundを使う。',
+    _tool('set_background_visibility', '背景全体を表示・非表示にする。計測中・記録中も利用でき、データは保持する。「背景を削除」はclear_backgroundを使う。',
           _object({'visible': {'type': 'boolean'}})),
-    _tool('clear_background', '計測停止中にArtisanから背景プロファイルを取り除く。「背景を削除／消す」はこの操作。元の.alogファイルは削除せず、現在の焙煎データも維持する。', _object({})),
+    _tool('clear_background', 'Artisanから背景プロファイルを取り除く。計測中・記録中も利用できる。元の.alogファイルは削除せず、現在の焙煎データも維持する。', _object({})),
     _tool('save_roast_copy', '計測停止中の現在の焙煎を、新しい.alogファイルとして保存する。既存ファイルは上書きしない。', _object({})),
-    _tool('set_roast_guidance', '全機種対応の焙煎計画とアプリ内通知を設定する。既存のガイドを置換。時間はCHARGEからの秒、温度はC、RoRはC/min。温度・RoRはArtisanのchannelを明示し、after_seconds/before_secondsで有効時間帯を絞る。手動機も通知で支援できる。機器は操作しない。',
+    _tool('set_roast_guidance', '焙煎計画を設定する。時間・温度・RoRで通知し、ユーザーが定期的なAI分析と助言を頼んだ場合はai_check=trueにする。通知時に最新データを送って短く助言する。機器は操作しない。',
           _object({'title': _text(200), 'steps': {'type': 'array', 'minItems': 1, 'maxItems': 30,
                    'items': _object({'trigger': _enum('time', 'temperature_above', 'temperature_below', 'ror_above', 'ror_below'),
                        'value': {'type': 'number', 'minimum': -50, 'maximum': 1800},
                        'channel': {'type': 'integer', 'minimum': 1, 'maximum': 2},
                        'after_seconds': {'type': 'integer', 'minimum': 0, 'maximum': 3599},
                        'before_seconds': {'type': 'integer', 'minimum': 1, 'maximum': 3600},
-                       'message': _text(600)}, ['trigger', 'value', 'message'])}})),
+                       'message': _text(600)}, ['trigger', 'value', 'message'])},
+                   'ai_check': {'type': 'boolean'}}, ['title', 'steps'])),
     _tool('get_roast_guidance', '設定中の焙煎計画、各通知の状態、ガイドの稼働状態を確認する。', _object({})),
     _tool('clear_roast_guidance', '設定中の焙煎ガイドと今後の通知を解除する。', _object({})),
+    _tool('get_ui_actions', '現在のArtisan画面でAIから操作できる表示メニューと設定ダイアログを一覧にする。無効な項目も区別する。', _object({})),
+    _tool('set_view_option', 'ArtisanのViewメニューの表示項目をON/OFFする。現在のメニューで有効な項目だけ操作する。',
+          _object({'option': _enum('controls', 'readings', 'events_editor', 'buttons', 'sliders', 'lcds', 'delta_lcds', 'pid_lcds', 'extra_lcds', 'phases_lcds', 'scale_lcds', 'full_screen'), 'visible': {'type': 'boolean'}})),
+    _tool('open_menu_dialog', 'ArtisanのRoast/Config/Toolsメニューにある設定画面を開く。項目が無効なら実行しない。',
+          _object({'dialog': _enum('roast_properties', 'background', 'device', 'curves', 'events', 'alarms', 'phases', 'axes', 'autosave', 'batch', 'calculator')})),
+    _tool('show_full_curve', '現在と表示中の背景の全体を表示。追従設定は保持。', _object({})),
+    _tool('set_graph_follow', '記録中のグラフ追従を明示的に設定。', _object({'enabled': {'type': 'boolean'}})),
+    _tool('shift_background', '背景を左右に秒単位で移動（右が正）、または記録済みイベントに合わせる。どちらか一つ指定。', _object({
+        'seconds': {'type': 'integer', 'minimum': -600, 'maximum': 600},
+        'event': _enum('charge', 'dry', 'fc_start', 'fc_end', 'sc_start', 'sc_end', 'drop')}, [])),
+    _tool('confirm_background_sensor', 'ユーザーが明示した背景と現在の同一センサー対応をこの背景について記憶。', _object({
+        'channel': {'type': 'integer', 'minimum': 1, 'maximum': 2}, 'confirmed': {'type': 'boolean'}})),
+    _tool('record_roast_event', '記録中に現在の操作を記録だけする。event_typeはevent_typesの正確な名称、valueはArtisan表示値。', _object({
+        'event_type': _text(100), 'value': {'type': 'integer', 'minimum': 0, 'maximum': 100}})),
     _tool('set_roaster_control', '実験的なBullet R1 V2の単発操作。power=P0..9、fan=F1..12、drum=D1..9。'
           'get_roast_stateのcontrol_tokenと現在値expectedを渡す。送信後は次の実測で反映を確認する。',
           _object({'control': _enum('power', 'fan', 'drum'), 'value': {'type': 'integer', 'minimum': 0, 'maximum': 12},
                    'expected': {'type': 'integer', 'minimum': 0, 'maximum': 12}, 'control_token': _text(36)})),
 ]
-READ_TOOLS = {'get_roast_state', 'get_artisan_settings', 'get_roast_guidance', 'search_roast_logs', 'search_import_files', 'inspect_roast_logs'}
+READ_TOOLS = {'get_roast_state', 'get_artisan_settings', 'get_roast_guidance', 'search_roast_logs', 'search_import_files', 'inspect_roast_logs', 'get_ui_actions'}
 CONTROL_TOOL = 'set_roaster_control'
+VIEW_ACTIONS = {'controls': 'controlsAction', 'readings': 'readingsAction',
+                'events_editor': 'eventsEditorAction', 'buttons': 'buttonsAction',
+                'sliders': 'slidersAction', 'lcds': 'lcdsAction',
+                'delta_lcds': 'deltalcdsAction', 'pid_lcds': 'pidlcdsAction',
+                'extra_lcds': 'extralcdsAction', 'phases_lcds': 'phaseslcdsAction',
+                'scale_lcds': 'scalelcdsAction', 'full_screen': 'fullscreenAction'}
+DIALOG_ACTIONS = {'roast_properties': 'editGraphAction', 'background': 'backgroundAction',
+                  'device': 'deviceAction', 'curves': 'curvesAction',
+                  'events': 'eventsAction', 'alarms': 'alarmAction',
+                  'phases': 'phasesGraphAction', 'axes': 'WindowconfigAction',
+                  'autosave': 'autosaveAction', 'batch': 'batchAction',
+                  'calculator': 'calculatorAction'}
 TOOL_LABELS = dict(zip((tool['name'] for tool in TOOLS), (
     'Read state', 'Read settings', 'Search roast logs', 'Search import files', 'Import roast CSV', 'Monitoring ON/OFF', 'Open roast log', 'Inspect roast logs', 'Show roast log as background', 'Curve visibility', 'Roast details', 'Create target', 'Show background', 'Background visibility', 'Remove background', 'Save copy',
-    'Plan and notifications', 'Read plan', 'Clear plan', 'Machine commands'), strict=True))
+    'Plan and notifications', 'Read plan', 'Clear plan', 'Read UI actions', 'View option', 'Open menu dialog', 'Full curve view', 'Graph follow', 'Shift background', 'Confirm sensor', 'Record event', 'Machine commands'), strict=True))
 
 
 def _validate(value: Any, schema: dict[str, Any]) -> None:
@@ -137,6 +164,8 @@ class ArtisanTools:
         self._observation: tuple[str, float, dict[str, Any]] | None = None
         self._pending: tuple[str, int, float] | None = None
         self.guidance = RoastGuidance()
+        self._sensor_key = None
+        self._channels: set[int] = set()
         self._on_guidance_changed = on_guidance_changed
 
     def set_log_folder(self, folder: Path) -> None:
@@ -158,10 +187,26 @@ class ArtisanTools:
             if name in ('search_roast_logs', 'search_import_files', 'inspect_roast_logs'):
                 return True
             if name == 'import_roast_csv':
-                return callable(getattr(self.aw, 'importExternal', None))
+                return callable(getattr(self.aw, 'importCSVAI', None))
             return callable(getattr(self.aw, 'loadFile' if name == 'open_roast_log' else 'loadbackgroundRedraw', None))
         if name == 'set_monitoring':
             return callable(getattr(qmc, 'ToggleMonitor', None))
+        if name == 'get_ui_actions':
+            return True
+        if name == 'set_view_option':
+            return any(hasattr(self.aw, attr) for attr in VIEW_ACTIONS.values())
+        if name == 'open_menu_dialog':
+            return any(hasattr(self.aw, attr) for attr in DIALOG_ACTIONS.values())
+        if name == 'set_graph_follow':
+            return hasattr(qmc, 'zoom_follow')
+        if name == 'shift_background':
+            return callable(getattr(qmc, 'moveBackgroundAndRedraw', None))
+        if name == 'confirm_background_sensor':
+            return bool(qmc.background and qmc.timeB)
+        if name == 'record_roast_event':
+            return callable(getattr(qmc, 'EventRecordActionSlot', None)) and qmc.device != 18
+        if name == 'show_full_curve':
+            return callable(getattr(getattr(self.aw, 'ntb', None), 'home', None))
         if name == 'set_curve_visibility':
             return callable(getattr(qmc, 'showCurve', None))
         if name == 'set_roast_properties':
@@ -197,8 +242,8 @@ class ArtisanTools:
                 reason = tr('Machine P/F/D commands are not allowed in Settings.') if name == CONTROL_TOOL else tr('AI changes are not allowed in Settings.')
             unavailable[name] = reason
         return {'available_tools': [tool['name'] for tool in TOOLS if tool['name'] in available], 'unavailable_tools': unavailable,
-                'target_design_requires_hardware': False, 'guidance_is_notification_only': True,
-                'background_display_requires_idle': True,
+                'target_design_requires_hardware': False, 'guidance_is_notification_only': not self.guidance.ai_check, 'automatic_checks_supported': True,
+                'background_display_requires_idle': False,
                 'default_bt_target_channel': 1 if self.aw.qmc.device in (99, 176) else 2}
 
     def call_tool(self, call: ToolCall, allowed: set[str]) -> dict[str, Any]:
@@ -217,7 +262,7 @@ class ArtisanTools:
             return {'ok': False, 'error': tr('Could not complete the Artisan action. Check the app state.')}
 
     def _get_roast_state(self) -> dict[str, Any]:
-        result = capture_roast_snapshot(self.aw.qmc)
+        result = self.snapshot()
         token = str(uuid.uuid4())
         clock = getattr(self.aw.qmc, 'timeclock', None)
         self._observation = (token, clock.elapsedMilli(), result) if clock is not None and result.get('controls') is not None else None
@@ -307,7 +352,7 @@ class ArtisanTools:
         if path.suffix.lower() != '.csv':
             raise AIError(tr('Search for the CSV file again before importing it.'))
         if format == 'artisan':
-            if not self.aw.qmc.reset(True, False) or not self.aw.importCSV(str(path)):
+            if not self.aw.importCSVAI(str(path)):
                 raise AIError(tr('The CSV was not imported. Check its format and try again.'))
         else:
             importers = {'aillio': ('aillio_r1', 'extractProfileAillioCSV'),
@@ -320,7 +365,7 @@ class ArtisanTools:
             extractor = getattr(importlib.import_module('artisanlib.' + module), function)
             options = ({'configure_profile': self.aw.configureRoastingCompassCheckpoints}
                        if format == 'roasting_compass' else {})
-            if not self.aw.importExternal(extractor, 'Import ' + format + ' CSV', '*.csv', str(path), **options):
+            if not self.aw.importCSVAI(str(path), extractor, **options):
                 raise AIError(tr('The CSV was not imported. Check its format and try again.'))
         return {'imported': True, 'filename': path.name, 'format': format,
                 'saved_as_alog': False, 'next_step': 'Use save_roast_copy to create an .alog copy if needed.'}
@@ -331,13 +376,7 @@ class ArtisanTools:
             return {'monitoring': enabled, 'changed': False}
         if not enabled and qmc.flagstart:
             raise AIError(tr('Recording is active. Stop recording in Artisan before turning monitoring off.'))
-        if enabled and getattr(qmc, 'flagsamplingthreadrunning', False):
-            raise AIError(tr('The previous sampling thread is still stopping. Try again shortly.'))
-        qmc.ToggleMonitor()
-        if bool(qmc.flagon) != enabled:
-            raise AIError(tr('Monitoring did not change. The operation may have been canceled or the connection failed.'))
-        return {'monitoring': enabled, 'changed': True,
-                'connection_verified': False if enabled else None}
+        raise AIError(tr('Use the ON/OFF button in Artisan to change monitoring. The selected device or RESET action may affect the roaster.'))
 
     def _open_roast_log(self, log_id: str) -> dict[str, Any]:
         self._idle()
@@ -367,7 +406,6 @@ class ArtisanTools:
                 'comparison_note': 'Channel curves must not be treated as equivalent sensors until mapping is verified.'}
 
     def _load_roast_log_background(self, log_id: str) -> dict[str, Any]:
-        self._idle()
         resolved = self._checked_log_path(log_id)
         if resolved.suffix.lower() != '.alog':
             raise AIError(tr('Search for the roast log again before loading it as a background.'))
@@ -405,8 +443,124 @@ class ArtisanTools:
                 **self.capabilities(),
                 'continuous_control': False}
 
-    def _set_roast_guidance(self, title: str, steps: list[dict[str, Any]]) -> dict[str, Any]:
-        self.guidance.install(title, steps, device_id=self.aw.qmc.device)
+    def _get_ui_actions(self) -> dict[str, Any]:
+        def item(attribute: str) -> dict[str, Any]:
+            action = getattr(self.aw, attribute, None)
+            return {'available': bool(action is not None and callable(getattr(action, 'trigger', None))
+                                      and action.isEnabled() and action.isVisible()),
+                    'label': action.text().replace('&', '') if action is not None else '',
+                    'checked': action.isChecked() if action is not None and action.isCheckable() else None}
+        return {'view_options': {key: item(attr) for key, attr in VIEW_ACTIONS.items()},
+                'dialogs': {key: item(attr) for key, attr in DIALOG_ACTIONS.items()},
+                'full_curve': callable(getattr(getattr(self.aw, 'ntb', None), 'home', None))}
+
+    def _set_view_option(self, option: str, visible: bool) -> dict[str, Any]:
+        action = getattr(self.aw, VIEW_ACTIONS[option], None)
+        if action is None or not action.isEnabled() or not action.isVisible() or not action.isCheckable():
+            raise AIError(tr('This View menu option is not available now.'))
+        if action.isChecked() != visible:
+            action.trigger()
+        if action.isChecked() != visible:
+            raise AIError(tr('Could not verify the View menu change.'))
+        return {'option': option, 'visible': visible, 'verified': True}
+
+    def _open_menu_dialog(self, dialog: str) -> dict[str, Any]:
+        action = getattr(self.aw, DIALOG_ACTIONS[dialog], None)
+        if action is None or not action.isEnabled() or not action.isVisible():
+            raise AIError(tr('This menu item is not available now.'))
+        action.trigger()
+        return {'dialog': dialog, 'opened_request_sent': True}
+
+    def background_key(self) -> tuple[Any, ...]:
+        q = self.aw.qmc
+        return (q.device, getattr(q, 'backgroundpath', ''), q.titleB, id(getattr(q, 'backgroundprofile', None)))
+
+    def snapshot(self) -> dict[str, Any]:
+        snapshot = capture_roast_snapshot(self.aw.qmc)
+        ref = snapshot['reference_curve']
+        if self._sensor_key != self.background_key():
+            self._channels.clear()
+        if ref and self._channels:
+            ref['sensor_mapping'] = {'user_confirmed_same_channels': sorted(self._channels)}
+        return snapshot
+
+    def _confirm_background_sensor(self, channel: int, confirmed: bool) -> dict[str, Any]:
+        if not self.aw.qmc.background or not self.aw.qmc.timeB:
+            raise AIError(tr('No background is loaded. Load a target or profile first.'))
+        if self._sensor_key != self.background_key():
+            self._channels.clear()
+        self._sensor_key = self.background_key()
+        (self._channels.add if confirmed else self._channels.discard)(channel)
+        return {'user_confirmed_same_channels': sorted(self._channels)}
+
+    def _record_roast_event(self, event_type: str, value: int) -> dict[str, Any]:
+        q = self.aw.qmc
+        names = list(q.etypes[:4])
+        if not q.flagstart or not q.flagon or not q.timex or q.timeindex[6] or not event_type.strip() or names.count(event_type) != 1:
+            raise AIError(tr('Check recording and the event type.'))
+        kind = names.index(event_type)
+        internal = q.eventsExternal2InternalValue(value)
+        count = len(q.specialevents)
+        q.EventRecordActionSlot(kind, internal, '', True)
+        if len(q.specialevents) != count + 1 or q.specialeventstype[-1] != kind or q.specialeventsvalue[-1] != internal:
+            raise AIError(tr('No new event was verified.'))
+        index = q.specialevents[-1]
+        return {'recorded': True, 'event_type': event_type, 'value': value,
+                'time_s': q.timex[index] - q.timex[q.timeindex[0]] if q.timeindex[0] >= 0 else None}
+
+    def _shift_background(self, seconds: int | None = None, event: str | None = None) -> dict[str, Any]:
+        q = self.aw.qmc
+        if not q.background or not q.timeB or (seconds is None) == (event is None):
+            raise AIError(tr('Select a background and specify seconds or one event.'))
+        if getattr(q, 'backgroundPlaybackEvents', False) or getattr(q, 'backgroundPlaybackDROP', False) or getattr(getattr(self.aw, 'pidcontrol', None), 'pidActive', False):
+            raise AIError(tr('Background playback or PID is active.'))
+        if event is not None:
+            pos = ('charge', 'dry', 'fc_start', 'fc_end', 'sc_start', 'sc_end', 'drop').index(event)
+            a, b = q.timeindex[pos], q.timeindexB[pos]
+            if not (int(pos > 0) <= a < len(q.timex) and int(pos > 0) <= b < len(q.timeB)):
+                raise AIError(tr('Both curves need this event.'))
+            seconds = round(q.timex[a] - q.timeB[b])
+        if seconds is None or abs(seconds) > 600:
+            raise AIError(tr('The tool argument value is out of range.'))
+        before = q.timeB[0]
+        if seconds:
+            q.moveBackgroundAndRedraw('right' if seconds > 0 else 'left', abs(seconds))
+        if not math.isclose(q.timeB[0] - before, seconds, abs_tol=.001):
+            raise AIError(tr('Could not verify background movement.'))
+        return {'shift_s': seconds, 'event': event, 'verified': True}
+
+    def _set_graph_follow(self, enabled: bool) -> dict[str, Any]:
+        q = self.aw.qmc
+        if enabled and not q.flagstart:
+            raise AIError(tr('Follow requires recording.'))
+        q.zoom_follow = enabled
+        return {'zoom_follow': q.zoom_follow}
+
+    def _show_full_curve(self) -> dict[str, Any]:
+        q = self.aw.qmc
+        follow = getattr(q, 'zoom_follow', False)
+        if getattr(q, 'ax', None) is None:
+            try:
+                self.aw.ntb.home()
+            finally:
+                q.zoom_follow = follow
+            return {'home_requested': True, 'zoom_follow': follow}
+        times = list(q.timex)
+        temps = list(q.temp1) + list(q.temp2)
+        if q.background:
+            times.extend(q.timeB)
+            temps.extend(q.temp1B)
+            temps.extend(q.temp2B)
+        valid = [v for v in temps if v is not None and v != -1 and math.isfinite(v)]
+        if not times or not valid:
+            raise AIError(tr('There is no roast data to save.'))
+        q.ax.set_xlim(min(times) - 10, max(times) + 10)
+        q.ax.set_ylim(min(valid) - 10, max(valid) + 10)
+        q.ax.figure.canvas.draw_idle()
+        return {'time_range': list(q.ax.get_xlim()), 'zoom_follow': follow}
+
+    def _set_roast_guidance(self, title: str, steps: list[dict[str, Any]], ai_check: bool = False) -> dict[str, Any]:
+        self.guidance.install(title, steps, device_id=self.aw.qmc.device, ai_check=ai_check)
         if self._on_guidance_changed is not None:
             self._on_guidance_changed()
         return self.guidance.describe()
@@ -434,7 +588,6 @@ class ArtisanTools:
         return {'curve': curve, 'visible': actual, 'verified': True}
 
     def _set_background_visibility(self, visible: bool) -> dict[str, Any]:
-        self._idle()
         qmc = self.aw.qmc
         if visible and not qmc.timeB:
             raise AIError(tr('No background is loaded. Load a target or profile first.'))
@@ -453,7 +606,6 @@ class ArtisanTools:
         return {'visible': visible, 'background_loaded': bool(qmc.timeB), 'verified': True}
 
     def _clear_background(self) -> dict[str, Any]:
-        self._idle()
         self.aw.qmc.backgroundPlaybackEvents = False
         callback = getattr(self.aw, 'clear_ai_background', None)
         if not callable(callback):
@@ -466,10 +618,11 @@ class ArtisanTools:
         return {'background_loaded': False, 'visible': False, 'source_file_deleted': False, 'verified': True}
 
     def _set_roast_properties(self, **args: Any) -> dict[str, Any]:
-        self._idle()
         if not args:
             raise AIError(tr('Specify the fields to change.'))
         qmc = self.aw.qmc
+        if (qmc.flagon or qmc.flagstart) and not set(args) <= {'notes', 'green_g'}:
+            raise AIError(tr('Only green weight and notes can be changed while monitoring or recording.'))
         # Convert current weights before changing anything; one invalid item aborts the operation.
         factors = {'g': 1., 'Kg': 1000., 'lb': 453.59237, 'oz': 28.349523125}
         weight = list(qmc.weight)
@@ -486,8 +639,10 @@ class ArtisanTools:
                 setattr(qmc, name, args[name])
         if 'notes' in args:
             qmc.roastingnotes = args['notes']
-        qmc.weight = weight
-        qmc.setProfileTitle(qmc.title)
+        if 'green_g' in args or 'roasted_g' in args:
+            qmc.weight = weight
+        if 'title' in args:
+            qmc.setProfileTitle(qmc.title)
         qmc.fileDirtySignal.emit()
         return {'updated': list(args), 'weight': weight}
 
@@ -542,7 +697,6 @@ class ArtisanTools:
                 'title': title, 'duration_s': times[-1], 'anchors': anchors, 'kind': 'design_only_linear_interpolation'}
 
     def _load_target_background(self, target_id: str) -> dict[str, Any]:
-        self._idle()
         if target_id not in self.targets:
             raise AIError(tr('Use a target ID generated during this session.'))
         if self._target_devices[target_id] != self.aw.qmc.device:
@@ -555,6 +709,8 @@ class ArtisanTools:
             return {'target_id': target_id, 'background_loaded': True, 'event_replay': False}
         qmc, pid = self.aw.qmc, self.aw.pidcontrol
         saved = [(qmc, 'loadalarmsfrombackground'), (pid, 'loadRampSoakFromBackground'), (pid, 'loadpidfrombackground')]
+        if hasattr(qmc, 'setBatchSizeFromBackground'):
+            saved.append((qmc, 'setBatchSizeFromBackground'))
         flags = [(obj, name, getattr(obj, name)) for obj, name in saved]
         try:
             for obj, name, _flag in flags:

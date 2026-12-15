@@ -19,6 +19,10 @@ class ChatInput(QPlainTextEdit):
         self._commit_timer.setSingleShot(True)
         self._commit_timer.timeout.connect(self._clear_commit_guard)
 
+    @property
+    def composing(self) -> bool:
+        return self._composing
+
     def _clear_commit_guard(self) -> None:
         self._commit_guard = False
 

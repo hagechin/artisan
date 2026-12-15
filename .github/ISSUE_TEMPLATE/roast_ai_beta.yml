@@ -1,5 +1,5 @@
 name: Roast AI beta feedback / βフィードバック
-description: Report a request the AI could not handle, a wrong action, or an action that was not reflected.
+description: Chat, guidance and app behavior / AIへの依頼・焙煎ガイド・画面操作に関する報告
 title: '[Roast AI beta] '
 body:
   - type: markdown
@@ -26,8 +26,8 @@ body:
   - type: textarea
     id: request
     attributes:
-      label: Exact request / 入力した依頼文
-      description: Include earlier context only if needed to reproduce. / 再現に必要なら直前の会話も添えてください。
+      label: Request or action / 入力した依頼文または操作
+      description: A short excerpt is enough. / 再現に必要な範囲だけで十分です。
     validations:
       required: true
   - type: textarea
@@ -40,7 +40,7 @@ body:
     id: actual
     attributes:
       label: Actual result and AI reply / 実際の動作とAIの返答
-      description: Include the Artisan operation messages and a screenshot if helpful. / Artisanの操作記録や画面もあると助かります。
+      description: Remove file paths and private data from screenshots. / 画像を添える場合はファイルパスや個人情報を隠してください。
     validations:
       required: true
   - type: textarea

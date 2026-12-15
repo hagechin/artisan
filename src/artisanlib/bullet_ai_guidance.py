@@ -16,6 +16,7 @@ class RoastGuidance:
     def __init__(self) -> None:
         self.title = ''
         self.device_id: int | None = None
+        self.ai_check = False
         self.steps: list[dict[str, Any]] = []
         self.states: list[str] = []
         self._previous: list[bool | None] = []
@@ -23,7 +24,8 @@ class RoastGuidance:
         self._recording = False
         self.status = tr('No plan is set.')
 
-    def install(self, title: str, steps: list[dict[str, Any]], device_id: int | None = None) -> None:
+    def install(self, title: str, steps: list[dict[str, Any]], device_id: int | None = None,
+                ai_check: bool = False) -> None:
         if not isinstance(title, str) or not title.strip() or len(title) > 200:
             raise AIError(tr('Enter a plan title of up to 200 characters.'))
         if not isinstance(steps, list) or not 1 <= len(steps) <= 30:
@@ -49,7 +51,9 @@ class RoastGuidance:
                 raise AIError(tr('Enter a notification message of up to 600 characters.'))
         if device_id is not None and type(device_id) is not int:
             raise AIError(tr('The plan device setting is invalid.'))
-        self.title, self.steps, self.device_id = title.strip(), deepcopy(steps), device_id
+        if type(ai_check) is not bool:
+            raise AIError(tr('The AI check setting is invalid.'))
+        self.title, self.steps, self.device_id, self.ai_check = title.strip(), deepcopy(steps), device_id, ai_check
         self._reset()
         self.status = tr('Waiting for recording and CHARGE.')
 
@@ -62,15 +66,17 @@ class RoastGuidance:
     def clear(self) -> None:
         self.title, self.steps = '', []
         self.device_id = None
+        self.ai_check = False
         self._reset()
         self.status = tr('The plan has been cleared.')
 
     def export(self) -> dict[str, Any]:
-        return {'title': self.title, 'steps': deepcopy(self.steps), 'device_id': self.device_id}
+        return {'title': self.title, 'steps': deepcopy(self.steps), 'device_id': self.device_id,
+                'ai_check': self.ai_check}
 
     def describe(self) -> dict[str, Any]:
         return {**self.export(), 'states': list(self.states), 'status': self.status,
-                'notification_only': True, 'time_origin': 'CHARGE', 'temperature_unit': 'C', 'ror_unit': 'C/min'}
+                'notification_only': not self.ai_check, 'time_origin': 'CHARGE', 'temperature_unit': 'C', 'ror_unit': 'C/min'}
 
     @staticmethod
     def condition_label(step: dict[str, Any]) -> str:

@@ -1,3 +1,41 @@
+# Artisan Roast AI
+
+**AIと一緒に焙煎する。** 過去のログを探すところから、焙煎中のひと言、次のバッチの計画まで。Artisanのグラフを見ながら、いつもの言葉で相談できます。
+
+[日本語ガイド](doc/bullet-ai/PUBLIC-BETA.ja.md) · [English quick start](doc/bullet-ai/PUBLIC-BETA.en.md) · [β版の配布ページ / Releases](https://github.com/hagechin/artisan/releases) · [フィードバック / Issues](https://github.com/hagechin/artisan/issues)
+
+![焙煎中に「どうよ？」と尋ね、直近40秒のRoRをグラフの横で確認する画面](doc/bullet-ai/screenshots/roast-chat.png)
+
+*開発版での焙煎例。直前に「RoRを横ばいにしたい」と伝えておくと、「どうよ？」のひと言で経過を確認できます。*
+
+## 最初の一杯から試せること
+
+| こんなとき | チャットで頼んでみる |
+| --- | --- |
+| 同じ豆をもう一度焼く | 「パカマラのシティを探して。最新のログを背景にして」 |
+| 違いを見つける | 「背景と今回で、1ハゼまでの時間はどれくらい違う？」 |
+| 焙煎に集中したい | 「1分ごとに確認して、注意が必要なときだけ短く教えて」 |
+| 次の焙煎を考える | 「もう少し甘さを出したい。次のバッチで試す変更を一つ提案して」 |
+
+**まずは焙煎機をつながずに**、共有できるログのコピーを開いてみてください。データ添付時には焙煎情報が選んだAIサービスへ送信されます。定期チェックは助言が表示されない回も通信し、料金が発生する場合があります。焙煎機の監視と操作判断はご自身でお願いします。
+
+## Getting started
+
+Ask Artisan Roast AI to find an earlier roast, overlay its curve, or check how your roast is progressing. Start with a copy of a profile you can share. [Choose your build and set up the assistant](doc/bullet-ai/PUBLIC-BETA.en.md).
+
+This independent fork of [Artisan](https://github.com/artisan-roaster-scope/artisan) is developed by h.coffee. Look for **Artisan Roast AI** under [Releases](https://github.com/hagechin/artisan/releases). If there is no matching download under **Assets**, a build for your platform is not available there yet.
+
+## フィードバック / Feedback
+
+[既存の報告を検索 / Search issues](https://github.com/hagechin/artisan/issues?q=is%3Aissue) · [新しく報告 / Report an issue](https://github.com/hagechin/artisan/issues/new/choose)
+
+1件の問題につき公開Issueを1つ。非公開の情報は伏せ、[hatteのお問い合わせフォーム](https://www.hatte.co.jp/)にIssueのURLを添えてください。Never post keys, tokens or private logs. Use the hatte contact form with your issue URL for private details.
+
+[開発資料](doc/bullet-ai/README.ja.md) · [License](LICENSE)
+
+<details>
+<summary>本家Artisanの説明とリリース履歴 / Original Artisan README and upstream downloads</summary>
+
 <img align="right" src="https://raw.githubusercontent.com/artisan-roaster-scope/artisan/master/wiki/screenshots/artisan.png" width="70">
 
 artisan scope
@@ -133,3 +171,5 @@ Version History
 License
 -------
 [![](http://www.gnu.org/graphics/agplv3-88x31.png)](https://www.gnu.org/licenses/agpl-3.0.html)
+
+</details>

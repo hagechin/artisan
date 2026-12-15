@@ -6,7 +6,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 import unittest
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
 
 from artisanlib.bullet_ai import AIConfig, AIError, ToolCall, ToolStep, build_request, parse_answer
 from artisanlib.bullet_ai_tools import ArtisanTools, TOOLS
@@ -47,7 +47,7 @@ class ToolTests(unittest.TestCase):
 
     def test_only_allowlisted_tools_and_session_permissions(self):
         self.edit = self.control = False
-        self.assertEqual({tool['name'] for tool in self.tools.list_tools()}, {'get_roast_state', 'get_artisan_settings', 'get_roast_guidance'})
+        self.assertEqual({tool['name'] for tool in self.tools.list_tools()}, {'get_roast_state', 'get_artisan_settings', 'get_roast_guidance', 'get_ui_actions'})
         self.assertEqual(self.tools.list_tools(False), [])
         for name in ('eventaction', '__class__', 'set_roaster_control', 'set_curve_visibility'):
             self.assertFalse(self.call(name)['ok'])
@@ -78,7 +78,7 @@ class ToolTests(unittest.TestCase):
         (nested / 'roast.alog').write_text(repr({'title': 'パカスH', 'roastepoch': 200}))
         (nested / 'ikawa.csv').write_text('sample csv')
         self.qmc.flagon = self.qmc.flagstart = False
-        self.aw.importExternal = Mock(return_value=True)
+        self.aw.importCSVAI = Mock(return_value=True)
         self.tools.set_log_folder(folder)
         roast = self.call('search_roast_logs', query='パカスH')['result']['candidates'][0]
         self.assertEqual(roast['filename'], 'roast.alog')
@@ -87,30 +87,165 @@ class ToolTests(unittest.TestCase):
         self.assertFalse(self.call('open_roast_log', log_id=csv_file['file_id'])['ok'])
         result = self.call('import_roast_csv', file_id=csv_file['file_id'], format='ikawa')
         self.assertTrue(result['ok'], result)
-        self.aw.importExternal.assert_called_once()
-        self.aw.importExternal.return_value = False
+        self.aw.importCSVAI.assert_called_once()
+        self.aw.importCSVAI.return_value = False
         self.assertFalse(self.call('import_roast_csv', file_id=csv_file['file_id'], format='ikawa')['ok'])
+        self.aw.importCSVAI.reset_mock(return_value=True)
+        self.aw.importCSVAI.return_value = True
+        self.assertTrue(self.call('import_roast_csv', file_id=csv_file['file_id'], format='artisan')['ok'])
+        self.aw.importCSVAI.assert_called_once_with(str((nested / 'ikawa.csv').resolve()))
 
-    def test_monitoring_uses_artisan_toggle_and_refuses_recording_stop(self):
+    def test_live_weight_and_recorded_actions_without_commands(self):
+        q = self.qmc
+        q.weight = (0.3, 0, 'Kg')
+        self.assertTrue(self.call('set_roast_properties', green_g=250)['ok'])
+        self.assertEqual(q.weight[0], 250)
+        def record(kind, value, label, update):
+            q.specialevents.append(2)
+            q.specialeventstype.append(kind)
+            q.specialeventsvalue.append(value)
+            q.specialeventsStrings.append(label)
+        q.EventRecordActionSlot = record
+        for name, value in [('Power', 70), ('Damper', 30), ('Power', 50)]:
+            self.assertTrue(self.call('record_roast_event', event_type=name, value=value)['ok'])
+        latest = self.tools.snapshot()['latest_recorded_actions']
+        self.assertEqual(latest['Power']['value'], 50)
+        self.assertEqual(latest['Damper']['seconds_ago'], 0)
+        self.driver.set_heater.assert_not_called()
+        self.driver.set_fan.assert_not_called()
+
+    def test_background_alignment_mapping_and_follow(self):
+        q = self.qmc
+        q.zoom_follow = False
+        q.background = True
+        q.timeB, q.temp1B, q.temp2B = [10., 11., 12.], q.temp1, q.temp2
+        q.timeindexB = q.timeindex.copy()
+        def move(direction, amount):
+            q.timeB = [t + (amount if direction == 'right' else -amount) for t in q.timeB]
+        q.moveBackgroundAndRedraw = move
+        self.assertTrue(self.call('shift_background', event='dry')['ok'])
+        self.assertEqual(q.timeB, q.timex)
+        self.assertTrue(self.call('confirm_background_sensor', channel=2, confirmed=True)['ok'])
+        self.assertIn('user_confirmed_same_channels', self.tools.snapshot()['reference_curve']['sensor_mapping'])
+        q.titleB = 'Other'
+        self.assertNotIn('user_confirmed_same_channels', str(self.tools.snapshot()['reference_curve']))
+        for _ in range(2):
+            self.assertTrue(self.call('set_graph_follow', enabled=True)['ok'])
+            self.assertTrue(q.zoom_follow)
+
+    def test_monitoring_defers_machine_effects_to_operator(self):
         self.qmc.flagon = False
         self.qmc.flagstart = False
-        self.qmc.flagsamplingthreadrunning = False
         self.qmc.ToggleMonitor = Mock(side_effect=lambda: setattr(self.qmc, 'flagon', not self.qmc.flagon))
-        self.assertTrue(self.call('set_monitoring', enabled=True)['ok'])
+        self.aw.eventactionx = Mock()
+        self.assertFalse(self.call('set_monitoring', enabled=True)['ok'])
+        self.assertFalse(self.qmc.flagon)
+        self.qmc.flagon = True
         self.qmc.flagstart = True
         self.assertFalse(self.call('set_monitoring', enabled=False)['ok'])
-        self.qmc.ToggleMonitor.assert_called_once()
         self.qmc.flagstart = False
-        self.assertTrue(self.call('set_monitoring', enabled=False)['ok'])
-        self.qmc.ToggleMonitor = Mock()
-        self.assertFalse(self.call('set_monitoring', enabled=True)['ok'])
+        self.assertFalse(self.call('set_monitoring', enabled=False)['ok'])
+        self.assertTrue(self.call('set_monitoring', enabled=True)['ok'])
+        self.qmc.ToggleMonitor.assert_not_called()
+        self.aw.eventactionx.assert_not_called()
+
+    def test_notes_can_be_updated_while_recording_without_other_edits(self):
+        self.qmc.flagon = self.qmc.flagstart = True
+        self.qmc.setProfileTitle.reset_mock()
+        result = self.call('set_roast_properties', notes='FC後は火力5')
+        self.assertTrue(result['ok'], result)
+        self.assertEqual(self.qmc.roastingnotes, 'FC後は火力5')
+        self.qmc.fileDirtySignal.emit.assert_called_once()
+        self.qmc.setProfileTitle.assert_not_called()
+        self.assertFalse(self.call('set_roast_properties', title='changed')['ok'])
+
+    def test_view_menu_and_dialog_actions_obey_enabled_state(self):
+        from PyQt6.QtGui import QAction
+        view = QAction('Readings')
+        view.setCheckable(True)
+        dialog = QAction('Axes...')
+        home = Mock()
+        self.aw.readingsAction = view
+        self.aw.WindowconfigAction = dialog
+        self.aw.ntb = SimpleNamespace(home=home)
+        self.assertTrue(self.call('set_view_option', option='readings', visible=True)['ok'])
+        self.assertTrue(view.isChecked())
+        self.assertTrue(self.call('show_full_curve')['ok'])
+        home.assert_called_once()
+        opened = Mock()
+        dialog.triggered.connect(opened)
+        self.assertTrue(self.call('open_menu_dialog', dialog='axes')['ok'])
+        opened.assert_called_once()
+        dialog.setEnabled(False)
+        self.assertFalse(self.call('open_menu_dialog', dialog='axes')['ok'])
+        self.assertTrue(self.call('get_ui_actions')['result']['view_options']['readings']['available'])
+
+    def test_ai_csv_import_preflights_both_formats_before_reset(self):
+        from artisanlib.main import ApplicationWindow
+        filename = Path(self.directory.name) / 'sample.csv'
+        filename.write_text('synthetic csv')
+        valid = {'timex': [0., 1.], 'temp1': [100., 101.], 'temp2': [120., 121.]}
+        old_graph = [10., 11.]
+        qmc = SimpleNamespace(etypesdefault=[], alt_etypesdefault=[], artisanflavordefaultlabels=[],
+            eventsExternal2InternalValue=Mock(), checkSaved=Mock(return_value=True),
+            reset=Mock(return_value=True), etypes=[], fileDirtySignal=Mock(emit=Mock()),
+            l_annotations_dict={'old': True}, l_event_flags_dict={'old': True},
+            timex=old_graph, safesaveflag=True, redraw=Mock())
+        aw = SimpleNamespace(qmc=qmc, validAICSVProfile=ApplicationWindow.validAICSVProfile,
+            setProfile=Mock(return_value=True), getProfile=Mock(return_value={
+                'timex': old_graph, 'temp1': [80., 81.], 'temp2': [90., 91.]}), etypeComboBox=Mock(),
+            curFile='original.alog', orderEvents=Mock(), sendmessage=Mock())
+        invalid = {'timex': [0., 0.], 'temp1': [100., 101.], 'temp2': [120., 121.]}
+        with patch('artisanlib.main.csv_load', return_value=invalid):
+            self.assertFalse(ApplicationWindow.importCSVAI(aw, str(filename)))
+        self.assertFalse(ApplicationWindow.importCSVAI(aw, str(filename), Mock(side_effect=ValueError('wrong format'))))
+        self.assertFalse(ApplicationWindow.importCSVAI(aw, str(filename), Mock(return_value=invalid)))
+        qmc.reset.assert_not_called()
+        aw.setProfile.assert_not_called()
+        self.assertIs(qmc.timex, old_graph)
+        self.assertTrue(qmc.safesaveflag)
+        self.assertEqual(aw.curFile, 'original.alog')
+        qmc.checkSaved.return_value = False
+        with patch('artisanlib.main.csv_load', return_value=valid):
+            self.assertFalse(ApplicationWindow.importCSVAI(aw, str(filename)))
+        self.assertFalse(ApplicationWindow.importCSVAI(aw, str(filename), Mock(return_value=valid)))
+        qmc.reset.assert_not_called()
+        self.assertIs(qmc.timex, old_graph)
+        self.assertTrue(qmc.safesaveflag)
+        qmc.checkSaved.return_value = True
+        qmc.reset.return_value = False
+        self.assertFalse(ApplicationWindow.importCSVAI(aw, str(filename), Mock(return_value=valid)))
+        aw.setProfile.assert_not_called()
+        self.assertIs(qmc.timex, old_graph)
+        self.assertTrue(qmc.safesaveflag)
+        qmc.reset.reset_mock(return_value=True)
+        qmc.reset.return_value = True
+        qmc.reset.side_effect = lambda **_kwargs: setattr(qmc, 'timex', []) or True
+        def apply_profile(path, profile, *, reset):
+            qmc.timex = profile['timex']
+            return path == 'original.alog'
+        aw.setProfile.side_effect = apply_profile
+        self.assertFalse(ApplicationWindow.importCSVAI(aw, str(filename), Mock(return_value=valid)))
+        self.assertIs(qmc.timex, old_graph)
+        self.assertEqual(aw.curFile, 'original.alog')
+        self.assertTrue(qmc.safesaveflag)
+        self.assertEqual(qmc.reset.call_count, 2)
+        self.assertTrue(all(call.kwargs['fireResetAction'] is False for call in qmc.reset.call_args_list))
+        qmc.reset.reset_mock(side_effect=True, return_value=True)
+        qmc.reset.return_value = True
+        aw.setProfile.reset_mock(side_effect=True, return_value=True)
+        aw.setProfile.return_value = True
+        self.assertTrue(ApplicationWindow.importCSVAI(aw, str(filename), Mock(return_value=valid)))
+        qmc.reset.assert_called_once_with(redraw=False, soundOn=False, fireResetAction=False)
+        aw.setProfile.assert_called_once_with(str(filename), valid, reset=False)
 
     def test_selected_logs_can_be_inspected_and_loaded_as_background(self):
         folder = Path(self.directory.name)
-        self.qmc.flagon = self.qmc.flagstart = False
+        self.qmc.flagon = self.qmc.flagstart = True
         self.qmc.loadalarmsfrombackground = True
         self.qmc.setBatchSizeFromBackground = True
         self.qmc.backgroundPlaybackEvents = True
+        self.aw.eventactionx = Mock()
         (folder / 'sample.alog').write_text(repr({
             'title': 'パカスH', 'timex': [0, 10, 20, 30],
             'temp1': [50, 80, 120, 160], 'temp2': [60, 90, 130, 170],
@@ -138,6 +273,8 @@ class ToolTests(unittest.TestCase):
         self.assertTrue(self.qmc.loadalarmsfrombackground)
         self.assertTrue(self.qmc.setBatchSizeFromBackground)
         self.assertFalse(self.qmc.backgroundPlaybackEvents)
+        self.assertTrue(self.qmc.flagon and self.qmc.flagstart)
+        self.aw.eventactionx.assert_not_called()
         self.qmc.backgroundpath = 'another-background.alog'
         self.aw.loadbackgroundRedraw = Mock()
         self.assertFalse(self.call('load_roast_log_background', log_id=identity)['ok'])
@@ -156,7 +293,7 @@ class ToolTests(unittest.TestCase):
         self.aw.ser = None
         names = {tool['name'] for tool in self.tools.list_tools()}
         self.assertEqual(names, {'get_roast_state', 'get_artisan_settings', 'create_target_profile',
-                                 'set_roast_guidance', 'get_roast_guidance', 'clear_roast_guidance'})
+                                 'set_roast_guidance', 'get_roast_guidance', 'clear_roast_guidance', 'get_ui_actions'})
         result = self.call('get_artisan_settings')
         self.assertEqual(set(result['result']['available_tools']), names)
         self.assertFalse(self.call('save_roast_copy')['ok'])
@@ -185,7 +322,7 @@ class ToolTests(unittest.TestCase):
         self.assertTrue(self.qmc.backgroundBTcurve)
 
     def test_background_hide_show_and_clear_are_distinct_and_verified(self):
-        self.qmc.flagon = self.qmc.flagstart = False
+        self.qmc.flagon = self.qmc.flagstart = True
         self.qmc.timeB, self.qmc.temp1B, self.qmc.temp2B = [0, 1], [100, 101], [120, 121]
         self.qmc.background = True
         self.qmc.redraw = Mock()
@@ -204,6 +341,7 @@ class ToolTests(unittest.TestCase):
         self.aw.clearbackgroundRedraw.side_effect = clear
         self.assertTrue(self.call('clear_background')['ok'])
         self.assertFalse(self.qmc.backgroundPlaybackEvents)
+        self.assertTrue(self.qmc.flagon and self.qmc.flagstart)
         self.assertFalse(self.call('set_background_visibility', visible=True)['ok'])
 
     def test_target_uses_explicit_sensor_and_native_profile_format(self):
@@ -264,7 +402,7 @@ class ToolTests(unittest.TestCase):
     def test_loading_target_suppresses_indirect_automation_and_restores_flags(self):
         identity = self.call('create_target_profile', title='x', sensor='BT', anchors=[
             {'seconds': 0, 'celsius': 260}, {'seconds': 60, 'celsius': 90}, {'seconds': 480, 'celsius': 210}])['result']['target_id']
-        self.qmc.flagon = self.qmc.flagstart = False
+        self.qmc.flagon = self.qmc.flagstart = True
         self.qmc.loadalarmsfrombackground = True
         self.qmc.backgroundPlaybackEvents = True
         def load(*_args, **_kwargs):
@@ -283,6 +421,7 @@ class ToolTests(unittest.TestCase):
         self.assertTrue(self.qmc.loadalarmsfrombackground)
         self.assertTrue(self.aw.pidcontrol.loadRampSoakFromBackground)
         self.assertFalse(self.qmc.backgroundPlaybackEvents)
+        self.assertTrue(self.qmc.flagon and self.qmc.flagstart)
         self.qmc.device = 83
         self.assertFalse(self.call('load_target_background', target_id=identity)['ok'])
 
