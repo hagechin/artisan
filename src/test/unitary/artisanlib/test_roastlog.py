@@ -36,7 +36,7 @@ import pytest
 
 
 @pytest.fixture(scope='session', autouse=True)
-def ensure_roastlog_isolation() -> Generator[None, None, None]:
+def ensure_roastlog_isolation() -> Generator[None]:
     """
     Ensure roastlog module is properly isolated for tests at session level.
 
@@ -56,7 +56,6 @@ def ensure_roastlog_isolation() -> Generator[None, None, None]:
         'artisanlib.util',
         'artisanlib.atypes',
         'PyQt6.QtCore',
-        'PyQt5.QtCore',
     ]
 
     for module_name in modules_to_preserve:
@@ -74,7 +73,7 @@ def ensure_roastlog_isolation() -> Generator[None, None, None]:
 
 
 @pytest.fixture(autouse=True)
-def reset_roastlog_state() -> Generator[None, None, None]:
+def reset_roastlog_state() -> Generator[None]:
     """Reset roastlog test state before each test to ensure test independence."""
     # Before each test, ensure requests and lxml modules are available
     # This is critical when other tests have mocked these modules
@@ -101,8 +100,6 @@ class TestRoastLogModuleImport:
             {
                 'PyQt6.QtCore': Mock(),
                 'PyQt6.QtGui': Mock(),
-                'PyQt5.QtCore': Mock(),
-                'PyQt5.QtGui': Mock(),
             },
         ), patch(
             'artisanlib.util.encodeLocal'
@@ -124,8 +121,6 @@ class TestRoastLogModuleImport:
             {
                 'PyQt6.QtCore': Mock(),
                 'PyQt6.QtGui': Mock(),
-                'PyQt5.QtCore': Mock(),
-                'PyQt5.QtGui': Mock(),
             },
         ), patch(
             'artisanlib.util.encodeLocal'

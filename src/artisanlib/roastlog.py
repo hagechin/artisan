@@ -24,8 +24,6 @@
 
 import time as libtime
 import dateutil.parser
-import requests
-from requests_file import FileAdapter
 import re
 from lxml import html
 import logging
@@ -52,6 +50,8 @@ def extractProfileRoastLog(url:'QUrl',
         _eventsExternal2InternalValue:Callable[[int],float]) -> ProfileData|None:
     res:ProfileData = ProfileData() # the interpreted data set
     try:
+        import requests
+        from requests_file import FileAdapter
         s = requests.Session()
         s.mount('file://', FileAdapter())
         page = s.get(url.toString(), timeout=(4, 15), headers={'Accept-Encoding' : 'gzip'})
@@ -74,7 +74,7 @@ def extractProfileRoastLog(url:'QUrl',
         if 'Roasted on:' in tag_values:
             try:
                 dt = dateutil.parser.parse(tag_values['Roasted on:'])
-                dateQt = QDateTime.fromSecsSinceEpoch(int(round(dt.timestamp())))
+                dateQt = QDateTime.fromSecsSinceEpoch(round(dt.timestamp()))
                 if dateQt.isValid():
                     roastdate:str|None = encodeLocal(dateQt.date().toString())
                     if roastdate is not None:
@@ -85,7 +85,7 @@ def extractProfileRoastLog(url:'QUrl',
                     roasttime:str|None = encodeLocal(dateQt.time().toString())
                     if roasttime is not None:
                         res['roasttime'] = roasttime
-                    res['roastepoch'] = int(dateQt.toSecsSinceEpoch())
+                    res['roastepoch'] = dateQt.toSecsSinceEpoch()
                     res['roasttzoffset'] = libtime.timezone
             except Exception: # pylint: disable=broad-except
                 pass
@@ -105,7 +105,7 @@ def extractProfileRoastLog(url:'QUrl',
             res['roastertype'] = tag_values['Roaster:']
         if 'Roast level:' in tag_values:
             try:
-                c = int(round(float(tag_values['Roast level:'])))
+                c = round(float(tag_values['Roast level:']))
                 res['ground_color'] = c
             except Exception: # pylint: disable=broad-except
                 pass

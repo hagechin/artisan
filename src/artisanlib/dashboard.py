@@ -25,6 +25,9 @@
 # AUTHOR
 # Marko Luther, 2026
 
+
+__lazy_modules__ = { 'plus', 'plus.blend', 'plus.stock' }
+
 import os
 import sys
 import platform
@@ -85,10 +88,10 @@ SPONSOR_LOGO_BACKGROUND_COLOR_PRESSED_DARK = '#99505050'
 
 class Dashboard(QWidget):
 
-    DOCUMENTATION_URL:Final[str] = 'https://artisan-scope.org/docs'
+    DOCUMENTATION_URL:Final[str] = 'https://docs.artisan.tools/'
     USER_FORUM_URL:Final[str] = 'https://github.com/artisan-roaster-scope/artisan/discussions'
     ISSUE_TRACKER_URL:Final[str] = 'https://github.com/artisan-roaster-scope/artisan/issues'
-    DONATE_URL:Final[str] = 'https://artisan-scope.org/donate'
+    DONATE_URL:Final[str] = 'https://artisan.tools/about/#donate'
 
     TITLE_CHANGE_ESTABLISH_PERIOD:Final[int] = 400 # time in ms after which title changes are established
 
@@ -100,6 +103,9 @@ class Dashboard(QWidget):
         self.aw = aw
 
         self.recent_files:list[str] = []
+
+        self._width_on_show:int = -1
+        self._height_on_show:int = -1
 
         # defaults
 
@@ -205,6 +211,12 @@ class Dashboard(QWidget):
 
             self.ui.login_pushButton.setIconSize(QSize(20,20))
             self.ui.login_pushButton.setIcon(QIcon(getStyleIconPath('user-circle-stroke-rounded-dark.svg')))
+
+            self.ui.custom_blend.setMinimumWidth(28)
+            self.ui.custom_blend.setMinimumHeight(28)
+
+            self.ui.sync.setMinimumWidth(28)
+            self.ui.sync.setMinimumHeight(28)
 
             self.ui.documentation_pushButton.setIconSize(QSize(10,10))
             self.ui.documentation_pushButton.setIcon(QIcon(getStyleIconPath('external-link-stroke-rounded.svg')))
@@ -409,7 +421,6 @@ class Dashboard(QWidget):
             self.aw.ntb.dashboard_tool.setVisible(True)
 
     def disable_dashboard_toggle_toolbutton(self) -> None:
-        _log.debug('PRINT disable_dashboard_toggle_toolbutton')
         if self.aw.ntb.dashboard_tool is not None:
             self.aw.ntb.dashboard_tool.setVisible(False)
 
@@ -422,6 +433,8 @@ class Dashboard(QWidget):
             self.aw.ntb.update_tools() # as we updated the dashboard above before making it visible we have to update the tools again here
             self.enable_dashboard_toggle_toolbutton()
             self.disable_graph_tools()
+            self._width_on_show = self.aw.stack.frameGeometry().width()
+            self._height_on_show = self.aw.stack.frameGeometry().height()
 
     @staticmethod
     @pyqtSlot(bool)
@@ -439,6 +452,11 @@ class Dashboard(QWidget):
             # if designer or comparator is open
             self.disable_dashboard_toggle_toolbutton()
         self.enable_graph_tools()
+        width_on_hide = self.aw.stack.frameGeometry().width()
+        height_on_hide = self.aw.stack.frameGeometry().height()
+        if ((width_on_hide != self._width_on_show or height_on_hide != self._height_on_show) and
+                (self.aw.logofilename != '' or (not self.aw.qmc.flagon and self.aw.qmc.statssummary and len(self.aw.qmc.timex) > 3))):
+            self.aw.qmc.redraw(False,False)
 
     # if force, update even if not visible
     # if init_title, the title popup is re-initialized (only needed if the popup content changes, not if only the title changes)
@@ -752,7 +770,7 @@ class Dashboard(QWidget):
                     else:
                         line = line + ', '
                     c = f"<a href=\"{coffeeLink(i['coffee'])}\"{dark_mode_link_color}>{abbrevString(ll, 18)}</a>"
-                    line = line + str(int(round(i['ratio']*100))) + '% ' + c
+                    line = line + str(round(i['ratio']*100)) + '% ' + c
             if line and len(line)>0 and self.aw.qmc.plus_store is not None and self.aw.qmc.plus_store_label is not None:
                 line = line + f'  (<a href="{storeLink(self.aw.qmc.plus_store)}"{dark_mode_link_color}>{self.aw.qmc.plus_store_label}</a>)'
 #            if line == '':

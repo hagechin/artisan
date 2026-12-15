@@ -531,6 +531,8 @@ class ArtisanTools:
 
     def _set_graph_follow(self, enabled: bool) -> dict[str, Any]:
         q = self.aw.qmc
+        if enabled and q.device == 18:
+            raise AIError(tr('Follow is unavailable for None / Manual.'))
         if enabled and not q.flagstart:
             raise AIError(tr('Follow requires recording.'))
         q.zoom_follow = enabled

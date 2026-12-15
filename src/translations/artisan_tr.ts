@@ -4,52 +4,52 @@
 <context>
     <name>About</name>
     <message>
-        <location filename="../artisanlib/dialogs.py" line="1590" />
+        <location filename="../artisanlib/dialogs.py" line="1592" />
         <source>Core Developers</source>
         <translation>Çekirdek Kadro</translation>
     </message>
     <message>
-        <location filename="../artisanlib/dialogs.py" line="1595" />
+        <location filename="../artisanlib/dialogs.py" line="1597" />
         <source>License</source>
         <translation>Lisans</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="24722" />
+        <location filename="../artisanlib/main.py" line="24725" />
         <source>There was a problem retrieving the latest version information.  Please check your Internet connection, try again later, or check manually.</source>
         <translation>En son sürüm bilgisi alınırken bir sorun oluştu. Lütfen İnternet bağlantınızı kontrol edin, daha sonra tekrar deneyin veya manuel olarak kontrol edin.</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="24734" />
+        <location filename="../artisanlib/main.py" line="24737" />
         <source>A new release is available.</source>
         <translation>Yeni bir sürüm mevcut.</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="24736" />
+        <location filename="../artisanlib/main.py" line="24739" />
         <source>Show Change list</source>
         <translation>Değişiklik listesini göster</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="24738" />
+        <location filename="../artisanlib/main.py" line="24741" />
         <source>Download Release</source>
         <translation>Sürümü İndir</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="24740" />
+        <location filename="../artisanlib/main.py" line="24743" />
         <source>You are using the latest release.</source>
         <translation>En son sürümü kullanıyorsunuz.</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="24742" />
+        <location filename="../artisanlib/main.py" line="24745" />
         <source>You are using a beta continuous build.</source>
         <translation>Beta sürümünü kullanıyorsunuz.</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="24742" />
+        <location filename="../artisanlib/main.py" line="24745" />
         <source>You will see a notice here once a new official release is available.</source>
         <translation>Yeni bir resmi sürüm çıktığında burada bir bildirim göreceksiniz.</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="24755" />
+        <location filename="../artisanlib/main.py" line="24758" />
         <source>Update status</source>
         <translation>Güncelleme durumu</translation>
     </message>
@@ -68,13 +68,13 @@
 </context><context>
     <name>AddlInfo</name>
     <message>
-        <location filename="../artisanlib/canvas.py" line="11515" />
+        <location filename="../artisanlib/canvas.py" line="11531" />
         <location filename="../artisanlib/statistics.py" line="213" />
         <source>Roast of the Day</source>
         <translation>Günün Kavurması</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="11592" />
+        <location filename="../artisanlib/canvas.py" line="11608" />
         <location filename="../artisanlib/statistics.py" line="218" />
         <source>Screen Size</source>
         <translation>Elek Boyutu</translation>
@@ -90,87 +90,87 @@
         <translation>Yeşil Nem Oranı</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="11610" />
+        <location filename="../artisanlib/canvas.py" line="11626" />
         <location filename="../artisanlib/statistics.py" line="221" />
         <source>Batch Size</source>
         <translation>Parti Boyutu</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="11618" />
+        <location filename="../artisanlib/canvas.py" line="11634" />
         <location filename="../artisanlib/statistics.py" line="222" />
         <source>Density Roasted</source>
         <translation>Kavrulmuş Çekirdek Yoğunluğu</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="11622" />
+        <location filename="../artisanlib/canvas.py" line="11638" />
         <location filename="../artisanlib/statistics.py" line="223" />
         <source>Moisture Roasted</source>
         <translation>Kavrulmuş Nem Oranı</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="11626" />
+        <location filename="../artisanlib/canvas.py" line="11642" />
         <location filename="../artisanlib/statistics.py" line="224" />
         <source>Ground Color</source>
-        <translation>Öğütülmüş renk</translation>
+        <translation>Öğütülmüş Renk</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="11630" />
+        <location filename="../artisanlib/canvas.py" line="11646" />
         <location filename="../artisanlib/statistics.py" line="225" />
         <source>Energy</source>
         <translation>Enerji</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="11636" />
+        <location filename="../artisanlib/canvas.py" line="11652" />
         <location filename="../artisanlib/statistics.py" line="226" />
         <source>CO2</source>
         <translation>CO2</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="11668" />
+        <location filename="../artisanlib/canvas.py" line="11684" />
         <location filename="../artisanlib/statistics.py" line="232" />
         <source>Weight Roasted</source>
         <translation>Kavrulmuş Çekirdek Ağırlığı</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="11672" />
+        <location filename="../artisanlib/canvas.py" line="11688" />
         <location filename="../artisanlib/statistics.py" line="233" />
         <source>Weight Loss</source>
         <translation>Ağırlık Kaybı</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="11555" />
+        <location filename="../artisanlib/canvas.py" line="11571" />
         <source>From</source>
         <translation>Kimden</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="11556" />
+        <location filename="../artisanlib/canvas.py" line="11572" />
         <source>Bottom</source>
         <translation>Alt</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="11641" />
+        <location filename="../artisanlib/canvas.py" line="11657" />
         <source>AUC</source>
         <translation>EAA</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="11729" />
+        <location filename="../artisanlib/canvas.py" line="11745" />
         <source>Defects Weight</source>
         <translation>
 Kusurlu Çekirdek Ağırlığı</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="11734" />
+        <location filename="../artisanlib/canvas.py" line="11750" />
         <source>Defects Loss</source>
         <translatorcomment>Defect çekirdeklerin elenmesi sonucu oluşan yüzde gözetildi</translatorcomment>
         <translation>Kusurlu Çekirdek Kaybı</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="11739" />
+        <location filename="../artisanlib/canvas.py" line="11755" />
         <source>Yield</source>
         <translation>Verim</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="11745" />
+        <location filename="../artisanlib/canvas.py" line="11761" />
         <source>Total Loss</source>
         <translation>Toplam Kayıp</translation>
     </message>
@@ -180,10 +180,10 @@ Kusurlu Çekirdek Ağırlığı</translation>
         <location filename="../artisanlib/colors.py" line="594" />
         <location filename="../artisanlib/designer.py" line="304" />
         <location filename="../artisanlib/phases.py" line="138" />
-        <location filename="../artisanlib/roast_properties.py" line="4353" />
-        <location filename="../artisanlib/roast_properties.py" line="3096" />
-        <location filename="../artisanlib/roast_properties.py" line="3093" />
-        <location filename="../artisanlib/roast_properties.py" line="3057" />
+        <location filename="../artisanlib/roast_properties.py" line="4355" />
+        <location filename="../artisanlib/roast_properties.py" line="3098" />
+        <location filename="../artisanlib/roast_properties.py" line="3095" />
+        <location filename="../artisanlib/roast_properties.py" line="3059" />
         <location filename="../artisanlib/wheels.py" line="75" />
         <location filename="../artisanlib/axis.py" line="341" />
         <source>Restore Defaults</source>
@@ -194,7 +194,7 @@ Kusurlu Çekirdek Ağırlığı</translation>
         <location filename="../artisanlib/wheels.py" line="229" />
         <location filename="../artisanlib/wheels.py" line="84" />
         <source>Close</source>
-        <translation>Bitir</translation>
+        <translation>Kapat</translation>
     </message>
     <message>
         <location filename="../artisanlib/wheels.py" line="141" />
@@ -208,11 +208,11 @@ Kusurlu Çekirdek Ağırlığı</translation>
     </message>
     <message>
         <location filename="../artisanlib/cup_profile.py" line="129" />
-        <location filename="../artisanlib/devices.py" line="315" />
+        <location filename="../artisanlib/devices.py" line="314" />
         <location filename="../artisanlib/alarms.py" line="101" />
-        <location filename="../artisanlib/dialogs.py" line="1231" />
+        <location filename="../artisanlib/dialogs.py" line="1232" />
         <location filename="../artisanlib/statistics.py" line="304" />
-        <location filename="../artisanlib/roast_properties.py" line="792" />
+        <location filename="../artisanlib/roast_properties.py" line="794" />
         <location filename="../artisanlib/events.py" line="723" />
         <location filename="../artisanlib/comparator.py" line="1006" />
         <location filename="../artisanlib/wheels.py" line="162" />
@@ -221,11 +221,11 @@ Kusurlu Çekirdek Ağırlığı</translation>
     </message>
     <message>
         <location filename="../artisanlib/cup_profile.py" line="136" />
-        <location filename="../artisanlib/devices.py" line="342" />
+        <location filename="../artisanlib/devices.py" line="341" />
         <location filename="../artisanlib/alarms.py" line="116" />
-        <location filename="../artisanlib/dialogs.py" line="1236" />
+        <location filename="../artisanlib/dialogs.py" line="1237" />
         <location filename="../artisanlib/statistics.py" line="312" />
-        <location filename="../artisanlib/roast_properties.py" line="798" />
+        <location filename="../artisanlib/roast_properties.py" line="800" />
         <location filename="../artisanlib/events.py" line="731" />
         <location filename="../artisanlib/comparator.py" line="1012" />
         <location filename="../artisanlib/wheels.py" line="169" />
@@ -249,7 +249,7 @@ Kusurlu Çekirdek Ağırlığı</translation>
         <translation>Aç</translation>
     </message>
     <message>
-        <location filename="../artisanlib/dashboard.py" line="307" />
+        <location filename="../artisanlib/dashboard.py" line="319" />
         <location filename="../artisanlib/wheels.py" line="598" />
         <source>Properties</source>
         <translation type="unfinished">Özellikler</translation>
@@ -275,7 +275,7 @@ Kusurlu Çekirdek Ağırlığı</translation>
     <message>
         <location filename="../artisanlib/alarms.py" line="131" />
         <location filename="../artisanlib/curves.py" line="1485" />
-        <location filename="../artisanlib/dashboard.py" line="342" />
+        <location filename="../artisanlib/dashboard.py" line="354" />
         <location filename="../artisanlib/background.py" line="95" />
         <location filename="../artisanlib/events.py" line="804" />
         <location filename="../artisanlib/pid_dialogs.py" line="2903" />
@@ -285,8 +285,8 @@ Kusurlu Çekirdek Ağırlığı</translation>
     </message>
     <message>
         <location filename="../artisanlib/alarms.py" line="137" />
-        <location filename="../artisanlib/dialogs.py" line="825" />
-        <location filename="../artisanlib/dialogs.py" line="752" />
+        <location filename="../artisanlib/dialogs.py" line="826" />
+        <location filename="../artisanlib/dialogs.py" line="753" />
         <location filename="../artisanlib/events.py" line="799" />
         <location filename="../artisanlib/pid_dialogs.py" line="2908" />
         <location filename="../artisanlib/pid_dialogs.py" line="968" />
@@ -294,19 +294,19 @@ Kusurlu Çekirdek Ağırlığı</translation>
         <translation>Kaydet</translation>
     </message>
     <message>
-        <location filename="../plus/schedule.py" line="2388" />
-        <location filename="../artisanlib/dialogs.py" line="1569" />
-        <location filename="../artisanlib/dialogs.py" line="1246" />
-        <location filename="../artisanlib/dialogs.py" line="654" />
-        <location filename="../artisanlib/dialogs.py" line="605" />
-        <location filename="../artisanlib/dialogs.py" line="196" />
-        <location filename="../artisanlib/dialogs.py" line="123" />
-        <location filename="../artisanlib/comm.py" line="218" />
+        <location filename="../plus/schedule.py" line="2390" />
+        <location filename="../artisanlib/dialogs.py" line="1570" />
+        <location filename="../artisanlib/dialogs.py" line="1247" />
+        <location filename="../artisanlib/dialogs.py" line="655" />
+        <location filename="../artisanlib/dialogs.py" line="606" />
+        <location filename="../artisanlib/dialogs.py" line="195" />
+        <location filename="../artisanlib/dialogs.py" line="122" />
+        <location filename="../artisanlib/comm.py" line="227" />
         <location filename="../artisanlib/pid_dialogs.py" line="2928" />
         <location filename="../artisanlib/pid_dialogs.py" line="2028" />
         <location filename="../artisanlib/pid_dialogs.py" line="991" />
         <source>OK</source>
-        <translation>ok</translation>
+        <translation>Tamam</translation>
     </message>
     <message>
         <location filename="../artisanlib/pid_dialogs.py" line="993" />
@@ -321,7 +321,7 @@ Kusurlu Çekirdek Ağırlığı</translation>
     <message>
         <location filename="../artisanlib/pid_dialogs.py" line="1143" />
         <source>RS</source>
-        <translation />
+        <translation>RS</translation>
     </message>
     <message>
         <location filename="../artisanlib/pid_dialogs.py" line="2017" />
@@ -344,13 +344,13 @@ Kusurlu Çekirdek Ağırlığı</translation>
         <location filename="../artisanlib/pid_dialogs.py" line="2929" />
         <location filename="../artisanlib/pid_dialogs.py" line="2023" />
         <source>PID OFF</source>
-        <translation>PID Açık</translation>
+        <translation>PID Kapalı</translation>
     </message>
     <message>
         <location filename="../artisanlib/pid_dialogs.py" line="2931" />
         <location filename="../artisanlib/pid_dialogs.py" line="2025" />
         <source>PID ON</source>
-        <translation>PID Kapalı</translation>
+        <translation>PID Açık</translation>
     </message>
     <message>
         <location filename="../artisanlib/pid_dialogs.py" line="2039" />
@@ -381,13 +381,13 @@ Kusurlu Çekirdek Ağırlığı</translation>
         <location filename="../artisanlib/pid_dialogs.py" line="3176" />
         <location filename="../artisanlib/pid_dialogs.py" line="2087" />
         <source>Autotune ON</source>
-        <translation>Autotune Aç</translation>
+        <translation>Otomatik Ayar Aç</translation>
     </message>
     <message>
         <location filename="../artisanlib/pid_dialogs.py" line="3178" />
         <location filename="../artisanlib/pid_dialogs.py" line="2089" />
         <source>Autotune OFF</source>
-        <translation>Autotune Kapat</translation>
+        <translation>Otomatik Ayar Kapat</translation>
     </message>
     <message>
         <location filename="../artisanlib/pid_dialogs.py" line="2091" />
@@ -423,7 +423,7 @@ Kusurlu Çekirdek Ağırlığı</translation>
     <message>
         <location filename="../artisanlib/pid_dialogs.py" line="2920" />
         <source>Read RS values</source>
-        <translation>RS Değerlerini Aç</translation>
+        <translation>RS Değerlerini Oku</translation>
     </message>
     <message>
         <location filename="../artisanlib/pid_dialogs.py" line="2922" />
@@ -522,15 +522,15 @@ Kusurlu Çekirdek Ağırlığı</translation>
     </message>
     <message>
         <location filename="../plus/blend.py" line="165" />
-        <location filename="../artisanlib/dialogs.py" line="1247" />
-        <location filename="../artisanlib/dialogs.py" line="980" />
-        <location filename="../artisanlib/dialogs.py" line="915" />
-        <location filename="../artisanlib/dialogs.py" line="826" />
-        <location filename="../artisanlib/dialogs.py" line="760" />
-        <location filename="../artisanlib/dialogs.py" line="655" />
-        <location filename="../artisanlib/dialogs.py" line="616" />
-        <location filename="../artisanlib/dialogs.py" line="124" />
-        <location filename="../artisanlib/comm.py" line="219" />
+        <location filename="../artisanlib/dialogs.py" line="1248" />
+        <location filename="../artisanlib/dialogs.py" line="981" />
+        <location filename="../artisanlib/dialogs.py" line="916" />
+        <location filename="../artisanlib/dialogs.py" line="827" />
+        <location filename="../artisanlib/dialogs.py" line="761" />
+        <location filename="../artisanlib/dialogs.py" line="656" />
+        <location filename="../artisanlib/dialogs.py" line="617" />
+        <location filename="../artisanlib/dialogs.py" line="123" />
+        <location filename="../artisanlib/comm.py" line="228" />
         <location filename="../artisanlib/pid_dialogs.py" line="3180" />
         <source>Cancel</source>
         <translation>İptal</translation>
@@ -547,11 +547,11 @@ Kusurlu Çekirdek Ağırlığı</translation>
     </message>
     <message>
         <location filename="../artisanlib/transposer.py" line="162" />
-        <location filename="../artisanlib/devices.py" line="174" />
-        <location filename="../artisanlib/devices.py" line="170" />
+        <location filename="../artisanlib/devices.py" line="173" />
+        <location filename="../artisanlib/devices.py" line="169" />
         <location filename="../artisanlib/alarms.py" line="151" />
         <location filename="../artisanlib/curves.py" line="933" />
-        <location filename="../artisanlib/roast_properties.py" line="3006" />
+        <location filename="../artisanlib/roast_properties.py" line="3008" />
         <location filename="../artisanlib/ports.py" line="854" />
         <location filename="../artisanlib/events.py" line="1111" />
         <location filename="../artisanlib/events.py" line="754" />
@@ -567,18 +567,18 @@ Kusurlu Çekirdek Ağırlığı</translation>
         <translation>Yol</translation>
     </message>
     <message>
-        <location filename="../artisanlib/devices.py" line="308" />
+        <location filename="../artisanlib/devices.py" line="307" />
         <location filename="../artisanlib/alarms.py" line="123" />
         <location filename="../artisanlib/statistics.py" line="329" />
         <location filename="../artisanlib/curves.py" line="91" />
-        <location filename="../artisanlib/roast_properties.py" line="3017" />
-        <location filename="../artisanlib/roast_properties.py" line="826" />
-        <location filename="../artisanlib/roast_properties.py" line="804" />
+        <location filename="../artisanlib/roast_properties.py" line="3019" />
+        <location filename="../artisanlib/roast_properties.py" line="828" />
+        <location filename="../artisanlib/roast_properties.py" line="806" />
         <location filename="../artisanlib/background.py" line="248" />
         <location filename="../artisanlib/background.py" line="229" />
         <location filename="../artisanlib/events.py" line="716" />
         <source>Copy table</source>
-        <translation type="unfinished">tabloyu kopyala</translation>
+        <translation>Tabloyu Kopyala</translation>
     </message>
     <message>
         <location filename="../artisanlib/alarms.py" line="108" />
@@ -590,7 +590,7 @@ Kusurlu Çekirdek Ağırlığı</translation>
     <message>
         <location filename="../artisanlib/events.py" line="771" />
         <source>Store Palette</source>
-        <translation>Mağaza Paleti</translation>
+        <translation>Paleti Kaydet</translation>
     </message>
     <message>
         <location filename="../artisanlib/events.py" line="776" />
@@ -601,11 +601,11 @@ Kusurlu Çekirdek Ağırlığı</translation>
         <location filename="../plus/blend.py" line="147" />
         <location filename="../artisanlib/transposer.py" line="147" />
         <location filename="../artisanlib/designer.py" line="296" />
-        <location filename="../artisanlib/roast_properties.py" line="6108" />
+        <location filename="../artisanlib/roast_properties.py" line="6110" />
         <location filename="../artisanlib/events.py" line="4132" />
         <location filename="../artisanlib/events.py" line="1311" />
         <source>Apply</source>
-        <translation>Uygulamak</translation>
+        <translation>Uygula</translation>
     </message>
     <message>
         <location filename="../artisanlib/ports.py" line="384" />
@@ -621,11 +621,11 @@ Kusurlu Çekirdek Ağırlığı</translation>
         <location filename="../artisanlib/ports.py" line="346" />
         <location filename="../artisanlib/ports.py" line="173" />
         <source>Stop</source>
-        <translation>Durmak</translation>
+        <translation>Durdur</translation>
     </message>
     <message>
-        <location filename="../artisanlib/devices.py" line="1764" />
-        <location filename="../artisanlib/devices.py" line="1679" />
+        <location filename="../artisanlib/devices.py" line="1763" />
+        <location filename="../artisanlib/devices.py" line="1678" />
         <location filename="../artisanlib/ports.py" line="1026" />
         <location filename="../artisanlib/ports.py" line="827" />
         <source>Scan</source>
@@ -633,8 +633,8 @@ Kusurlu Çekirdek Ağırlığı</translation>
     </message>
     <message>
         <location filename="../artisanlib/curves.py" line="1490" />
-        <location filename="../artisanlib/dashboard.py" line="343" />
-        <location filename="../artisanlib/roast_properties.py" line="774" />
+        <location filename="../artisanlib/dashboard.py" line="355" />
+        <location filename="../artisanlib/roast_properties.py" line="776" />
         <location filename="../artisanlib/background.py" line="100" />
         <source>Clear</source>
         <translation>Temizle</translation>
@@ -646,109 +646,109 @@ Kusurlu Çekirdek Ağırlığı</translation>
         <translation>Hizala</translation>
     </message>
     <message>
-        <location filename="../artisanlib/roast_properties.py" line="137" />
+        <location filename="../artisanlib/roast_properties.py" line="139" />
         <source>unit</source>
         <translation>Birim</translation>
     </message>
     <message>
-        <location filename="../artisanlib/roast_properties.py" line="1281" />
-        <location filename="../artisanlib/roast_properties.py" line="195" />
+        <location filename="../artisanlib/roast_properties.py" line="1283" />
+        <location filename="../artisanlib/roast_properties.py" line="197" />
         <source>in</source>
         <translation>giriş</translation>
     </message>
     <message>
-        <location filename="../artisanlib/roast_properties.py" line="1295" />
-        <location filename="../artisanlib/roast_properties.py" line="275" />
+        <location filename="../artisanlib/roast_properties.py" line="1297" />
+        <location filename="../artisanlib/roast_properties.py" line="277" />
         <source>out</source>
         <translation>Çıkış</translation>
     </message>
     <message>
-        <location filename="../artisanlib/roast_properties.py" line="768" />
+        <location filename="../artisanlib/roast_properties.py" line="770" />
         <source>Cluster</source>
         <translation>Küme</translation>
     </message>
     <message>
-        <location filename="../artisanlib/roast_properties.py" line="780" />
+        <location filename="../artisanlib/roast_properties.py" line="782" />
         <source>Create Alarms</source>
         <translation>Alarm Oluştur</translation>
     </message>
     <message>
-        <location filename="../artisanlib/roast_properties.py" line="786" />
+        <location filename="../artisanlib/roast_properties.py" line="788" />
         <source>Sort</source>
-        <translation>Düzenlemek</translation>
+        <translation>Sırala</translation>
     </message>
     <message>
-        <location filename="../artisanlib/devices.py" line="1780" />
-        <location filename="../artisanlib/devices.py" line="1695" />
-        <location filename="../artisanlib/roast_properties.py" line="1273" />
+        <location filename="../artisanlib/devices.py" line="1779" />
+        <location filename="../artisanlib/devices.py" line="1694" />
+        <location filename="../artisanlib/roast_properties.py" line="1275" />
         <source>Tare</source>
         <translation>Dara</translation>
     </message>
     <message>
-        <location filename="../artisanlib/roast_properties.py" line="1816" />
-        <location filename="../artisanlib/roast_properties.py" line="1310" />
+        <location filename="../artisanlib/roast_properties.py" line="1818" />
+        <location filename="../artisanlib/roast_properties.py" line="1312" />
         <source>defects</source>
         <translation>kusurlar</translation>
     </message>
     <message>
-        <location filename="../artisanlib/roast_properties.py" line="1816" />
-        <location filename="../artisanlib/roast_properties.py" line="1310" />
+        <location filename="../artisanlib/roast_properties.py" line="1818" />
+        <location filename="../artisanlib/roast_properties.py" line="1312" />
         <source>yield</source>
         <translation>verim</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="3219" />
-        <location filename="../artisanlib/roast_properties.py" line="1326" />
+        <location filename="../artisanlib/main.py" line="3217" />
+        <location filename="../artisanlib/roast_properties.py" line="1328" />
         <source>Update</source>
-        <translation>Güncelleştirme</translation>
+        <translation>Güncelle</translation>
     </message>
     <message>
-        <location filename="../artisanlib/roast_properties.py" line="4343" />
-        <location filename="../artisanlib/roast_properties.py" line="3091" />
-        <location filename="../artisanlib/roast_properties.py" line="3048" />
+        <location filename="../artisanlib/roast_properties.py" line="4345" />
+        <location filename="../artisanlib/roast_properties.py" line="3093" />
+        <location filename="../artisanlib/roast_properties.py" line="3050" />
         <source>Save Defaults</source>
         <translation>Varsayılanları Kaydet</translation>
     </message>
     <message>
-        <location filename="../artisanlib/dashboard.py" line="306" />
+        <location filename="../artisanlib/dashboard.py" line="318" />
         <source>Compare</source>
-        <translation>Karşılaştırmak</translation>
+        <translation>Karşılaştır</translation>
     </message>
     <message>
-        <location filename="../plus/schedule.py" line="2479" />
-        <location filename="../artisanlib/dashboard.py" line="309" />
+        <location filename="../plus/schedule.py" line="2481" />
+        <location filename="../artisanlib/dashboard.py" line="321" />
         <source>LOGIN TO UNLOCK</source>
-        <translation>KİLİDİ ​​AÇMAK İÇİN GİRİŞ YAPIN</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/dashboard.py" line="344" />
-        <source>Create</source>
-        <translation>Yaratmak</translation>
+        <translation>KİLİDİ AÇMAK İÇİN GİRİŞ YAPIN</translation>
     </message>
     <message>
         <location filename="../artisanlib/dashboard.py" line="356" />
-        <source>Documentation</source>
-        <translation type="unfinished">Doküman</translation>
+        <source>Create</source>
+        <translation>Oluştur</translation>
     </message>
     <message>
-        <location filename="../artisanlib/dashboard.py" line="357" />
+        <location filename="../artisanlib/dashboard.py" line="368" />
+        <source>Documentation</source>
+        <translation>Dokümantasyon</translation>
+    </message>
+    <message>
+        <location filename="../artisanlib/dashboard.py" line="369" />
         <source>User Forum</source>
         <translation>Kullanıcı Forumu</translation>
     </message>
     <message>
-        <location filename="../artisanlib/dashboard.py" line="358" />
+        <location filename="../artisanlib/dashboard.py" line="370" />
         <source>Report an Issue</source>
         <translation>Bir sorun bildirin</translation>
     </message>
     <message>
-        <location filename="../artisanlib/dashboard.py" line="359" />
+        <location filename="../artisanlib/dashboard.py" line="371" />
         <source>Web Platform</source>
-        <translation type="unfinished" />
+        <translation>Web Platformu</translation>
     </message>
     <message>
-        <location filename="../artisanlib/dashboard.py" line="376" />
+        <location filename="../artisanlib/dashboard.py" line="388" />
         <source>DONATE</source>
-        <translation>BAĞIŞ YAPMAK</translation>
+        <translation>BAĞIŞ YAP</translation>
     </message>
     <message>
         <location filename="../artisanlib/curves.py" line="877" />
@@ -813,28 +813,28 @@ Cihaz Oluştur</translation>
     </message>
     <message>
         <location filename="../artisanlib/transposer.py" line="155" />
-        <location filename="../artisanlib/devices.py" line="329" />
-        <location filename="../artisanlib/devices.py" line="325" />
+        <location filename="../artisanlib/devices.py" line="328" />
+        <location filename="../artisanlib/devices.py" line="324" />
         <location filename="../artisanlib/alarms.py" line="164" />
         <location filename="../artisanlib/statistics.py" line="341" />
         <source>Reset</source>
         <translation>Sıfırla</translation>
     </message>
     <message>
-        <location filename="../artisanlib/dialogs.py" line="824" />
-        <location filename="../artisanlib/dialogs.py" line="756" />
+        <location filename="../artisanlib/dialogs.py" line="825" />
+        <location filename="../artisanlib/dialogs.py" line="757" />
         <source>Discard</source>
-        <translation>Atın</translation>
+        <translation>Vazgeç</translation>
     </message>
     <message>
-        <location filename="../artisanlib/dialogs.py" line="978" />
-        <location filename="../artisanlib/dialogs.py" line="907" />
+        <location filename="../artisanlib/dialogs.py" line="979" />
+        <location filename="../artisanlib/dialogs.py" line="908" />
         <source>Yes</source>
         <translation type="unfinished">Evet</translation>
     </message>
     <message>
-        <location filename="../artisanlib/dialogs.py" line="979" />
-        <location filename="../artisanlib/dialogs.py" line="911" />
+        <location filename="../artisanlib/dialogs.py" line="980" />
+        <location filename="../artisanlib/dialogs.py" line="912" />
         <source>No</source>
         <translation>HAYIR</translation>
     </message>
@@ -851,158 +851,158 @@ Cihaz Oluştur</translation>
     <message>
         <location filename="../artisanlib/alarms.py" line="228" />
         <source>Store Alarm Set</source>
-        <translation>Mağaza Alarmı Ayarlandı</translation>
+        <translation>Alarm Setini Kaydet</translation>
     </message>
     <message>
         <location filename="../artisanlib/alarms.py" line="233" />
         <source>Activate Alarm Set</source>
-        <translation>Alarmı Etkinleştir Ayarla</translation>
+        <translation>Alarm Setini Etkinleştir</translation>
     </message>
     <message>
         <location filename="../artisanlib/colors.py" line="192" />
-        <location filename="../artisanlib/main.py" line="2375" />
+        <location filename="../artisanlib/main.py" line="2373" />
         <source>Text</source>
         <translation>Metin</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="13338" />
-        <location filename="../artisanlib/canvas.py" line="7836" />
-        <location filename="../artisanlib/main.py" line="2870" />
+        <location filename="../artisanlib/canvas.py" line="13368" />
+        <location filename="../artisanlib/canvas.py" line="7845" />
+        <location filename="../artisanlib/main.py" line="2868" />
         <source>ON</source>
         <translation>Çalıştır</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="14087" />
-        <location filename="../artisanlib/canvas.py" line="11554" />
-        <location filename="../artisanlib/canvas.py" line="7842" />
-        <location filename="../artisanlib/main.py" line="2882" />
+        <location filename="../artisanlib/canvas.py" line="14118" />
+        <location filename="../artisanlib/canvas.py" line="11570" />
+        <location filename="../artisanlib/canvas.py" line="7851" />
+        <location filename="../artisanlib/main.py" line="2880" />
         <source>START</source>
         <translation>Başlat</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="2894" />
+        <location filename="../artisanlib/main.py" line="2892" />
         <source>RESET</source>
         <translation>Sıfırla</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="2904" />
+        <location filename="../artisanlib/main.py" line="2902" />
         <source>CONTROL</source>
         <translation>Kontrol</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="2931" />
+        <location filename="../artisanlib/main.py" line="2929" />
         <source>CHARGE</source>
         <translation>Giriş</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="2936" />
+        <location filename="../artisanlib/main.py" line="2934" />
         <source>FC
 START</source>
         <translation>İlk Çatlama Başlangıcı</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="2940" />
+        <location filename="../artisanlib/main.py" line="2938" />
         <source>FC
 END</source>
         <translation>İlk Çatlama Sonu</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="2944" />
+        <location filename="../artisanlib/main.py" line="2942" />
         <source>SC
 START</source>
         <translation>İkinci Çatlama Başlangıcı</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="2948" />
+        <location filename="../artisanlib/main.py" line="2946" />
         <source>SC
 END</source>
         <translation>İkinci Çatlama Sonu</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="2953" />
+        <location filename="../artisanlib/main.py" line="2951" />
         <source>DROP</source>
         <translation>Bitiş</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="2958" />
+        <location filename="../artisanlib/main.py" line="2956" />
         <source>EVENT</source>
         <translation>Olay</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="2965" />
+        <location filename="../artisanlib/main.py" line="2963" />
         <source>SV +5</source>
         <translation>SV +5</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="2969" />
+        <location filename="../artisanlib/main.py" line="2967" />
         <source>SV +10</source>
         <translation>SV +10</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="2973" />
+        <location filename="../artisanlib/main.py" line="2971" />
         <source>SV +20</source>
         <translation>SV +20</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="2977" />
+        <location filename="../artisanlib/main.py" line="2975" />
         <source>SV -20</source>
         <translation>SV -20</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="2981" />
+        <location filename="../artisanlib/main.py" line="2979" />
         <source>SV -10</source>
         <translation>SV -10</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="2985" />
+        <location filename="../artisanlib/main.py" line="2983" />
         <source>SV -5</source>
         <translation>SV -5</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="3015" />
+        <location filename="../artisanlib/main.py" line="3013" />
         <source>DRY
 END</source>
         <translation>Kurumanın Bitişi</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="3020" />
+        <location filename="../artisanlib/main.py" line="3018" />
         <source>COOL
 END</source>
         <translation>Soğutma Bitişi</translation>
     </message>
     <message>
-        <location filename="../artisanlib/devices.py" line="181" />
-        <location filename="../artisanlib/devices.py" line="160" />
+        <location filename="../artisanlib/devices.py" line="180" />
+        <location filename="../artisanlib/devices.py" line="159" />
         <source>Select</source>
         <translation>Seç</translation>
     </message>
     <message>
-        <location filename="../artisanlib/devices.py" line="1525" />
-        <location filename="../artisanlib/devices.py" line="348" />
+        <location filename="../artisanlib/devices.py" line="1524" />
+        <location filename="../artisanlib/devices.py" line="347" />
         <source>Update profile</source>
         <translation>Profili güncelle</translation>
     </message>
     <message>
         <location filename="../artisanlib/colors.py" line="172" />
-        <location filename="../artisanlib/canvas.py" line="11698" />
+        <location filename="../artisanlib/canvas.py" line="11714" />
         <source>Finishing Phase</source>
         <translation>Bitiş/Gelişim Aşaması</translation>
     </message>
     <message>
         <location filename="../artisanlib/colors.py" line="167" />
-        <location filename="../artisanlib/canvas.py" line="11706" />
+        <location filename="../artisanlib/canvas.py" line="11722" />
         <source>Maillard Phase</source>
-        <translation>Maillerd Aşaması</translation>
+        <translation>Maillard Aşaması</translation>
     </message>
     <message>
         <location filename="../artisanlib/colors.py" line="162" />
-        <location filename="../artisanlib/canvas.py" line="11713" />
+        <location filename="../artisanlib/canvas.py" line="11729" />
         <source>Drying Phase</source>
         <translation>Kuruma Aşaması</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="13983" />
-        <location filename="../artisanlib/canvas.py" line="13147" />
+        <location filename="../artisanlib/canvas.py" line="14014" />
+        <location filename="../artisanlib/canvas.py" line="13177" />
         <source>OFF</source>
         <translation>Kapat</translation>
     </message>
@@ -1060,7 +1060,7 @@ END</source>
     <message>
         <location filename="../artisanlib/colors.py" line="182" />
         <source>Bars Bkgnd</source>
-        <translation>Eğrilerin Arkpln</translation>
+        <translation>Çubuk Arka Planı</translation>
     </message>
     <message>
         <location filename="../artisanlib/colors.py" line="187" />
@@ -1172,7 +1172,7 @@ END</source>
         <translation>PDF olarak kaydet</translation>
     </message>
     <message>
-        <location filename="../plus/schedule.py" line="2010" />
+        <location filename="../plus/schedule.py" line="2012" />
         <source>CREATE SCHEDULE</source>
         <translation>PROGRAM OLUŞTUR</translation>
     </message>
@@ -1274,16 +1274,16 @@ END</source>
         <translation>Sıcaklık</translation>
     </message>
     <message>
-        <location filename="../artisanlib/devices.py" line="98" />
-        <location filename="../artisanlib/devices.py" line="92" />
-        <location filename="../artisanlib/comm.py" line="208" />
+        <location filename="../artisanlib/devices.py" line="97" />
+        <location filename="../artisanlib/devices.py" line="91" />
+        <location filename="../artisanlib/comm.py" line="217" />
         <location filename="../artisanlib/axis.py" line="288" />
         <source>ET</source>
         <translation>ET</translation>
     </message>
     <message>
-        <location filename="../artisanlib/devices.py" line="101" />
-        <location filename="../artisanlib/devices.py" line="95" />
+        <location filename="../artisanlib/devices.py" line="100" />
+        <location filename="../artisanlib/devices.py" line="94" />
         <location filename="../artisanlib/axis.py" line="290" />
         <source>BT</source>
         <translation>BT</translation>
@@ -1335,7 +1335,7 @@ END</source>
     <message>
         <location filename="../artisanlib/autosave.py" line="71" />
         <source>Autosave [a]</source>
-        <translation>Otomatik Kaydetmek(a)</translation>
+        <translation>Otomatik Kaydet [a]</translation>
     </message>
     <message>
         <location filename="../artisanlib/autosave.py" line="75" />
@@ -1367,7 +1367,7 @@ END</source>
     <message>
         <location filename="../artisanlib/events.py" line="323" />
         <source>Descr.</source>
-        <translation>Açklma.</translation>
+        <translation>Açıkl.</translation>
     </message>
     <message>
         <location filename="../artisanlib/events.py" line="597" />
@@ -1414,22 +1414,22 @@ END</source>
     <message>
         <location filename="../artisanlib/ports.py" line="107" />
         <source>Fct. 3</source>
-        <translation>gerçek 3</translation>
+        <translation>İşlev 3</translation>
     </message>
     <message>
         <location filename="../artisanlib/ports.py" line="110" />
         <source>Fct. 4</source>
-        <translation>gerçek 4</translation>
+        <translation>İşlev 4</translation>
     </message>
     <message>
         <location filename="../artisanlib/ports.py" line="286" />
         <source>Int</source>
-        <translation>iç</translation>
+        <translation>Tamsayı</translation>
     </message>
     <message>
         <location filename="../artisanlib/ports.py" line="289" />
         <source>Float</source>
-        <translation>Basmak</translation>
+        <translation>Ondalık</translation>
     </message>
     <message>
         <location filename="../artisanlib/ports.py" line="1470" />
@@ -1442,7 +1442,7 @@ END</source>
         <translation>Bitişte Kapat</translation>
     </message>
     <message>
-        <location filename="../plus/schedule.py" line="1603" />
+        <location filename="../plus/schedule.py" line="1605" />
         <location filename="../artisanlib/curves.py" line="1128" />
         <location filename="../artisanlib/curves.py" line="1033" />
         <location filename="../artisanlib/curves.py" line="1027" />
@@ -1461,7 +1461,7 @@ END</source>
     <message>
         <location filename="../artisanlib/background.py" line="282" />
         <source>Playback Aid</source>
-        <translation>Arkaplan Yardımı</translation>
+        <translation>Oynatma Yardımı</translation>
     </message>
     <message>
         <location filename="../artisanlib/curves.py" line="1315" />
@@ -1482,7 +1482,7 @@ END</source>
     <message>
         <location filename="../artisanlib/background.py" line="313" />
         <source>Clear template before loading</source>
-        <translation>Yüklemeden önce şablonu temizleyin.</translation>
+        <translation>Yüklemeden önce şablonu temizle</translation>
     </message>
     <message>
         <location filename="../artisanlib/background.py" line="318" />
@@ -1495,90 +1495,90 @@ END</source>
         <translation>Profil yüklenirken şablonu gizle</translation>
     </message>
     <message>
-        <location filename="../artisanlib/roast_properties.py" line="740" />
+        <location filename="../artisanlib/roast_properties.py" line="742" />
         <source>Delete properties on RESET</source>
         <translation>SIFIRLA işleminde özellikleri sil</translation>
     </message>
     <message>
-        <location filename="../artisanlib/roast_properties.py" line="744" />
+        <location filename="../artisanlib/roast_properties.py" line="746" />
         <source>Open on CHARGE</source>
         <translation>Girişte aç</translation>
     </message>
     <message>
-        <location filename="../artisanlib/roast_properties.py" line="749" />
+        <location filename="../artisanlib/roast_properties.py" line="751" />
         <source>Open on DROP</source>
         <translation>Bitişte Aç</translation>
     </message>
     <message>
-        <location filename="../artisanlib/roast_properties.py" line="845" />
+        <location filename="../artisanlib/roast_properties.py" line="847" />
         <source>Show Always</source>
         <translation>Her Zaman Göster</translation>
     </message>
     <message>
         <location filename="../artisanlib/main.py" line="24130" />
-        <location filename="../artisanlib/roast_properties.py" line="1233" />
+        <location filename="../artisanlib/roast_properties.py" line="1235" />
         <source>Heavy FC</source>
         <translation>Yoğun İlk Çatlama</translation>
     </message>
     <message>
         <location filename="../artisanlib/main.py" line="24132" />
-        <location filename="../artisanlib/roast_properties.py" line="1236" />
+        <location filename="../artisanlib/roast_properties.py" line="1238" />
         <source>Low FC</source>
         <translation>Zayıf İlk Çatlama</translation>
     </message>
     <message>
         <location filename="../artisanlib/main.py" line="24134" />
-        <location filename="../artisanlib/roast_properties.py" line="1239" />
+        <location filename="../artisanlib/roast_properties.py" line="1241" />
         <source>Light Cut</source>
         <translatorcomment>Kavrulma rengi açık, yetersiz gelişmiş</translatorcomment>
         <translation>Açık Kesim</translation>
     </message>
     <message>
         <location filename="../artisanlib/main.py" line="24136" />
-        <location filename="../artisanlib/roast_properties.py" line="1242" />
+        <location filename="../artisanlib/roast_properties.py" line="1244" />
         <source>Dark Cut</source>
         <translatorcomment>Kavrulma aşırı ilerlemiş, yanmaya yakın</translatorcomment>
         <translation>Koyu Kesim</translation>
     </message>
     <message>
         <location filename="../artisanlib/main.py" line="24138" />
-        <location filename="../artisanlib/roast_properties.py" line="1245" />
+        <location filename="../artisanlib/roast_properties.py" line="1247" />
         <source>Drops</source>
         <translatorcomment>Kavurma veya taşıma sırasında parçalanmış çekirdekler</translatorcomment>
         <translation>Kırık Çekirdekler</translation>
     </message>
     <message>
         <location filename="../artisanlib/main.py" line="24140" />
-        <location filename="../artisanlib/roast_properties.py" line="1248" />
+        <location filename="../artisanlib/roast_properties.py" line="1250" />
         <source>Oily</source>
         <translation>Yağlı</translation>
     </message>
     <message>
         <location filename="../artisanlib/main.py" line="24142" />
-        <location filename="../artisanlib/roast_properties.py" line="1251" />
+        <location filename="../artisanlib/roast_properties.py" line="1253" />
         <source>Uneven</source>
         <translation>Homojen Olmayan Renk</translation>
     </message>
     <message>
         <location filename="../artisanlib/main.py" line="24144" />
-        <location filename="../artisanlib/roast_properties.py" line="1253" />
+        <location filename="../artisanlib/roast_properties.py" line="1255" />
         <source>Tipping</source>
         <translation>Uç Kararması</translation>
     </message>
     <message>
         <location filename="../artisanlib/main.py" line="24146" />
-        <location filename="../artisanlib/roast_properties.py" line="1255" />
+        <location filename="../artisanlib/roast_properties.py" line="1257" />
         <source>Scorching</source>
         <translation>Yüzey Yanığı</translation>
     </message>
     <message>
         <location filename="../artisanlib/main.py" line="24148" />
-        <location filename="../artisanlib/roast_properties.py" line="1257" />
+        <location filename="../artisanlib/roast_properties.py" line="1259" />
         <source>Divots</source>
         <translation>İçe Çökme/Göçük</translation>
     </message>
     <message>
-        <location filename="../artisanlib/roast_properties.py" line="1487" />
+        <location filename="../artisanlib/roast_properties.py" line="1489" />
         <source>Standard bean labels</source>
         <translation>Standart Çekirdek Etiketleri</translation>
     </message>
@@ -1590,7 +1590,7 @@ END</source>
     <message>
         <location filename="../artisanlib/phases.py" line="115" />
         <source>From Background</source>
-        <translation>Arka Plandan Aş</translation>
+        <translation>Arka Plandan</translation>
     </message>
     <message>
         <location filename="../artisanlib/phases.py" line="118" />
@@ -1658,7 +1658,7 @@ END</source>
         <translation>Projeksiyon/Tahmin</translation>
     </message>
     <message>
-        <location filename="../artisanlib/devices.py" line="104" />
+        <location filename="../artisanlib/devices.py" line="103" />
         <location filename="../artisanlib/curves.py" line="540" />
         <source>Swap</source>
         <translation>Yer Değiştir</translation>
@@ -1735,7 +1735,7 @@ END</source>
         <translation>Özeti göster</translation>
     </message>
     <message>
-        <location filename="../artisanlib/dialogs.py" line="1427" />
+        <location filename="../artisanlib/dialogs.py" line="1428" />
         <source>Use landmarks only</source>
         <translation>Yalnızca yer işaretlerini kullanın</translation>
     </message>
@@ -1755,22 +1755,22 @@ END</source>
         <translation>Asla sayacın üzerine yazma</translation>
     </message>
     <message>
-        <location filename="../artisanlib/devices.py" line="157" />
+        <location filename="../artisanlib/devices.py" line="156" />
         <source>Output</source>
         <translation>Çıktı</translation>
     </message>
     <message>
-        <location filename="../artisanlib/devices.py" line="213" />
+        <location filename="../artisanlib/devices.py" line="212" />
         <source>PID Duty/Power LCDs</source>
         <translation>PID Görev / Güç LCD'leri</translation>
     </message>
     <message>
-        <location filename="../artisanlib/devices.py" line="216" />
+        <location filename="../artisanlib/devices.py" line="215" />
         <source>Modbus Port</source>
         <translation>Modbus Bağlantı Noktası</translation>
     </message>
     <message>
-        <location filename="../artisanlib/devices.py" line="256" />
+        <location filename="../artisanlib/devices.py" line="255" />
         <source>PID Firmware</source>
         <translation>PID Yazılımı</translation>
     </message>
@@ -1870,23 +1870,23 @@ END</source>
     <message>
         <location filename="../artisanlib/axis.py" line="160" />
         <source>lower center</source>
-        <translation>Merkezin Aşağısı</translation>
+        <translation>Alt Orta</translation>
     </message>
     <message>
         <location filename="../artisanlib/axis.py" line="161" />
         <source>upper center</source>
-        <translation>Merkezin Üstü</translation>
+        <translation>Üst Orta</translation>
     </message>
     <message>
         <location filename="../artisanlib/axis.py" line="162" />
         <source>center</source>
-        <translation>ortaya</translation>
+        <translation>orta</translation>
     </message>
     <message>
         <location filename="../artisanlib/comparator.py" line="1020" />
         <location filename="../artisanlib/axis.py" line="213" />
         <source>Roast</source>
-        <translation>Kavur</translation>
+        <translation>Kavurma</translation>
     </message>
     <message>
         <location filename="../artisanlib/comparator.py" line="1021" />
@@ -1981,13 +1981,13 @@ END</source>
         <translation>Radyal</translation>
     </message>
     <message>
-        <location filename="../artisanlib/alarms.py" line="974" />
+        <location filename="../artisanlib/alarms.py" line="976" />
         <location filename="../artisanlib/pid_dialogs.py" line="883" />
         <source>Pop Up</source>
         <translation>Açılır Pencere</translation>
     </message>
     <message>
-        <location filename="../artisanlib/alarms.py" line="975" />
+        <location filename="../artisanlib/alarms.py" line="977" />
         <location filename="../artisanlib/events.py" line="1407" />
         <location filename="../artisanlib/events.py" line="849" />
         <location filename="../artisanlib/events.py" line="136" />
@@ -1996,17 +1996,17 @@ END</source>
         <translation>Programı Çağır</translation>
     </message>
     <message>
-        <location filename="../artisanlib/alarms.py" line="976" />
+        <location filename="../artisanlib/alarms.py" line="978" />
         <location filename="../artisanlib/events.py" line="302" />
         <location filename="../artisanlib/pid_dialogs.py" line="885" />
         <source>Event Button</source>
         <translation>Olay Düğmesi</translation>
     </message>
     <message>
+        <location filename="../artisanlib/alarms.py" line="982" />
+        <location filename="../artisanlib/alarms.py" line="981" />
         <location filename="../artisanlib/alarms.py" line="980" />
         <location filename="../artisanlib/alarms.py" line="979" />
-        <location filename="../artisanlib/alarms.py" line="978" />
-        <location filename="../artisanlib/alarms.py" line="977" />
         <location filename="../artisanlib/pid_dialogs.py" line="889" />
         <location filename="../artisanlib/pid_dialogs.py" line="888" />
         <location filename="../artisanlib/pid_dialogs.py" line="887" />
@@ -2015,19 +2015,19 @@ END</source>
         <translation>Kaydırıcı</translation>
     </message>
     <message>
-        <location filename="../artisanlib/alarms.py" line="981" />
-        <location filename="../artisanlib/alarms.py" line="919" />
+        <location filename="../artisanlib/alarms.py" line="983" />
+        <location filename="../artisanlib/alarms.py" line="921" />
         <location filename="../artisanlib/pid_dialogs.py" line="890" />
         <source>START</source>
         <translation>BAŞLAT</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="18502" />
-        <location filename="../artisanlib/alarms.py" line="988" />
-        <location filename="../artisanlib/alarms.py" line="928" />
+        <location filename="../artisanlib/canvas.py" line="18535" />
+        <location filename="../artisanlib/alarms.py" line="990" />
+        <location filename="../artisanlib/alarms.py" line="930" />
         <location filename="../artisanlib/curves.py" line="2262" />
-        <location filename="../artisanlib/roast_properties.py" line="4677" />
-        <location filename="../artisanlib/roast_properties.py" line="724" />
+        <location filename="../artisanlib/roast_properties.py" line="4679" />
+        <location filename="../artisanlib/roast_properties.py" line="726" />
         <location filename="../artisanlib/background.py" line="1120" />
         <location filename="../artisanlib/events.py" line="1526" />
         <location filename="../artisanlib/pid_dialogs.py" line="897" />
@@ -2035,64 +2035,64 @@ END</source>
         <translation>Soğutma Sonu</translation>
     </message>
     <message>
-        <location filename="../artisanlib/alarms.py" line="989" />
+        <location filename="../artisanlib/alarms.py" line="991" />
         <location filename="../artisanlib/events.py" line="2980" />
         <location filename="../artisanlib/pid_dialogs.py" line="898" />
         <source>OFF</source>
         <translation>Kapat</translation>
     </message>
     <message>
-        <location filename="../artisanlib/alarms.py" line="991" />
+        <location filename="../artisanlib/alarms.py" line="993" />
         <location filename="../artisanlib/pid_dialogs.py" line="900" />
         <source>RampSoak ON</source>
         <translation>Islatma Rampasını Aç</translation>
     </message>
     <message>
-        <location filename="../artisanlib/alarms.py" line="992" />
+        <location filename="../artisanlib/alarms.py" line="994" />
         <location filename="../artisanlib/pid_dialogs.py" line="901" />
         <source>RampSoak OFF</source>
         <translation>Islatma Rampasını Kapat</translation>
     </message>
     <message>
-        <location filename="../artisanlib/alarms.py" line="993" />
+        <location filename="../artisanlib/alarms.py" line="995" />
         <location filename="../artisanlib/pid_dialogs.py" line="902" />
         <source>PID ON</source>
         <translation>PID AÇIK</translation>
     </message>
     <message>
-        <location filename="../artisanlib/alarms.py" line="994" />
+        <location filename="../artisanlib/alarms.py" line="996" />
         <location filename="../artisanlib/pid_dialogs.py" line="903" />
         <source>PID OFF</source>
         <translation>PID KAPALI</translation>
     </message>
     <message>
-        <location filename="../artisanlib/alarms.py" line="995" />
+        <location filename="../artisanlib/alarms.py" line="997" />
         <location filename="../artisanlib/pid_dialogs.py" line="904" />
         <source>SV</source>
         <translation>SV</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="12483" />
-        <location filename="../artisanlib/alarms.py" line="996" />
+        <location filename="../artisanlib/main.py" line="12482" />
+        <location filename="../artisanlib/alarms.py" line="998" />
         <location filename="../artisanlib/pid_dialogs.py" line="905" />
         <source>Playback ON</source>
         <translation>Oynatma AÇIK</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="12485" />
-        <location filename="../artisanlib/alarms.py" line="997" />
+        <location filename="../artisanlib/main.py" line="12484" />
+        <location filename="../artisanlib/alarms.py" line="999" />
         <location filename="../artisanlib/pid_dialogs.py" line="906" />
         <source>Playback OFF</source>
         <translation>Oynatma KAPALI</translation>
     </message>
     <message>
-        <location filename="../artisanlib/alarms.py" line="998" />
+        <location filename="../artisanlib/alarms.py" line="1000" />
         <location filename="../artisanlib/pid_dialogs.py" line="907" />
         <source>Set Canvas Color</source>
         <translation>Kanvas Rengini Ayarla</translation>
     </message>
     <message>
-        <location filename="../artisanlib/alarms.py" line="999" />
+        <location filename="../artisanlib/alarms.py" line="1001" />
         <location filename="../artisanlib/pid_dialogs.py" line="908" />
         <source>Reset Canvas Color</source>
         <translation>Kanvas Rengini Sıfırla</translation>
@@ -2156,7 +2156,7 @@ END</source>
         <location filename="../artisanlib/events.py" line="1414" />
         <location filename="../artisanlib/events.py" line="144" />
         <source>p-i-d</source>
-        <translation />
+        <translation>p-i-d</translation>
     </message>
     <message>
         <location filename="../artisanlib/events.py" line="1415" />
@@ -2303,8 +2303,8 @@ END</source>
         <translation>Çekirdek Sıcaklığı</translation>
     </message>
     <message>
-        <location filename="../artisanlib/alarms.py" line="918" />
-        <location filename="../artisanlib/alarms.py" line="887" />
+        <location filename="../artisanlib/alarms.py" line="920" />
+        <location filename="../artisanlib/alarms.py" line="889" />
         <location filename="../artisanlib/events.py" line="2981" />
         <source>ON</source>
         <translation>Aç</translation>
@@ -2359,7 +2359,7 @@ END</source>
     <message>
         <location filename="../artisanlib/calculator.py" line="115" />
         <source>quart</source>
-        <translation>Çeyrek</translation>
+        <translation>Quart</translation>
     </message>
     <message>
         <location filename="../artisanlib/calculator.py" line="116" />
@@ -2447,12 +2447,12 @@ END</source>
         <translation>Yeşil Ağırlığı</translation>
     </message>
     <message>
-        <location filename="../artisanlib/alarms.py" line="921" />
+        <location filename="../artisanlib/alarms.py" line="923" />
         <source>TP</source>
         <translation>Dönüş Noktası</translation>
     </message>
     <message>
-        <location filename="../artisanlib/alarms.py" line="929" />
+        <location filename="../artisanlib/alarms.py" line="931" />
         <source>If Alarm</source>
         <translation>Eğer Alarm</translation>
     </message>
@@ -2463,66 +2463,66 @@ END</source>
         <translation>Dijital</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="1425" />
-        <location filename="../artisanlib/canvas.py" line="1418" />
-        <location filename="../artisanlib/canvas.py" line="1174" />
+        <location filename="../artisanlib/canvas.py" line="1431" />
+        <location filename="../artisanlib/canvas.py" line="1424" />
+        <location filename="../artisanlib/canvas.py" line="1180" />
         <source>Air</source>
         <translation>Hava</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="1433" />
-        <location filename="../artisanlib/canvas.py" line="1426" />
-        <location filename="../artisanlib/canvas.py" line="1419" />
-        <location filename="../artisanlib/canvas.py" line="1175" />
+        <location filename="../artisanlib/canvas.py" line="1439" />
+        <location filename="../artisanlib/canvas.py" line="1432" />
+        <location filename="../artisanlib/canvas.py" line="1425" />
+        <location filename="../artisanlib/canvas.py" line="1181" />
         <source>Drum</source>
         <translation>Tambur</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="1427" />
-        <location filename="../artisanlib/canvas.py" line="1420" />
-        <location filename="../artisanlib/canvas.py" line="1176" />
+        <location filename="../artisanlib/canvas.py" line="1433" />
+        <location filename="../artisanlib/canvas.py" line="1426" />
+        <location filename="../artisanlib/canvas.py" line="1182" />
         <source>Damper</source>
         <translation>Damper</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="1428" />
-        <location filename="../artisanlib/canvas.py" line="1421" />
-        <location filename="../artisanlib/canvas.py" line="1177" />
+        <location filename="../artisanlib/canvas.py" line="1434" />
+        <location filename="../artisanlib/canvas.py" line="1427" />
+        <location filename="../artisanlib/canvas.py" line="1183" />
         <source>Burner</source>
         <translation>Brülör</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="1204" />
+        <location filename="../artisanlib/canvas.py" line="1210" />
         <source>Propane Gas (LPG)</source>
         <translation>Propan Gazı (LPG)</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="1205" />
+        <location filename="../artisanlib/canvas.py" line="1211" />
         <source>Natural Gas (NG)</source>
         <translation>Doğal Gaz (NG)</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="1206" />
+        <location filename="../artisanlib/canvas.py" line="1212" />
         <source>Electric</source>
         <translation>Elektrik</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="1432" />
+        <location filename="../artisanlib/canvas.py" line="1438" />
         <source>Fan</source>
         <translation>Fan</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="1434" />
+        <location filename="../artisanlib/canvas.py" line="1440" />
         <source>Cooling</source>
         <translation>Soğutma</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="1435" />
+        <location filename="../artisanlib/canvas.py" line="1441" />
         <source>Heater</source>
         <translation>Isıtıcı</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="2067" />
+        <location filename="../artisanlib/canvas.py" line="2073" />
         <source>Elec</source>
         <translation>Elektrikli</translation>
     </message>
@@ -2581,83 +2581,83 @@ END</source>
 </context><context>
     <name>Contextual Menu</name>
     <message>
-        <location filename="../artisanlib/canvas.py" line="18271" />
+        <location filename="../artisanlib/canvas.py" line="18304" />
         <source>Add point</source>
         <translation>Nokta Ekle</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="18275" />
+        <location filename="../artisanlib/canvas.py" line="18308" />
         <source>Remove point</source>
         <translation>Noktayı Kaldır</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="18281" />
+        <location filename="../artisanlib/canvas.py" line="18314" />
         <source>Load points</source>
         <translation>Noktaları Yükle</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="18285" />
+        <location filename="../artisanlib/canvas.py" line="18318" />
         <source>Save points</source>
         <translation>Noktaları Kaydet</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="18291" />
+        <location filename="../artisanlib/canvas.py" line="18324" />
         <source>Reset</source>
-        <translation type="unfinished">Geriye almak</translation>
+        <translation>Sıfırla</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="18295" />
+        <location filename="../artisanlib/canvas.py" line="18328" />
         <source>Config...</source>
         <translation>Yapılandır...</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="19109" />
-        <location filename="../artisanlib/canvas.py" line="18301" />
+        <location filename="../artisanlib/canvas.py" line="19142" />
+        <location filename="../artisanlib/canvas.py" line="18334" />
         <source>Exit</source>
         <translation>Çıkış</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="19093" />
+        <location filename="../artisanlib/canvas.py" line="19126" />
         <source>Add to cupping notes</source>
-        <translation>Kupalama notlarına ekle</translation>
+        <translation>Cupping notlarına ekle</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="19097" />
+        <location filename="../artisanlib/canvas.py" line="19130" />
         <source>Add to roasting notes</source>
         <translation>Kavurma notlarına ekle</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="19103" />
+        <location filename="../artisanlib/canvas.py" line="19136" />
         <source>Edit</source>
         <translation>Düzenle</translation>
     </message>
     <message>
-        <location filename="../plus/schedule.py" line="1577" />
+        <location filename="../plus/schedule.py" line="1579" />
         <source>All batches prepared</source>
         <translation>Tüm Partiler Hazırlandı</translation>
     </message>
     <message>
-        <location filename="../plus/schedule.py" line="1580" />
+        <location filename="../plus/schedule.py" line="1582" />
         <source>One more batch prepared</source>
         <translation>Bir parti daha hazırlandı</translation>
     </message>
     <message>
-        <location filename="../plus/schedule.py" line="1584" />
+        <location filename="../plus/schedule.py" line="1586" />
         <source>One less batch prepared</source>
-        <translation>Bir parti daha azaltıldı</translation>
+        <translation>Bir parti daha az hazırlandı</translation>
     </message>
     <message>
-        <location filename="../plus/schedule.py" line="1587" />
+        <location filename="../plus/schedule.py" line="1589" />
         <source>No batch prepared</source>
         <translation>Hazır Parti Yok</translation>
     </message>
     <message>
-        <location filename="../plus/schedule.py" line="1599" />
+        <location filename="../plus/schedule.py" line="1601" />
         <source>Register roast</source>
         <translation>Kavurmayı Kaydet</translation>
     </message>
     <message>
-        <location filename="../plus/schedule.py" line="1607" />
+        <location filename="../plus/schedule.py" line="1609" />
         <source>Hide</source>
         <translation>Gizle</translation>
     </message>
@@ -2683,7 +2683,7 @@ END</source>
     <message>
         <location filename="../plus/countries.py" line="33" />
         <source>Aland Islands</source>
-        <translation>Aland adaları</translation>
+        <translation>Åland Adaları</translation>
     </message>
     <message>
         <location filename="../plus/countries.py" line="34" />
@@ -2703,22 +2703,22 @@ END</source>
     <message>
         <location filename="../plus/countries.py" line="37" />
         <source>Andorra</source>
-        <translation />
+        <translation>Andorra</translation>
     </message>
     <message>
         <location filename="../plus/countries.py" line="38" />
         <source>Angola</source>
-        <translation />
+        <translation>Angola</translation>
     </message>
     <message>
         <location filename="../plus/countries.py" line="39" />
         <source>Anguilla</source>
-        <translation />
+        <translation>Anguilla</translation>
     </message>
     <message>
         <location filename="../plus/countries.py" line="40" />
         <source>ANI</source>
-        <translation />
+        <translation>ANI</translation>
     </message>
     <message>
         <location filename="../plus/countries.py" line="41" />
@@ -2743,7 +2743,7 @@ END</source>
     <message>
         <location filename="../plus/countries.py" line="45" />
         <source>Aruba</source>
-        <translation />
+        <translation>Aruba</translation>
     </message>
     <message>
         <location filename="../plus/countries.py" line="46" />
@@ -2773,7 +2773,7 @@ END</source>
     <message>
         <location filename="../plus/countries.py" line="51" />
         <source>Bali</source>
-        <translation />
+        <translation>Bali</translation>
     </message>
     <message>
         <location filename="../plus/countries.py" line="52" />
@@ -2783,12 +2783,12 @@ END</source>
     <message>
         <location filename="../plus/countries.py" line="53" />
         <source>Barbados</source>
-        <translation />
+        <translation>Barbados</translation>
     </message>
     <message>
         <location filename="../plus/countries.py" line="54" />
         <source>Belarus</source>
-        <translation />
+        <translation>Belarus</translation>
     </message>
     <message>
         <location filename="../plus/countries.py" line="55" />
@@ -2798,17 +2798,17 @@ END</source>
     <message>
         <location filename="../plus/countries.py" line="56" />
         <source>Belize</source>
-        <translation />
+        <translation>Belize</translation>
     </message>
     <message>
         <location filename="../plus/countries.py" line="57" />
         <source>Benin</source>
-        <translation />
+        <translation>Benin</translation>
     </message>
     <message>
         <location filename="../plus/countries.py" line="58" />
         <source>Bermuda</source>
-        <translation />
+        <translation>Bermuda</translation>
     </message>
     <message>
         <location filename="../plus/countries.py" line="59" />
@@ -2828,7 +2828,7 @@ END</source>
     <message>
         <location filename="../plus/countries.py" line="62" />
         <source>Borneo</source>
-        <translation />
+        <translation>Borneo</translation>
     </message>
     <message>
         <location filename="../plus/countries.py" line="63" />
@@ -2858,7 +2858,7 @@ END</source>
     <message>
         <location filename="../plus/countries.py" line="68" />
         <source>Brunei Darussalam</source>
-        <translation />
+        <translation>Brunei Darussalam</translation>
     </message>
     <message>
         <location filename="../plus/countries.py" line="69" />
@@ -2868,17 +2868,17 @@ END</source>
     <message>
         <location filename="../plus/countries.py" line="70" />
         <source>Burkina Faso</source>
-        <translation />
+        <translation>Burkina Faso</translation>
     </message>
     <message>
         <location filename="../plus/countries.py" line="71" />
         <source>Burundi</source>
-        <translation />
+        <translation>Burundi</translation>
     </message>
     <message>
         <location filename="../plus/countries.py" line="72" />
         <source>Cape Verde</source>
-        <translation />
+        <translation>Yeşil Burun Adaları</translation>
     </message>
     <message>
         <location filename="../plus/countries.py" line="73" />
@@ -3018,7 +3018,7 @@ END</source>
     <message>
         <location filename="../plus/countries.py" line="100" />
         <source>El Salvador</source>
-        <translation />
+        <translation>El Salvador</translation>
     </message>
     <message>
         <location filename="../plus/countries.py" line="101" />
@@ -3038,7 +3038,7 @@ END</source>
     <message>
         <location filename="../plus/countries.py" line="104" />
         <source>Eswatini</source>
-        <translation />
+        <translation>Eswatini</translation>
     </message>
     <message>
         <location filename="../plus/countries.py" line="105" />
@@ -3058,12 +3058,12 @@ END</source>
     <message>
         <location filename="../plus/countries.py" line="108" />
         <source>Fiji</source>
-        <translation />
+        <translation>Fiji</translation>
     </message>
     <message>
         <location filename="../plus/countries.py" line="109" />
         <source>Flores</source>
-        <translation />
+        <translation>Flores</translation>
     </message>
     <message>
         <location filename="../plus/countries.py" line="110" />
@@ -3093,7 +3093,7 @@ END</source>
     <message>
         <location filename="../plus/countries.py" line="115" />
         <source>Gabon</source>
-        <translation />
+        <translation>Gabon</translation>
     </message>
     <message>
         <location filename="../plus/countries.py" line="116" />
@@ -3133,27 +3133,27 @@ END</source>
     <message>
         <location filename="../plus/countries.py" line="123" />
         <source>Grenada</source>
-        <translation />
+        <translation>Grenada</translation>
     </message>
     <message>
         <location filename="../plus/countries.py" line="124" />
         <source>Guadeloupe</source>
-        <translation />
+        <translation>Guadeloupe</translation>
     </message>
     <message>
         <location filename="../plus/countries.py" line="125" />
         <source>Guam</source>
-        <translation />
+        <translation>Guam</translation>
     </message>
     <message>
         <location filename="../plus/countries.py" line="126" />
         <source>Guatemala</source>
-        <translation />
+        <translation>Guatemala</translation>
     </message>
     <message>
         <location filename="../plus/countries.py" line="127" />
         <source>Guernsey</source>
-        <translation />
+        <translation>Guernsey</translation>
     </message>
     <message>
         <location filename="../plus/countries.py" line="128" />
@@ -3168,17 +3168,17 @@ END</source>
     <message>
         <location filename="../plus/countries.py" line="130" />
         <source>Guyana</source>
-        <translation />
+        <translation>Guyana</translation>
     </message>
     <message>
         <location filename="../plus/countries.py" line="131" />
         <source>Haiti</source>
-        <translation />
+        <translation>Haiti</translation>
     </message>
     <message>
         <location filename="../plus/countries.py" line="132" />
         <source>Hawaii</source>
-        <translation />
+        <translation>Havai</translation>
     </message>
     <message>
         <location filename="../plus/countries.py" line="133" />
@@ -3188,12 +3188,12 @@ END</source>
     <message>
         <location filename="../plus/countries.py" line="134" />
         <source>Honduras</source>
-        <translation />
+        <translation>Honduras</translation>
     </message>
     <message>
         <location filename="../plus/countries.py" line="135" />
         <source>Hong Kong</source>
-        <translation />
+        <translation>Hong Kong</translation>
     </message>
     <message>
         <location filename="../plus/countries.py" line="136" />
@@ -3263,12 +3263,12 @@ END</source>
     <message>
         <location filename="../plus/countries.py" line="149" />
         <source>Java</source>
-        <translation />
+        <translation>Cava</translation>
     </message>
     <message>
         <location filename="../plus/countries.py" line="150" />
         <source>Jersey</source>
-        <translation />
+        <translation>Jersey</translation>
     </message>
     <message>
         <location filename="../plus/countries.py" line="151" />
@@ -3283,12 +3283,12 @@ END</source>
     <message>
         <location filename="../plus/countries.py" line="153" />
         <source>Kenya</source>
-        <translation />
+        <translation>Kenya</translation>
     </message>
     <message>
         <location filename="../plus/countries.py" line="154" />
         <source>Kiribati</source>
-        <translation />
+        <translation>Kiribati</translation>
     </message>
     <message>
         <location filename="../plus/countries.py" line="155" />
@@ -3313,7 +3313,7 @@ END</source>
     <message>
         <location filename="../plus/countries.py" line="159" />
         <source>Laos</source>
-        <translation />
+        <translation>Laos</translation>
     </message>
     <message>
         <location filename="../plus/countries.py" line="160" />
@@ -3338,7 +3338,7 @@ END</source>
     <message>
         <location filename="../plus/countries.py" line="164" />
         <source>Libya</source>
-        <translation />
+        <translation>Libya</translation>
     </message>
     <message>
         <location filename="../plus/countries.py" line="165" />
@@ -3373,7 +3373,7 @@ END</source>
     <message>
         <location filename="../plus/countries.py" line="173" />
         <source>Malawi</source>
-        <translation />
+        <translation>Malawi</translation>
     </message>
     <message>
         <location filename="../plus/countries.py" line="174" />
@@ -3388,12 +3388,12 @@ END</source>
     <message>
         <location filename="../plus/countries.py" line="176" />
         <source>Mali</source>
-        <translation />
+        <translation>Mali</translation>
     </message>
     <message>
         <location filename="../plus/countries.py" line="177" />
         <source>Malta</source>
-        <translation />
+        <translation>Malta</translation>
     </message>
     <message>
         <location filename="../plus/countries.py" line="178" />
@@ -3413,12 +3413,12 @@ END</source>
     <message>
         <location filename="../plus/countries.py" line="181" />
         <source>Mauritius</source>
-        <translation />
+        <translation>Mauritius</translation>
     </message>
     <message>
         <location filename="../plus/countries.py" line="182" />
         <source>Mayotte</source>
-        <translation />
+        <translation>Mayotte</translation>
     </message>
     <message>
         <location filename="../plus/countries.py" line="183" />
@@ -3438,7 +3438,7 @@ END</source>
     <message>
         <location filename="../plus/countries.py" line="186" />
         <source>Moldova</source>
-        <translation />
+        <translation>Moldova</translation>
     </message>
     <message>
         <location filename="../plus/countries.py" line="187" />
@@ -3463,7 +3463,7 @@ END</source>
     <message>
         <location filename="../plus/countries.py" line="191" />
         <source>Montserrat</source>
-        <translation />
+        <translation>Montserrat</translation>
     </message>
     <message>
         <location filename="../plus/countries.py" line="192" />
@@ -3483,7 +3483,7 @@ END</source>
     <message>
         <location filename="../plus/countries.py" line="195" />
         <source>Myanmar</source>
-        <translation />
+        <translation>Myanmar</translation>
     </message>
     <message>
         <location filename="../plus/countries.py" line="196" />
@@ -3493,12 +3493,12 @@ END</source>
     <message>
         <location filename="../plus/countries.py" line="197" />
         <source>Nauru</source>
-        <translation />
+        <translation>Nauru</translation>
     </message>
     <message>
         <location filename="../plus/countries.py" line="198" />
         <source>Nepal</source>
-        <translation />
+        <translation>Nepal</translation>
     </message>
     <message>
         <location filename="../plus/countries.py" line="199" />
@@ -3533,7 +3533,7 @@ END</source>
     <message>
         <location filename="../plus/countries.py" line="205" />
         <source>Niue</source>
-        <translation />
+        <translation>Niue</translation>
     </message>
     <message>
         <location filename="../plus/countries.py" line="206" />
@@ -3558,12 +3558,12 @@ END</source>
     <message>
         <location filename="../plus/countries.py" line="210" />
         <source>Pakistan</source>
-        <translation />
+        <translation>Pakistan</translation>
     </message>
     <message>
         <location filename="../plus/countries.py" line="211" />
         <source>Palau</source>
-        <translation />
+        <translation>Palau</translation>
     </message>
     <message>
         <location filename="../plus/countries.py" line="212" />
@@ -3578,27 +3578,27 @@ END</source>
     <message>
         <location filename="../plus/countries.py" line="214" />
         <source>Panama</source>
-        <translation />
+        <translation>Panama</translation>
     </message>
     <message>
         <location filename="../plus/countries.py" line="215" />
         <source>Papua</source>
-        <translation />
+        <translation>Papua</translation>
     </message>
     <message>
         <location filename="../plus/countries.py" line="216" />
         <source>PNG</source>
-        <translation />
+        <translation>PNG</translation>
     </message>
     <message>
         <location filename="../plus/countries.py" line="217" />
         <source>Paraguay</source>
-        <translation />
+        <translation>Paraguay</translation>
     </message>
     <message>
         <location filename="../plus/countries.py" line="218" />
         <source>Peru</source>
-        <translation />
+        <translation>Peru</translation>
     </message>
     <message>
         <location filename="../plus/countries.py" line="219" />
@@ -3608,7 +3608,7 @@ END</source>
     <message>
         <location filename="../plus/countries.py" line="220" />
         <source>Pitcairn</source>
-        <translation />
+        <translation>Pitcairn</translation>
     </message>
     <message>
         <location filename="../plus/countries.py" line="221" />
@@ -3648,7 +3648,7 @@ END</source>
     <message>
         <location filename="../plus/countries.py" line="228" />
         <source>St. Helena</source>
-        <translation />
+        <translation>Saint Helena</translation>
     </message>
     <message>
         <location filename="../plus/countries.py" line="229" />
@@ -3658,12 +3658,12 @@ END</source>
     <message>
         <location filename="../plus/countries.py" line="230" />
         <source>St. Lucia</source>
-        <translation>Aziz Lucia</translation>
+        <translation>Saint Lucia</translation>
     </message>
     <message>
         <location filename="../plus/countries.py" line="231" />
         <source>Saint Lucia</source>
-        <translation />
+        <translation>Saint Lucia</translation>
     </message>
     <message>
         <location filename="../plus/countries.py" line="232" />
@@ -3678,17 +3678,17 @@ END</source>
     <message>
         <location filename="../plus/countries.py" line="234" />
         <source>St. Vincent</source>
-        <translation>Vincent Sokağı</translation>
+        <translation>Saint Vincent</translation>
     </message>
     <message>
         <location filename="../plus/countries.py" line="235" />
         <source>Samoa</source>
-        <translation />
+        <translation>Samoa</translation>
     </message>
     <message>
         <location filename="../plus/countries.py" line="236" />
         <source>San Marino</source>
-        <translation />
+        <translation>San Marino</translation>
     </message>
     <message>
         <location filename="../plus/countries.py" line="237" />
@@ -3698,7 +3698,7 @@ END</source>
     <message>
         <location filename="../plus/countries.py" line="238" />
         <source>Senegal</source>
-        <translation />
+        <translation>Senegal</translation>
     </message>
     <message>
         <location filename="../plus/countries.py" line="239" />
@@ -3713,7 +3713,7 @@ END</source>
     <message>
         <location filename="../plus/countries.py" line="241" />
         <source>Sierra Leone</source>
-        <translation />
+        <translation>Sierra Leone</translation>
     </message>
     <message>
         <location filename="../plus/countries.py" line="242" />
@@ -3763,32 +3763,32 @@ END</source>
     <message>
         <location filename="../plus/countries.py" line="253" />
         <source>Spain</source>
-        <translation>ispanya</translation>
+        <translation>İspanya</translation>
     </message>
     <message>
         <location filename="../plus/countries.py" line="254" />
         <source>Sri Lanka</source>
-        <translation />
+        <translation>Sri Lanka</translation>
     </message>
     <message>
         <location filename="../plus/countries.py" line="255" />
         <source>Sudan</source>
-        <translation />
+        <translation>Sudan</translation>
     </message>
     <message>
         <location filename="../plus/countries.py" line="256" />
         <source>Sulawesi</source>
-        <translation />
+        <translation>Sulawesi</translation>
     </message>
     <message>
         <location filename="../plus/countries.py" line="257" />
         <source>Sumatra</source>
-        <translation />
+        <translation>Sumatra</translation>
     </message>
     <message>
         <location filename="../plus/countries.py" line="258" />
         <source>Sumbawa</source>
-        <translation />
+        <translation>Sumbawa</translation>
     </message>
     <message>
         <location filename="../plus/countries.py" line="259" />
@@ -3823,7 +3823,7 @@ END</source>
     <message>
         <location filename="../plus/countries.py" line="265" />
         <source>Taiwan (Province of China)</source>
-        <translation>Tayvan, Çin'in bölgesi)</translation>
+        <translation>Tayvan (Çin'in Eyaleti)</translation>
     </message>
     <message>
         <location filename="../plus/countries.py" line="266" />
@@ -3848,17 +3848,17 @@ END</source>
     <message>
         <location filename="../plus/countries.py" line="270" />
         <source>Togo</source>
-        <translation>Gitmek</translation>
+        <translation>Togo</translation>
     </message>
     <message>
         <location filename="../plus/countries.py" line="271" />
         <source>Tokelau</source>
-        <translation />
+        <translation>Tokelau</translation>
     </message>
     <message>
         <location filename="../plus/countries.py" line="272" />
         <source>Tonga</source>
-        <translation />
+        <translation>Tonga</translation>
     </message>
     <message>
         <location filename="../plus/countries.py" line="273" />
@@ -3868,7 +3868,7 @@ END</source>
     <message>
         <location filename="../plus/countries.py" line="274" />
         <source>Trinidad &amp; Tobago</source>
-        <translation />
+        <translation>Trinidad ve Tobago</translation>
     </message>
     <message>
         <location filename="../plus/countries.py" line="275" />
@@ -3893,12 +3893,12 @@ END</source>
     <message>
         <location filename="../plus/countries.py" line="279" />
         <source>Tuvalu</source>
-        <translation />
+        <translation>Tuvalu</translation>
     </message>
     <message>
         <location filename="../plus/countries.py" line="280" />
         <source>Uganda</source>
-        <translation />
+        <translation>Uganda</translation>
     </message>
     <message>
         <location filename="../plus/countries.py" line="281" />
@@ -3938,7 +3938,7 @@ END</source>
     <message>
         <location filename="../plus/countries.py" line="292" />
         <source>Uruguay</source>
-        <translation />
+        <translation>Uruguay</translation>
     </message>
     <message>
         <location filename="../plus/countries.py" line="293" />
@@ -3948,17 +3948,17 @@ END</source>
     <message>
         <location filename="../plus/countries.py" line="294" />
         <source>Vanuatu</source>
-        <translation />
+        <translation>Vanuatu</translation>
     </message>
     <message>
         <location filename="../plus/countries.py" line="295" />
         <source>Venezuela</source>
-        <translation />
+        <translation>Venezuela</translation>
     </message>
     <message>
         <location filename="../plus/countries.py" line="296" />
         <source>Vietnam</source>
-        <translation />
+        <translation>Vietnam</translation>
     </message>
     <message>
         <location filename="../plus/countries.py" line="297" />
@@ -3983,7 +3983,7 @@ END</source>
     <message>
         <location filename="../plus/countries.py" line="301" />
         <source>Yemen</source>
-        <translation />
+        <translation>Yemen</translation>
     </message>
     <message>
         <location filename="../plus/countries.py" line="302" />
@@ -3998,108 +3998,108 @@ END</source>
 </context><context>
     <name>Dialog</name>
     <message>
-        <location filename="../artisanlib/dialogs.py" line="1411" />
+        <location filename="../artisanlib/dialogs.py" line="1412" />
         <source>Designer Spline Fit</source>
-        <translation>Tasarımcı Spline Fit</translation>
+        <translation>Designer Spline Uydurma</translation>
     </message>
 </context><context>
     <name>Error Message</name>
     <message>
-        <location filename="../artisanlib/main.py" line="27282" />
-        <location filename="../artisanlib/main.py" line="27245" />
-        <location filename="../artisanlib/main.py" line="27102" />
-        <location filename="../artisanlib/main.py" line="26750" />
-        <location filename="../artisanlib/main.py" line="26680" />
-        <location filename="../artisanlib/main.py" line="26629" />
-        <location filename="../artisanlib/main.py" line="26488" />
-        <location filename="../artisanlib/main.py" line="26332" />
-        <location filename="../artisanlib/main.py" line="26204" />
-        <location filename="../artisanlib/main.py" line="26124" />
+        <location filename="../artisanlib/main.py" line="27285" />
+        <location filename="../artisanlib/main.py" line="27248" />
+        <location filename="../artisanlib/main.py" line="27105" />
+        <location filename="../artisanlib/main.py" line="26753" />
+        <location filename="../artisanlib/main.py" line="26683" />
+        <location filename="../artisanlib/main.py" line="26632" />
+        <location filename="../artisanlib/main.py" line="26491" />
+        <location filename="../artisanlib/main.py" line="26335" />
+        <location filename="../artisanlib/main.py" line="26207" />
+        <location filename="../artisanlib/main.py" line="26127" />
         <location filename="../artisanlib/main.py" line="24113" />
         <location filename="../artisanlib/main.py" line="23538" />
         <location filename="../artisanlib/main.py" line="22157" />
-        <location filename="../artisanlib/main.py" line="17395" />
-        <location filename="../artisanlib/main.py" line="14711" />
-        <location filename="../artisanlib/main.py" line="13975" />
+        <location filename="../artisanlib/main.py" line="17394" />
+        <location filename="../artisanlib/main.py" line="14709" />
+        <location filename="../artisanlib/main.py" line="13973" />
         <location filename="../artisanlib/wheels.py" line="826" />
         <source>IO Error:</source>
-        <translation>IO eksiklik:</translation>
+        <translation>IO Hatası:</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="19283" />
-        <location filename="../artisanlib/canvas.py" line="18833" />
-        <location filename="../artisanlib/canvas.py" line="18719" />
-        <location filename="../artisanlib/canvas.py" line="18677" />
-        <location filename="../artisanlib/canvas.py" line="18572" />
-        <location filename="../artisanlib/canvas.py" line="18554" />
-        <location filename="../artisanlib/canvas.py" line="17766" />
-        <location filename="../artisanlib/canvas.py" line="17744" />
-        <location filename="../artisanlib/canvas.py" line="17456" />
-        <location filename="../artisanlib/canvas.py" line="17430" />
-        <location filename="../artisanlib/canvas.py" line="17245" />
-        <location filename="../artisanlib/canvas.py" line="17082" />
-        <location filename="../artisanlib/canvas.py" line="17025" />
-        <location filename="../artisanlib/canvas.py" line="16995" />
-        <location filename="../artisanlib/canvas.py" line="16362" />
-        <location filename="../artisanlib/canvas.py" line="16322" />
-        <location filename="../artisanlib/canvas.py" line="16057" />
-        <location filename="../artisanlib/canvas.py" line="15768" />
-        <location filename="../artisanlib/canvas.py" line="15674" />
-        <location filename="../artisanlib/canvas.py" line="15445" />
-        <location filename="../artisanlib/canvas.py" line="15256" />
-        <location filename="../artisanlib/canvas.py" line="15121" />
-        <location filename="../artisanlib/canvas.py" line="14895" />
-        <location filename="../artisanlib/canvas.py" line="14777" />
-        <location filename="../artisanlib/canvas.py" line="14665" />
-        <location filename="../artisanlib/canvas.py" line="14557" />
-        <location filename="../artisanlib/canvas.py" line="14442" />
-        <location filename="../artisanlib/canvas.py" line="14357" />
-        <location filename="../artisanlib/canvas.py" line="14297" />
-        <location filename="../artisanlib/canvas.py" line="14102" />
-        <location filename="../artisanlib/canvas.py" line="14034" />
-        <location filename="../artisanlib/canvas.py" line="13465" />
-        <location filename="../artisanlib/canvas.py" line="13408" />
-        <location filename="../artisanlib/canvas.py" line="13178" />
-        <location filename="../artisanlib/canvas.py" line="13079" />
-        <location filename="../artisanlib/canvas.py" line="13066" />
-        <location filename="../artisanlib/canvas.py" line="11983" />
-        <location filename="../artisanlib/canvas.py" line="11747" />
-        <location filename="../artisanlib/canvas.py" line="11501" />
-        <location filename="../artisanlib/canvas.py" line="11460" />
-        <location filename="../artisanlib/canvas.py" line="11415" />
-        <location filename="../artisanlib/canvas.py" line="11160" />
-        <location filename="../artisanlib/canvas.py" line="11098" />
-        <location filename="../artisanlib/canvas.py" line="10856" />
-        <location filename="../artisanlib/canvas.py" line="10799" />
-        <location filename="../artisanlib/canvas.py" line="10419" />
-        <location filename="../artisanlib/canvas.py" line="10379" />
-        <location filename="../artisanlib/canvas.py" line="10339" />
-        <location filename="../artisanlib/canvas.py" line="10298" />
-        <location filename="../artisanlib/canvas.py" line="9847" />
-        <location filename="../artisanlib/canvas.py" line="9811" />
-        <location filename="../artisanlib/canvas.py" line="9775" />
-        <location filename="../artisanlib/canvas.py" line="9739" />
-        <location filename="../artisanlib/canvas.py" line="8959" />
-        <location filename="../artisanlib/canvas.py" line="8905" />
-        <location filename="../artisanlib/canvas.py" line="8561" />
-        <location filename="../artisanlib/canvas.py" line="8488" />
-        <location filename="../artisanlib/canvas.py" line="8076" />
-        <location filename="../artisanlib/canvas.py" line="7731" />
-        <location filename="../artisanlib/canvas.py" line="7479" />
-        <location filename="../artisanlib/canvas.py" line="6660" />
-        <location filename="../artisanlib/canvas.py" line="6474" />
-        <location filename="../artisanlib/canvas.py" line="6146" />
-        <location filename="../artisanlib/canvas.py" line="6128" />
-        <location filename="../artisanlib/canvas.py" line="6103" />
-        <location filename="../artisanlib/canvas.py" line="5746" />
-        <location filename="../artisanlib/canvas.py" line="5619" />
-        <location filename="../artisanlib/canvas.py" line="5605" />
-        <location filename="../artisanlib/canvas.py" line="5162" />
-        <location filename="../artisanlib/canvas.py" line="5149" />
-        <location filename="../artisanlib/canvas.py" line="4380" />
-        <location filename="../artisanlib/canvas.py" line="4008" />
-        <location filename="../artisanlib/canvas.py" line="3577" />
-        <location filename="../artisanlib/canvas.py" line="3130" />
+        <location filename="../artisanlib/canvas.py" line="19316" />
+        <location filename="../artisanlib/canvas.py" line="18866" />
+        <location filename="../artisanlib/canvas.py" line="18752" />
+        <location filename="../artisanlib/canvas.py" line="18710" />
+        <location filename="../artisanlib/canvas.py" line="18605" />
+        <location filename="../artisanlib/canvas.py" line="18587" />
+        <location filename="../artisanlib/canvas.py" line="17799" />
+        <location filename="../artisanlib/canvas.py" line="17776" />
+        <location filename="../artisanlib/canvas.py" line="17488" />
+        <location filename="../artisanlib/canvas.py" line="17462" />
+        <location filename="../artisanlib/canvas.py" line="17277" />
+        <location filename="../artisanlib/canvas.py" line="17114" />
+        <location filename="../artisanlib/canvas.py" line="17057" />
+        <location filename="../artisanlib/canvas.py" line="17027" />
+        <location filename="../artisanlib/canvas.py" line="16394" />
+        <location filename="../artisanlib/canvas.py" line="16354" />
+        <location filename="../artisanlib/canvas.py" line="16089" />
+        <location filename="../artisanlib/canvas.py" line="15800" />
+        <location filename="../artisanlib/canvas.py" line="15706" />
+        <location filename="../artisanlib/canvas.py" line="15477" />
+        <location filename="../artisanlib/canvas.py" line="15288" />
+        <location filename="../artisanlib/canvas.py" line="15153" />
+        <location filename="../artisanlib/canvas.py" line="14926" />
+        <location filename="../artisanlib/canvas.py" line="14808" />
+        <location filename="../artisanlib/canvas.py" line="14696" />
+        <location filename="../artisanlib/canvas.py" line="14588" />
+        <location filename="../artisanlib/canvas.py" line="14473" />
+        <location filename="../artisanlib/canvas.py" line="14388" />
+        <location filename="../artisanlib/canvas.py" line="14328" />
+        <location filename="../artisanlib/canvas.py" line="14133" />
+        <location filename="../artisanlib/canvas.py" line="14065" />
+        <location filename="../artisanlib/canvas.py" line="13495" />
+        <location filename="../artisanlib/canvas.py" line="13438" />
+        <location filename="../artisanlib/canvas.py" line="13208" />
+        <location filename="../artisanlib/canvas.py" line="13109" />
+        <location filename="../artisanlib/canvas.py" line="13096" />
+        <location filename="../artisanlib/canvas.py" line="11999" />
+        <location filename="../artisanlib/canvas.py" line="11763" />
+        <location filename="../artisanlib/canvas.py" line="11517" />
+        <location filename="../artisanlib/canvas.py" line="11476" />
+        <location filename="../artisanlib/canvas.py" line="11431" />
+        <location filename="../artisanlib/canvas.py" line="11176" />
+        <location filename="../artisanlib/canvas.py" line="11114" />
+        <location filename="../artisanlib/canvas.py" line="10870" />
+        <location filename="../artisanlib/canvas.py" line="10812" />
+        <location filename="../artisanlib/canvas.py" line="10431" />
+        <location filename="../artisanlib/canvas.py" line="10391" />
+        <location filename="../artisanlib/canvas.py" line="10351" />
+        <location filename="../artisanlib/canvas.py" line="10310" />
+        <location filename="../artisanlib/canvas.py" line="9859" />
+        <location filename="../artisanlib/canvas.py" line="9823" />
+        <location filename="../artisanlib/canvas.py" line="9787" />
+        <location filename="../artisanlib/canvas.py" line="9751" />
+        <location filename="../artisanlib/canvas.py" line="8971" />
+        <location filename="../artisanlib/canvas.py" line="8917" />
+        <location filename="../artisanlib/canvas.py" line="8573" />
+        <location filename="../artisanlib/canvas.py" line="8500" />
+        <location filename="../artisanlib/canvas.py" line="8085" />
+        <location filename="../artisanlib/canvas.py" line="7740" />
+        <location filename="../artisanlib/canvas.py" line="7488" />
+        <location filename="../artisanlib/canvas.py" line="6669" />
+        <location filename="../artisanlib/canvas.py" line="6483" />
+        <location filename="../artisanlib/canvas.py" line="6155" />
+        <location filename="../artisanlib/canvas.py" line="6137" />
+        <location filename="../artisanlib/canvas.py" line="6112" />
+        <location filename="../artisanlib/canvas.py" line="5755" />
+        <location filename="../artisanlib/canvas.py" line="5628" />
+        <location filename="../artisanlib/canvas.py" line="5614" />
+        <location filename="../artisanlib/canvas.py" line="5171" />
+        <location filename="../artisanlib/canvas.py" line="5158" />
+        <location filename="../artisanlib/canvas.py" line="4386" />
+        <location filename="../artisanlib/canvas.py" line="4014" />
+        <location filename="../artisanlib/canvas.py" line="3583" />
+        <location filename="../artisanlib/canvas.py" line="3136" />
         <location filename="../artisanlib/devices.py" line="5230" />
         <location filename="../artisanlib/devices.py" line="3663" />
         <location filename="../artisanlib/devices.py" line="3563" />
@@ -4110,21 +4110,21 @@ END</source>
         <location filename="../artisanlib/devices.py" line="3370" />
         <location filename="../artisanlib/devices.py" line="3355" />
         <location filename="../artisanlib/devices.py" line="3157" />
-        <location filename="../artisanlib/main.py" line="27826" />
-        <location filename="../artisanlib/main.py" line="27717" />
-        <location filename="../artisanlib/main.py" line="27541" />
-        <location filename="../artisanlib/main.py" line="27527" />
-        <location filename="../artisanlib/main.py" line="27287" />
-        <location filename="../artisanlib/main.py" line="27250" />
-        <location filename="../artisanlib/main.py" line="26760" />
-        <location filename="../artisanlib/main.py" line="26494" />
-        <location filename="../artisanlib/main.py" line="26338" />
-        <location filename="../artisanlib/main.py" line="26291" />
-        <location filename="../artisanlib/main.py" line="26210" />
-        <location filename="../artisanlib/main.py" line="26130" />
-        <location filename="../artisanlib/main.py" line="25499" />
-        <location filename="../artisanlib/main.py" line="25280" />
-        <location filename="../artisanlib/main.py" line="24753" />
+        <location filename="../artisanlib/main.py" line="27829" />
+        <location filename="../artisanlib/main.py" line="27720" />
+        <location filename="../artisanlib/main.py" line="27544" />
+        <location filename="../artisanlib/main.py" line="27530" />
+        <location filename="../artisanlib/main.py" line="27290" />
+        <location filename="../artisanlib/main.py" line="27253" />
+        <location filename="../artisanlib/main.py" line="26763" />
+        <location filename="../artisanlib/main.py" line="26497" />
+        <location filename="../artisanlib/main.py" line="26341" />
+        <location filename="../artisanlib/main.py" line="26294" />
+        <location filename="../artisanlib/main.py" line="26213" />
+        <location filename="../artisanlib/main.py" line="26133" />
+        <location filename="../artisanlib/main.py" line="25502" />
+        <location filename="../artisanlib/main.py" line="25283" />
+        <location filename="../artisanlib/main.py" line="24756" />
         <location filename="../artisanlib/main.py" line="24602" />
         <location filename="../artisanlib/main.py" line="24124" />
         <location filename="../artisanlib/main.py" line="23802" />
@@ -4139,35 +4139,35 @@ END</source>
         <location filename="../artisanlib/main.py" line="22222" />
         <location filename="../artisanlib/main.py" line="22183" />
         <location filename="../artisanlib/main.py" line="22164" />
-        <location filename="../artisanlib/main.py" line="20232" />
-        <location filename="../artisanlib/main.py" line="17873" />
-        <location filename="../artisanlib/main.py" line="17381" />
-        <location filename="../artisanlib/main.py" line="17301" />
-        <location filename="../artisanlib/main.py" line="17282" />
-        <location filename="../artisanlib/main.py" line="17267" />
-        <location filename="../artisanlib/main.py" line="16991" />
-        <location filename="../artisanlib/main.py" line="16978" />
-        <location filename="../artisanlib/main.py" line="16924" />
-        <location filename="../artisanlib/main.py" line="16908" />
-        <location filename="../artisanlib/main.py" line="16797" />
-        <location filename="../artisanlib/main.py" line="16773" />
-        <location filename="../artisanlib/main.py" line="16755" />
-        <location filename="../artisanlib/main.py" line="15176" />
-        <location filename="../artisanlib/main.py" line="14988" />
-        <location filename="../artisanlib/main.py" line="14975" />
-        <location filename="../artisanlib/main.py" line="14936" />
-        <location filename="../artisanlib/main.py" line="14914" />
-        <location filename="../artisanlib/main.py" line="14877" />
-        <location filename="../artisanlib/main.py" line="14864" />
-        <location filename="../artisanlib/main.py" line="14737" />
-        <location filename="../artisanlib/main.py" line="14309" />
-        <location filename="../artisanlib/main.py" line="14258" />
-        <location filename="../artisanlib/main.py" line="14217" />
-        <location filename="../artisanlib/main.py" line="13993" />
-        <location filename="../artisanlib/main.py" line="13826" />
-        <location filename="../artisanlib/main.py" line="13564" />
-        <location filename="../artisanlib/main.py" line="9622" />
-        <location filename="../artisanlib/main.py" line="8886" />
+        <location filename="../artisanlib/main.py" line="20230" />
+        <location filename="../artisanlib/main.py" line="17872" />
+        <location filename="../artisanlib/main.py" line="17380" />
+        <location filename="../artisanlib/main.py" line="17300" />
+        <location filename="../artisanlib/main.py" line="17281" />
+        <location filename="../artisanlib/main.py" line="17266" />
+        <location filename="../artisanlib/main.py" line="16990" />
+        <location filename="../artisanlib/main.py" line="16977" />
+        <location filename="../artisanlib/main.py" line="16923" />
+        <location filename="../artisanlib/main.py" line="16907" />
+        <location filename="../artisanlib/main.py" line="16796" />
+        <location filename="../artisanlib/main.py" line="16772" />
+        <location filename="../artisanlib/main.py" line="16754" />
+        <location filename="../artisanlib/main.py" line="15174" />
+        <location filename="../artisanlib/main.py" line="14986" />
+        <location filename="../artisanlib/main.py" line="14973" />
+        <location filename="../artisanlib/main.py" line="14934" />
+        <location filename="../artisanlib/main.py" line="14912" />
+        <location filename="../artisanlib/main.py" line="14875" />
+        <location filename="../artisanlib/main.py" line="14862" />
+        <location filename="../artisanlib/main.py" line="14735" />
+        <location filename="../artisanlib/main.py" line="14307" />
+        <location filename="../artisanlib/main.py" line="14256" />
+        <location filename="../artisanlib/main.py" line="14215" />
+        <location filename="../artisanlib/main.py" line="13991" />
+        <location filename="../artisanlib/main.py" line="13824" />
+        <location filename="../artisanlib/main.py" line="13563" />
+        <location filename="../artisanlib/main.py" line="9631" />
+        <location filename="../artisanlib/main.py" line="8895" />
         <location filename="../artisanlib/main.py" line="8596" />
         <location filename="../artisanlib/main.py" line="8218" />
         <location filename="../artisanlib/main.py" line="8157" />
@@ -4176,16 +4176,16 @@ END</source>
         <location filename="../artisanlib/main.py" line="7373" />
         <location filename="../artisanlib/main.py" line="6611" />
         <location filename="../artisanlib/main.py" line="6222" />
-        <location filename="../artisanlib/main.py" line="6197" />
-        <location filename="../artisanlib/main.py" line="6164" />
-        <location filename="../artisanlib/main.py" line="6133" />
-        <location filename="../artisanlib/main.py" line="5416" />
-        <location filename="../artisanlib/main.py" line="5137" />
-        <location filename="../artisanlib/main.py" line="1281" />
-        <location filename="../artisanlib/alarms.py" line="1135" />
-        <location filename="../artisanlib/alarms.py" line="866" />
-        <location filename="../artisanlib/alarms.py" line="766" />
-        <location filename="../artisanlib/alarms.py" line="736" />
+        <location filename="../artisanlib/main.py" line="6202" />
+        <location filename="../artisanlib/main.py" line="6168" />
+        <location filename="../artisanlib/main.py" line="6132" />
+        <location filename="../artisanlib/main.py" line="5415" />
+        <location filename="../artisanlib/main.py" line="5136" />
+        <location filename="../artisanlib/main.py" line="1279" />
+        <location filename="../artisanlib/alarms.py" line="1137" />
+        <location filename="../artisanlib/alarms.py" line="868" />
+        <location filename="../artisanlib/alarms.py" line="768" />
+        <location filename="../artisanlib/alarms.py" line="738" />
         <location filename="../artisanlib/statistics.py" line="808" />
         <location filename="../artisanlib/curves.py" line="2633" />
         <location filename="../artisanlib/curves.py" line="2573" />
@@ -4204,44 +4204,44 @@ END</source>
         <location filename="../artisanlib/pid_control.py" line="817" />
         <location filename="../artisanlib/pid_control.py" line="793" />
         <location filename="../artisanlib/pid_control.py" line="725" />
-        <location filename="../artisanlib/dashboard.py" line="1418" />
-        <location filename="../artisanlib/roast_properties.py" line="3798" />
-        <location filename="../artisanlib/roast_properties.py" line="2724" />
+        <location filename="../artisanlib/dashboard.py" line="1436" />
+        <location filename="../artisanlib/roast_properties.py" line="3800" />
+        <location filename="../artisanlib/roast_properties.py" line="2726" />
         <location filename="../artisanlib/ports.py" line="2051" />
         <location filename="../artisanlib/ports.py" line="2005" />
         <location filename="../artisanlib/events.py" line="3971" />
-        <location filename="../artisanlib/comm.py" line="7567" />
-        <location filename="../artisanlib/comm.py" line="7538" />
-        <location filename="../artisanlib/comm.py" line="7427" />
-        <location filename="../artisanlib/comm.py" line="7242" />
-        <location filename="../artisanlib/comm.py" line="7028" />
-        <location filename="../artisanlib/comm.py" line="6553" />
-        <location filename="../artisanlib/comm.py" line="4743" />
-        <location filename="../artisanlib/comm.py" line="4526" />
-        <location filename="../artisanlib/comm.py" line="4456" />
-        <location filename="../artisanlib/comm.py" line="4207" />
-        <location filename="../artisanlib/comm.py" line="4085" />
-        <location filename="../artisanlib/comm.py" line="3856" />
-        <location filename="../artisanlib/comm.py" line="3772" />
-        <location filename="../artisanlib/comm.py" line="3709" />
-        <location filename="../artisanlib/comm.py" line="3660" />
-        <location filename="../artisanlib/comm.py" line="3615" />
-        <location filename="../artisanlib/comm.py" line="3555" />
-        <location filename="../artisanlib/comm.py" line="3502" />
-        <location filename="../artisanlib/comm.py" line="3441" />
-        <location filename="../artisanlib/comm.py" line="3396" />
-        <location filename="../artisanlib/comm.py" line="3188" />
-        <location filename="../artisanlib/comm.py" line="3151" />
-        <location filename="../artisanlib/comm.py" line="3124" />
-        <location filename="../artisanlib/comm.py" line="3083" />
-        <location filename="../artisanlib/comm.py" line="3060" />
-        <location filename="../artisanlib/comm.py" line="3006" />
-        <location filename="../artisanlib/comm.py" line="2958" />
-        <location filename="../artisanlib/comm.py" line="2525" />
-        <location filename="../artisanlib/comm.py" line="1013" />
-        <location filename="../artisanlib/comm.py" line="646" />
-        <location filename="../artisanlib/comm.py" line="642" />
-        <location filename="../artisanlib/comm.py" line="638" />
+        <location filename="../artisanlib/comm.py" line="7588" />
+        <location filename="../artisanlib/comm.py" line="7559" />
+        <location filename="../artisanlib/comm.py" line="7448" />
+        <location filename="../artisanlib/comm.py" line="7263" />
+        <location filename="../artisanlib/comm.py" line="7049" />
+        <location filename="../artisanlib/comm.py" line="6574" />
+        <location filename="../artisanlib/comm.py" line="4762" />
+        <location filename="../artisanlib/comm.py" line="4545" />
+        <location filename="../artisanlib/comm.py" line="4475" />
+        <location filename="../artisanlib/comm.py" line="4225" />
+        <location filename="../artisanlib/comm.py" line="4103" />
+        <location filename="../artisanlib/comm.py" line="3873" />
+        <location filename="../artisanlib/comm.py" line="3789" />
+        <location filename="../artisanlib/comm.py" line="3726" />
+        <location filename="../artisanlib/comm.py" line="3677" />
+        <location filename="../artisanlib/comm.py" line="3632" />
+        <location filename="../artisanlib/comm.py" line="3572" />
+        <location filename="../artisanlib/comm.py" line="3519" />
+        <location filename="../artisanlib/comm.py" line="3458" />
+        <location filename="../artisanlib/comm.py" line="3413" />
+        <location filename="../artisanlib/comm.py" line="3205" />
+        <location filename="../artisanlib/comm.py" line="3168" />
+        <location filename="../artisanlib/comm.py" line="3141" />
+        <location filename="../artisanlib/comm.py" line="3100" />
+        <location filename="../artisanlib/comm.py" line="3077" />
+        <location filename="../artisanlib/comm.py" line="3023" />
+        <location filename="../artisanlib/comm.py" line="2975" />
+        <location filename="../artisanlib/comm.py" line="2543" />
+        <location filename="../artisanlib/comm.py" line="1031" />
+        <location filename="../artisanlib/comm.py" line="655" />
+        <location filename="../artisanlib/comm.py" line="651" />
+        <location filename="../artisanlib/comm.py" line="647" />
         <location filename="../artisanlib/pid_dialogs.py" line="4645" />
         <location filename="../artisanlib/pid_dialogs.py" line="3632" />
         <location filename="../artisanlib/pid_dialogs.py" line="3607" />
@@ -4258,244 +4258,244 @@ END</source>
         <location filename="../artisanlib/pid_dialogs.py" line="1569" />
         <location filename="../artisanlib/pid_dialogs.py" line="1537" />
         <location filename="../artisanlib/comparator.py" line="1630" />
-        <location filename="../artisanlib/wsport.py" line="412" />
+        <location filename="../artisanlib/wsport.py" line="413" />
         <source>Exception:</source>
-        <translation>Istisna:</translation>
+        <translation>İstisna:</translation>
     </message>
     <message>
         <location filename="../artisanlib/pid_control.py" line="1059" />
         <location filename="../artisanlib/pid_dialogs.py" line="4865" />
         <location filename="../artisanlib/pid_dialogs.py" line="2832" />
         <source>Segment values could not be written into PID</source>
-        <translation>Bölüm numara PID yazmak olmıyor</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/comm.py" line="645" />
-        <location filename="../artisanlib/comm.py" line="641" />
-        <location filename="../artisanlib/comm.py" line="637" />
-        <source>F80h Error</source>
-        <translation>F80h eksiklik</translation>
+        <translation>Segment değerleri PID'ye yazılamadı</translation>
     </message>
     <message>
         <location filename="../artisanlib/comm.py" line="654" />
+        <location filename="../artisanlib/comm.py" line="650" />
+        <location filename="../artisanlib/comm.py" line="646" />
+        <source>F80h Error</source>
+        <translation>F80h Hatası</translation>
+    </message>
+    <message>
+        <location filename="../artisanlib/comm.py" line="663" />
         <source>CRC16 data corruption ERROR. TX does not match RX. Check wiring</source>
-        <translation>CRC16 veriler bozukluk. TX RX denk gelmiyor. Kablolamaki kontrol et</translation>
+        <translation>CRC16 veri bozulması HATASI. TX, RX ile eşleşmiyor. Kablo bağlantısını kontrol edin</translation>
     </message>
     <message>
-        <location filename="../artisanlib/comm.py" line="656" />
+        <location filename="../artisanlib/comm.py" line="665" />
         <source>No RX data received</source>
-        <translation>RX veriler teslim olmadı</translation>
+        <translation>RX verisi alınamadı</translation>
     </message>
     <message>
-        <location filename="../artisanlib/comm.py" line="7645" />
-        <location filename="../artisanlib/comm.py" line="7637" />
-        <location filename="../artisanlib/comm.py" line="7620" />
-        <location filename="../artisanlib/comm.py" line="2825" />
-        <location filename="../artisanlib/comm.py" line="952" />
-        <location filename="../artisanlib/comm.py" line="661" />
+        <location filename="../artisanlib/comm.py" line="7666" />
+        <location filename="../artisanlib/comm.py" line="7658" />
+        <location filename="../artisanlib/comm.py" line="7641" />
+        <location filename="../artisanlib/comm.py" line="2842" />
+        <location filename="../artisanlib/comm.py" line="970" />
+        <location filename="../artisanlib/comm.py" line="670" />
         <source>Serial Exception:</source>
-        <translation>Serial istisna:</translation>
+        <translation>Seri Port İstisnası:</translation>
     </message>
     <message>
-        <location filename="../artisanlib/comm.py" line="946" />
+        <location filename="../artisanlib/comm.py" line="964" />
         <source>DTAcommand(): {0} bytes received but 15 needed</source>
-        <translation>DTA kumanda():{0} bayt teslim oldu ama 15 tane lazım</translation>
+        <translation>DTAcommand(): {0} bayt alındı, 15 gerekiyordu</translation>
     </message>
     <message>
-        <location filename="../artisanlib/comm.py" line="1015" />
+        <location filename="../artisanlib/comm.py" line="1033" />
         <source>callprogram() received:</source>
         <translation>callprogram() alındı:</translation>
     </message>
     <message>
-        <location filename="../artisanlib/comm.py" line="2502" />
+        <location filename="../artisanlib/comm.py" line="2520" />
         <source>Extech755pressure(): conversion error, {0} bytes received</source>
         <translation>Extech755pressure(): dönüştürme hatası, {0} bayt alındı</translation>
     </message>
     <message>
-        <location filename="../artisanlib/comm.py" line="2513" />
+        <location filename="../artisanlib/comm.py" line="2531" />
         <source>Extech755pressure(): {0} bytes received but 10 needed</source>
         <translation>Extech755pressure(): {0} bayt alındı ancak 10 bayt gerekli</translation>
     </message>
     <message>
-        <location filename="../artisanlib/comm.py" line="2825" />
+        <location filename="../artisanlib/comm.py" line="2842" />
         <source>Unable to open serial port</source>
-        <translation>Serial koneksiyon açılmıyor</translation>
+        <translation>Seri port açılamıyor</translation>
     </message>
     <message>
-        <location filename="../artisanlib/comm.py" line="2952" />
+        <location filename="../artisanlib/comm.py" line="2969" />
         <source>MS6514temperature(): {0} bytes received but 18 needed</source>
         <translation>MS6514temperature(): {0} bayt alındı ancak 18 bayt gerekli</translation>
     </message>
     <message>
-        <location filename="../artisanlib/comm.py" line="3000" />
+        <location filename="../artisanlib/comm.py" line="3017" />
         <source>DT301temperature(): {0} bytes received but 11 needed</source>
         <translation>DT301temperature(): {0} bayt alındı ancak 11 bayt gerekli</translation>
     </message>
     <message>
-        <location filename="../artisanlib/comm.py" line="3118" />
+        <location filename="../artisanlib/comm.py" line="3135" />
         <source>HH806AUtemperature(): {0} bytes received</source>
         <translation>HH806AUtemperature(): {0} bayt alındı</translation>
     </message>
     <message>
-        <location filename="../artisanlib/comm.py" line="3164" />
+        <location filename="../artisanlib/comm.py" line="3181" />
         <source>HH806Wtemperature(): Unable to initiate device</source>
-        <translation>HH806W derecesi(): aleti Ilk duruma gelmesi olmıyor</translation>
+        <translation>HH806Wtemperature(): Cihaz başlatılamadı</translation>
     </message>
     <message>
-        <location filename="../artisanlib/comm.py" line="3391" />
+        <location filename="../artisanlib/comm.py" line="3408" />
         <source>HH506RAGetID: {0} bytes received but 5 needed</source>
-        <translation>HH506RAGetID:{0} bayt teslim oldu fakat 5 lazım</translation>
+        <translation>HH506RAGetID: {0} bayt alındı ancak 5 gerekli</translation>
     </message>
     <message>
-        <location filename="../artisanlib/comm.py" line="3410" />
+        <location filename="../artisanlib/comm.py" line="3427" />
         <source>HH506RAtemperature(): Unable to get id from HH506RA device </source>
-        <translation>HH506RA derecesi(): ID HH506RA almayı başarmak olmıyor </translation>
+        <translation>HH506RAtemperature(): HH506RA cihazından kimlik (ID) alınamadı </translation>
     </message>
     <message>
-        <location filename="../artisanlib/comm.py" line="3435" />
+        <location filename="../artisanlib/comm.py" line="3452" />
         <source>HH506RAtemperature(): {0} bytes received but 14 needed</source>
-        <translation>HH506RA derecesi(): {0} bayt teslim oldu fakat 14 lazım</translation>
+        <translation>HH506RAtemperature(): {0} bayt alındı, 14 gerekiyordu</translation>
     </message>
     <message>
-        <location filename="../artisanlib/comm.py" line="3494" />
+        <location filename="../artisanlib/comm.py" line="3511" />
         <source>TA612C(): {0} bytes received but 13 needed</source>
         <translation>TA612C(): {0} bayt alındı ancak 13 bayt gerekiyor</translation>
     </message>
     <message>
-        <location filename="../artisanlib/comm.py" line="3547" />
+        <location filename="../artisanlib/comm.py" line="3564" />
         <source>CENTER302temperature(): {0} bytes received but 7 needed</source>
-        <translation>CENTER302 derecesi(): {0} bayt teslim oldu fakat 7 lazım</translation>
+        <translation>CENTER302temperature(): {0} bayt alındı, 7 gerekiyordu</translation>
     </message>
     <message>
-        <location filename="../artisanlib/comm.py" line="3607" />
+        <location filename="../artisanlib/comm.py" line="3624" />
         <source>CENTER303temperature(): {0} bytes received but 8 needed</source>
-        <translation>CENTER303 derecesi(): {0} bayt teslim oldu fakat 8 lazım</translation>
+        <translation>CENTER303temperature(): {0} bayt alındı, 8 gerekiyordu</translation>
     </message>
     <message>
-        <location filename="../artisanlib/comm.py" line="3651" />
+        <location filename="../artisanlib/comm.py" line="3668" />
         <source>VOLTCRAFTPL125T2temperature(): {0} bytes received but 26 needed</source>
-        <translation>VOLTCRAFTPL125T2 derecesi(): {0} bayt teslim oldu fakat 26 lazım</translation>
+        <translation>VOLTCRAFTPL125T2temperature(): {0} bayt alındı, 26 gerekiyordu</translation>
     </message>
     <message>
-        <location filename="../artisanlib/comm.py" line="3700" />
+        <location filename="../artisanlib/comm.py" line="3717" />
         <source>VOLTCRAFTPL125T4temperature(): {0} bytes received but 26 needed</source>
-        <translation>VOLTCRAFTPL125T4 derecesi(): {0} bayt teslim oldu fakat 26 lazım</translation>
+        <translation>VOLTCRAFTPL125T4temperature(): {0} bayt alındı, 26 gerekiyordu</translation>
     </message>
     <message>
-        <location filename="../artisanlib/comm.py" line="3763" />
+        <location filename="../artisanlib/comm.py" line="3780" />
         <source>CENTER306temperature(): {0} bytes received but 10 needed</source>
-        <translation>CENTER306 derecesi(): {0} bayt teslim oldu fakat 10 lazım</translation>
+        <translation>CENTER306temperature(): {0} bayt alındı, 10 gerekiyordu</translation>
     </message>
     <message>
-        <location filename="../artisanlib/comm.py" line="3850" />
+        <location filename="../artisanlib/comm.py" line="3867" />
         <source>CENTER309temperature(): {0} bytes received but 45 needed</source>
-        <translation>CENTER309 derecesi(): {0} bayt teslim oldu fakat 45 lazım</translation>
+        <translation>CENTER309temperature(): {0} bayt alındı, 45 gerekiyordu</translation>
     </message>
     <message>
-        <location filename="../artisanlib/comm.py" line="7087" />
+        <location filename="../artisanlib/comm.py" line="7108" />
         <source>Arduino could not set channels</source>
-        <translation>Arduino kanalariı yerleştiremiyor</translation>
+        <translation>Arduino kanalları ayarlayamadı</translation>
     </message>
     <message>
-        <location filename="../artisanlib/comm.py" line="7103" />
+        <location filename="../artisanlib/comm.py" line="7124" />
         <source>Arduino could not set temperature unit</source>
-        <translation>Arduino derece parçasını yerleştiremiyor</translation>
+        <translation>Arduino sıcaklık birimini ayarlayamadı</translation>
     </message>
     <message>
-        <location filename="../artisanlib/comm.py" line="7113" />
+        <location filename="../artisanlib/comm.py" line="7134" />
         <source>Arduino could not set filters</source>
         <translation>Arduino filtreleri ayarlayamadı</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="19277" />
-        <location filename="../artisanlib/canvas.py" line="18828" />
-        <location filename="../artisanlib/canvas.py" line="17451" />
-        <location filename="../artisanlib/canvas.py" line="17425" />
-        <location filename="../artisanlib/canvas.py" line="17239" />
-        <location filename="../artisanlib/main.py" line="26755" />
-        <location filename="../artisanlib/main.py" line="26490" />
-        <location filename="../artisanlib/main.py" line="26334" />
-        <location filename="../artisanlib/main.py" line="26206" />
-        <location filename="../artisanlib/main.py" line="26126" />
-        <location filename="../artisanlib/main.py" line="14731" />
-        <location filename="../artisanlib/main.py" line="13989" />
-        <location filename="../artisanlib/comm.py" line="7521" />
-        <location filename="../artisanlib/comm.py" line="7418" />
+        <location filename="../artisanlib/canvas.py" line="19310" />
+        <location filename="../artisanlib/canvas.py" line="18861" />
+        <location filename="../artisanlib/canvas.py" line="17483" />
+        <location filename="../artisanlib/canvas.py" line="17457" />
+        <location filename="../artisanlib/canvas.py" line="17271" />
+        <location filename="../artisanlib/main.py" line="26758" />
+        <location filename="../artisanlib/main.py" line="26493" />
+        <location filename="../artisanlib/main.py" line="26337" />
+        <location filename="../artisanlib/main.py" line="26209" />
+        <location filename="../artisanlib/main.py" line="26129" />
+        <location filename="../artisanlib/main.py" line="14729" />
+        <location filename="../artisanlib/main.py" line="13987" />
+        <location filename="../artisanlib/comm.py" line="7542" />
+        <location filename="../artisanlib/comm.py" line="7439" />
         <source>Value Error:</source>
-        <translation>Numara eksiklik:</translation>
+        <translation>Değer Hatası:</translation>
     </message>
     <message>
         <location filename="../artisanlib/ports.py" line="2119" />
         <source>Serial Exception: invalid comm port</source>
-        <translation>Serial istisnai durum: hatalı comm koneksiyon</translation>
+        <translation>Seri Port İstisnası: geçersiz COM portu</translation>
     </message>
     <message>
         <location filename="../artisanlib/ports.py" line="2123" />
         <source>Serial Exception: timeout</source>
-        <translation>Serial istisnai durum: süresi geçmiş</translation>
+        <translation>Seri Port İstisnası: zaman aşımı</translation>
     </message>
     <message>
-        <location filename="../artisanlib/mqttport.py" line="110" />
+        <location filename="../artisanlib/mqttport.py" line="112" />
         <source>MQTT failed to subscribe to {0}: {1}</source>
         <translation>MQTT, {0} adresine abone olamadı: {1}</translation>
     </message>
     <message>
-        <location filename="../artisanlib/mqttport.py" line="123" />
+        <location filename="../artisanlib/mqttport.py" line="125" />
         <source>MQTT failed to connect to {0}: {1}</source>
         <translation>MQTT, {0} adresine bağlanamadı: {1}</translation>
     </message>
     <message>
-        <location filename="../artisanlib/mqttport.py" line="134" />
+        <location filename="../artisanlib/mqttport.py" line="136" />
         <source>MQTT subscribe error: {0}</source>
         <translation>MQTT abonelik hatası: {0}</translation>
     </message>
     <message>
-        <location filename="../artisanlib/roast_properties.py" line="5569" />
+        <location filename="../artisanlib/roast_properties.py" line="5571" />
         <source>Unable to move CHARGE to a value that does not exist</source>
-        <translation>numarasız şarj olmaz</translation>
+        <translation>CHARGE, var olmayan bir değere taşınamıyor</translation>
     </message>
     <message>
-        <location filename="../artisanlib/modbusport.py" line="287" />
+        <location filename="../artisanlib/modbusport.py" line="290" />
         <source>Modbus Communication Resumed</source>
         <translation>Modbus İletişimi Sürdürüldü</translation>
     </message>
     <message>
-        <location filename="../artisanlib/modbusport.py" line="378" />
+        <location filename="../artisanlib/modbusport.py" line="381" />
         <source>Modbus Error: failed to connect</source>
         <translation>Modbus Hatası: bağlanılamadı</translation>
     </message>
     <message>
-        <location filename="../artisanlib/modbusport.py" line="764" />
-        <location filename="../artisanlib/modbusport.py" line="738" />
-        <location filename="../artisanlib/modbusport.py" line="713" />
-        <location filename="../artisanlib/modbusport.py" line="686" />
-        <location filename="../artisanlib/modbusport.py" line="650" />
-        <location filename="../artisanlib/modbusport.py" line="619" />
-        <location filename="../artisanlib/modbusport.py" line="577" />
-        <location filename="../artisanlib/modbusport.py" line="553" />
-        <location filename="../artisanlib/modbusport.py" line="382" />
+        <location filename="../artisanlib/modbusport.py" line="767" />
+        <location filename="../artisanlib/modbusport.py" line="741" />
+        <location filename="../artisanlib/modbusport.py" line="716" />
+        <location filename="../artisanlib/modbusport.py" line="689" />
+        <location filename="../artisanlib/modbusport.py" line="653" />
+        <location filename="../artisanlib/modbusport.py" line="622" />
+        <location filename="../artisanlib/modbusport.py" line="580" />
+        <location filename="../artisanlib/modbusport.py" line="556" />
+        <location filename="../artisanlib/modbusport.py" line="385" />
         <source>Modbus Error:</source>
-        <translation>Modbus eksiklik:</translation>
+        <translation>Modbus Hatası:</translation>
     </message>
     <message>
-        <location filename="../artisanlib/modbusport.py" line="1082" />
-        <location filename="../artisanlib/modbusport.py" line="1038" />
-        <location filename="../artisanlib/modbusport.py" line="992" />
-        <location filename="../artisanlib/modbusport.py" line="906" />
-        <location filename="../artisanlib/modbusport.py" line="865" />
-        <location filename="../artisanlib/modbusport.py" line="528" />
+        <location filename="../artisanlib/modbusport.py" line="1085" />
+        <location filename="../artisanlib/modbusport.py" line="1041" />
+        <location filename="../artisanlib/modbusport.py" line="995" />
+        <location filename="../artisanlib/modbusport.py" line="909" />
+        <location filename="../artisanlib/modbusport.py" line="868" />
+        <location filename="../artisanlib/modbusport.py" line="531" />
         <source>Modbus Communication Error</source>
         <translation>Modbus İletişim Hatası</translation>
     </message>
     <message>
         <location filename="../artisanlib/pid_control.py" line="689" />
         <source>RampSoak could not be changed</source>
-        <translation>RampSoak değişmiyor</translation>
+        <translation>RampSoak değiştirilemedi</translation>
     </message>
     <message>
         <location filename="../artisanlib/pid_control.py" line="1119" />
         <source>pid.readoneword(): {0} RX bytes received (7 needed) for unit ID={1}</source>
-        <translation>pid.readoneword():{0}Alet ID={1} için RX bayt teslim oldu (7 lazım)</translation>
+        <translation>pid.readoneword(): birim ID={1} için {0} RX baytı alındı (7 gerekiyordu)</translation>
     </message>
     <message>
         <location filename="../artisanlib/curves.py" line="2181" />
@@ -4554,10 +4554,10 @@ END</source>
         <translation>S7 İletişim Hatası</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="16680" />
-        <location filename="../artisanlib/main.py" line="16595" />
-        <location filename="../artisanlib/main.py" line="13494" />
-        <location filename="../artisanlib/main.py" line="13419" />
+        <location filename="../artisanlib/main.py" line="16679" />
+        <location filename="../artisanlib/main.py" line="16594" />
+        <location filename="../artisanlib/main.py" line="13493" />
+        <location filename="../artisanlib/main.py" line="13418" />
         <source>Error:</source>
         <translation>Hata:</translation>
     </message>
@@ -4572,50 +4572,50 @@ END</source>
         <translation>Hata: {} Orijinal bir Artisan ayar dosyası değil</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="19820" />
+        <location filename="../artisanlib/main.py" line="19818" />
         <source>Failed to load settings</source>
         <translation>Ayarlar yüklenemedi.</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="21410" />
-        <location filename="../artisanlib/main.py" line="21399" />
-        <location filename="../artisanlib/main.py" line="19821" />
+        <location filename="../artisanlib/main.py" line="21408" />
+        <location filename="../artisanlib/main.py" line="21397" />
+        <location filename="../artisanlib/main.py" line="19819" />
         <source>Error</source>
-        <translation>eksiklik</translation>
+        <translation>Hata</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="19864" />
+        <location filename="../artisanlib/main.py" line="19862" />
         <source>Exception: WebLCDs not supported by this build</source>
         <translation>İstisna: WebLCD'ler bu yapı tarafından desteklenmiyor</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="19870" />
+        <location filename="../artisanlib/main.py" line="19868" />
         <source>Could not start WebLCDs. Selected port might be busy.</source>
         <translation>WebLCD'ler başlatılamadı. Seçilen bağlantı noktası meşgul olabilir.</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="19915" />
+        <location filename="../artisanlib/main.py" line="19913" />
         <source>Exception: Task Green remote display not supported by this build</source>
         <translation>İstisna: Görev Yeşil uzaktan görüntüleme bu yapı tarafından desteklenmiyor</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="19921" />
+        <location filename="../artisanlib/main.py" line="19919" />
         <source>Could not start Task Green remote display. Selected port might be busy.</source>
         <translation>Görev Yeşil uzaktan görüntüleme başlatılamadı. Seçilen port meşgul olabilir.</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="19966" />
+        <location filename="../artisanlib/main.py" line="19964" />
         <source>Exception: Task Roasted remote display not supported by this build</source>
         <translation>İstisna: Görev Kavrulmuş uzak ekran bu yapı tarafından desteklenmiyor</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="19972" />
+        <location filename="../artisanlib/main.py" line="19970" />
         <source>Could not start Task Roasted remote display. Selected port might be busy.</source>
-        <translation>Görev Roasted uzak ekranı başlatılamadı. Seçilen port meşgul olabilir.</translation>
+        <translation>Roasted görev ekranı uzaktan başlatılamadı. Seçilen port meşgul olabilir.</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="21410" />
-        <location filename="../artisanlib/main.py" line="21399" />
+        <location filename="../artisanlib/main.py" line="21408" />
+        <location filename="../artisanlib/main.py" line="21397" />
         <source>Failed to save settings</source>
         <translation>Ayarlar kaydedilemedi</translation>
     </message>
@@ -4626,56 +4626,56 @@ END</source>
         <translation>İstisna (muhtemelen boş bir profil nedeniyle):</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="27337" />
+        <location filename="../artisanlib/main.py" line="27340" />
         <source>Analyze: CHARGE event required, none found</source>
         <translation>Analiz et: CHARGE olayı gerekli, hiçbiri bulunamadı</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="27341" />
+        <location filename="../artisanlib/main.py" line="27344" />
         <source>Analyze: DROP event required, none found</source>
         <translation>Analiz et: DROP olayı gerekli, hiçbiri bulunamadı</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="27432" />
+        <location filename="../artisanlib/main.py" line="27435" />
         <source>Analyze: no background profile data available</source>
         <translation>Analiz et: arka planda profil verisi yok</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="27438" />
+        <location filename="../artisanlib/main.py" line="27441" />
         <source>Analyze: background profile requires CHARGE and DROP events</source>
         <translation>Analiz et: arka plan profili, CHARGE ve DROP olaylarını gerektirir</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="11748" />
+        <location filename="../artisanlib/canvas.py" line="11764" />
         <source>Unexpected value for n, got</source>
         <translation>N için beklenmeyen değer elde edildi</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="12899" />
+        <location filename="../artisanlib/canvas.py" line="12929" />
         <source>Exception: phidgetServer couldn't be added. Verify that the Phidget driver is correctly installed!</source>
         <translation>İstisna: phidgetServer eklenemedi. Phidget sürücüsünün doğru şekilde yüklendiğini doğrulayın!</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="12907" />
+        <location filename="../artisanlib/canvas.py" line="12937" />
         <source>Exception: PhidgetManager couldn't be started. Verify that the Phidget driver is correctly installed!</source>
         <translation>İstisna: PhidgetManager başlatılamadı. Phidget sürücüsünün doğru yüklendiğini doğrulayın!</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="13519" />
-        <location filename="../artisanlib/canvas.py" line="13493" />
+        <location filename="../artisanlib/canvas.py" line="13549" />
+        <location filename="../artisanlib/canvas.py" line="13523" />
         <source>Unstable meter data</source>
         <translation>Kararsız sayaç verileri</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="17391" />
+        <location filename="../artisanlib/canvas.py" line="17423" />
         <source>Error in lnRegression:</source>
         <translation>lnRegression'da hata:</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="18200" />
-        <location filename="../artisanlib/canvas.py" line="18196" />
+        <location filename="../artisanlib/canvas.py" line="18233" />
+        <location filename="../artisanlib/canvas.py" line="18229" />
         <source>Exception: redrawdesigner() Roast events may be out of order. Resetting Designer.</source>
-        <translation>İstisna: redrawdesigner() Roast olayları sıra dışı olabilir. Tasarımcıyı Sıfırlama.</translation>
+        <translation>İstisna: redrawdesigner() Kavurma olayları sıra dışı olabilir. Designer sıfırlanıyor.</translation>
     </message>
 </context><context>
     <name>Form Caption</name>
@@ -4687,7 +4687,7 @@ END</source>
     <message>
         <location filename="../artisanlib/wheels.py" line="56" />
         <source>Wheel Graph Editor</source>
-        <translation>Tekerlek Grafik Editörü</translation>
+        <translation>Çark Grafik Düzenleyicisi</translation>
     </message>
     <message>
         <location filename="../artisanlib/comparator.py" line="988" />
@@ -4735,7 +4735,7 @@ END</source>
         <translation>Delta DTA PID kontrol</translation>
     </message>
     <message>
-        <location filename="../artisanlib/comm.py" line="190" />
+        <location filename="../artisanlib/comm.py" line="199" />
         <source>Manual Temperature Logger</source>
         <translation>Manuel Sıcaklık Kaydedici</translation>
     </message>
@@ -4789,8 +4789,8 @@ END</source>
         <translation>Olay Açıklamaları Yardımı</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="13532" />
-        <location filename="../artisanlib/main.py" line="3179" />
+        <location filename="../artisanlib/main.py" line="13531" />
+        <location filename="../artisanlib/main.py" line="3177" />
         <location filename="../artisanlib/calculator.py" line="71" />
         <location filename="../artisanlib/calculator.py" line="69" />
         <location filename="../artisanlib/events.py" line="4171" />
@@ -4833,29 +4833,29 @@ END</source>
         <translation>Arka Plan Kavurma Şablonu</translation>
     </message>
     <message>
-        <location filename="../artisanlib/roast_properties.py" line="91" />
+        <location filename="../artisanlib/roast_properties.py" line="93" />
         <source>Volume Calculator</source>
         <translation>Hacim Hesaplayıcı</translation>
     </message>
     <message>
-        <location filename="../artisanlib/roast_properties.py" line="519" />
+        <location filename="../artisanlib/roast_properties.py" line="521" />
         <source>Roast Properties</source>
         <translation>Kavurma Özellikleri</translation>
     </message>
     <message>
         <location filename="../plus/blend.py" line="140" />
-        <location filename="../artisanlib/dashboard.py" line="955" />
-        <location filename="../artisanlib/roast_properties.py" line="1859" />
+        <location filename="../artisanlib/dashboard.py" line="973" />
+        <location filename="../artisanlib/roast_properties.py" line="1861" />
         <source>Custom Blend</source>
         <translation>Özel Harman</translation>
     </message>
     <message>
-        <location filename="../artisanlib/roast_properties.py" line="4399" />
+        <location filename="../artisanlib/roast_properties.py" line="4401" />
         <source>Energy Help</source>
         <translation>Enerji Yardımı</translation>
     </message>
     <message>
-        <location filename="../artisanlib/roast_properties.py" line="6089" />
+        <location filename="../artisanlib/roast_properties.py" line="6091" />
         <source>Set Measure from Profile</source>
         <translation>Ölçümü Profilden Ayarla</translation>
     </message>
@@ -4872,7 +4872,7 @@ END</source>
     <message>
         <location filename="../artisanlib/logs.py" line="53" />
         <source>Serial Log</source>
-        <translation>Sürüm Günlüğü</translation>
+        <translation>Seri Port Günlüğü</translation>
     </message>
     <message>
         <location filename="../artisanlib/logs.py" line="102" />
@@ -4923,9 +4923,9 @@ END</source>
         <translation>İstatistikler</translation>
     </message>
     <message>
-        <location filename="../artisanlib/dialogs.py" line="1221" />
+        <location filename="../artisanlib/dialogs.py" line="1222" />
         <source>Containers</source>
-        <translation>Konteynerler</translation>
+        <translation>Kaplar</translation>
     </message>
     <message>
         <location filename="../artisanlib/alarms.py" line="73" />
@@ -4933,12 +4933,12 @@ END</source>
         <translation>Alarm</translation>
     </message>
     <message>
-        <location filename="../artisanlib/alarms.py" line="1243" />
+        <location filename="../artisanlib/alarms.py" line="1245" />
         <source>Alarms Help</source>
         <translation>Alarmlar Yardımı</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="13504" />
+        <location filename="../artisanlib/main.py" line="13503" />
         <source>Keyboard Shortcuts Help</source>
         <translation>Klavye Kısayolları Yardımı</translation>
     </message>
@@ -4948,7 +4948,7 @@ END</source>
         <translation>Parti</translation>
     </message>
     <message>
-        <location filename="../artisanlib/devices.py" line="66" />
+        <location filename="../artisanlib/devices.py" line="65" />
         <source>Device Assignment</source>
         <translation>Cihaz Atama</translation>
     </message>
@@ -5019,7 +5019,7 @@ END</source>
     <message>
         <location filename="../artisanlib/pid_dialogs.py" line="77" />
         <source>p-i-d</source>
-        <translation />
+        <translation>p-i-d</translation>
     </message>
     <message>
         <location filename="../artisanlib/pid_dialogs.py" line="451" />
@@ -5081,7 +5081,7 @@ END</source>
         <translation>Komutlar</translation>
     </message>
     <message>
-        <location filename="../artisanlib/devices.py" line="1481" />
+        <location filename="../artisanlib/devices.py" line="1480" />
         <location filename="../artisanlib/ports.py" line="1262" />
         <location filename="../artisanlib/ports.py" line="759" />
         <source>PID</source>
@@ -5096,7 +5096,7 @@ END</source>
     <message>
         <location filename="../artisanlib/ports.py" line="819" />
         <source>UDP/TCP</source>
-        <translation />
+        <translation>UDP/TCP</translation>
     </message>
     <message>
         <location filename="../artisanlib/ports.py" line="1797" />
@@ -5150,21 +5150,21 @@ END</source>
         <translation>Yeniden Oynatma</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="15989" />
-        <location filename="../artisanlib/canvas.py" line="15927" />
-        <location filename="../artisanlib/roast_properties.py" line="3014" />
+        <location filename="../artisanlib/canvas.py" line="16021" />
+        <location filename="../artisanlib/canvas.py" line="15959" />
+        <location filename="../artisanlib/roast_properties.py" line="3016" />
         <source>Energy</source>
         <translation>Enerji</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="15990" />
-        <location filename="../artisanlib/canvas.py" line="15928" />
-        <location filename="../artisanlib/roast_properties.py" line="3015" />
+        <location filename="../artisanlib/canvas.py" line="16022" />
+        <location filename="../artisanlib/canvas.py" line="15960" />
+        <location filename="../artisanlib/roast_properties.py" line="3017" />
         <source>CO2</source>
-        <translation />
+        <translation>CO2</translation>
     </message>
     <message>
-        <location filename="../artisanlib/dashboard.py" line="308" />
+        <location filename="../artisanlib/dashboard.py" line="320" />
         <source>INVENTORY</source>
         <translation>ENVANTER</translation>
     </message>
@@ -5196,7 +5196,7 @@ END</source>
     <message>
         <location filename="../artisanlib/calculator.py" line="208" />
         <source>Extraction Yield</source>
-        <translation>Çıktı Yüzdesi</translation>
+        <translation>Ekstraksiyon Verimi</translation>
     </message>
     <message>
         <location filename="../artisanlib/curves.py" line="601" />
@@ -5236,7 +5236,7 @@ END</source>
     <message>
         <location filename="../artisanlib/curves.py" line="1172" />
         <source>Interpolate</source>
-        <translation>Enterpolasyon Tahminleri</translation>
+        <translation>İnterpolasyon</translation>
     </message>
     <message>
         <location filename="../artisanlib/curves.py" line="1178" />
@@ -5325,55 +5325,55 @@ END</source>
         <translation>Ölçek {0}</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="19895" />
+        <location filename="../artisanlib/main.py" line="19893" />
         <source>Task Green</source>
         <translation>Yeşil Görev</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="19946" />
+        <location filename="../artisanlib/main.py" line="19944" />
         <source>Task Roasted</source>
         <translation>Kavrulmuş Görev</translation>
     </message>
     <message>
-        <location filename="../artisanlib/devices.py" line="113" />
+        <location filename="../artisanlib/devices.py" line="112" />
         <source>Curves</source>
         <translation>Eğriler</translation>
     </message>
     <message>
-        <location filename="../artisanlib/devices.py" line="123" />
+        <location filename="../artisanlib/devices.py" line="122" />
         <source>LCDs</source>
         <translation>LCDs</translation>
     </message>
     <message>
-        <location filename="../artisanlib/devices.py" line="1082" />
-        <location filename="../artisanlib/devices.py" line="1040" />
+        <location filename="../artisanlib/devices.py" line="1081" />
+        <location filename="../artisanlib/devices.py" line="1039" />
         <source>Network</source>
         <translation>Ağ</translation>
     </message>
     <message>
-        <location filename="../artisanlib/devices.py" line="1113" />
+        <location filename="../artisanlib/devices.py" line="1112" />
         <source>Async</source>
         <translation>Asenkron</translation>
     </message>
     <message>
-        <location filename="../artisanlib/devices.py" line="1115" />
+        <location filename="../artisanlib/devices.py" line="1114" />
         <source>IR</source>
-        <translation />
+        <translation>IR</translation>
     </message>
     <message>
-        <location filename="../artisanlib/devices.py" line="1508" />
+        <location filename="../artisanlib/devices.py" line="1507" />
         <source>Arduino TC4</source>
         <translation>Arduino TC4</translation>
     </message>
     <message>
-        <location filename="../artisanlib/devices.py" line="1520" />
+        <location filename="../artisanlib/devices.py" line="1519" />
         <source>External Program</source>
         <translation>Harici Program</translation>
     </message>
     <message>
-        <location filename="../artisanlib/devices.py" line="1544" />
+        <location filename="../artisanlib/devices.py" line="1543" />
         <source>Symbolic Assignments</source>
-        <translation>Sembolik Tahminler</translation>
+        <translation>Sembolik Atamalar</translation>
     </message>
     <message>
         <location filename="../artisanlib/devices.py" line="2092" />
@@ -5415,7 +5415,7 @@ END</source>
     <message>
         <location filename="../artisanlib/colors.py" line="529" />
         <source>Extra Devices / PID SV LCD</source>
-        <translation>Extra Aletler / PID SV LCD</translation>
+        <translation>Ekstra Cihazlar / PID SV LCD</translation>
     </message>
     <message>
         <location filename="../artisanlib/colors.py" line="532" />
@@ -5452,14 +5452,14 @@ END</source>
 </context><context>
     <name>HTML Report Template</name>
     <message>
-        <location filename="../artisanlib/canvas.py" line="11675" />
+        <location filename="../artisanlib/canvas.py" line="11691" />
         <location filename="../artisanlib/main.py" line="22684" />
         <location filename="../artisanlib/statistics.py" line="234" />
         <source>BBP Total Time</source>
         <translation>BBP Toplam Süre</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="11678" />
+        <location filename="../artisanlib/canvas.py" line="11694" />
         <location filename="../artisanlib/main.py" line="22685" />
         <location filename="../artisanlib/statistics.py" line="235" />
         <source>BBP Bottom Temp</source>
@@ -5476,7 +5476,7 @@ END</source>
         <translation>BBP Kısa Özet</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="11720" />
+        <location filename="../artisanlib/canvas.py" line="11736" />
         <location filename="../artisanlib/main.py" line="22582" />
         <location filename="../artisanlib/statistics.py" line="242" />
         <source>Whole Color</source>
@@ -5485,7 +5485,7 @@ END</source>
     <message>
         <location filename="../artisanlib/main.py" line="22563" />
         <location filename="../artisanlib/main.py" line="22315" />
-        <location filename="../artisanlib/main.py" line="15053" />
+        <location filename="../artisanlib/main.py" line="15051" />
         <source>Profile</source>
         <translation>Profil</translation>
     </message>
@@ -5584,19 +5584,19 @@ END</source>
         <location filename="../artisanlib/main.py" line="22598" />
         <location filename="../artisanlib/main.py" line="22567" />
         <source>FCs BT</source>
-        <translation>İlk Çatlamadaki Başlangıcında BT</translation>
+        <translation>FCs BT</translation>
     </message>
     <message>
         <location filename="../artisanlib/main.py" line="22608" />
         <location filename="../artisanlib/main.py" line="22568" />
         <source>DROP Time</source>
-        <translation>Çıkış Zamanı</translation>
+        <translation>DROP Zamanı</translation>
     </message>
     <message>
         <location filename="../artisanlib/main.py" line="22610" />
         <location filename="../artisanlib/main.py" line="22569" />
         <source>DROP BT</source>
-        <translation>Çıkışta BT</translation>
+        <translation>DROP'ta BT</translation>
     </message>
     <message>
         <location filename="../artisanlib/main.py" line="22570" />
@@ -5774,7 +5774,7 @@ END</source>
     <message>
         <location filename="../artisanlib/main.py" line="22609" />
         <source>DROP ET</source>
-        <translation>Çıkışta ET</translation>
+        <translation>DROP'ta ET</translation>
     </message>
     <message>
         <location filename="../artisanlib/main.py" line="22611" />
@@ -5854,12 +5854,12 @@ END</source>
     <message>
         <location filename="../artisanlib/main.py" line="22626" />
         <source>FCs RoR</source>
-        <translation>İlk Çıtlama Sonu RoR</translation>
+        <translation>FCs RoR</translation>
     </message>
     <message>
         <location filename="../artisanlib/main.py" line="22627" />
         <source>MET</source>
-        <translation>Tambur Ortam Sıcaklığı</translation>
+        <translation>MET</translation>
     </message>
     <message>
         <location filename="../artisanlib/main.py" line="22629" />
@@ -6031,7 +6031,7 @@ END</source>
     <message>
         <location filename="../artisanlib/main.py" line="22665" />
         <source>BTU Batch</source>
-        <translation>BTU Grubu</translation>
+        <translation>BTU Parti</translation>
     </message>
     <message>
         <location filename="../artisanlib/main.py" line="22666" />
@@ -6041,7 +6041,7 @@ END</source>
     <message>
         <location filename="../artisanlib/main.py" line="22667" />
         <source>CO2 Batch</source>
-        <translation>CO2 Emisyonu</translation>
+        <translation>CO2 Parti</translation>
     </message>
     <message>
         <location filename="../artisanlib/main.py" line="22668" />
@@ -6056,12 +6056,12 @@ END</source>
     <message>
         <location filename="../artisanlib/main.py" line="22670" />
         <source>BTU BBP</source>
-        <translation />
+        <translation>BTU BBP</translation>
     </message>
     <message>
         <location filename="../artisanlib/main.py" line="22671" />
         <source>CO2 BBP</source>
-        <translation />
+        <translation>CO2 BBP</translation>
     </message>
     <message>
         <location filename="../artisanlib/main.py" line="22672" />
@@ -6076,17 +6076,17 @@ END</source>
     <message>
         <location filename="../artisanlib/main.py" line="22674" />
         <source>BTU Roast</source>
-        <translation>BTU Kızartma</translation>
+        <translation>BTU Kavurma</translation>
     </message>
     <message>
         <location filename="../artisanlib/main.py" line="22675" />
         <source>BTU Roast per green kg</source>
-        <translation>Yeşil kg başına BTU Kızartma</translation>
+        <translation>Yeşil kg başına BTU Kavurma</translation>
     </message>
     <message>
         <location filename="../artisanlib/main.py" line="22676" />
         <source>CO2 Roast</source>
-        <translation>CO2 Kızartma</translation>
+        <translation>CO2 Kavurma</translation>
     </message>
     <message>
         <location filename="../artisanlib/main.py" line="22677" />
@@ -6096,27 +6096,27 @@ END</source>
     <message>
         <location filename="../artisanlib/main.py" line="22678" />
         <source>BTU LPG</source>
-        <translation />
+        <translation>BTU LPG</translation>
     </message>
     <message>
         <location filename="../artisanlib/main.py" line="22679" />
         <source>BTU NG</source>
-        <translation />
+        <translation>BTU NG</translation>
     </message>
     <message>
         <location filename="../artisanlib/main.py" line="22680" />
         <source>BTU ELEC</source>
-        <translation>BTÜ ELEKTRONİK</translation>
+        <translation>BTU ELEKTRİK</translation>
     </message>
     <message>
         <location filename="../artisanlib/main.py" line="22681" />
         <source>Efficiency Batch</source>
-        <translation>Verimlilik Grubu</translation>
+        <translation>Verimlilik Parti</translation>
     </message>
     <message>
         <location filename="../artisanlib/main.py" line="22682" />
         <source>Efficiency Roast</source>
-        <translation>Verimlilik Kızartma</translation>
+        <translation>Verimlilik Kavurma</translation>
     </message>
     <message>
         <location filename="../artisanlib/main.py" line="22683" />
@@ -6131,17 +6131,17 @@ END</source>
     <message>
         <location filename="../artisanlib/main.py" line="22687" />
         <source>BBP Bottom to CHARGE Time</source>
-        <translation>BBP Dipten ŞARJ Süresine Kadar</translation>
+        <translation>BBP Dipten CHARGE Süresine Kadar</translation>
     </message>
     <message>
         <location filename="../artisanlib/main.py" line="22688" />
         <source>BBP Begin to Bottom RoR</source>
-        <translation>BBP En Düşük RoR'a Başlıyor</translation>
+        <translation>BBP Başlangıç–Dip RoR</translation>
     </message>
     <message>
         <location filename="../artisanlib/main.py" line="22689" />
         <source>BBP Bottom to CHARGE RoR</source>
-        <translation>BBP ŞARJ RoR'da Dipte</translation>
+        <translation>BBP CHARGE RoR'da Dipte</translation>
     </message>
     <message>
         <location filename="../artisanlib/main.py" line="22691" />
@@ -6207,7 +6207,7 @@ END</source>
         <translation>Kurum/Şirket:</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="11649" />
+        <location filename="../artisanlib/canvas.py" line="11665" />
         <location filename="../artisanlib/main.py" line="24024" />
         <source>Cupping:</source>
         <translation>Tadım:</translation>
@@ -6230,7 +6230,7 @@ END</source>
     <message>
         <location filename="../artisanlib/main.py" line="24032" />
         <source>CHARGE:</source>
-        <translation>Giriş:</translation>
+        <translation>CHARGE:</translation>
     </message>
     <message>
         <location filename="../artisanlib/main.py" line="24034" />
@@ -6255,7 +6255,7 @@ END</source>
     <message>
         <location filename="../artisanlib/main.py" line="24043" />
         <source>TP:</source>
-        <translation>Dönüş Noktas TP:</translation>
+        <translation>TP:</translation>
     </message>
     <message>
         <location filename="../artisanlib/main.py" line="24045" />
@@ -6295,12 +6295,12 @@ END</source>
     <message>
         <location filename="../artisanlib/main.py" line="24059" />
         <source>MET:</source>
-        <translation>Tambur Ortam Sıcaklığı:</translation>
+        <translation>MET:</translation>
     </message>
     <message>
         <location filename="../artisanlib/main.py" line="24061" />
         <source>CM:</source>
-        <translation>SANTİMETRE:</translation>
+        <translation>CM:</translation>
     </message>
     <message>
         <location filename="../artisanlib/main.py" line="24063" />
@@ -6403,7 +6403,7 @@ Alarmlar tablonun en üstünden en altına doğru sırayla taranır.</translatio
         <location filename="../help/alarms_help.py" line="32" />
         <location filename="../help/alarms_help.py" line="21" />
         <source>Description</source>
-        <translation>Tasvir</translation>
+        <translation>Açıklama</translation>
     </message>
     <message>
         <location filename="../help/alarms_help.py" line="22" />
@@ -6428,12 +6428,12 @@ Alarmlar tablonun en üstünden en altına doğru sırayla taranır.</translatio
     <message>
         <location filename="../help/alarms_help.py" line="24" />
         <source>If Alarm</source>
-        <translation>If alarm</translation>
+        <translation>Koşul Alarmı</translation>
     </message>
     <message>
         <location filename="../help/alarms_help.py" line="24" />
         <source>Alarm triggered only if the alarm with the given number was triggered before. Use 0 for no guard.</source>
-        <translation>Alarm, yalnızca verilen numaraya sahip alarm daha önce tetiklendiyse tetiklendi. Koruma olmaması için 0 kullanın.</translation>
+        <translation>Alarm, yalnızca verilen numaraya sahip alarm daha önce tetiklendiyse tetiklenir. Koruma olmaması için 0 kullanın.</translation>
     </message>
     <message>
         <location filename="../help/alarms_help.py" line="25" />
@@ -6443,12 +6443,12 @@ Alarmlar tablonun en üstünden en altına doğru sırayla taranır.</translatio
     <message>
         <location filename="../help/alarms_help.py" line="25" />
         <source>Alarm triggered only if the alarm with the given number was not triggered before. Use 0 for no guard.</source>
-        <translation>Alarm, yalnızca verilen numaraya sahip alarm daha önce tetiklenmediyse tetiklendi. Koruma olmaması için 0 kullanın.</translation>
+        <translation>Alarm, yalnızca verilen numaraya sahip alarm daha önce tetiklenmediyse tetiklenir. Koruma olmaması için 0 kullanın.</translation>
     </message>
     <message>
         <location filename="../help/alarms_help.py" line="26" />
         <source>From</source>
-        <translation>Kimden</translation>
+        <translation>Başlangıç</translation>
     </message>
     <message>
         <location filename="../help/alarms_help.py" line="26" />
@@ -6480,7 +6480,7 @@ Alarmlar tablonun en üstünden en altına doğru sırayla taranır.</translatio
     <message>
         <location filename="../help/alarms_help.py" line="29" />
         <source>Condition</source>
-        <translation>Kondüsyon</translation>
+        <translation>Koşul</translation>
     </message>
     <message>
         <location filename="../help/alarms_help.py" line="29" />
@@ -6491,7 +6491,7 @@ Alarmlar tablonun en üstünden en altına doğru sırayla taranır.</translatio
         <location filename="../help/eventsliders_help.py" line="26" />
         <location filename="../help/alarms_help.py" line="30" />
         <source>Temp</source>
-        <translation>Geçici</translation>
+        <translation>Sıcaklık</translation>
     </message>
     <message>
         <location filename="../help/alarms_help.py" line="30" />
@@ -6508,7 +6508,7 @@ Alarmlar tablonun en üstünden en altına doğru sırayla taranır.</translatio
         <location filename="../help/alarms_help.py" line="61" />
         <location filename="../help/alarms_help.py" line="31" />
         <source>Action</source>
-        <translation>Hareket</translation>
+        <translation>Eylem</translation>
     </message>
     <message>
         <location filename="../help/alarms_help.py" line="31" />
@@ -6546,7 +6546,7 @@ Alarmlar tablonun en üstünden en altına doğru sırayla taranır.</translatio
         <location filename="../help/eventbuttons_help.py" line="41" />
         <location filename="../help/alarms_help.py" line="40" />
         <source>Insert</source>
-        <translation>Ekle</translation>
+        <translation>Araya Ekle</translation>
     </message>
     <message>
         <location filename="../help/alarms_help.py" line="40" />
@@ -6557,7 +6557,7 @@ Alarmlar tablonun en üstünden en altına doğru sırayla taranır.</translatio
         <location filename="../help/eventbuttons_help.py" line="42" />
         <location filename="../help/alarms_help.py" line="41" />
         <source>Delete</source>
-        <translation>Silmek</translation>
+        <translation>Sil</translation>
     </message>
     <message>
         <location filename="../help/alarms_help.py" line="41" />
@@ -6573,7 +6573,7 @@ Alarmlar tablonun en üstünden en altına doğru sırayla taranır.</translatio
     <message>
         <location filename="../help/alarms_help.py" line="42" />
         <source>Copy the alarm table in tab separated format to the clipboard.  Option or ALT click to copy a tabular format to the clipboard.</source>
-        <translation>Alarm tablosunu sekmeyle ayrılmış biçimde panoya kopyalayın. Seçenek veya ALT sekmeli formatı panoya kopyalamak için tıklayın.</translation>
+        <translation>Alarm tablosunu sekmeyle ayrılmış biçimde panoya kopyalar. Tablo biçiminde kopyalamak için Option ya da ALT tuşuyla tıklayın.</translation>
     </message>
     <message>
         <location filename="../help/alarms_help.py" line="43" />
@@ -6598,7 +6598,7 @@ Alarmlar tablonun en üstünden en altına doğru sırayla taranır.</translatio
     <message>
         <location filename="../help/alarms_help.py" line="45" />
         <source>Load</source>
-        <translation>yüklemek</translation>
+        <translation>Yükle</translation>
     </message>
     <message>
         <location filename="../help/alarms_help.py" line="45" />
@@ -6619,7 +6619,7 @@ Alarmlar tablonun en üstünden en altına doğru sırayla taranır.</translatio
     <message>
         <location filename="../help/alarms_help.py" line="47" />
         <source>Clear</source>
-        <translation>Açık</translation>
+        <translation>Temizle</translation>
     </message>
     <message>
         <location filename="../help/alarms_help.py" line="47" />
@@ -6686,7 +6686,7 @@ Alarmlar tablonun en üstünden en altına doğru sırayla taranır.</translatio
         <location filename="../help/eventsliders_help.py" line="20" />
         <location filename="../help/alarms_help.py" line="61" />
         <source>Command</source>
-        <translation>Kumanda</translation>
+        <translation>Komut</translation>
     </message>
     <message>
         <location filename="../help/autosave_help.py" line="17" />
@@ -6697,7 +6697,7 @@ Alarmlar tablonun en üstünden en altına doğru sırayla taranır.</translatio
     <message>
         <location filename="../help/alarms_help.py" line="62" />
         <source>Pop Up</source>
-        <translation>Açılır</translation>
+        <translation>Açılır Pencere</translation>
     </message>
     <message>
         <location filename="../help/alarms_help.py" line="62" />
@@ -6732,7 +6732,7 @@ Alarmlar tablonun en üstünden en altına doğru sırayla taranır.</translatio
     <message>
         <location filename="../help/alarms_help.py" line="64" />
         <source>Event Button</source>
-        <translation>Etkinlik Düğmesi</translation>
+        <translation>Olay Düğmesi</translation>
     </message>
     <message>
         <location filename="../help/alarms_help.py" line="64" />
@@ -6760,7 +6760,7 @@ Alarmlar tablonun en üstünden en altına doğru sırayla taranır.</translatio
     <message>
         <location filename="../help/alarms_help.py" line="65" />
         <source>set the slider for special event nr. 1 to the value</source>
-        <translation>kaydırıcıyı özel etkinlik numarası için ayarlayın. 1 üzeri değer</translation>
+        <translation>1 numaralı özel olayın kaydırıcısını bu değere ayarlar</translation>
     </message>
     <message>
         <location filename="../help/alarms_help.py" line="66" />
@@ -6770,7 +6770,7 @@ Alarmlar tablonun en üstünden en altına doğru sırayla taranır.</translatio
     <message>
         <location filename="../help/alarms_help.py" line="66" />
         <source>set the slider for special event nr. 2 to the value</source>
-        <translation>kaydırıcıyı özel etkinlik numarası için ayarlayın. 2 üzeri değer</translation>
+        <translation>2 numaralı özel olayın kaydırıcısını bu değere ayarlar</translation>
     </message>
     <message>
         <location filename="../help/alarms_help.py" line="67" />
@@ -6780,7 +6780,7 @@ Alarmlar tablonun en üstünden en altına doğru sırayla taranır.</translatio
     <message>
         <location filename="../help/alarms_help.py" line="67" />
         <source>set the slider for special event nr. 3 to the value</source>
-        <translation>kaydırıcıyı özel etkinlik numarası için ayarlayın. 3 üzeri değer</translation>
+        <translation>3 numaralı özel olayın kaydırıcısını bu değere ayarlar</translation>
     </message>
     <message>
         <location filename="../help/alarms_help.py" line="68" />
@@ -6790,12 +6790,12 @@ Alarmlar tablonun en üstünden en altına doğru sırayla taranır.</translatio
     <message>
         <location filename="../help/alarms_help.py" line="68" />
         <source>set the slider for special event nr. 4 to the value</source>
-        <translation>kaydırıcıyı özel etkinlik numarası için ayarlayın. 4 üzeri değer</translation>
+        <translation>4 numaralı özel olayın kaydırıcısını bu değere ayarlar</translation>
     </message>
     <message>
         <location filename="../help/alarms_help.py" line="69" />
         <source>START</source>
-        <translation>Start</translation>
+        <translation>BAŞLAT</translation>
     </message>
     <message>
         <location filename="../help/alarms_help.py" line="69" />
@@ -6805,7 +6805,7 @@ Alarmlar tablonun en üstünden en altına doğru sırayla taranır.</translatio
     <message>
         <location filename="../help/alarms_help.py" line="70" />
         <source>DRY</source>
-        <translation>KURU</translation>
+        <translation>DRY</translation>
     </message>
     <message>
         <location filename="../help/alarms_help.py" line="70" />
@@ -6815,7 +6815,7 @@ Alarmlar tablonun en üstünden en altına doğru sırayla taranır.</translatio
     <message>
         <location filename="../help/alarms_help.py" line="71" />
         <source>FCs</source>
-        <translation>FC'ler</translation>
+        <translation>FCs</translation>
     </message>
     <message>
         <location filename="../help/alarms_help.py" line="71" />
@@ -6825,7 +6825,7 @@ Alarmlar tablonun en üstünden en altına doğru sırayla taranır.</translatio
     <message>
         <location filename="../help/alarms_help.py" line="72" />
         <source>FCe</source>
-        <translation />
+        <translation>FCe</translation>
     </message>
     <message>
         <location filename="../help/alarms_help.py" line="72" />
@@ -6835,7 +6835,7 @@ Alarmlar tablonun en üstünden en altına doğru sırayla taranır.</translatio
     <message>
         <location filename="../help/alarms_help.py" line="73" />
         <source>SCs</source>
-        <translation>SC'ler</translation>
+        <translation>SCs</translation>
     </message>
     <message>
         <location filename="../help/alarms_help.py" line="73" />
@@ -6845,7 +6845,7 @@ Alarmlar tablonun en üstünden en altına doğru sırayla taranır.</translatio
     <message>
         <location filename="../help/alarms_help.py" line="74" />
         <source>SCe</source>
-        <translation />
+        <translation>SCe</translation>
     </message>
     <message>
         <location filename="../help/alarms_help.py" line="74" />
@@ -6855,7 +6855,7 @@ Alarmlar tablonun en üstünden en altına doğru sırayla taranır.</translatio
     <message>
         <location filename="../help/alarms_help.py" line="75" />
         <source>DROP</source>
-        <translation>Damla</translation>
+        <translation>DROP</translation>
     </message>
     <message>
         <location filename="../help/alarms_help.py" line="75" />
@@ -6865,7 +6865,7 @@ Alarmlar tablonun en üstünden en altına doğru sırayla taranır.</translatio
     <message>
         <location filename="../help/alarms_help.py" line="76" />
         <source>COOL END</source>
-        <translation>SOĞUK SON</translation>
+        <translation>COOL END</translation>
     </message>
     <message>
         <location filename="../help/alarms_help.py" line="76" />
@@ -6885,7 +6885,7 @@ Alarmlar tablonun en üstünden en altına doğru sırayla taranır.</translatio
     <message>
         <location filename="../help/alarms_help.py" line="78" />
         <source>CHARGE</source>
-        <translation>ŞARJ</translation>
+        <translation>CHARGE</translation>
     </message>
     <message>
         <location filename="../help/alarms_help.py" line="78" />
@@ -6925,7 +6925,7 @@ Alarmlar tablonun en üstünden en altına doğru sırayla taranır.</translatio
     <message>
         <location filename="../help/alarms_help.py" line="81" />
         <source>sets the canvas to &lt;color&gt;, can be in hex format, e.g. "#ffaa55" or a color name, e.g. "blue"</source>
-        <translation>tuvali &lt;renk&gt; olarak ayarlar, onaltılı biçimde olabilir, örn. "#ffaa55" veya bir renk adı, ör. "mavi"</translation>
+        <translation>tuvali &lt;color&gt; rengine ayarlar; onaltılık biçimde, örn. "#ffaa55", ya da İngilizce renk adıyla, örn. "blue"</translation>
     </message>
     <message>
         <location filename="../help/alarms_help.py" line="82" />
@@ -6981,8 +6981,8 @@ Artisan programı her numune periyodunda başlatacaktır. Program çıktısı st
         <location filename="../help/programs_help.py" line="18" />
         <source>Example of output needed from program for double temperature (ET,BT) and extra devices (Program and Program 34)
 "200.4,100.4,312.4,345.6,299.0,275.5"</source>
-        <translation>Çift sıcaklık (ET,BT) ve ekstra cihazlar (Program ve Program 34) için programdan gerekli çıktı örneği
-"200,4,100,4,312,4,345,6,299,0,275,5"</translation>
+        <translation>Çift sıcaklık (ET,BT) ve ek cihazlar (Program ve Program 34) için programın vermesi gereken çıktı örneği
+"200.4,100.4,312.4,345.6,299.0,275.5"</translation>
     </message>
     <message>
         <location filename="../help/programs_help.py" line="22" />
@@ -6998,18 +6998,18 @@ Artisan programı her numune periyodunda başlatacaktır. Program çıktısı st
         <location filename="../help/programs_help.py" line="22" />
         <location filename="../help/programs_help.py" line="22" />
         <source>#!/usr/bin/env python</source>
-        <translation>#!/usr/bin/env piton</translation>
+        <translation>#!/usr/bin/env python</translation>
     </message>
     <message>
         <location filename="../help/programs_help.py" line="22" />
         <source>print("237.1,100.4")</source>
-        <translation />
+        <translation>print("237.1,100.4")</translation>
     </message>
     <message>
         <location filename="../help/programs_help.py" line="22" />
         <source>Note: In many cases the path to the Python or other language executatable should be provided along with the external program path.  On Windows it is  advised to enclose the paths with quotation marks if there are any spaces, and use forward slashes &amp;#39;/&amp;#39; in the path.
 "C:/Python38-64/python.exe" "c:/scripts/test.py"</source>
-        <translation>Not: Çoğu durumda, harici program yolu ile birlikte Python veya başka bir dil yürütülebilir dosyasına giden yol sağlanmalıdır. Windows'ta, boşluk varsa yolları tırnak işaretleri içine almanız ve &amp;#39;/&amp;#39; eğik çizgi kullanmanız önerilir. yolda.
+        <translation>Not: Çoğu durumda harici programın yoluyla birlikte Python ya da başka bir dilin çalıştırılabilir dosyasının yolu da verilmelidir. Windows'ta yollarda boşluk varsa yolları tırnak içine almanız ve yolda düz eğik çizgi &amp;#39;/&amp;#39; kullanmanız önerilir.
 "C:/Python38-64/python.exe" "c:/scripts/test.py"</translation>
     </message>
     <message>
@@ -7035,22 +7035,22 @@ Artisan programı her numune periyodunda başlatacaktır. Program çıktısı st
     <message>
         <location filename="../help/programs_help.py" line="22" />
         <source>import sys</source>
-        <translation>sys'yi içe aktar</translation>
+        <translation>import sys</translation>
     </message>
     <message>
         <location filename="../help/programs_help.py" line="22" />
         <source>ET, BT, ETB, BTB = sys.argv[1:]</source>
-        <translation />
+        <translation>ET, BT, ETB, BTB = sys.argv[1:]</translation>
     </message>
     <message>
         <location filename="../help/programs_help.py" line="22" />
         <source>with open("/tmp/out.txt", "w+") as file:</source>
-        <translation>dosya olarak open("/tmp/out.txt", "w+") ile:</translation>
+        <translation>with open("/tmp/out.txt", "w+") as file:</translation>
     </message>
     <message>
         <location filename="../help/programs_help.py" line="22" />
         <source>    file.write(f&amp;#39;ET: {ET}, BT: {ET}, ETB: {ETB}, BTB: {BTB};&amp;#39;)</source>
-        <translation />
+        <translation>    file.write(f&amp;#39;ET: {ET}, BT: {ET}, ETB: {ETB}, BTB: {BTB};&amp;#39;)</translation>
     </message>
     <message>
         <location filename="../help/keyboardshortcuts_help.py" line="14" />
@@ -7076,12 +7076,12 @@ Artisan programı her numune periyodunda başlatacaktır. Program çıktısı st
     <message>
         <location filename="../help/keyboardshortcuts_help.py" line="20" />
         <source>Turns artisan OFF</source>
-        <translation>Zanaatkarı devre dışı bırakır.</translation>
+        <translation>Artisan'ı KAPALI duruma alır</translation>
     </message>
     <message>
         <location filename="../help/keyboardshortcuts_help.py" line="21" />
         <source>Turns artisan ON</source>
-        <translation>Zanaatkârı harekete geçirir</translation>
+        <translation>Artisan'ı AÇIK duruma alır</translation>
     </message>
     <message>
         <location filename="../help/keyboardshortcuts_help.py" line="22" />
@@ -7097,7 +7097,7 @@ AÇIK olduğunda kaydı başlatır</translation>
     <message>
         <location filename="../help/keyboardshortcuts_help.py" line="23" />
         <source>Change roast event key focus (when Keyboard Shortcuts are ON)</source>
-        <translation>Klavye kısayolları açıkken, kızartma olayının temel odak noktasını değiştirin.</translation>
+        <translation>Klavye kısayolları açıkken, kavurma olayının temel odak noktasını değiştirin.</translation>
     </message>
     <message>
         <location filename="../help/keyboardshortcuts_help.py" line="24" />
@@ -7122,7 +7122,7 @@ AÇIK olduğunda kaydı başlatır</translation>
     <message>
         <location filename="../help/keyboardshortcuts_help.py" line="28" />
         <source>Toggle auto axis mode between Roast, BBP+Roast and BBP</source>
-        <translation>Otomatik eksen modunu Kızartma, BBP+Kızartma ve BBP arasında değiştir</translation>
+        <translation>Otomatik eksen modunu Kavurma, BBP+Kavurma ve BBP arasında değiştir</translation>
     </message>
     <message>
         <location filename="../help/keyboardshortcuts_help.py" line="29" />
@@ -7152,22 +7152,22 @@ AÇIK olduğunda kaydı başlatır</translation>
     <message>
         <location filename="../help/keyboardshortcuts_help.py" line="34" />
         <source>Shows/Hides Mini Event editor</source>
-        <translation>Mini Etkinlik düzenleyicisini göster/gizle</translation>
+        <translation>Mini Olay düzenleyicisini göster/gizle</translation>
     </message>
     <message>
         <location filename="../help/keyboardshortcuts_help.py" line="35" />
         <source>Shows/Hides Event Buttons</source>
-        <translation>Etkinlik Düğmelerini Gösterir/Gizler</translation>
+        <translation>Olay Düğmelerini Gösterir/Gizler</translation>
     </message>
     <message>
         <location filename="../help/keyboardshortcuts_help.py" line="36" />
         <source>Shows/Hides Extra Event Buttons</source>
-        <translation>Ekstra Etkinlik Düğmelerini Gösterir/Gizler</translation>
+        <translation>Ekstra Olay Düğmelerini Gösterir/Gizler</translation>
     </message>
     <message>
         <location filename="../help/keyboardshortcuts_help.py" line="37" />
         <source>Shows/Hides Event Sliders</source>
-        <translation>Etkinlik Kaydırıcılarını Gösterir/Gizler</translation>
+        <translation>Olay Kaydırıcılarını Gösterir/Gizler</translation>
     </message>
     <message>
         <location filename="../help/keyboardshortcuts_help.py" line="38" />
@@ -7205,8 +7205,8 @@ AÇIK olduğunda kaydı başlatır</translation>
         <location filename="../help/keyboardshortcuts_help.py" line="44" />
         <source>Changes Event Button Palettes
 (Can be disabled or enabled in Expert mode Config&gt;&gt; Events&gt;&gt; Palettes&gt;&gt; Switch Using Number Keys and Cmd)</source>
-        <translation>Etkinlik Düğmesi Paletlerini Değiştirir
-(Uzman modunda Yapılandırma &gt;&gt; Etkinlikler &gt;&gt; Paletler &gt;&gt; Sayı Tuşları ve Cmd Kullanarak Değiştirme bölümünden devre dışı bırakılabilir veya etkinleştirilebilir)</translation>
+        <translation>Olay Düğmesi Paletlerini Değiştirir
+(Uzman modunda Yapılandırma &gt;&gt; Olaylar &gt;&gt; Paletler &gt;&gt; Sayı Tuşları ve Cmd Kullanarak Değiştirme bölümünden devre dışı bırakılabilir veya etkinleştirilebilir)</translation>
     </message>
     <message>
         <location filename="../help/keyboardshortcuts_help.py" line="45" />
@@ -7255,7 +7255,7 @@ AÇIK olduğunda kaydı başlatır</translation>
     <message>
         <location filename="../help/keyboardshortcuts_help.py" line="56" />
         <source>Where</source>
-        <translation>Neresi</translation>
+        <translation>Nerede</translation>
     </message>
     <message>
         <location filename="../help/keyboardshortcuts_help.py" line="56" />
@@ -7267,7 +7267,7 @@ AÇIK olduğunda kaydı başlatır</translation>
         <source>⌘+F [Mac]
 CTRL+F [Win]</source>
         <translation>⌘+F [Mac]
-CTRL+F [Kazan]</translation>
+CTRL+F [Windows]</translation>
     </message>
     <message>
         <location filename="../help/keyboardshortcuts_help.py" line="57" />
@@ -7313,22 +7313,22 @@ CTRL+F [Kazan]</translation>
     <message>
         <location filename="../help/keyboardshortcuts_help.py" line="58" />
         <source>Open Roast Properties</source>
-        <translation>Açık Kavurma Özellikleri</translation>
+        <translation>Kavurma Özelliklerini Aç</translation>
     </message>
     <message>
         <location filename="../help/keyboardshortcuts_help.py" line="59" />
         <source>Double click on Roast Title</source>
-        <translation>Kızartma Başlığına çift tıklayın</translation>
+        <translation>Kavurma Başlığına çift tıklayın</translation>
     </message>
     <message>
         <location filename="../help/keyboardshortcuts_help.py" line="59" />
         <source>Open the roast on the artisan platform</source>
-        <translation>El yapımı ürünler satan platformda fırını açın.</translation>
+        <translation>Kavurmayı artisan platformunda aç</translation>
     </message>
     <message>
         <location filename="../help/keyboardshortcuts_help.py" line="59" />
         <source>Requires an account on the artisan platform</source>
-        <translation>Zanaatkâr platformunda bir hesaba sahip olmanız gerekmektedir.</translation>
+        <translation>Artisan platformunda bir hesaba sahip olmanız gerekmektedir.</translation>
     </message>
     <message>
         <location filename="../help/keyboardshortcuts_help.py" line="60" />
@@ -7355,8 +7355,8 @@ CTRL+F [Kazan]</translation>
         <location filename="../help/keyboardshortcuts_help.py" line="61" />
         <source>OPTION click on Background Profile Title  [Mac]
 ALT click on Background Profile Title [Win]</source>
-        <translation>[Mac] için OPTION tuşuna basarak Arka Plan Profil Başlığına tıklayın
-[Win] için ALT tuşuna basarak Arka Plan Profil Başlığına tıklayın</translation>
+        <translation>OPTION tuşuyla Arka Plan Profil Başlığına tıklayın [Mac]
+ALT tuşuyla Arka Plan Profil Başlığına tıklayın [Windows]</translation>
     </message>
     <message>
         <location filename="../help/keyboardshortcuts_help.py" line="61" />
@@ -7383,7 +7383,7 @@ Orijinal görünüme geri dönmek için tekrar çift tıklayın.</translation>
     <message>
         <location filename="../help/keyboardshortcuts_help.py" line="63" />
         <source>Place or re-place events</source>
-        <translation>Etkinlikleri yerleştirin veya yeniden yerleştirin</translation>
+        <translation>Olayları yerleştirin veya yeniden yerleştirin</translation>
     </message>
     <message>
         <location filename="../help/keyboardshortcuts_help.py" line="64" />
@@ -7413,29 +7413,29 @@ Orijinal görünüme geri dönmek için tekrar çift tıklayın.</translation>
     <message>
         <location filename="../help/keyboardshortcuts_help.py" line="66" />
         <source>Click on artisan account button (when not red)</source>
-        <translation>(Kırmızı değilse) Zanaatkar hesabı düğmesine tıklayın.</translation>
+        <translation>(Kırmızı değilse) Artisan hesabı düğmesine tıklayın.</translation>
     </message>
     <message>
         <location filename="../help/keyboardshortcuts_help.py" line="66" />
         <source>Toggle connect/disconnect to the artisan platform</source>
-        <translation>Zanaatkar platformuna bağlanma/bağlantıyı kesme</translation>
+        <translation>Artisan platformuna bağlanma/bağlantıyı kesme</translation>
     </message>
     <message>
         <location filename="../help/keyboardshortcuts_help.py" line="67" />
         <source>Click on artisan account button (when it is red)</source>
-        <translation>(Kırmızı renkte olduğunda) "Esnaf hesabı" düğmesine tıklayın.</translation>
+        <translation>(Kırmızı renkte olduğunda) "Artisan hesabı" düğmesine tıklayın.</translation>
     </message>
     <message>
         <location filename="../help/keyboardshortcuts_help.py" line="67" />
         <source>Sync the roast with the artisan platform</source>
-        <translation>Kavurma işlemini zanaatkar platformuyla senkronize edin.</translation>
+        <translation>Kavurma işlemini artisan platformuyla senkronize edin.</translation>
     </message>
     <message>
         <location filename="../help/keyboardshortcuts_help.py" line="68" />
         <source>⌘ click on artisan account button [Mac]
 CTRL click on artisan account button [Win]</source>
-        <translation>⌘ Zanaatkar hesabı düğmesine tıklayın [Mac]
-CTRL tuşuna basarak zanaatkar hesabı düğmesine tıklayın [Windows]</translation>
+        <translation>⌘ tuşuyla artisan hesabı düğmesine tıklayın [Mac]
+CTRL tuşuyla artisan hesabı düğmesine tıklayın [Windows]</translation>
     </message>
     <message>
         <location filename="../help/keyboardshortcuts_help.py" line="68" />
@@ -7446,8 +7446,8 @@ CTRL tuşuna basarak zanaatkar hesabı düğmesine tıklayın [Windows]</transla
         <location filename="../help/keyboardshortcuts_help.py" line="69" />
         <source>OPTION click on artisan account button [Mac]
 ALT click on artisan account button [Win]</source>
-        <translation>OPTION tuşuna basarak [Mac] zanaatkar hesabı düğmesine tıklayın
-ALT tuşuna basarak [Win] zanaatkar hesabı düğmesine tıklayın</translation>
+        <translation>OPTION tuşuyla artisan hesabı düğmesine tıklayın [Mac]
+ALT tuşuyla artisan hesabı düğmesine tıklayın [Windows]</translation>
     </message>
     <message>
         <location filename="../help/keyboardshortcuts_help.py" line="69" />
@@ -7458,8 +7458,8 @@ ALT tuşuna basarak [Win] zanaatkar hesabı düğmesine tıklayın</translation>
         <location filename="../help/keyboardshortcuts_help.py" line="70" />
         <source>⌘+OPTION click on artisan account button [Mac]
 CTRL+ALT click on artisan account button [Win]</source>
-        <translation>⌘+OPTION tuşuna basarak zanaatkar hesabı düğmesine tıklayın [Mac]
-CTRL+ALT tuşuna basarak zanaatkar hesabı düğmesine tıklayın [Windows]</translation>
+        <translation>⌘+OPTION tuşlarıyla artisan hesabı düğmesine tıklayın [Mac]
+CTRL+ALT tuşlarıyla artisan hesabı düğmesine tıklayın [Windows]</translation>
     </message>
     <message>
         <location filename="../help/keyboardshortcuts_help.py" line="70" />
@@ -7470,13 +7470,13 @@ CTRL+ALT tuşuna basarak zanaatkar hesabı düğmesine tıklayın [Windows]</tra
         <location filename="../help/keyboardshortcuts_help.py" line="71" />
         <source>OPTION File&gt;&gt; New&gt;&gt; &lt;recent-roast&gt; [Mac]
 ALT File&gt;&gt; New&gt;&gt; &lt;recent-roast&gt; [Win]</source>
-        <translation>SEÇENEK Dosyası&gt;&gt; Yeni&gt;&gt; &lt;son kızartma&gt; [Mac]
-ALT Dosyası&gt;&gt; Yeni&gt;&gt; &lt;son kızartma&gt; [Kazan]</translation>
+        <translation>OPTION Dosya&gt;&gt; Yeni&gt;&gt; &lt;son kavurma&gt; [Mac]
+ALT Dosya&gt;&gt; Yeni&gt;&gt; &lt;son kavurma&gt; [Windows]</translation>
     </message>
     <message>
         <location filename="../help/keyboardshortcuts_help.py" line="71" />
         <source>Sets roast properties to &lt;recent-roast&gt; without starting a new roast</source>
-        <translation>Yeni bir kızartma başlatmadan kızartma özelliklerini &lt;recent-roast&gt; olarak ayarlar</translation>
+        <translation>Yeni bir kavurma başlatmadan kavurma özelliklerini &lt;recent-roast&gt; olarak ayarlar</translation>
     </message>
     <message>
         <location filename="../help/keyboardshortcuts_help.py" line="72" />
@@ -7492,24 +7492,24 @@ ALT Dosyası&gt;&gt; Yeni&gt;&gt; &lt;son kızartma&gt; [Kazan]</translation>
     <message>
         <location filename="../help/keyboardshortcuts_help.py" line="72" />
         <source>In OFF state this changes the Artisan Settings, in ON/START states the change is temporary until OFF state</source>
-        <translation>KAPALI durumunda bu, Usta Ayarlarını değiştirir; AÇIK/BAŞLAT durumlarında ise değişiklik KAPALI durumuna geçene kadar geçicidir.</translation>
+        <translation>KAPALI durumdayken Artisan Ayarlarını değiştirir; AÇIK/BAŞLAT durumlarında değişiklik KAPALI duruma geçilene kadar geçicidir</translation>
     </message>
     <message>
         <location filename="../help/keyboardshortcuts_help.py" line="73" />
         <source>Click on label in the Legend</source>
-        <translation>Efsanedeki etikete tıklayın</translation>
+        <translation>Lejanttaki etikete tıklayın</translation>
     </message>
     <message>
         <location filename="../help/keyboardshortcuts_help.py" line="73" />
         <source>Only in OFF state when the Legend is displayed</source>
-        <translation>Legend görüntülendiğinde yalnızca KAPALI durumda</translation>
+        <translation>Yalnızca KAPALI durumda ve lejant görüntülenirken</translation>
     </message>
     <message>
         <location filename="../help/keyboardshortcuts_help.py" line="74" />
         <source>OPTION click &amp;#39;RESET&amp;#39; Button [Mac]
 ALT click &amp;#39;RESET&amp;#39; Button [Win]</source>
-        <translation>SEÇENEK &amp;#39;SIFIRLA&amp;#39; Düğme [Mac]
-ALT &amp;#39;SIFIRLA&amp;#39; Düğme [Kazan]</translation>
+        <translation>OPTION tuşuyla &amp;#39;SIFIRLA&amp;#39; düğmesine tıklayın [Mac]
+ALT tuşuyla &amp;#39;SIFIRLA&amp;#39; düğmesine tıklayın [Windows]</translation>
     </message>
     <message>
         <location filename="../help/keyboardshortcuts_help.py" line="74" />
@@ -7522,8 +7522,8 @@ ALT &amp;#39;SIFIRLA&amp;#39; Düğme [Kazan]</translation>
         <location filename="../help/keyboardshortcuts_help.py" line="75" />
         <source>⌘ click &amp;#39;CONTROL&amp;#39; Button [Mac]
 CTRL click &amp;#39;CONTROL&amp;#39; Button [Win]</source>
-        <translation>⌘ &amp;#39;CONTROL&amp;#39; Düğmesine tıklayın [Mac]
-CTRL &amp;#39;CONTROL&amp;#39; Düğmesine tıklayın [Win]</translation>
+        <translation>⌘ tuşuyla &amp;#39;CONTROL&amp;#39; düğmesine tıklayın [Mac]
+CTRL tuşuyla &amp;#39;CONTROL&amp;#39; düğmesine tıklayın [Windows]</translation>
     </message>
     <message>
         <location filename="../help/keyboardshortcuts_help.py" line="75" />
@@ -7571,7 +7571,7 @@ CTRL &amp;#39;CONTROL&amp;#39; Düğmesine tıklayın [Win]</translation>
         <source>⌘+PLUS, ⌘+MINUS [Mac]
 CTRL+SHIFT+PLUS, CTRL+MINUS [Win]</source>
         <translation>⌘+ARTI, ⌘+EKSİ [Mac]
-CTRL+SHIFT+ARTI, CTRL+EKSİ [Win]</translation>
+CTRL+SHIFT+ARTI, CTRL+EKSİ [Windows]</translation>
     </message>
     <message>
         <location filename="../help/keyboardshortcuts_help.py" line="79" />
@@ -7586,24 +7586,24 @@ CTRL+SHIFT+ARTI, CTRL+EKSİ [Win]</translation>
     <message>
         <location filename="../help/keyboardshortcuts_help.py" line="80" />
         <source>Click on a custom Event</source>
-        <translation>Özel bir Etkinliğe tıklayın</translation>
+        <translation>Özel bir Olaya tıklayın</translation>
     </message>
     <message>
         <location filename="../help/keyboardshortcuts_help.py" line="80" />
         <source>Select a custom Event</source>
-        <translation>Özel bir etkinlik seçin</translation>
+        <translation>Özel bir olay seçin</translation>
     </message>
     <message>
         <location filename="../help/keyboardshortcuts_help.py" line="80" />
         <source>Event time highlighted with vertical yellow line</source>
-        <translation>Etkinlik zamanı dikey sarı çizgiyle vurgulanmıştır.</translation>
+        <translation>Olay zamanı dikey sarı çizgiyle vurgulanmıştır.</translation>
     </message>
     <message>
         <location filename="../help/keyboardshortcuts_help.py" line="83" />
         <location filename="../help/keyboardshortcuts_help.py" line="82" />
         <location filename="../help/keyboardshortcuts_help.py" line="81" />
         <source>Graph when Event selected</source>
-        <translation>Etkinlik seçildiğinde grafik</translation>
+        <translation>Olay seçildiğinde grafik</translation>
     </message>
     <message>
         <location filename="../help/keyboardshortcuts_help.py" line="81" />
@@ -7618,19 +7618,19 @@ CTRL+SHIFT+ARTI, CTRL+EKSİ [Win]</translation>
     <message>
         <location filename="../help/keyboardshortcuts_help.py" line="82" />
         <source>Delete the selected Event</source>
-        <translation>Seçilen Etkinliği Sil</translation>
+        <translation>Seçilen Olayı Sil</translation>
     </message>
     <message>
         <location filename="../help/keyboardshortcuts_help.py" line="85" />
         <location filename="../help/keyboardshortcuts_help.py" line="84" />
         <location filename="../help/keyboardshortcuts_help.py" line="83" />
         <source>ESC</source>
-        <translation />
+        <translation>ESC</translation>
     </message>
     <message>
         <location filename="../help/keyboardshortcuts_help.py" line="83" />
         <source>Deselect the custom Event</source>
-        <translation>Özel Etkinliğin seçimini kaldırın.</translation>
+        <translation>Özel Olayın seçimini kaldırın.</translation>
     </message>
     <message>
         <location filename="../help/keyboardshortcuts_help.py" line="84" />
@@ -7683,7 +7683,7 @@ CTRL+SHIFT+ARTI, CTRL+EKSİ [Win]</translation>
     <message>
         <location filename="../help/keyboardshortcuts_help.py" line="87" />
         <source>Sequence slider select</source>
-        <translation>Sıra kaydırmalı seçim</translation>
+        <translation>Kaydırıcı seçimini sırayla değiştir</translation>
     </message>
     <message>
         <location filename="../help/keyboardshortcuts_help.py" line="89" />
@@ -7708,8 +7708,8 @@ Klavye Kısayolları kapatılmalıdır (ENTER).</translation>
         <location filename="../help/keyboardshortcuts_help.py" line="89" />
         <source>OPTION+UP, OPTION+DOWN [Mac]
 PAGEUP,PAGEDOWN [Win]</source>
-        <translation>SEÇENEK+YUKARI, SEÇENEK+AŞAĞI [Mac]
-PAGEUP,PAGEDOWN [Kazanan]</translation>
+        <translation>OPTION+YUKARI, OPTION+AŞAĞI [Mac]
+PAGEUP, PAGEDOWN [Windows]</translation>
     </message>
     <message>
         <location filename="../help/keyboardshortcuts_help.py" line="89" />
@@ -7719,7 +7719,7 @@ PAGEUP,PAGEDOWN [Kazanan]</translation>
     <message>
         <location filename="../help/keyboardshortcuts_help.py" line="90" />
         <source>HOME,END</source>
-        <translation>EV, SON</translation>
+        <translation>HOME,END</translation>
     </message>
     <message>
         <location filename="../help/keyboardshortcuts_help.py" line="90" />
@@ -7759,8 +7759,8 @@ Klavye Kısayolları devre dışı bırakılmalıdır (ENTER)</translation>
         <location filename="../help/keyboardshortcuts_help.py" line="92" />
         <source>OPTION Tools&gt;&gt;Simulator [Mac]
 ALT Tools&gt;&gt;Simulator [Win]</source>
-        <translation>SEÇENEK Araçlar&gt;&gt;Simülatör [Mac]
-ALT Araçları&gt;&gt;Simülatör [Kazan]</translation>
+        <translation>OPTION Araçlar&gt;&gt;Simülatör [Mac]
+ALT Araçlar&gt;&gt;Simülatör [Windows]</translation>
     </message>
     <message>
         <location filename="../help/keyboardshortcuts_help.py" line="93" />
@@ -7779,8 +7779,8 @@ ALT Araçları&gt;&gt;Simülatör [Kazan]</translation>
         <location filename="../help/keyboardshortcuts_help.py" line="93" />
         <source>⌘ Tools&gt;&gt;Simulator [Mac]
 CTRL Tools&gt;&gt;Simulator [Win]</source>
-        <translation>⌘ Araçlar &gt;&gt; Simülatör [Mac]
-CTRL Araçları &gt;&gt;Simülatör [Win]</translation>
+        <translation>⌘ Araçlar&gt;&gt;Simülatör [Mac]
+CTRL Araçlar&gt;&gt;Simülatör [Windows]</translation>
     </message>
     <message>
         <location filename="../help/keyboardshortcuts_help.py" line="93" />
@@ -7792,7 +7792,7 @@ CTRL Araçları &gt;&gt;Simülatör [Win]</translation>
         <source>⌘+L [Mac]
 CTRL+L [Win]</source>
         <translation>⌘+L [Mac]
-CTRL+L [Kazan]</translation>
+CTRL+L [Windows]</translation>
     </message>
     <message>
         <location filename="../help/keyboardshortcuts_help.py" line="94" />
@@ -7810,8 +7810,8 @@ CTRL+L [Kazan]</translation>
         <location filename="../help/keyboardshortcuts_help.py" line="95" />
         <source>OPTION click Stock [Mac]
 ALT click Stock [Win]</source>
-        <translation>SEÇENEK Hisse Senedi'ne tıklayın [Mac]
-ALT hisse senedine tıklayın [Kazan]</translation>
+        <translation>OPTION tuşuyla Stok'a tıklayın [Mac]
+ALT tuşuyla Stok'a tıklayın [Windows]</translation>
     </message>
     <message>
         <location filename="../help/keyboardshortcuts_help.py" line="99" />
@@ -7820,7 +7820,7 @@ ALT hisse senedine tıklayın [Kazan]</translation>
         <location filename="../help/keyboardshortcuts_help.py" line="96" />
         <location filename="../help/keyboardshortcuts_help.py" line="95" />
         <source>Roast Properties Roast tab</source>
-        <translation>Kızartma Özellikleri Kızartma sekmesi</translation>
+        <translation>Kavurma Özellikleri Kavurma sekmesi</translation>
     </message>
     <message>
         <location filename="../help/keyboardshortcuts_help.py" line="95" />
@@ -7830,31 +7830,31 @@ ALT hisse senedine tıklayın [Kazan]</translation>
     <message>
         <location filename="../help/keyboardshortcuts_help.py" line="95" />
         <source>Requires a connection to the artisan platform</source>
-        <translation>Zanaatkâr platformuna bağlantı gerektirir.</translation>
+        <translation>Artisan platformuna bağlantı gerektirir.</translation>
     </message>
     <message>
         <location filename="../help/keyboardshortcuts_help.py" line="96" />
         <source>OPTION click  &amp;#39;+&amp;#39;  button [Mac]
 ALT click  &amp;#39;+&amp;#39;  button [Win]</source>
-        <translation>SEÇENEK &amp;#39;+&amp;#39; düğmesi [Mac]
-ALT &amp;#39;+&amp;#39; [Kazan] düğmesi</translation>
+        <translation>OPTION tuşuyla &amp;#39;+&amp;#39; düğmesine tıklayın [Mac]
+ALT tuşuyla &amp;#39;+&amp;#39; düğmesine tıklayın [Windows]</translation>
     </message>
     <message>
         <location filename="../help/keyboardshortcuts_help.py" line="96" />
         <source>Adds Weight Roasted, Volume Roasted, Moisture Roasted, ColorWhole, and Color Ground to the recent roast</source>
-        <translation>En son kızartmaya Ağırlık Kavrulmuş, Hacim Kavrulmuş, Nem Kavrulmuş, ColorWhole ve Renkli Zemin ekler</translation>
+        <translation>En son kavurmaya kavrulmuş ağırlık, kavrulmuş hacim, kavrulmuş nem, bütün çekirdek rengi ve öğütülmüş renk değerlerini ekler</translation>
     </message>
     <message>
         <location filename="../help/keyboardshortcuts_help.py" line="97" />
         <source>⌘+I [Mac]
 CTRL+I [Win]</source>
         <translation>⌘+I [Mac]
-CTRL+I [Kazan]</translation>
+CTRL+I [Windows]</translation>
     </message>
     <message>
         <location filename="../help/keyboardshortcuts_help.py" line="97" />
         <source>Adds scale weight to Green Weight field (same action as &amp;#39;in&amp;#39; button)</source>
-        <translation>Yeşil Ağırlık alanına terazi ağırlığı ekler ('içerde' düğmesiyle aynı işlem)</translation>
+        <translation>Yeşil Ağırlık alanına terazi ağırlığını ekler ('giriş' düğmesiyle aynı)</translation>
     </message>
     <message>
         <location filename="../help/keyboardshortcuts_help.py" line="101" />
@@ -7870,7 +7870,7 @@ CTRL+I [Kazan]</translation>
         <source>⌘+O [Mac]
 CTRL+O [Win]</source>
         <translation>⌘+O [Mac]
-CTRL+O [Kazan]</translation>
+CTRL+O [Windows]</translation>
     </message>
     <message>
         <location filename="../help/keyboardshortcuts_help.py" line="98" />
@@ -7882,7 +7882,7 @@ CTRL+O [Kazan]</translation>
         <source>⌘+P [Mac]
 CTRL+P [Win]</source>
         <translation>⌘+P [Mac]
-CTRL+P [Kazan]</translation>
+CTRL+P [Windows]</translation>
     </message>
     <message>
         <location filename="../help/keyboardshortcuts_help.py" line="99" />
@@ -7893,25 +7893,25 @@ CTRL+P [Kazan]</translation>
         <location filename="../help/keyboardshortcuts_help.py" line="101" />
         <location filename="../help/keyboardshortcuts_help.py" line="100" />
         <source>Enter</source>
-        <translation>Girmek</translation>
+        <translation>Enter</translation>
     </message>
     <message>
         <location filename="../help/keyboardshortcuts_help.py" line="100" />
         <source>Roast Properties Roast Tab
 Volume Calculator Unit, Green Unit  Weight or Roasted Unit Weight field</source>
-        <translation>Kızartma Özellikleri Kızartma Sekmesi
+        <translation>Kavurma Özellikleri Kavurma Sekmesi
 Hacim Hesaplayıcı Birim, Yeşil Birim Ağırlık veya Kavrulmuş Birim Ağırlık alanı</translation>
     </message>
     <message>
         <location filename="../help/keyboardshortcuts_help.py" line="100" />
         <source>Overwrite with current scale weight (same action as &amp;#39;unit&amp;#39;, &amp;#39;in&amp;#39;, &amp;#39;out&amp;#39; buttons)</source>
-        <translation>Geçerli ölçek ağırlığıyla üzerine yaz ('birim', 'giriş', 'çıkış' düğmeleriyle aynı eylem)</translation>
+        <translation>Mevcut terazi ağırlığıyla üzerine yaz (&amp;#39;birim&amp;#39;, &amp;#39;giriş&amp;#39;, &amp;#39;çıkış&amp;#39; düğmeleriyle aynı işlem)</translation>
     </message>
     <message>
         <location filename="../help/keyboardshortcuts_help.py" line="101" />
         <source>Roast Properties Roast tab
 Green Weight  or Roasted Weight field</source>
-        <translation>Kızartma Özellikleri Kızartma sekmesi
+        <translation>Kavurma Özellikleri Kavurma sekmesi
 Yeşil Ağırlık veya Kavrulmuş Ağırlık alanı</translation>
     </message>
     <message>
@@ -7924,12 +7924,12 @@ Yeşil Ağırlık veya Kavrulmuş Ağırlık alanı</translation>
         <source>⌘+C [Mac]
 CTRL+C [Win]</source>
         <translation>⌘+C [Mac]
-CTRL+C [Kazan]</translation>
+CTRL+C [Windows]</translation>
     </message>
     <message>
         <location filename="../help/keyboardshortcuts_help.py" line="102" />
         <source>Roast Properties Data tab</source>
-        <translation>Kızartma Özellikleri Veri sekmesi</translation>
+        <translation>Kavurma Özellikleri Veri sekmesi</translation>
     </message>
     <message>
         <location filename="../help/keyboardshortcuts_help.py" line="102" />
@@ -7949,14 +7949,14 @@ CTRL+C [Kazan]</translation>
     <message>
         <location filename="../help/keyboardshortcuts_help.py" line="103" />
         <source>Toggle &amp;#39;per kg green coffee&amp;#39; result for Batch or Roast</source>
-        <translation>Toplu veya Kavurma için &amp;#39;kg başına yeşil kahve&amp;#39; sonucunu değiştir</translation>
+        <translation>Parti veya Kavurma için &amp;#39;kg başına yeşil kahve&amp;#39; sonucunu değiştir</translation>
     </message>
     <message>
         <location filename="../help/keyboardshortcuts_help.py" line="104" />
         <source>OPTION click &amp;#39;Copy Table&amp;#39; Button [Mac]
 ALT click &amp;#39;Copy Table&amp;#39; Button [Win]</source>
-        <translation>SEÇENEK &amp;#39;Tabloyu Kopyala&amp;#39; Düğme [Mac]
-ALT &amp;#39;Tabloyu Kopyala&amp;#39; Düğme [Kazan]</translation>
+        <translation>OPTION tuşuyla &amp;#39;Tabloyu Kopyala&amp;#39; düğmesine tıklayın [Mac]
+ALT tuşuyla &amp;#39;Tabloyu Kopyala&amp;#39; düğmesine tıklayın [Windows]</translation>
     </message>
     <message>
         <location filename="../help/keyboardshortcuts_help.py" line="104" />
@@ -7972,7 +7972,7 @@ ALT &amp;#39;Tabloyu Kopyala&amp;#39; Düğme [Kazan]</translation>
         <location filename="../help/keyboardshortcuts_help.py" line="105" />
         <source>Click on Home Icon
 While recording only</source>
-        <translation>Ev Simgesine tıklayın
+        <translation>Ana Görünüm (Home) simgesine tıklayın
 Yalnızca kayıt sırasında</translation>
     </message>
     <message>
@@ -7988,7 +7988,7 @@ Yalnızca kayıt sırasında</translation>
     <message>
         <location filename="../help/keyboardshortcuts_help.py" line="105" />
         <source>Zoom action while recording sets Follow ON</source>
-        <translation>Kayıt setleri sırasında yakınlaştırma eylemi Follow ON</translation>
+        <translation>Kayıt sırasında yakınlaştırma yapmak Follow'u AÇIK yapar</translation>
     </message>
     <message>
         <location filename="../help/keyboardshortcuts_help.py" line="108" />
@@ -7996,8 +7996,8 @@ Yalnızca kayıt sırasında</translation>
         <location filename="../help/keyboardshortcuts_help.py" line="106" />
         <source>Hold Shift+Option [Mac]
 Hold Shift+Alt [Win]</source>
-        <translation>Shift+Option tuşunu basılı tutun [Mac]
-Shift+Alt tuşunu basılı tutun [Win]</translation>
+        <translation>Shift+Option tuşlarını basılı tutun [Mac]
+Shift+Alt tuşlarını basılı tutun [Windows]</translation>
     </message>
     <message>
         <location filename="../help/keyboardshortcuts_help.py" line="106" />
@@ -8012,12 +8012,12 @@ Shift+Alt tuşunu basılı tutun [Win]</translation>
     <message>
         <location filename="../help/keyboardshortcuts_help.py" line="107" />
         <source>When quitting Artisan</source>
-        <translation>Artisan'ı bırakırken</translation>
+        <translation>Artisan'dan çıkarken</translation>
     </message>
     <message>
         <location filename="../help/keyboardshortcuts_help.py" line="107" />
         <source>Skip Settings Save</source>
-        <translation>Ayarları Atla Kaydet</translation>
+        <translation>Ayarları Kaydetmeyi Atla</translation>
     </message>
     <message>
         <location filename="../help/keyboardshortcuts_help.py" line="108" />
@@ -8027,7 +8027,7 @@ Shift+Alt tuşunu basılı tutun [Win]</translation>
     <message>
         <location filename="../help/keyboardshortcuts_help.py" line="108" />
         <source>Skip creating settings cache and ask user to apply existing settings or settings from profile</source>
-        <translation>Ayarlar önbelleği oluşturmayı atlayın ve kullanıcıdan profildeki mevcut ayarları veya ayarları uygulamasını isteyin</translation>
+        <translation>Ayar önbelleği oluşturmayı atla ve kullanıcıya mevcut ayarları mı yoksa profildeki ayarları mı uygulayacağını sor</translation>
     </message>
     <message>
         <location filename="../help/keyboardshortcuts_help.py" line="111" />
@@ -8050,7 +8050,7 @@ Shift+Alt tuşunu basılı tutun [Win]</translation>
     <message>
         <location filename="../help/keyboardshortcuts_help.py" line="115" />
         <source>Open</source>
-        <translation>açmak</translation>
+        <translation>Aç</translation>
     </message>
     <message>
         <location filename="../help/keyboardshortcuts_help.py" line="117" />
@@ -8088,12 +8088,12 @@ Shift+Alt tuşunu basılı tutun [Win]</translation>
         <location filename="../help/keyboardshortcuts_help.py" line="123" />
         <location filename="../help/keyboardshortcuts_help.py" line="122" />
         <source>Roast</source>
-        <translation>Kavur</translation>
+        <translation>Kavurma</translation>
     </message>
     <message>
         <location filename="../help/keyboardshortcuts_help.py" line="122" />
         <source>Open Roast Properties dialog</source>
-        <translation>Kızartma Özellikleri iletişim kutusunu aç</translation>
+        <translation>Kavurma Özellikleri iletişim kutusunu aç</translation>
     </message>
     <message>
         <location filename="../help/keyboardshortcuts_help.py" line="123" />
@@ -8142,7 +8142,7 @@ Shift+Alt tuşunu basılı tutun [Win]</translation>
     <message>
         <location filename="../help/keyboardshortcuts_help.py" line="127" />
         <source>Open Events dialog</source>
-        <translation>Etkinlikler iletişim kutusunu aç</translation>
+        <translation>Olaylar iletişim kutusunu aç</translation>
     </message>
     <message>
         <location filename="../help/keyboardshortcuts_help.py" line="128" />
@@ -8205,7 +8205,7 @@ Shift+Alt tuşunu basılı tutun [Win]</translation>
 Three different mapping methods are available to compute from the current profile and the given targets a resulting profile. The linear and quadratic mappings are continuous functions while the discrete option is defined stepwise between the given source/target pairs and extended at the borders
 
 Pressing the "Apply" button applies the current computed mapping to the loaded profile for inspection. "Reset" returns to the original profile shape. Leaving the Transposer with "OK" applies the current mapping to the profile. Leaving the Transposer with "Cancel" returns to the unchanged initially loaded profile.</source>
-        <translation>Aktarıcı, geçerli profili w.r.t. zaman ve sıcaklık ekseni, sarı nokta (DRY END) veya ilk çatlama (FC START) gibi ana olaylarda veya zaman dönüşümleri için ayrıca hedef faz süresine göre hedef zaman ve sıcaklığı ayarlayarak. Sıcaklık dönüşümü sadece fasulye sıcaklığı (BT) eğrisine uygulanırken, zaman dönüşümü tüm profile uygulanır.
+        <translation>Aktarıcı, geçerli profili w.r.t. zaman ve sıcaklık ekseni, sarı nokta (DRY END) veya ilk çatlama (FC START) gibi ana olaylarda veya zaman dönüşümleri için ayrıca hedef faz süresine göre hedef zaman ve sıcaklığı ayarlayarak. Sıcaklık dönüşümü sadece çekirdek sıcaklığı (BT) eğrisine uygulanırken, zaman dönüşümü tüm profile uygulanır.
 
 Mevcut profilden ve verilen hedeflerden sonuç profilini hesaplamak için üç farklı eşleme yöntemi mevcuttur. Doğrusal ve ikinci dereceden eşlemeler sürekli işlevlerdir, ayrık seçenek ise verilen kaynak/hedef çiftleri arasında adım adım tanımlanır ve sınırlarda genişletilir
 
@@ -8214,21 +8214,21 @@ Mevcut profilden ve verilen hedeflerden sonuç profilini hesaplamak için üç f
     <message>
         <location filename="../help/transposer_help.py" line="21" />
         <source>EXAMPLE 1: ADJUST TOTAL ROAST TIME</source>
-        <translation>ÖRNEK 1: TOPLAM KIZARTMA SÜRESİNİ AYARLAYIN</translation>
+        <translation>ÖRNEK 1: TOPLAM KAVURMA SÜRESİNİ AYARLAYIN</translation>
     </message>
     <message>
         <location filename="../help/transposer_help.py" line="25" />
         <source>You might want to re-roast a profile, but extended/restricted to a total length of 10:00. 
 
 Load the profile and start the Transposer under Tools. Enter our target roast time of "10:00" minutes into the target DROP field under Time and select "linear" as mapping. Check the resulting times of the main events in the time tables last row, press "Apply" to view the transposed profile in the graph. If you are happy with the result, press "OK" and save the newly generated transposed profile such that you can use it as a template for future roasts.</source>
-        <translation>Bir profili yeniden kızartmak isteyebilirsiniz, ancak toplam uzunluk 10:00 olacak şekilde uzatılmış/sınırlandırılmıştır.
+        <translation>Bir profili yeniden kavurmak isteyebilirsiniz, ancak toplam uzunluk 10:00 olacak şekilde uzatılmış/sınırlandırılmıştır.
 
-Profili yükleyin ve Araçlar altında Transposer'ı başlatın. "10:00" dakikalık hedef kavurma süremizi, Zaman altındaki hedef DÜŞÜRME alanına girin ve eşleme olarak "doğrusal"ı seçin. Zaman tablolarının son satırındaki ana olayların sonuç sürelerini kontrol edin, grafikte yer değiştiren profili görüntülemek için "Uygula"ya basın. Sonuçtan memnunsanız, "Tamam"a basın ve yeni oluşturulan aktarılmış profili, gelecekteki kızartmalar için bir şablon olarak kullanabilmeniz için kaydedin.</translation>
+Profili yükleyin ve Araçlar altında Transposer'ı başlatın. "10:00" dakikalık hedef kavurma süremizi, Zaman altındaki hedef DROP alanına girin ve eşleme olarak "doğrusal"ı seçin. Zaman tablolarının son satırındaki ana olayların sonuç sürelerini kontrol edin, grafikte yer değiştiren profili görüntülemek için "Uygula"ya basın. Sonuçtan memnunsanız, "Tamam"a basın ve yeni oluşturulan aktarılmış profili, gelecekteki kavurmalar için bir şablon olarak kullanabilmeniz için kaydedin.</translation>
     </message>
     <message>
         <location filename="../help/transposer_help.py" line="28" />
         <source>EXAMPLE 2: MAP BETWEEN TWO ROASTING MACHINES</source>
-        <translation>ÖRNEK 2: İKİ KAVURMA MAKİNASI ARASINDAKİ HARİTA</translation>
+        <translation>ÖRNEK 2: İKİ KAVURMA MAKİNESİ ARASINDA EŞLEME</translation>
     </message>
     <message>
         <location filename="../help/transposer_help.py" line="32" />
@@ -8237,12 +8237,12 @@ Profili yükleyin ve Araçlar altında Transposer'ı başlatın. "10:00" dakikal
 Load the profile recorded on the smaller machine and open the Transposer. Select the linear mapping and put the DRY and FC START target temperatures as observed on your larger machine into the into the corresponding fields under BT. Underneath the table you see the calculated symbolic formula that can be copy-pasted into the BT symbolic formula under Config &gt;&gt; Devices to adjust the computed mapping automatically while roasting on your smaller machine to see the temperature reading as you expect them on the larger machine.</source>
         <translation>Daha büyük makinenizde DRY ve FC START olaylarının küçük makinenizdekinden farklı sıcaklıklarda gerçekleştiğini varsayarak, sıcaklık okumalarını daha küçük makinenizden daha büyük makinenize aktarın.
 
-Daha küçük makinede kaydedilen profili yükleyin ve Aktarıcıyı açın. Doğrusal eşlemeyi seçin ve daha büyük makinenizde gözlemlenen DRY ve FC START hedef sıcaklıklarını BT altındaki ilgili alanlara girin. Tablonun altında, daha büyük makinede beklediğiniz gibi sıcaklık okumasını görmek için daha küçük makinenizde kızartma yaparken hesaplanan eşlemeyi otomatik olarak ayarlamak için Config &gt;&gt; Devices altındaki BT sembolik formülüne kopyalayıp yapıştırabileceğiniz hesaplanmış sembolik formülü görürsünüz. .</translation>
+Daha küçük makinede kaydedilen profili yükleyin ve Aktarıcıyı açın. Doğrusal eşlemeyi seçin ve daha büyük makinenizde gözlemlenen DRY ve FC START hedef sıcaklıklarını BT altındaki ilgili alanlara girin. Tablonun altında, daha büyük makinede beklediğiniz gibi sıcaklık okumasını görmek için daha küçük makinenizde kavurma yaparken hesaplanan eşlemeyi otomatik olarak ayarlamak için Config &gt;&gt; Devices altındaki BT sembolik formülüne kopyalayıp yapıştırabileceğiniz hesaplanmış sembolik formülü görürsünüz. .</translation>
     </message>
     <message>
         <location filename="../help/eventsliders_help.py" line="14" />
         <source>EVENT CUSTOM SLIDERS</source>
-        <translation>ETKİNLİK ÖZEL KAYDIRICILAR</translation>
+        <translation>OLAY ÖZEL KAYDIRICILAR</translation>
     </message>
     <message>
         <location filename="../help/eventbuttons_help.py" line="21" />
@@ -8274,7 +8274,7 @@ Daha küçük makinede kaydedilen profili yükleyin ve Aktarıcıyı açın. Do�
     <message>
         <location filename="../help/eventsliders_help.py" line="21" />
         <source>Offset</source>
-        <translation>Telafi etmek</translation>
+        <translation>Ofset</translation>
     </message>
     <message>
         <location filename="../help/eventsliders_help.py" line="21" />
@@ -8284,7 +8284,7 @@ Daha küçük makinede kaydedilen profili yükleyin ve Aktarıcıyı açın. Do�
     <message>
         <location filename="../help/eventsliders_help.py" line="22" />
         <source>Factor</source>
-        <translation>faktör</translation>
+        <translation>Faktör</translation>
     </message>
     <message>
         <location filename="../help/eventsliders_help.py" line="22" />
@@ -8294,7 +8294,7 @@ Daha küçük makinede kaydedilen profili yükleyin ve Aktarıcıyı açın. Do�
     <message>
         <location filename="../help/eventsliders_help.py" line="23" />
         <source>Min</source>
-        <translation>dak.</translation>
+        <translation>Min</translation>
     </message>
     <message>
         <location filename="../help/eventsliders_help.py" line="23" />
@@ -8314,7 +8314,7 @@ Daha küçük makinede kaydedilen profili yükleyin ve Aktarıcıyı açın. Do�
     <message>
         <location filename="../help/eventsliders_help.py" line="25" />
         <source>Course</source>
-        <translation>Kurs</translation>
+        <translation>Kaba</translation>
     </message>
     <message>
         <location filename="../help/eventsliders_help.py" line="25" />
@@ -8347,7 +8347,7 @@ Daha küçük makinede kaydedilen profili yükleyin ve Aktarıcıyı açın. Do�
         <location filename="../help/eventsliders_help.py" line="34" />
         <source>Note: "{}" can be used as a placeholder, it will be substituted by (value*factor + offset). In all slider command actions, but for IO, VOUT, S7 and RC Commands, the bound value is converted from a float to an int.
 </source>
-        <translation>Not: "{}" yer tutucu olarak kullanılabilir, bunun yerine (değer*faktör + uzaklık) kullanılır. Tüm kaydırıcı komut eylemlerinde, ancak IO, VOUT, S7 ve RC Komutları için, sınır değeri float'tan int'ye dönüştürülür.
+        <translation>Not: "{}" yer tutucu olarak kullanılabilir; yerine (değer*faktör + ofset) konur. IO, VOUT, S7 ve RC komutları dışındaki tüm kaydırıcı komut eylemlerinde bu değer float'tan int'e dönüştürülür.
 </translation>
     </message>
     <message>
@@ -8415,7 +8415,7 @@ Daha küçük makinede kaydedilen profili yükleyin ve Aktarıcıyı açın. Do�
         <location filename="../help/eventsliders_help.py" line="79" />
         <location filename="../help/eventsliders_help.py" line="40" />
         <source>sleep: add a delay of &lt;float&gt; seconds</source>
-        <translation>uyku: &lt;float&gt; saniye gecikme ekleyin</translation>
+        <translation>sleep: &lt;float&gt; saniyelik bekleme ekler</translation>
     </message>
     <message>
         <location filename="../help/eventbuttons_help.py" line="177" />
@@ -8427,7 +8427,7 @@ Daha küçük makinede kaydedilen profili yükleyin ve Aktarıcıyı açın. Do�
     <message>
         <location filename="../help/eventsliders_help.py" line="42" />
         <source>reads register from device deviceID using function 3 (Read Multiple Holding Registers). The result is bound to the placeholder `_` and thus can be accessed in later commands.</source>
-        <translation>3. işlevi (Birden Fazla Kayıt Defterini Oku) kullanarak cihaz cihaz kimliğinden kaydı okur. Sonuç, `_` yer tutucusuna bağlıdır ve bu nedenle sonraki komutlarda erişilebilir.</translation>
+        <translation>deviceID kimlikli cihazdan 3 numaralı işlevle (Read Multiple Holding Registers) kayıt okur. Sonuç `_` yer tutucusuna bağlanır, böylece sonraki komutlarda kullanılabilir.</translation>
     </message>
     <message>
         <location filename="../help/eventbuttons_help.py" line="108" />
@@ -8451,7 +8451,7 @@ Daha küçük makinede kaydedilen profili yükleyin ve Aktarıcıyı açın. Do�
         <location filename="../help/eventbuttons_help.py" line="111" />
         <location filename="../help/eventsliders_help.py" line="46" />
         <source>reads 2 16bit registers from device deviceID using function 3 (Read Multiple Holding Registers) interpreted as signed integer. The result is bound to the placeholder `_` and thus can be accessed in later commands.</source>
-        <translation>3 numaralı işlevi (Birden Fazla Tutma Kaydını Oku) kullanarak cihaz cihaz kimliğinden 2 adet 16 bitlik kayıt okur ve bu kayıtlar işaretli tamsayı olarak yorumlanır. Sonuç, `_` yer tutucusuna bağlıdır ve bu nedenle sonraki komutlarda erişilebilir.</translation>
+        <translation>deviceID kimlikli cihazdan 3 numaralı işlevle (Read Multiple Holding Registers) 2 adet 16 bitlik kayıt okur ve işaretli tamsayı olarak yorumlar. Sonuç `_` yer tutucusuna bağlanır, böylece sonraki komutlarda kullanılabilir.</translation>
     </message>
     <message>
         <location filename="../help/eventbuttons_help.py" line="112" />
@@ -8463,7 +8463,7 @@ Daha küçük makinede kaydedilen profili yükleyin ve Aktarıcıyı açın. Do�
         <location filename="../help/eventbuttons_help.py" line="113" />
         <location filename="../help/eventsliders_help.py" line="48" />
         <source>reads 2 16bit registers from device deviceID using function 3 (Read Multiple Holding Registers) interpreted as float. The result is bound to the placeholder `_` and thus can be accessed in later commands.</source>
-        <translation>3. fonksiyonu (Birden Fazla Tutma Kaydını Oku) kullanarak cihaz cihaz kimliğinden 2 adet 16 bitlik kayıt okur ve bu kayıtlar float olarak yorumlanır. Sonuç, `_` yer tutucusuna bağlıdır ve bu nedenle sonraki komutlarda erişilebilir.</translation>
+        <translation>deviceID kimlikli cihazdan 3 numaralı işlevle (Read Multiple Holding Registers) 2 adet 16 bitlik kayıt okur ve float olarak yorumlar. Sonuç `_` yer tutucusuna bağlanır, böylece sonraki komutlarda kullanılabilir.</translation>
     </message>
     <message>
         <location filename="../help/eventbuttons_help.py" line="114" />
@@ -8486,13 +8486,13 @@ Daha küçük makinede kaydedilen profili yükleyin ve Aktarıcıyı açın. Do�
     <message>
         <location filename="../help/eventsliders_help.py" line="52" />
         <source> </source>
-        <translation />
+        <translation> </translation>
     </message>
     <message>
         <location filename="../help/eventbuttons_help.py" line="117" />
         <location filename="../help/eventsliders_help.py" line="52" />
         <source>mask write register: MODBUS function 22 or simulates function 22 with function 6 and the given value value</source>
-        <translation>maske yazma kaydı: MODBUS fonksiyonu 22 veya fonksiyon 6 ve verilen değer değeri ile fonksiyon 22'yi simüle eder</translation>
+        <translation>maske yazma kaydı: MODBUS fonksiyonu 22 veya fonksiyon 6 ve verilen value değeri ile fonksiyon 22'yi simüle eder</translation>
     </message>
     <message>
         <location filename="../help/eventbuttons_help.py" line="118" />
@@ -8537,12 +8537,12 @@ Daha küçük makinede kaydedilen profili yükleyin ve Aktarıcıyı açın. Do�
     <message>
         <location filename="../help/eventsliders_help.py" line="58" />
         <source>Always multiply with 10 if value Unit: 0.1 / ex. 4719:0 stops heating</source>
-        <translation>Değer Birim: 0,1 / ör. ise her zaman 10 ile çarpın. 4719:0 ısıtmayı durdurur</translation>
+        <translation>Değer Birimi 0,1 ise her zaman 10 ile çarpın, örn. 4719:0 ısıtmayı durdurur</translation>
     </message>
     <message>
         <location filename="../help/eventsliders_help.py" line="59" />
         <source>start and external program</source>
-        <translation>başlangıç ve harici program</translation>
+        <translation>harici bir program başlatır</translation>
     </message>
     <message>
         <location filename="../help/eventbuttons_help.py" line="152" />
@@ -8588,7 +8588,7 @@ Daha küçük makinede kaydedilen profili yükleyin ve Aktarıcıyı açın. Do�
         <location filename="../help/eventbuttons_help.py" line="156" />
         <location filename="../help/eventsliders_help.py" line="63" />
         <source>Fuji Command</source>
-        <translation>Fuji Komutanlığı</translation>
+        <translation>Fuji Komutu</translation>
     </message>
     <message>
         <location filename="../help/eventbuttons_help.py" line="157" />
@@ -8612,13 +8612,13 @@ Daha küçük makinede kaydedilen profili yükleyin ve Aktarıcıyı açın. Do�
         <location filename="../help/eventbuttons_help.py" line="159" />
         <location filename="../help/eventsliders_help.py" line="66" />
         <source>PHIDGET PWM Output: toggles &lt;channel&gt;</source>
-        <translation>PHIDGET PWM Çıkışı: &lt;kanal&gt; arasında geçiş yapar</translation>
+        <translation>PHIDGET PWM Çıkışı: &lt;channel&gt; kanalını açıp kapatır</translation>
     </message>
     <message>
         <location filename="../help/eventbuttons_help.py" line="160" />
         <location filename="../help/eventsliders_help.py" line="67" />
         <source>PHIDGET PWM Output: turn &lt;channel&gt; on for &lt;millis&gt; milliseconds</source>
-        <translation>PHIDGET PWM Çıkışı: &lt;channel&gt; öğesini &lt;milis&gt; milisaniye için açın</translation>
+        <translation>PHIDGET PWM Çıkışı: &lt;channel&gt; kanalını &lt;millis&gt; milisaniye boyunca açar</translation>
     </message>
     <message>
         <location filename="../help/eventsliders_help.py" line="68" />
@@ -8628,12 +8628,12 @@ Daha küçük makinede kaydedilen profili yükleyin ve Aktarıcıyı açın. Do�
     <message>
         <location filename="../help/eventsliders_help.py" line="69" />
         <source>PHIDGET HUB PWM Output: toggles &lt;channel&gt;</source>
-        <translation>PHIDGET HUB PWM Çıkışı: &lt;kanalı&gt; değiştirir</translation>
+        <translation>PHIDGET HUB PWM Çıkışı: &lt;channel&gt; kanalını açıp kapatır</translation>
     </message>
     <message>
         <location filename="../help/eventsliders_help.py" line="70" />
         <source>PHIDGET HUB PWM Output:  turn &lt;channel&gt; on for &lt;millis&gt; milliseconds</source>
-        <translation>PHIDGET HUB PWM Çıkışı: &lt;channel&gt; öğesini &lt;milis&gt; milisaniye için açın</translation>
+        <translation>PHIDGET HUB PWM Çıkışı: &lt;channel&gt; kanalını &lt;millis&gt; milisaniye boyunca açar</translation>
     </message>
     <message>
         <location filename="../help/eventbuttons_help.py" line="164" />
@@ -8764,7 +8764,7 @@ Daha küçük makinede kaydedilen profili yükleyin ve Aktarıcıyı açın. Do�
         <location filename="../help/eventbuttons_help.py" line="137" />
         <location filename="../help/eventsliders_help.py" line="91" />
         <source>YOCTOPUCE Relay Output: pulse the channel c on after a delay of delay milliseconds for the duration of duration milliseconds</source>
-        <translation>YOCTOPUCE Röle Çıkışı: milisaniye süresi boyunca milisaniye gecikme gecikmesinden sonra c kanalını darbe</translation>
+        <translation>YOCTOPUCE Röle Çıkışı: c kanalını, delay milisaniyelik gecikmeden sonra duration milisaniye boyunca darbeyle açar</translation>
     </message>
     <message>
         <location filename="../help/eventbuttons_help.py" line="138" />
@@ -8922,7 +8922,7 @@ Daha küçük makinede kaydedilen profili yükleyin ve Aktarıcıyı açın. Do�
         <location filename="../help/eventbuttons_help.py" line="188" />
         <location filename="../help/eventsliders_help.py" line="117" />
         <source>Aillio R1 Drum</source>
-        <translation>Aillio R1 Davul</translation>
+        <translation>Aillio R1 Tambur</translation>
     </message>
     <message>
         <location filename="../help/eventbuttons_help.py" line="188" />
@@ -8934,7 +8934,7 @@ Daha küçük makinede kaydedilen profili yükleyin ve Aktarıcıyı açın. Do�
         <location filename="../help/eventbuttons_help.py" line="190" />
         <location filename="../help/eventsliders_help.py" line="118" />
         <source>Artisan Command</source>
-        <translation>Esnaf Komutanlığı</translation>
+        <translation>Artisan Komutu</translation>
     </message>
     <message>
         <location filename="../help/eventbuttons_help.py" line="192" />
@@ -8964,7 +8964,7 @@ Daha küçük makinede kaydedilen profili yükleyin ve Aktarıcıyı açın. Do�
         <location filename="../help/eventbuttons_help.py" line="196" />
         <location filename="../help/eventsliders_help.py" line="123" />
         <source>tare channel &lt;int&gt; with 1 =&gt; ET, 2 =&gt; BT, 3 =&gt; E1c1, 4: E1c2,..</source>
-        <translation>kanal &lt;int&gt; ile 1 =&gt; ET, 2 =&gt; BT, 3 =&gt; E1c1, 4: E1c2,..</translation>
+        <translation>&lt;int&gt; kanalının darasını alır: 1 =&gt; ET, 2 =&gt; BT, 3 =&gt; E1c1, 4: E1c2,..</translation>
     </message>
     <message>
         <location filename="../help/eventbuttons_help.py" line="197" />
@@ -9125,7 +9125,7 @@ Daha küçük makinede kaydedilen profili yükleyin ve Aktarıcıyı açın. Do�
         <location filename="../help/eventbuttons_help.py" line="231" />
         <location filename="../help/eventsliders_help.py" line="150" />
         <source>sets playback mode to 0: off, 1: time, 2: BT, 3: ET; 4: BT/time; 5: ET/time</source>
-        <translation>Oynatma modunu şu şekilde ayarlar: 0: kapalı, 1: saat, 2: Bluetooth, 3: Doğu Zamanı; 4: Bluetooth/saat; 5: Doğu Zamanı/saat</translation>
+        <translation>oynatma modunu ayarlar: 0: kapalı, 1: zaman, 2: BT, 3: ET; 4: BT/zaman; 5: ET/zaman</translation>
     </message>
     <message>
         <location filename="../help/eventbuttons_help.py" line="232" />
@@ -9161,13 +9161,13 @@ Daha küçük makinede kaydedilen profili yükleyin ve Aktarıcıyı açın. Do�
         <location filename="../help/eventbuttons_help.py" line="237" />
         <location filename="../help/eventsliders_help.py" line="156" />
         <source>set the batch size to the given value. If the value is negative, the batch size is taken from the background profile, if any is loaded</source>
-        <translation>toplu boyutu verilen değere ayarlayın. Değer negatifse, toplu boyut, herhangi biri yüklenmişse arka plan profilinden alınır</translation>
+        <translation>parti boyutu verilen değere ayarlayın. Değer negatifse, parti boyutu, herhangi biri yüklenmişse arka plan profilinden alınır</translation>
     </message>
     <message>
         <location filename="../help/eventbuttons_help.py" line="238" />
         <location filename="../help/eventsliders_help.py" line="157" />
         <source>opens the Roast Properties dialog</source>
-        <translation>Kızartma Özellikleri iletişim kutusunu açar</translation>
+        <translation>Kavurma Özellikleri iletişim kutusunu açar</translation>
     </message>
     <message>
         <location filename="../help/eventbuttons_help.py" line="239" />
@@ -9215,7 +9215,7 @@ Daha küçük makinede kaydedilen profili yükleyin ve Aktarıcıyı açın. Do�
         <location filename="../help/eventbuttons_help.py" line="246" />
         <location filename="../help/eventsliders_help.py" line="165" />
         <source>shows/hides the &lt;curve&gt; (one of {T1,T2}) of the zero-based &lt;extra_device&gt; number</source>
-        <translation>sıfır tabanlı &lt;extra_device&gt; numarasının &lt;eğrisini&gt; ({T1,T2}'den biri) gösterir/gizler</translation>
+        <translation>sıfır tabanlı &lt;extra_device&gt; numaralı ek cihazın &lt;curve&gt; eğrisini ({T1,T2}'den biri) gösterir/gizler</translation>
     </message>
     <message>
         <location filename="../help/eventbuttons_help.py" line="247" />
@@ -9263,7 +9263,7 @@ Daha küçük makinede kaydedilen profili yükleyin ve Aktarıcıyı açın. Do�
         <location filename="../help/eventbuttons_help.py" line="263" />
         <location filename="../help/eventsliders_help.py" line="172" />
         <source>for PHIDGET RC modules: set the voltage to one of 5, 6 or 7.4 in Volt</source>
-        <translation>PHIDGET RC modülleri için: voltajı 5, 6 veya 7,4 in Volt olarak ayarlayın</translation>
+        <translation>PHIDGET RC modülleri için: voltajı 5, 6 veya 7,4 Volt olarak ayarlayın</translation>
     </message>
     <message>
         <location filename="../help/eventbuttons_help.py" line="264" />
@@ -9298,13 +9298,13 @@ Daha küçük makinede kaydedilen profili yükleyin ve Aktarıcıyı açın. Do�
         <location filename="../help/eventbuttons_help.py" line="269" />
         <location filename="../help/eventsliders_help.py" line="178" />
         <source>for YOCTOPUCE RC modules: with n an int [0..65000] in us</source>
-        <translation>YOCTOPUCE RC modülleri için: bizde n ve int [0..65000] ile</translation>
+        <translation>YOCTOPUCE RC modülleri için: n, mikrosaniye cinsinden [0..65000] aralığında bir int</translation>
     </message>
     <message>
         <location filename="../help/eventbuttons_help.py" line="270" />
         <location filename="../help/eventsliders_help.py" line="179" />
         <source>for YOCTOPUCE RC modules: with r an int in %</source>
-        <translation>YOCTOPUCE RC modülleri için: % olarak r an int ile</translation>
+        <translation>YOCTOPUCE RC modülleri için: r, % cinsinden bir int</translation>
     </message>
     <message>
         <location filename="../help/eventbuttons_help.py" line="271" />
@@ -9340,7 +9340,7 @@ Daha küçük makinede kaydedilen profili yükleyin ve Aktarıcıyı açın. Do�
         <location filename="../help/eventbuttons_help.py" line="275" />
         <location filename="../help/eventsliders_help.py" line="183" />
         <source>If {} substitutions are used, json brackets need to be duplicated to escape them like in send({{ “value”: {}}})</source>
-        <translation>{} ikamesi kullanılıyorsa, send({{ "değer": {}}})'deki gibi json köşeli parantezlerinin bunlardan kaçmak için çoğaltılması gerekir.</translation>
+        <translation>{} yer değiştirmeleri kullanılıyorsa, json süslü parantezleri kaçış için iki kez yazılmalıdır: send({{ “value”: {}}})</translation>
     </message>
     <message>
         <location filename="../help/eventbuttons_help.py" line="280" />
@@ -9422,7 +9422,7 @@ Function 4 (Read Input Registers): registers 0 to 65535 corresponding to numbers
     <message>
         <location filename="../help/mqtt_help.py" line="18" />
         <source>The MQTT communication is respecting the broker&amp;#39;s host IP and port for communication over TCP or WebSockets using the MQTT protocol v3.1, v3.1.1, or v5. Encryption can be enabled by ticking the TLS option. Connect timeout and keepalive periods can be configured in seconds, and access credentials can be set.</source>
-        <translation>MQTT iletişimi, TCP veya WebSockets üzerinden MQTT protokolü v3.1, v3.1.1 veya v5 kullanılarak iletişim için broker'ın ana bilgisayar IP adresini ve portunu dikkate alır. TLS seçeneği işaretlenerek şifreleme etkinleştirilebilir. Bağlantı zaman aşımı ve bağlantı sürdürme süreleri saniye cinsinden yapılandırılabilir ve erişim kimlik bilgileri ayarlanabilir.</translation>
+        <translation>MQTT iletişimi, MQTT protokolü v3.1, v3.1.1 ya da v5 ile TCP veya WebSockets üzerinden broker&amp;#39;ın ana bilgisayar IP adresini ve portunu kullanır. TLS seçeneği işaretlenerek şifreleme açılabilir. Bağlantı zaman aşımı ve keepalive süreleri saniye cinsinden ayarlanabilir; erişim bilgileri de girilebilir.</translation>
     </message>
     <message>
         <location filename="../help/mqtt_help.py" line="19" />
@@ -9443,7 +9443,7 @@ Function 4 (Read Input Registers): registers 0 to 65535 corresponding to numbers
     <message>
         <location filename="../help/eventbuttons_help.py" line="14" />
         <source>EVENT CUSTOM BUTTONS</source>
-        <translation>ETKİNLİK ÖZEL BUTONLARI</translation>
+        <translation>OLAY ÖZEL BUTONLARI</translation>
     </message>
     <message>
         <location filename="../help/eventbuttons_help.py" line="18" />
@@ -9465,7 +9465,7 @@ Function 4 (Read Input Registers): registers 0 to 65535 corresponding to numbers
     <message>
         <location filename="../help/eventbuttons_help.py" line="23" />
         <source>Event Description</source>
-        <translation>Etkinlik Açıklaması</translation>
+        <translation>Olay Açıklaması</translation>
     </message>
     <message>
         <location filename="../help/eventbuttons_help.py" line="23" />
@@ -9475,7 +9475,7 @@ Function 4 (Read Input Registers): registers 0 to 65535 corresponding to numbers
     <message>
         <location filename="../help/eventbuttons_help.py" line="24" />
         <source>Event Type</source>
-        <translation>Etkinlik tipi</translation>
+        <translation>Olay tipi</translation>
     </message>
     <message>
         <location filename="../help/eventbuttons_help.py" line="24" />
@@ -9485,7 +9485,7 @@ Function 4 (Read Input Registers): registers 0 to 65535 corresponding to numbers
     <message>
         <location filename="../help/eventbuttons_help.py" line="25" />
         <source>Event Value</source>
-        <translation>Etkinlik Değeri</translation>
+        <translation>Olay Değeri</translation>
     </message>
     <message>
         <location filename="../help/eventbuttons_help.py" line="25" />
@@ -9500,7 +9500,7 @@ Function 4 (Read Input Registers): registers 0 to 65535 corresponding to numbers
     <message>
         <location filename="../help/eventbuttons_help.py" line="27" />
         <source>Documentation</source>
-        <translation>Dokümanlar</translation>
+        <translation>Dokümantasyon</translation>
     </message>
     <message>
         <location filename="../help/eventbuttons_help.py" line="27" />
@@ -9520,7 +9520,7 @@ Function 4 (Read Input Registers): registers 0 to 65535 corresponding to numbers
     <message>
         <location filename="../help/eventbuttons_help.py" line="31" />
         <source>EVENT BUTTONS CONFIGURATION OPTIONS</source>
-        <translation>ETKİNLİK BUTONLARI YAPILANDIRMA SEÇENEKLERİ</translation>
+        <translation>OLAY BUTONLARI YAPILANDIRMA SEÇENEKLERİ</translation>
     </message>
     <message>
         <location filename="../help/eventbuttons_help.py" line="35" />
@@ -9540,7 +9540,7 @@ Function 4 (Read Input Registers): registers 0 to 65535 corresponding to numbers
     <message>
         <location filename="../help/eventbuttons_help.py" line="36" />
         <source>Sets a size for the buttons.  Choices are tiny, small and large.</source>
-        <translation>Düğmeler için bir boyut ayarlar. Seçenekler küçük, küçük ve büyüktür.</translation>
+        <translation>Düğmeler için bir boyut ayarlar. Seçenekler çok küçük, küçük ve büyüktür.</translation>
     </message>
     <message>
         <location filename="../help/eventbuttons_help.py" line="37" />
@@ -9607,12 +9607,12 @@ Function 4 (Read Input Registers): registers 0 to 65535 corresponding to numbers
     <message>
         <location filename="../help/eventbuttons_help.py" line="54" />
         <source>String</source>
-        <translation>Sicim</translation>
+        <translation>Dize</translation>
     </message>
     <message>
         <location filename="../help/eventbuttons_help.py" line="54" />
         <source>Substitution</source>
-        <translation>ikame</translation>
+        <translation>Yer Değiştirme</translation>
     </message>
     <message>
         <location filename="../help/eventbuttons_help.py" line="55" />
@@ -9712,12 +9712,12 @@ Function 4 (Read Input Registers): registers 0 to 65535 corresponding to numbers
     <message>
         <location filename="../help/eventbuttons_help.py" line="74" />
         <source>MANUAL (translated)</source>
-        <translation>KILAVUZ (çevrildi)</translation>
+        <translation>MANUEL (çevrildi)</translation>
     </message>
     <message>
         <location filename="../help/eventbuttons_help.py" line="75" />
         <source>AUTO (translated, respecting button state)</source>
-        <translation>AUTO (çevrildi, düğme durumuna göre)</translation>
+        <translation>OTO (çevrildi, düğme durumuna göre)</translation>
     </message>
     <message>
         <location filename="../help/eventbuttons_help.py" line="76" />
@@ -9732,7 +9732,7 @@ Function 4 (Read Input Registers): registers 0 to 65535 corresponding to numbers
     <message>
         <location filename="../help/eventbuttons_help.py" line="78" />
         <source>FILL</source>
-        <translation>DOLDURMAK</translation>
+        <translation>DOLDUR</translation>
     </message>
     <message>
         <location filename="../help/eventbuttons_help.py" line="79" />
@@ -9742,7 +9742,7 @@ Function 4 (Read Input Registers): registers 0 to 65535 corresponding to numbers
     <message>
         <location filename="../help/eventbuttons_help.py" line="80" />
         <source>RELEASE</source>
-        <translation>SERBEST BIRAKMAK</translation>
+        <translation>SERBEST BIRAK</translation>
     </message>
     <message>
         <location filename="../help/eventbuttons_help.py" line="81" />
@@ -9815,12 +9815,12 @@ Function 4 (Read Input Registers): registers 0 to 65535 corresponding to numbers
     <message>
         <location filename="../help/eventbuttons_help.py" line="100" />
         <source>Multiple Event</source>
-        <translation>Birçok olaylar</translation>
+        <translation>Çoklu Olay</translation>
     </message>
     <message>
         <location filename="../help/eventbuttons_help.py" line="100" />
         <source>button numbers or sleep(&lt;float&gt;) separated by a comma: 1,2,sleep(2.5), 3..</source>
-        <translation>virgülle ayrılmış düğme numaraları veya uyku(&lt;float&gt;): 1,2,sleep(2.5), 3..</translation>
+        <translation>virgülle ayrılmış düğme numaraları ya da sleep(&lt;float&gt;): 1,2,sleep(2.5), 3..</translation>
     </message>
     <message>
         <location filename="../help/eventbuttons_help.py" line="100" />
@@ -9851,7 +9851,7 @@ Function 4 (Read Input Registers): registers 0 to 65535 corresponding to numbers
         <source>Insert Data address : value, ex. 4701:1000 and sv is 100. 
 Always multiply with 10 if value Unit: 0.1 / ex. 4719:0 stops heating</source>
         <translation>Veri adresini girin: değer, ör. 4701:1000 ve sv 100'dür.
-Değer Birim: 0,1 / ör. ise her zaman 10 ile çarpın. 4719:0 ısıtmayı durdurur</translation>
+Değer Birimi 0,1 ise her zaman 10 ile çarpın. 4719:0 ısıtmayı durdurur</translation>
     </message>
     <message>
         <location filename="../help/eventbuttons_help.py" line="124" />
@@ -9861,7 +9861,7 @@ Değer Birim: 0,1 / ör. ise her zaman 10 ile çarpın. 4719:0 ısıtmayı durdu
     <message>
         <location filename="../help/eventbuttons_help.py" line="155" />
         <source>p-i-d</source>
-        <translation />
+        <translation>p-i-d</translation>
     </message>
     <message>
         <location filename="../help/eventbuttons_help.py" line="155" />
@@ -9881,7 +9881,7 @@ Değer Birim: 0,1 / ör. ise her zaman 10 ile çarpın. 4719:0 ısıtmayı durdu
     <message>
         <location filename="../help/eventbuttons_help.py" line="163" />
         <source>PHIDGET HUB PWM Output:  turn &lt;port&gt; ON for &lt;millis&gt; milliseconds</source>
-        <translation>PHIDGET HUB PWM Çıkışı: &lt;port&gt;'u &lt;milisaniye&gt; boyunca AÇIK konuma getirin</translation>
+        <translation>PHIDGET HUB PWM Çıkışı: &lt;port&gt; portunu &lt;millis&gt; milisaniye boyunca AÇIK konuma getirir</translation>
     </message>
     <message>
         <location filename="../help/eventbuttons_help.py" line="168" />
@@ -9891,7 +9891,7 @@ Değer Birim: 0,1 / ör. ise her zaman 10 ile çarpın. 4719:0 ısıtmayı durdu
     <message>
         <location filename="../help/eventbuttons_help.py" line="184" />
         <source>write value where bits are replaced by those from orMask at positions where andMask bits are not set</source>
-        <translation>veMask bitlerinin ayarlanmadığı konumlarda orMask'tan bitlerin değiştirildiği değer yazın</translation>
+        <translation>andMask bitlerinin ayarlı olmadığı konumlarda bitleri orMask'takilerle değiştirerek değeri yazar</translation>
     </message>
     <message>
         <location filename="../help/eventbuttons_help.py" line="189" />
@@ -9921,7 +9921,7 @@ Değer Birim: 0,1 / ör. ise her zaman 10 ile çarpın. 4719:0 ısıtmayı durdu
     <message>
         <location filename="../help/eventbuttons_help.py" line="206" />
         <source>toggles integral windup prevention</source>
-        <translation>anahtarlar entegre sarma önleme</translation>
+        <translation>integral windup önlemeyi açar/kapatır</translation>
     </message>
     <message>
         <location filename="../help/eventbuttons_help.py" line="207" />
@@ -10006,7 +10006,7 @@ Değer Birim: 0,1 / ör. ise her zaman 10 ile çarpın. 4719:0 ısıtmayı durdu
     <message>
         <location filename="../help/s7_help.py" line="18" />
         <source>The Siemens S7 is respecting the host IP and port.</source>
-        <translation>Siemens S7, ana bilgisayar IP'sine ve bağlantı noktasına saygı duyuyor.</translation>
+        <translation>Siemens S7, ana bilgisayar IP'sini ve portu kullanır.</translation>
     </message>
     <message>
         <location filename="../help/s7_help.py" line="19" />
@@ -10038,7 +10038,7 @@ Alanı boş giriş olarak ayarlanan girişler kapatılır.</translation>
     <message>
         <location filename="../help/eventannotations_help.py" line="14" />
         <source>EVENT ANNOTATIONS</source>
-        <translation>ETKİNLİK AÇIKLAMALARI</translation>
+        <translation>OLAY AÇIKLAMALARI</translation>
     </message>
     <message>
         <location filename="../help/autosave_help.py" line="30" />
@@ -10056,7 +10056,7 @@ Alanı boş giriş olarak ayarlanan girişler kapatılır.</translation>
     <message>
         <location filename="../help/eventannotations_help.py" line="18" />
         <source>The value of Event</source>
-        <translation>Etkinliğin değeri</translation>
+        <translation>Olayın değeri</translation>
     </message>
     <message>
         <location filename="../help/symbolic_help.py" line="25" />
@@ -10073,7 +10073,7 @@ Alanı boş giriş olarak ayarlanan girişler kapatılır.</translation>
     <message>
         <location filename="../help/eventannotations_help.py" line="21" />
         <source>The Description field of the Event</source>
-        <translation>Etkinliğin Açıklama alanı</translation>
+        <translation>Olayın Açıklama alanı</translation>
     </message>
     <message>
         <location filename="../help/eventannotations_help.py" line="22" />
@@ -10083,14 +10083,14 @@ Alanı boş giriş olarak ayarlanan girişler kapatılır.</translation>
     <message>
         <location filename="../help/eventannotations_help.py" line="23" />
         <source>The value of the Slider Unit for this Event</source>
-        <translation>Bu Etkinlik için Kaydırıcı Biriminin değeri</translation>
+        <translation>Bu Olay için Kaydırıcı Biriminin değeri</translation>
     </message>
     <message>
         <location filename="../help/eventannotations_help.py" line="24" />
         <source>Number of seconds before or after CHARGE 
 Before CHARGE shows negative 
 Displays &amp;#39;*&amp;#39; when no CHARGE event exists</source>
-        <translation>ŞARJ'dan önceki veya sonraki saniye sayısı
+        <translation>CHARGE'dan önceki veya sonraki saniye sayısı
 CHARGE negatif göstermeden önce
 &amp;#39;*&amp;#39; CHARGE olayı olmadığında</translation>
     </message>
@@ -10099,7 +10099,7 @@ CHARGE negatif göstermeden önce
         <source>Time before or after CHARGE in min:sec 
 Before CHARGE shows negative 
 Displays &amp;#39;*&amp;#39; when no CHARGE event exists</source>
-        <translation>Dk:sn cinsinden ŞARJ öncesi veya sonrası süre
+        <translation>Dk:sn cinsinden CHARGE öncesi veya sonrası süre
 CHARGE negatif göstermeden önce
 &amp;#39;*&amp;#39; CHARGE olayı olmadığında</translation>
     </message>
@@ -10109,9 +10109,9 @@ CHARGE negatif göstermeden önce
 Best used inside double quotes (see notes below) 
 Negative value before FCs 
 Displays &amp;#39;*&amp;#39; when no FCs event exists</source>
-        <translation>FC'lerden önceki veya sonraki saniye sayısı
+        <translation>FCs'ten önceki veya sonraki saniye sayısı
 En iyi çift tırnak içinde kullanılır (aşağıdaki notlara bakın)
-FC'lerden önceki negatif değer
+FCs'ten önceki negatif değer
 &amp;#39;*&amp;#39; hiçbir FC olayı olmadığında</translation>
     </message>
     <message>
@@ -10120,9 +10120,9 @@ FC'lerden önceki negatif değer
 Best used inside double quotes (see notes below) 
 Negative value before FCs 
 Displays &amp;#39;*&amp;#39; when no FCs event exists</source>
-        <translation>Dk:sn cinsinden FC'lerden sonraki süre
+        <translation>Dk:sn cinsinden FCs'ten sonraki süre
 En iyi çift tırnak içinde kullanılır (aşağıdaki notlara bakın)
-FC'lerden önceki negatif değer
+FCs'ten önceki negatif değer
 &amp;#39;*&amp;#39; hiçbir FC olayı olmadığında</translation>
     </message>
     <message>
@@ -10131,10 +10131,10 @@ FC'lerden önceki negatif değer
 Best used inside single quotes or back ticks (see notes below) 
 Positive value only 
 Displays &amp;#39;*&amp;#39; after FCs or when no FCs event exists</source>
-        <translation>FC'lerden önceki saniye sayısı
+        <translation>FCs'ten önceki saniye sayısı
 En iyi tek tırnak içinde veya geri işaretler içinde kullanılır (aşağıdaki notlara bakın)
 Yalnızca pozitif değer
-&amp;#39;*&amp;#39; FC'lerden sonra veya hiçbir FC olayı olmadığında</translation>
+&amp;#39;*&amp;#39; FCs'ten sonra veya hiçbir FC olayı olmadığında</translation>
     </message>
     <message>
         <location filename="../help/eventannotations_help.py" line="29" />
@@ -10142,17 +10142,17 @@ Yalnızca pozitif değer
 Best used inside single quotes or back ticks (see notes below) 
 Positive value only 
 Displays &amp;#39;*&amp;#39; after FCs or when no FCs event exists</source>
-        <translation>Dk:sn cinsinden FC'lerden önceki süre
+        <translation>Dk:sn cinsinden FCs'ten önceki süre
 En iyi tek tırnak içinde veya geri işaretler içinde kullanılır (aşağıdaki notlara bakın)
 Yalnızca pozitif değer
-&amp;#39;*&amp;#39; FC'lerden sonra veya hiçbir FC olayı olmadığında</translation>
+&amp;#39;*&amp;#39; FCs'ten sonra veya hiçbir FC olayı olmadığında</translation>
     </message>
     <message>
         <location filename="../help/eventannotations_help.py" line="30" />
         <source>Development time ratio (percent). Note: DTR=0 before FCs 
 100*(t{Event}-t{FCs})/(t{FCs}-t{CHARGE})</source>
-        <translation>Geliştirme süresi oranı (yüzde). Not: FC'lerden önce DTR=0
-100*(t{Etkinlik}-t{FC'ler})/(t{FC'ler}-t{ŞARJ})</translation>
+        <translation>Gelişim süresi oranı (yüzde). Not: FCs'den önce DTR=0 
+100*(t{Event}-t{FCs})/(t{FCs}-t{CHARGE})</translation>
     </message>
     <message>
         <location filename="../help/eventannotations_help.py" line="31" />
@@ -10240,7 +10240,7 @@ Duyusal bir dönüm noktası için (yukarıdaki notlara bakınız) 50 değeri "S
     <message>
         <location filename="../help/eventannotations_help.py" line="51" />
         <source>Gas ~E @~Y2~degmode</source>
-        <translation>Gaz ~E @~Y2~degmodu</translation>
+        <translation>Gaz ~E @~Y2~degmode</translation>
     </message>
     <message>
         <location filename="../help/eventannotations_help.py" line="51" />
@@ -10250,7 +10250,7 @@ Duyusal bir dönüm noktası için (yukarıdaki notlara bakınız) 50 değeri "S
     <message>
         <location filename="../help/eventannotations_help.py" line="52" />
         <source>Gas ~E% @~Y2~mode</source>
-        <translation>Gaz ~%E @~Y2~modu</translation>
+        <translation>Gaz %~E @~Y2~mode</translation>
     </message>
     <message>
         <location filename="../help/eventannotations_help.py" line="52" />
@@ -10260,7 +10260,7 @@ Duyusal bir dönüm noktası için (yukarıdaki notlara bakınız) 50 değeri "S
     <message>
         <location filename="../help/eventannotations_help.py" line="53" />
         <source>Gas ~E/10kPh @~Y2~mode</source>
-        <translation>Gaz ~E/10kPh @~Y2~modu</translation>
+        <translation>Gaz ~E/10kPh @~Y2~mode</translation>
     </message>
     <message>
         <location filename="../help/eventannotations_help.py" line="53" />
@@ -10270,7 +10270,7 @@ Duyusal bir dönüm noktası için (yukarıdaki notlara bakınız) 50 değeri "S
     <message>
         <location filename="../help/eventannotations_help.py" line="54" />
         <source>Gas ~E/10kPh @~Y2~mode and ~R2~degmin</source>
-        <translation>Gaz ~E/10kPh @~Y2~modu ve ~R2~degmin</translation>
+        <translation>Gaz ~E/10kPh @~Y2~mode ve ~R2~degmin</translation>
     </message>
     <message>
         <location filename="../help/eventannotations_help.py" line="54" />
@@ -10289,10 +10289,10 @@ Gas 50% @340 °F
 
 After FCs:
 Gas 50% @12% DTR</source>
-        <translation>FC'lerden önce:
+        <translation>FCs'ten önce:
 Gaz %50 @340 °F
 
-FC'lerden sonra:
+FCs'ten sonra:
 Gaz %50 @%12 DTR</translation>
     </message>
     <message>
@@ -10310,13 +10310,13 @@ Gas 50% @340 °F, 50 sec before FCs
 
 After FCs:
 Gas 50% @12% DTR</source>
-        <translation>FC'lerden 90 saniyeden önce:
+        <translation>FCs'ten 90 saniyeden önce:
 Gaz %50 @340 °F
 
-FC'lerden 90 saniyeden az bir süre önce:
-Gaz %50 @340 °F, FC'lerden 50 saniye önce
+FCs'ten 90 saniyeden az bir süre önce:
+Gaz %50 @340 °F, FCs'ten 50 saniye önce
 
-FC'lerden sonra:
+FCs'ten sonra:
 Gaz %50 @%12 DTR</translation>
     </message>
     <message>
@@ -10337,32 +10337,32 @@ Gaz %50 @%12 DTR</translation>
     <message>
         <location filename="../help/eventannotations_help.py" line="64" />
         <source>Event annotations apply only for &amp;#39;Step&amp;#39; and &amp;#39;Step+&amp;#39; Events settings</source>
-        <translation>Etkinlik ek açıklamaları yalnızca &amp;#39;Adım&amp;#39; ve &amp;#39;Adım+&amp;#39; Etkinlik ayarları</translation>
+        <translation>Olay ek açıklamaları yalnızca &amp;#39;Adım&amp;#39; ve &amp;#39;Adım+&amp;#39; Olay ayarları</translation>
     </message>
     <message>
         <location filename="../help/eventannotations_help.py" line="65" />
         <source>Anything between double quotes " will show only after FCs. Example: "~E1 @~DTR%"</source>
-        <translation>Çift tırnak " arasındaki herhangi bir şey yalnızca FC'lerden sonra gösterilir. Örnek: "~E1 @~DTR%"</translation>
+        <translation>Çift tırnak " arasındaki herhangi bir şey yalnızca FCs'ten sonra gösterilir. Örnek: "~E1 @~DTR%"</translation>
     </message>
     <message>
         <location filename="../help/eventannotations_help.py" line="66" />
         <source>Anything between single quotes &amp;#39; will show only before FCs. Example: &amp;#39;~E1 @~degmode&amp;#39;</source>
-        <translation>Tek tırnak işaretleri arasındaki herhangi bir şey &amp;#39; yalnızca FC'lerden önce gösterilir. Örnek: &amp;#39;~E1 @~degmode&amp;#39;</translation>
+        <translation>Tek tırnak işaretleri arasındaki herhangi bir şey &amp;#39; yalnızca FCs'ten önce gösterilir. Örnek: &amp;#39;~E1 @~degmode&amp;#39;</translation>
     </message>
     <message>
         <location filename="../help/eventannotations_help.py" line="67" />
         <source>Anything between back ticks ` will show only within 90 seconds before FCs. Example: `~E1 `FCs~dFCs sec`</source>
-        <translation>Geri tikler ` arasındaki herhangi bir şey, FC'lerden yalnızca 90 saniye önce gösterilecektir. Örnek: `~E1 `FCs~dFCs sec`</translation>
+        <translation>Geri tikler ` arasındaki herhangi bir şey, FCs'ten yalnızca 90 saniye önce gösterilecektir. Örnek: `~E1 `FCs~dFCs sec`</translation>
     </message>
     <message>
         <location filename="../help/eventannotations_help.py" line="68" />
         <source>When combining back ticks with single or double quotes the back ticks should be inside the quotes.</source>
-        <translation>Geri tiklerini tek veya çift tırnak ile birleştirirken, geri tikleri tırnak içinde olmalıdır.</translation>
+        <translation>Ters tırnakları tek veya çift tırnakla birleştirirken ters tırnaklar tırnakların içinde olmalıdır.</translation>
     </message>
     <message>
         <location filename="../help/eventannotations_help.py" line="69" />
         <source>Background event annotations can be seen during a roast when &amp;#39;Annotations&amp;#39; is checked in the Profile Background window.</source>
-        <translation>Arka plan olay açıklamaları, kızartma sırasında &amp;#39;Açıklamalar&amp;#39; Profil Arka Planı penceresinde kontrol edilir.</translation>
+        <translation>Arka plan olay açıklamaları, kavurma sırasında &amp;#39;Açıklamalar&amp;#39; Profil Arka Planı penceresinde kontrol edilir.</translation>
     </message>
     <message>
         <location filename="../help/eventannotations_help.py" line="70" />
@@ -10386,12 +10386,12 @@ Note that if the event value  does not match any value in the Annotation definit
 Bu ek açıklama biçimi, süslü parantezler &amp;#39;{}&amp;#39; içine alınmalıdır. Girişler, nominal temsil metinlerinin hemen ardından gelen sayısal değerlerdir. Girişler dikey çubuk &amp;#39;|&amp;#39; ile ayrılır. Aşağıdaki Açıklama dizesi bu örneği uygular.
 {~E|20Taze Biçilmiş Çim|50Saman|80Pişirme Ekmeği|100A Puan}
 
-Olay değeri Ek Açıklama tanımındaki herhangi bir değerle eşleşmezse boş bir dize döndürüleceğini unutmayın. Yukarıdaki örnekte, 30 olay değeri boş bir dize döndürür. Bu değerlerin eşleşmesini sağlamanın en kolay yolu, Etkinlik için Özel Düğmeler kullanmaktır.</translation>
+Olay değeri Ek Açıklama tanımındaki herhangi bir değerle eşleşmezse boş bir dize döndürüleceğini unutmayın. Yukarıdaki örnekte, 30 olay değeri boş bir dize döndürür. Bu değerlerin eşleşmesini sağlamanın en kolay yolu, Olay için Özel Düğmeler kullanmaktır.</translation>
     </message>
     <message>
         <location filename="../help/eventannotations_help.py" line="72" />
         <source>When annotations overlap to the point they can not be read, try reducing the value of the &amp;#39;Allowed Annotation Overlap&amp;#39; found on the Annotations configuration page.  The default value for this setting is 100%.</source>
-        <translation>Ek açıklamalar okunamayacak kadar üst üste bindiğinde, &amp;#39;Allowed Annotation Overlap&amp;#39; Ek Açıklamalar yapılandırma sayfasında bulunur. Bu ayar için varsayılan değer %100'dür.</translation>
+        <translation>Ek açıklamalar okunamayacak kadar üst üste bindiğinde, Ek Açıklamalar yapılandırma sayfasındaki &amp;#39;Allowed Annotation Overlap&amp;#39; değerini düşürmeyi deneyin. Bu ayarın varsayılan değeri %100'dür.</translation>
     </message>
     <message>
         <location filename="../help/energy_help.py" line="14" />
@@ -10405,11 +10405,11 @@ Olay değeri Ek Açıklama tanımındaki herhangi bir değerle eşleşmezse boş
 Note that pre-heating and roaster cooling energy values are applied to the first roast of a roasting session.  Between batch energies are applied to every roast except the first.  Tick the "Between batches after Pre-Heating box to apply the between batch value to the first roast.
 
 Follow the steps below to set the energy inputs for the roast machine and afterburner.</source>
-        <translation>Enerji sekmesi, bir kızartmanın enerji tüketimini gösterir. Kavurma işleminin etkisini izlemek için CO2 emisyonları da hesaplanır. Her enerji yükü için ayarlar yapılmalıdır. Yükler, ana brülörler, motorlar ve üfleyiciler ve eğer kullanılıyorsa bir art yakıcıdır. Ön ısıtma, partiler arası ve kavurma makinesi soğutma protokolleri için kullanılan enerji hesaplamalara dahil edilmiştir ve bunlar için de ayarlar mevcuttur.
+        <translation>Enerji sekmesi, bir kavurmanın enerji tüketimini gösterir. Kavurma işleminin etkisini izlemek için CO2 emisyonları da hesaplanır. Her enerji yükü için ayarlar yapılmalıdır. Yükler, ana brülörler, motorlar ve üfleyiciler ve eğer kullanılıyorsa bir art yakıcıdır. Ön ısıtma, partiler arası ve kavurma makinesi soğutma protokolleri için kullanılan enerji hesaplamalara dahil edilmiştir ve bunlar için de ayarlar mevcuttur.
 
-Ön ısıtma ve kavurma soğutma enerjisi değerlerinin bir kavurma seansının ilk kavurmasına uygulandığını unutmayın. Partiler arasında enerjiler, ilki hariç her kızartmaya uygulanır. Partiler arası değeri ilk kızartmaya uygulamak için "Ön Isıtma sonrası partiler arasında" kutusunu işaretleyin.
+Ön ısıtma ve kavurma soğutma enerjisi değerlerinin bir kavurma seansının ilk kavurmasına uygulandığını unutmayın. Partiler arasında enerjiler, ilki hariç her kavurmaya uygulanır. Partiler arası değeri ilk kavurmaya uygulamak için "Ön Isıtma sonrası partiler arasında" kutusunu işaretleyin.
 
-Kızartma makinesi ve art yakıcı için enerji girişlerini ayarlamak üzere aşağıdaki adımları izleyin.</translation>
+Kavurma makinesi ve art yakıcı için enerji girişlerini ayarlamak üzere aşağıdaki adımları izleyin.</translation>
     </message>
     <message>
         <location filename="../help/energy_help.py" line="18" />
@@ -10429,7 +10429,7 @@ Kızartma makinesi ve art yakıcı için enerji girişlerini ayarlamak üzere a�
     <message>
         <location filename="../help/energy_help.py" line="29" />
         <source>This sub-tab shows a detailed table of the energy consumption and CO2 production data for the roast.  The values in this table are based on current Profile and the settings made on the Loads and Protocols sub-tabs.  Columns may be sorted by clicking on the column title.  To return to original sort click on the &amp;#39;Kind&amp;#39; column title.</source>
-        <translation>Bu alt sekme, rosto için enerji tüketimi ve CO2 üretimi verilerinin ayrıntılı bir tablosunu gösterir. Bu tablodaki değerler, geçerli Profile ve Yükler ve Protokoller alt sekmelerinde yapılan ayarlara dayalıdır. Sütunlar, sütun başlığına tıklanarak sıralanabilir. Orijinal sıralamaya dönmek için &amp;#39;Tür&amp;#39; sütun başlığı.</translation>
+        <translation>Bu alt sekme, kavurma için enerji tüketimi ve CO2 üretimi verilerinin ayrıntılı bir tablosunu gösterir. Bu tablodaki değerler, geçerli Profile ve Yükler ve Protokoller alt sekmelerinde yapılan ayarlara dayalıdır. Sütunlar, sütun başlığına tıklanarak sıralanabilir. Orijinal sıralamaya dönmek için &amp;#39;Tür&amp;#39; sütun başlığı.</translation>
     </message>
     <message>
         <location filename="../help/energy_help.py" line="33" />
@@ -10444,12 +10444,12 @@ Kızartma makinesi ve art yakıcı için enerji girişlerini ayarlamak üzere a�
     <message>
         <location filename="../help/energy_help.py" line="36" />
         <source>2. Loads Sub-Tab</source>
-        <translation>2. Alt Sekmeyi Yükler</translation>
+        <translation>2. Yükler Alt Sekmesi</translation>
     </message>
     <message>
         <location filename="../help/energy_help.py" line="40" />
         <source>Begin by making entries on the Loads sub-tab  to define the sources of energy used by this roast. It might be a good idea to save those settings as defaults to be used to calculate the energy consumption of future roasts</source>
-        <translation>Bu rosto tarafından kullanılan enerji kaynaklarını tanımlamak için Yükler alt sekmesinde girişler yaparak başlayın. Gelecekteki kızartmaların enerji tüketimini hesaplamak için bu ayarları varsayılan olarak kaydetmek iyi bir fikir olabilir.</translation>
+        <translation>Bu kavurma tarafından kullanılan enerji kaynaklarını tanımlamak için Yükler alt sekmesinde girişler yaparak başlayın. Gelecekteki kavurmaların enerji tüketimini hesaplamak için bu ayarları varsayılan olarak kaydetmek iyi bir fikir olabilir.</translation>
     </message>
     <message>
         <location filename="../help/energy_help.py" line="40" />
@@ -10463,8 +10463,8 @@ Kızartma makinesi ve art yakıcı için enerji girişlerini ayarlamak üzere a�
     </message>
     <message>
         <location filename="../help/energy_help.py" line="40" />
-        <source>Burner entries require knowing the power rating of the burner.  Roasting machine manufacturer&amp;#39;s typically provide this information.  If this information can not be found for your machine this table provides approximate values based on roaster capacities.  https://artisan-scope.org/ratings/</source>
-        <translation>Brülör girişleri, brülörün güç derecesinin bilinmesini gerektirir. Kavurma makinesi üreticileri genellikle bu bilgiyi sağlar. Bu bilgi makineniz için bulunamıyorsa, bu tabloda kavurma kapasitelerine göre yaklaşık değerler verilmektedir. https://artisan-scope.org/ratings/</translation>
+        <source>Burner entries require knowing the power rating of the burner.  Roasting machine manufacturer&amp;#39;s typically provide this information.  If this information can not be found for your machine this table provides approximate values based on roaster capacities.  https://docs.artisan.tools/desktop/resources/ratings/</source>
+        <translation>Brülör girişleri, brülörün güç değerini bilmeyi gerektirir. Kavurma makinesi üreticileri genellikle bu bilgiyi sağlar. Makineniz için bu bilgi bulunamıyorsa, bu tablo kavurma makinesi kapasitelerine göre yaklaşık değerler sunmaktadır. https://docs.artisan.tools/desktop/resources/ratings/</translation>
     </message>
     <message>
         <location filename="../help/energy_help.py" line="40" />
@@ -10489,12 +10489,12 @@ Kızartma makinesi ve art yakıcı için enerji girişlerini ayarlamak üzere a�
     <message>
         <location filename="../help/energy_help.py" line="44" />
         <source>Enter your personal description for this burner.  Examples are &amp;#39;Main&amp;#39; and &amp;#39;Afterburner&amp;#39;.</source>
-        <translation>Bu yazıcı için kişisel açıklamanızı girin. Örnekler &amp;#39;Main&amp;#39; ve &amp;#39;Afterburner&amp;#39;.</translation>
+        <translation>Bu brülör için kendi açıklamanızı girin. Örnekler: &amp;#39;Main&amp;#39; ve &amp;#39;Afterburner&amp;#39;.</translation>
     </message>
     <message>
         <location filename="../help/energy_help.py" line="45" />
         <source>Rating</source>
-        <translation>Değerlendirme</translation>
+        <translation>Nominal Güç</translation>
     </message>
     <message>
         <location filename="../help/energy_help.py" line="45" />
@@ -10521,7 +10521,7 @@ Kızartma makinesi ve art yakıcı için enerji girişlerini ayarlamak üzere a�
         <source>Special Events are often used to record load settings, such as a burner setting, in the roast profile.  Select the Event that corresponds to the load setting here.  
 
 When blank the load is assumed to be at a constant setting, which is the percent &amp;#39;Value 100%&amp;#39; multiplied by the rating.  A 10 kW load at &amp;#39;100% Value&amp;#39;= 60 would thus be 10 kW * 60% = 6 kW. Continuous loads are typically motors and blowers and the afterburner.</source>
-        <translation>Özel Olaylar genellikle kızartma profilindeki brülör ayarı gibi yük ayarlarını kaydetmek için kullanılır. Burada yük ayarına karşılık gelen Olayı seçin.
+        <translation>Özel Olaylar genellikle kavurma profilindeki brülör ayarı gibi yük ayarlarını kaydetmek için kullanılır. Burada yük ayarına karşılık gelen Olayı seçin.
 
 Boş olduğunda, yükün yüzde &amp;#39;Değer %100&amp;#39; olan sabit bir ayarda olduğu varsayılır. derecelendirme ile çarpılır. &amp;#39;%100 Değer&amp;#39;= 60'ta 10 kW'lık bir yük bu nedenle 10 kW * %60 = 6 kW olur. Sürekli yükler tipik olarak motorlar, üfleyiciler ve art yakıcıdır.</translation>
     </message>
@@ -10558,7 +10558,7 @@ Boş olduğunda, yükün yüzde &amp;#39;Değer %100&amp;#39; olan sabit bir aya
     <message>
         <location filename="../help/energy_help.py" line="52" />
         <source>Meter Label</source>
-        <translation>Metre Etiketi</translation>
+        <translation>Sayaç Etiketi</translation>
     </message>
     <message>
         <location filename="../help/energy_help.py" line="52" />
@@ -10568,7 +10568,7 @@ Boş olduğunda, yükün yüzde &amp;#39;Değer %100&amp;#39; olan sabit bir aya
     <message>
         <location filename="../help/energy_help.py" line="53" />
         <source>Meter Unit</source>
-        <translation>Metre Birimi</translation>
+        <translation>Sayaç Birimi</translation>
     </message>
     <message>
         <location filename="../help/energy_help.py" line="53" />
@@ -10578,7 +10578,7 @@ Boş olduğunda, yükün yüzde &amp;#39;Değer %100&amp;#39; olan sabit bir aya
     <message>
         <location filename="../help/energy_help.py" line="54" />
         <source>Meter Type</source>
-        <translation>Metre Tipi</translation>
+        <translation>Sayaç Tipi</translation>
     </message>
     <message>
         <location filename="../help/energy_help.py" line="54" />
@@ -10588,7 +10588,7 @@ Boş olduğunda, yükün yüzde &amp;#39;Değer %100&amp;#39; olan sabit bir aya
     <message>
         <location filename="../help/energy_help.py" line="55" />
         <source>Meter Source</source>
-        <translation>Metre Kaynağı</translation>
+        <translation>Sayaç Kaynağı</translation>
     </message>
     <message>
         <location filename="../help/energy_help.py" line="55" />
@@ -10646,22 +10646,22 @@ Boş olduğunda, yükün yüzde &amp;#39;Değer %100&amp;#39; olan sabit bir aya
     <message>
         <location filename="../help/energy_help.py" line="66" />
         <source>The Protocol settings allow including Pre-Heating, Between Batch (BBP) and Cooling protocol energy consumption.  There are two ways to specify these values.  The first assumes a constant load setting for a defined period of time.  An example for pre-heating is to set a Duration of 45:00 (45 minutes) at 30% Burner setting.  Percentages must be entered with the percent sign (30%).  When a percentage is entered  a corresponding Duration must be entered.</source>
-        <translation>Protokol ayarları, Ön Isıtma, Grup Arası (BBP) ve Soğutma protokolü enerji tüketiminin dahil edilmesini sağlar. Bu değerleri belirtmenin iki yolu vardır. İlki, belirli bir süre için sabit bir yük ayarı varsayar. Ön ısıtma için bir örnek, %30 Brülör ayarında Süreyi 45:00 (45 dakika) ayarlamaktır. Yüzdeler yüzde işareti (%30) ile girilmelidir. Bir yüzde girildiğinde, buna karşılık gelen bir Süre girilmelidir.</translation>
+        <translation>Protokol ayarları, Ön Isıtma, Parti Arası (BBP) ve Soğutma protokolü enerji tüketiminin dahil edilmesini sağlar. Bu değerleri belirtmenin iki yolu vardır. İlki, belirli bir süre için sabit bir yük ayarı varsayar. Ön ısıtma için bir örnek, %30 Brülör ayarında Süreyi 45:00 (45 dakika) ayarlamaktır. Yüzdeler yüzde işareti (%30) ile girilmelidir. Bir yüzde girildiğinde, buna karşılık gelen bir Süre girilmelidir.</translation>
     </message>
     <message>
         <location filename="../help/energy_help.py" line="66" />
         <source>The second type of entry is a "measured" energy value.  This can be any value greater than 1.0.  Artisan can inspect the open profile to determine energy values for each Load that is associated with an Event on the Loads sub-tab.  Click the [...] button for each Protocol to auto fill the Measured Energy fields.   The Artisan measurements for Pre-Heating and Between Batches are made from the start of the profile until CHARGE.  If there is no CHARGE event the measurement is from the start to the end of profile.  The values measured for Pre-Heating and Between Batches are the same.  Be sure you do not use the same profile to enter both values.  The Cooling energy is measured from DROP to the end of the profile.  If there is no DROP event the measurement begins at CHARGE.  If there is no CHARGE event the measurement is from the start to the end of the profile.</source>
-        <translation>İkinci giriş türü, "ölçülen" bir enerji değeridir. Bu, 1.0'dan büyük herhangi bir değer olabilir. Artisan, Yükler alt sekmesindeki bir Olayla ilişkili her bir Yük için enerji değerlerini belirlemek üzere açık profili inceleyebilir. Ölçülen Enerji alanlarını otomatik olarak doldurmak için her Protokol için [...] düğmesine tıklayın. Ön Isıtma ve Gruplar Arası için Artisan ölçümleri, profilin başlangıcından ŞARJ'a kadar yapılır. CHARGE olayı yoksa, ölçüm profilin başından sonuna kadardır. Ön Isıtma ve Gruplar Arası için ölçülen değerler aynıdır. Her iki değeri de girmek için aynı profili kullanmadığınızdan emin olun. Soğutma enerjisi, DAMLA'dan profilin sonuna kadar ölçülür. DÜŞME olayı yoksa ölçüm ŞARJ'da başlar. CHARGE olayı yoksa, ölçüm profilin başından sonuna kadardır.</translation>
+        <translation>İkinci giriş türü, "ölçülen" bir enerji değeridir. Bu, 1.0'dan büyük herhangi bir değer olabilir. Artisan, Yükler alt sekmesindeki bir Olayla ilişkili her bir Yük için enerji değerlerini belirlemek üzere açık profili inceleyebilir. Ölçülen Enerji alanlarını otomatik olarak doldurmak için her Protokol için [...] düğmesine tıklayın. Ön Isıtma ve Partiler Arası için Artisan ölçümleri, profilin başlangıcından CHARGE'a kadar yapılır. CHARGE olayı yoksa, ölçüm profilin başından sonuna kadardır. Ön Isıtma ve Partiler Arası için ölçülen değerler aynıdır. Her iki değeri de girmek için aynı profili kullanmadığınızdan emin olun. Soğutma enerjisi, DROP'tan profilin sonuna kadar ölçülür. DROP olayı yoksa ölçüm CHARGE'da başlar. CHARGE olayı yoksa, ölçüm profilin başından sonuna kadardır.</translation>
     </message>
     <message>
         <location filename="../help/energy_help.py" line="66" />
         <source>To use the Artisan energy measurement feature you will need to record one or more profiles that include the protocol of interest.  For example, to measure the Pre-Heating energy, START recording when the roaster is turned on.  Let Artisan record the entire pre-heating procedure.  At the end of the pre-heating you can either STOP recording the profile or go forward with the roast.  The CHARGE event will mark the end of pre-heating when Artisan measures the pre-heat energy.  Similarly a Between Batches protocol can be recorded with START followed by a normal roast.  A Cooling protocol would be captured by not turning the Artisan recording OFF until the roaster is fully cooled.</source>
-        <translation>Artisan enerji ölçümü özelliğini kullanmak için ilgili protokolü içeren bir veya daha fazla profili kaydetmeniz gerekir. Örneğin, Ön Isıtma enerjisini ölçmek için, kızartma makinesi açıldığında kayda BAŞLAYIN. Artisan'ın tüm ön ısıtma prosedürünü kaydetmesine izin verin. Ön ısıtmanın sonunda profil kaydını DURDURABİLİR veya kızartma işlemine devam edebilirsiniz. CHARGE olayı, Artisan ön ısıtma enerjisini ölçtüğünde ön ısıtmanın sonunu işaretleyecektir. Benzer şekilde, BAŞLAT ve ardından normal bir kavurma ile bir Gruplar Arası protokolü kaydedilebilir. Kavurma makinesi tamamen soğuyuncaya kadar Artisan kaydını KAPATMAYARAK bir Soğutma protokolü yakalanacaktır.</translation>
+        <translation>Artisan enerji ölçümü özelliğini kullanmak için ilgili protokolü içeren bir veya daha fazla profili kaydetmeniz gerekir. Örneğin, Ön Isıtma enerjisini ölçmek için, kavurma makinesi açıldığında kayda BAŞLAYIN. Artisan'ın tüm ön ısıtma prosedürünü kaydetmesine izin verin. Ön ısıtmanın sonunda profil kaydını DURDURABİLİR veya kavurma işlemine devam edebilirsiniz. CHARGE olayı, Artisan ön ısıtma enerjisini ölçtüğünde ön ısıtmanın sonunu işaretleyecektir. Benzer şekilde, BAŞLAT ve ardından normal bir kavurma ile bir Partiler Arası protokolü kaydedilebilir. Kavurma makinesi tamamen soğuyuncaya kadar Artisan kaydını KAPATMAYARAK bir Soğutma protokolü yakalanacaktır.</translation>
     </message>
     <message>
         <location filename="../help/energy_help.py" line="66" />
         <source>The Artisan measurements for Pre-Heating and Between Batches are made from the start of the profile until CHARGE.  If there is no CHARGE event the measurement is from the start to the end of profile.  The values measured for Pre-Heating and Between Batches are the same.  Be sure you do not use the same profile to enter both values.  The Cooling energy is measured from DROP to the end of the profile.  If there is no DROP event the measurement begins at CHARGE.  If there is no CHARGE event the measurement is from the start to the end of the profile.</source>
-        <translation>Ön Isıtma ve Gruplar Arası için Artisan ölçümleri, profilin başlangıcından ŞARJ'a kadar yapılır. CHARGE olayı yoksa, ölçüm profilin başından sonuna kadardır. Ön Isıtma ve Gruplar Arası için ölçülen değerler aynıdır. Her iki değeri de girmek için aynı profili kullanmadığınızdan emin olun. Soğutma enerjisi, DAMLA'dan profilin sonuna kadar ölçülür. DÜŞME olayı yoksa ölçüm ŞARJ'da başlar. CHARGE olayı yoksa, ölçüm profilin başından sonuna kadardır.</translation>
+        <translation>Ön Isıtma ve Partiler Arası için Artisan ölçümleri, profilin başlangıcından CHARGE'a kadar yapılır. CHARGE olayı yoksa, ölçüm profilin başından sonuna kadardır. Ön Isıtma ve Partiler Arası için ölçülen değerler aynıdır. Her iki değeri de girmek için aynı profili kullanmadığınızdan emin olun. Soğutma enerjisi, DROP'tan profilin sonuna kadar ölçülür. DROP olayı yoksa ölçüm CHARGE'da başlar. CHARGE olayı yoksa, ölçüm profilin başından sonuna kadardır.</translation>
     </message>
     <message>
         <location filename="../help/energy_help.py" line="70" />
@@ -10689,7 +10689,7 @@ Pre-Heating energy is applied only to the first batch of a roasting session.</so
 Between Batches energy is applied to each batch of the roasting session, except the first batch.  Tick the &amp;#39;Between Batches after Pre-Heating&amp;#39; box to apply Between Batches energies to the first batch of the session too.</source>
         <translation>Bu satır, kavurma seansı için partiler arası protokolün değerlerini ayarlar. Her bek için yüzde veya ölçüm değerleri girilebilir. Yüzde kullanıldığında Süre alanı ayarlanmalıdır.
 
-Partiler Arasında, ilk parti hariç, kavurma seansının her partisine enerji uygulanır. &amp;#39;Ön Isıtma Sonrası Partiler Arasında&amp;#39; Gruplar Arası enerjilerini seansın ilk grubuna da uygulamak için kutuyu işaretleyin.</translation>
+Partiler Arasında, ilk parti hariç, kavurma seansının her partisine enerji uygulanır. &amp;#39;Ön Isıtma Sonrası Partiler Arasında&amp;#39; Partiler Arası enerjilerini seansın ilk grubuna da uygulamak için kutuyu işaretleyin.</translation>
     </message>
     <message>
         <location filename="../help/energy_help.py" line="72" />
@@ -10708,7 +10708,7 @@ Pre-Heating energy is applied only to the first batch of a roasting session.</so
     <message>
         <location filename="../help/energy_help.py" line="73" />
         <source>Duration</source>
-        <translation>Süresi</translation>
+        <translation>Süre</translation>
     </message>
     <message>
         <location filename="../help/energy_help.py" line="73" />
@@ -10723,12 +10723,12 @@ Pre-Heating energy is applied only to the first batch of a roasting session.</so
     <message>
         <location filename="../help/energy_help.py" line="74" />
         <source>The value is either the measured energy for the protocol or the burner constant percentage setting for the length of the Duration field.</source>
-        <translation>Değer, protokol için ölçülen enerji veya Süre alanının uzunluğu için yakıcı sabit yüzde ayarıdır.</translation>
+        <translation>Değer, protokol için ölçülen enerji veya Süre alanının uzunluğu için brülör sabit yüzde ayarıdır.</translation>
     </message>
     <message>
         <location filename="../help/energy_help.py" line="75" />
         <source>Measure Profile [...]</source>
-        <translation>Profili Ölçün [...]</translation>
+        <translation>Profili Ölç [...]</translation>
     </message>
     <message>
         <location filename="../help/energy_help.py" line="75" />
@@ -10743,7 +10743,7 @@ Pre-Heating energy is applied only to the first batch of a roasting session.</so
     <message>
         <location filename="../help/energy_help.py" line="76" />
         <source>This box should be ticked when a Between Batches protocol run is done after the Pre-heating and before the roast.</source>
-        <translation>Ön ısıtmadan sonra ve kızartmadan önce Gruplar Arası protokol çalışması yapıldığında bu kutu işaretlenmelidir.</translation>
+        <translation>Ön ısıtmadan sonra ve kavurmadan önce Partiler Arası protokol çalışması yapıldığında bu kutu işaretlenmelidir.</translation>
     </message>
     <message>
         <location filename="../help/energy_help.py" line="77" />
@@ -10753,7 +10753,7 @@ Pre-Heating energy is applied only to the first batch of a roasting session.</so
     <message>
         <location filename="../help/autosave_help.py" line="14" />
         <source>AUTOSAVE DIALOG</source>
-        <translation>OTOMATİK KAYDET diyaloğu</translation>
+        <translation>OTOMATİK KAYDET İLETİŞİM KUTUSU</translation>
     </message>
     <message>
         <location filename="../help/autosave_help.py" line="17" />
@@ -10838,7 +10838,7 @@ A &amp;#39;Kayıt Sırasında:&amp;#39; örnek, kapsam örnekleme yapılırken d
     <message>
         <location filename="../help/autosave_help.py" line="31" />
         <source>The batch prefix set in Config&gt;Batch&gt;Prefix</source>
-        <translation>Config&gt;Batch&gt;Prefix içinde ayarlanan toplu iş öneki</translation>
+        <translation>Config&gt;Batch&gt;Prefix içinde ayarlanan parti öneki</translation>
     </message>
     <message>
         <location filename="../help/autosave_help.py" line="32" />
@@ -10853,96 +10853,96 @@ A &amp;#39;Kayıt Sırasında:&amp;#39; örnek, kapsam örnekleme yapılırken d
     <message>
         <location filename="../help/autosave_help.py" line="34" />
         <source>The current batch position, or "Roast of the Day"</source>
-        <translation>Geçerli grup konumu veya "Günün Kızartması"</translation>
+        <translation>Geçerli parti konumu veya "Günün Kavurması"</translation>
     </message>
     <message>
         <location filename="../help/autosave_help.py" line="35" />
         <source>Same as Batch field in Roast Properties
 "~batchprefix~batchnum (~batchposition)"</source>
-        <translation>Kızartma Özellikleri'ndeki Batch alanıyla aynı
+        <translation>Kavurma Özellikleri'ndeki Batch alanıyla aynı
 "~batchprefix~batchnum (~batchposition)"</translation>
     </message>
     <message>
         <location filename="../help/autosave_help.py" line="36" />
         <source>From Roast&gt;Properties&gt;Title</source>
-        <translation>Kızartma&gt;Özellikler&gt;Başlık'tan</translation>
+        <translation>Kavurma&gt;Özellikler&gt;Başlık'tan</translation>
     </message>
     <message>
         <location filename="../help/autosave_help.py" line="37" />
         <source>Replace “nn” with 10, 15, 20, 25, or 30 to show the first “nn” characters of the Beans field.
 From Roast&gt;Properties&gt;Beans</source>
-        <translation>Fasulye alanının ilk "nn" karakterlerini göstermek için "nn"yi 10, 15, 20, 25 veya 30 ile değiştirin.
-Kızartma&gt;Özellikler&gt;Fasulye'den</translation>
+        <translation>Çekirdek alanının ilk "nn" karakterlerini göstermek için "nn"yi 10, 15, 20, 25 veya 30 ile değiştirin.
+Kavurma&gt;Özellikler&gt;Çekirdek'ten</translation>
     </message>
     <message>
         <location filename="../help/autosave_help.py" line="38" />
         <source>The entire first line From Roast&gt;Properties&gt;Beans</source>
-        <translation>Kızartma &gt; Özellikler &gt; Fasulye'den ilk satırın tamamı</translation>
+        <translation>Kavurma &gt; Özellikler &gt; Çekirdek'ten ilk satırın tamamı</translation>
     </message>
     <message>
         <location filename="../help/autosave_help.py" line="39" />
         <source>Roast date in format yy-MM-dd</source>
-        <translation>yy-AA-gg formatında kızartma tarihi</translation>
+        <translation>yy-MM-dd biçiminde kavurma tarihi</translation>
     </message>
     <message>
         <location filename="../help/autosave_help.py" line="40" />
         <source>Roast date in format yyyy-MM-dd</source>
-        <translation>yyyy-AA-gg biçiminde kızartma tarihi</translation>
+        <translation>yyyy-MM-dd biçiminde kavurma tarihi</translation>
     </message>
     <message>
         <location filename="../help/autosave_help.py" line="41" />
         <source>Roast time in format hhmm</source>
-        <translation>hhmm biçiminde kızartma süresi</translation>
+        <translation>hhmm biçiminde kavurma süresi</translation>
     </message>
     <message>
         <location filename="../help/autosave_help.py" line="42" />
         <source>Roast date and time in format yy-MM-dd_hhmm</source>
-        <translation>Tarih ve saati yy-AA-gg_hhmm biçiminde kızartın</translation>
+        <translation>yy-MM-dd_hhmm biçiminde kavurma tarihi ve saati</translation>
     </message>
     <message>
         <location filename="../help/autosave_help.py" line="43" />
         <source>Roast date and time in format yyyy-MM-dd_hhmm</source>
-        <translation>yyyy-AA-gg_hhmm biçiminde kızartma tarihi ve saati</translation>
+        <translation>yyyy-MM-dd_hhmm biçiminde kavurma tarihi ve saati</translation>
     </message>
     <message>
         <location filename="../help/autosave_help.py" line="44" />
         <source>Roast year in format yyyy</source>
-        <translation>yyyy biçiminde kızartma yılı</translation>
+        <translation>yyyy biçiminde kavurma yılı</translation>
     </message>
     <message>
         <location filename="../help/autosave_help.py" line="45" />
         <source>Roast year in format yy</source>
-        <translation>yy biçiminde kızartma yılı</translation>
+        <translation>yy biçiminde kavurma yılı</translation>
     </message>
     <message>
         <location filename="../help/autosave_help.py" line="46" />
         <source>Roast month in format MMM (localized)</source>
-        <translation>MMM biçiminde (yerelleştirilmiş) kızartma ayı</translation>
+        <translation>MMM biçiminde (yerelleştirilmiş) kavurma ayı</translation>
     </message>
     <message>
         <location filename="../help/autosave_help.py" line="47" />
         <source>Roast month in format MM</source>
-        <translation>MM formatında kızartma ayı</translation>
+        <translation>MM formatında kavurma ayı</translation>
     </message>
     <message>
         <location filename="../help/autosave_help.py" line="48" />
         <source>Roast day in format ddd (localized)</source>
-        <translation>ddd biçiminde kızartma günü (yerelleştirilmiş)</translation>
+        <translation>ddd biçiminde kavurma günü (yerelleştirilmiş)</translation>
     </message>
     <message>
         <location filename="../help/autosave_help.py" line="49" />
         <source>Roast day in format dd</source>
-        <translation>dd formatında kızartma günü</translation>
+        <translation>dd formatında kavurma günü</translation>
     </message>
     <message>
         <location filename="../help/autosave_help.py" line="50" />
         <source>Roast hour in format hh</source>
-        <translation>hh formatında kızartma saati</translation>
+        <translation>hh formatında kavurma saati</translation>
     </message>
     <message>
         <location filename="../help/autosave_help.py" line="51" />
         <source>Roast minute in format mm</source>
-        <translation>mm formatında kızartma dakikası</translation>
+        <translation>mm formatında kavurma dakikası</translation>
     </message>
     <message>
         <location filename="../help/autosave_help.py" line="52" />
@@ -10952,32 +10952,32 @@ Kızartma&gt;Özellikler&gt;Fasulye'den</translation>
     <message>
         <location filename="../help/autosave_help.py" line="53" />
         <source>From Roast&gt;Properties&gt;Operator</source>
-        <translation>Kızartma&gt;Özellikler&gt;Operatörden</translation>
+        <translation>Kavurma&gt;Özellikler&gt;Operatörden</translation>
     </message>
     <message>
         <location filename="../help/autosave_help.py" line="54" />
         <source>From Roast&gt;Properties&gt;Organization</source>
-        <translation>Kızartma&gt;Özellikler&gt;Organizasyondan</translation>
+        <translation>Kavurma&gt;Özellikler&gt;Organizasyondan</translation>
     </message>
     <message>
         <location filename="../help/autosave_help.py" line="55" />
         <source>From Roast&gt;Properties&gt;Machine</source>
-        <translation>Kızartma&gt;Özellikler&gt;Makine'den</translation>
+        <translation>Kavurma&gt;Özellikler&gt;Makine'den</translation>
     </message>
     <message>
         <location filename="../help/autosave_help.py" line="56" />
         <source>From Roast&gt;Properties&gt;Weight Green</source>
-        <translation>Kızartma&gt;Özellikler&gt;Ağırlık Yeşil'den</translation>
+        <translation>Kavurma&gt;Özellikler&gt;Ağırlık Yeşil'den</translation>
     </message>
     <message>
         <location filename="../help/autosave_help.py" line="57" />
         <source>From Roast&gt;Properties&gt;Weight Roasted</source>
-        <translation>Kızartma&gt;Özellikler&gt;Kavrulmuş Ağırlık</translation>
+        <translation>Kavurma&gt;Özellikler&gt;Kavrulmuş Ağırlık</translation>
     </message>
     <message>
         <location filename="../help/autosave_help.py" line="58" />
         <source>From Roast&gt;Properties&gt;Weight</source>
-        <translation>Kızartma&gt;Özellikler&gt;Ağırlık</translation>
+        <translation>Kavurma&gt;Özellikler&gt;Ağırlık</translation>
     </message>
     <message>
         <location filename="../help/autosave_help.py" line="59" />
@@ -10987,17 +10987,17 @@ Kızartma&gt;Özellikler&gt;Fasulye'den</translation>
     <message>
         <location filename="../help/autosave_help.py" line="60" />
         <source>From Roast&gt;Properties&gt;Volume Green</source>
-        <translation>Kızartma&gt;Özellikler&gt;Ses Yeşilinden</translation>
+        <translation>Kavurma&gt;Özellikler&gt;Yeşil Hacim alanından</translation>
     </message>
     <message>
         <location filename="../help/autosave_help.py" line="61" />
         <source>From Roast&gt;Properties&gt;Volume Roasted</source>
-        <translation>Kızartma&gt;Özellikler&gt;Kavrulmuş Hacimden</translation>
+        <translation>Kavurma&gt;Özellikler&gt;Kavrulmuş Hacimden</translation>
     </message>
     <message>
         <location filename="../help/autosave_help.py" line="62" />
         <source>From Roast&gt;Properties&gt;Volume</source>
-        <translation>Kızartma&gt;Özellikler&gt;Birimden</translation>
+        <translation>Kavurma&gt;Özellikler&gt;Hacim alanından</translation>
     </message>
     <message>
         <location filename="../help/autosave_help.py" line="63" />
@@ -11007,17 +11007,17 @@ Kızartma&gt;Özellikler&gt;Fasulye'den</translation>
     <message>
         <location filename="../help/autosave_help.py" line="64" />
         <source>From Roast&gt;Properties&gt;Density Green</source>
-        <translation>Kızartma&gt;Özellikler&gt;Yoğunluk Yeşilinden</translation>
+        <translation>Kavurma&gt;Özellikler&gt;Yoğunluk Yeşilinden</translation>
     </message>
     <message>
         <location filename="../help/autosave_help.py" line="65" />
         <source>From Roast&gt;Properties&gt;Density Roasted</source>
-        <translation>Kızartma&gt;Özellikler&gt;Yoğunluk Kavrulmuş</translation>
+        <translation>Kavurma&gt;Özellikler&gt;Yoğunluk Kavrulmuş</translation>
     </message>
     <message>
         <location filename="../help/autosave_help.py" line="66" />
         <source>From Roast&gt;Properties&gt;Density</source>
-        <translation>Kızartma&gt;Özellikler&gt;Yoğunluk'tan</translation>
+        <translation>Kavurma&gt;Özellikler&gt;Yoğunluk'tan</translation>
     </message>
     <message>
         <location filename="../help/autosave_help.py" line="67" />
@@ -11027,17 +11027,17 @@ Kızartma&gt;Özellikler&gt;Fasulye'den</translation>
     <message>
         <location filename="../help/autosave_help.py" line="68" />
         <source>From Roast&gt;Properties&gt;Moisture Green</source>
-        <translation>Kızartma&gt;Özellikler&gt;Nem Yeşilinden</translation>
+        <translation>Kavurma&gt;Özellikler&gt;Nem Yeşilinden</translation>
     </message>
     <message>
         <location filename="../help/autosave_help.py" line="69" />
         <source>From Roast&gt;Properties&gt;Defects</source>
-        <translation>Kızartma&gt;Özellikler&gt;Kusurlar</translation>
+        <translation>Kavurma&gt;Özellikler&gt;Kusurlar</translation>
     </message>
     <message>
         <location filename="../help/autosave_help.py" line="70" />
         <source>From Roast&gt;Properties&gt;Yield</source>
-        <translation>Kızartma&gt;Özellikler&gt;Verim</translation>
+        <translation>Kavurma&gt;Özellikler&gt;Verim</translation>
     </message>
     <message>
         <location filename="../help/autosave_help.py" line="71" />
@@ -11052,7 +11052,7 @@ Kızartma&gt;Özellikler&gt;Fasulye'den</translation>
     <message>
         <location filename="../help/autosave_help.py" line="73" />
         <source>From Roast&gt;Properties&gt;Moisture Roasted</source>
-        <translation>Kızartma&gt;Özellikler&gt;Nemli Kavrulmuş</translation>
+        <translation>Kavurma&gt;Özellikler&gt;Kavrulmuş Nem alanından</translation>
     </message>
     <message>
         <location filename="../help/autosave_help.py" line="74" />
@@ -11062,62 +11062,62 @@ Kızartma&gt;Özellikler&gt;Fasulye'den</translation>
     <message>
         <location filename="../help/autosave_help.py" line="75" />
         <source>From Roast&gt;Properties&gt;Drum Speed</source>
-        <translation>Kızartma&gt;Özellikler&gt;Tambur Hızı'ndan</translation>
+        <translation>Kavurma&gt;Özellikler&gt;Tambur Hızı'ndan</translation>
     </message>
     <message>
         <location filename="../help/autosave_help.py" line="76" />
         <source>From Roast&gt;Properties&gt;Color Whole</source>
-        <translation>Kızartma&gt;Özellikler&gt;Renk Bütününden</translation>
+        <translation>Kavurma&gt;Özellikler&gt;Renk Bütününden</translation>
     </message>
     <message>
         <location filename="../help/autosave_help.py" line="77" />
         <source>From Roast&gt;Properties&gt;Color Ground</source>
-        <translation>Kızartma&gt;Özellikler&gt;Renk Zemini'nden</translation>
+        <translation>Kavurma&gt;Özellikler&gt;Öğütülmüş Renk alanından</translation>
     </message>
     <message>
         <location filename="../help/autosave_help.py" line="78" />
         <source>From Roast&gt;Properties&gt;Color System</source>
-        <translation>Kızartma&gt;Özellikler&gt;Renk Sisteminden</translation>
+        <translation>Kavurma&gt;Özellikler&gt;Renk Sisteminden</translation>
     </message>
     <message>
         <location filename="../help/autosave_help.py" line="79" />
         <source>From Roast&gt;Properties&gt;Screen Min</source>
-        <translation>Kızartma&gt;Özellikler&gt;Ekran Min.</translation>
+        <translation>Kavurma&gt;Özellikler&gt;Ekran Min.</translation>
     </message>
     <message>
         <location filename="../help/autosave_help.py" line="80" />
         <source>From Roast&gt;Properties&gt;Screen Max</source>
-        <translation>Kızartma &gt; Özellikler &gt; Ekran Maks.</translation>
+        <translation>Kavurma &gt; Özellikler &gt; Ekran Maks.</translation>
     </message>
     <message>
         <location filename="../help/autosave_help.py" line="81" />
         <source>From Roast&gt;Properties&gt;(Green) Beans Temperature</source>
-        <translation>Kavurma&gt;Özellikler&gt;(Yeşil) Fasulye Sıcaklığı'ndan</translation>
+        <translation>Kavurma&gt;Özellikler&gt;(Yeşil) Çekirdek Sıcaklığı'ndan</translation>
     </message>
     <message>
         <location filename="../help/autosave_help.py" line="82" />
         <source>From Roast&gt;Properties&gt;Ambient Temperature</source>
-        <translation>Kızartma&gt;Özellikler&gt;Ortam Sıcaklığı'ndan</translation>
+        <translation>Kavurma&gt;Özellikler&gt;Ortam Sıcaklığı'ndan</translation>
     </message>
     <message>
         <location filename="../help/autosave_help.py" line="83" />
         <source>From Roast&gt;Properties&gt;Ambient Humidity</source>
-        <translation>Kızartma&gt;Özellikler&gt;Ortam Nemi'nden</translation>
+        <translation>Kavurma&gt;Özellikler&gt;Ortam Nemi'nden</translation>
     </message>
     <message>
         <location filename="../help/autosave_help.py" line="84" />
         <source>From Roast&gt;Properties&gt;Ambient Pressure</source>
-        <translation>Kızartma&gt;Özellikler&gt;Ortam Basıncı'ndan</translation>
+        <translation>Kavurma&gt;Özellikler&gt;Ortam Basıncı'ndan</translation>
     </message>
     <message>
         <location filename="../help/autosave_help.py" line="85" />
         <source>Calculated time from FCs to DROP in seconds</source>
-        <translation>Saniye cinsinden FC'lerden DROP'a kadar hesaplanan süre</translation>
+        <translation>Saniye cinsinden FCs'ten DROP'a kadar hesaplanan süre</translation>
     </message>
     <message>
         <location filename="../help/autosave_help.py" line="86" />
         <source>Calculated time from FCs to DROP in min_secs</source>
-        <translation>Dakika_saniye cinsinden FC'lerden DROP'a kadar hesaplanan süre</translation>
+        <translation>Dakika_saniye cinsinden FCs'ten DROP'a kadar hesaplanan süre</translation>
     </message>
     <message>
         <location filename="../help/autosave_help.py" line="87" />
@@ -11142,27 +11142,27 @@ Kızartma&gt;Özellikler&gt;Fasulye'den</translation>
     <message>
         <location filename="../help/autosave_help.py" line="91" />
         <source>From the Profile - ET at CHARGE</source>
-        <translation>Profilden - ÜCRETLİ ET</translation>
+        <translation>Profilden - CHARGE anındaki ET</translation>
     </message>
     <message>
         <location filename="../help/autosave_help.py" line="92" />
         <source>From the Profile - BT at CHARGE</source>
-        <translation>Profilden - BT ÜCRETLİ</translation>
+        <translation>Profilden - CHARGE anındaki BT</translation>
     </message>
     <message>
         <location filename="../help/autosave_help.py" line="93" />
         <source>From the Profile - ET at FCs</source>
-        <translation>Profilden - FC'lerde ET</translation>
+        <translation>Profilden - FCs'te ET</translation>
     </message>
     <message>
         <location filename="../help/autosave_help.py" line="94" />
         <source>From the Profile -BT at FCs</source>
-        <translation>FC'lerde Profil -BT'den</translation>
+        <translation>FCs'te Profil -BT'den</translation>
     </message>
     <message>
         <location filename="../help/autosave_help.py" line="95" />
         <source>From the Profile - FCs time in seconds</source>
-        <translation>Profilden - FC'lerin saniye cinsinden süresi</translation>
+        <translation>Profilden - FCs'in saniye cinsinden süresi</translation>
     </message>
     <message>
         <location filename="../help/autosave_help.py" line="96" />
@@ -11172,7 +11172,7 @@ Kızartma&gt;Özellikler&gt;Fasulye'den</translation>
     <message>
         <location filename="../help/autosave_help.py" line="97" />
         <source>From the Profile - ET at DROP</source>
-        <translation>Profilden - ET at DROP</translation>
+        <translation>Profilden - DROP'ta ET</translation>
     </message>
     <message>
         <location filename="../help/autosave_help.py" line="98" />
@@ -11202,31 +11202,31 @@ Kızartma&gt;Özellikler&gt;Fasulye'den</translation>
     <message>
         <location filename="../help/autosave_help.py" line="103" />
         <source>From the Profile - BT temperature change from FCs to DROP</source>
-        <translation>Profilden - FC'lerden DROP'a BT sıcaklık değişimi</translation>
+        <translation>Profilden - FCs'ten DROP'a BT sıcaklık değişimi</translation>
     </message>
     <message>
         <location filename="../help/autosave_help.py" line="104" />
         <source>Replace “nn” with 10, 15, 20, 25, or 30 to show the first “nn” characters of the Roasting Notes field.
 From Roast&gt;Properties&gt;Roasting Notes</source>
-        <translation>Kızartma Notları alanının ilk "nn" karakterlerini göstermek için "nn"yi 10, 15, 20, 25 veya 30 ile değiştirin.
-Kızartma&gt;Özellikler&gt;Kızartma Notları'ndan</translation>
+        <translation>Kavurma Notları alanının ilk "nn" karakterlerini göstermek için "nn"yi 10, 15, 20, 25 veya 30 ile değiştirin.
+Kavurma&gt;Özellikler&gt;Kavurma Notları'ndan</translation>
     </message>
     <message>
         <location filename="../help/autosave_help.py" line="105" />
         <source>The entire first line From Roast&gt;Properties&gt;Roasting Notes</source>
-        <translation>Kızartma&gt;Özellikler&gt;Kızartma Notlarından ilk satırın tamamı</translation>
+        <translation>Kavurma&gt;Özellikler&gt;Kavurma Notlarından ilk satırın tamamı</translation>
     </message>
     <message>
         <location filename="../help/autosave_help.py" line="106" />
         <source>Replace “nn” with 10, 15, 20, 25, or 30 to show the first “nn” characters of the Cupping Notes field.
 From Roast&gt;Properties&gt;Cupping Notes</source>
-        <translation>Hacamat Notları alanının ilk "nn" karakterlerini göstermek için "nn"yi 10, 15, 20, 25 veya 30 ile değiştirin.
-Kızartma &gt; Özellikler &gt; Hacamat Notlarından</translation>
+        <translation>Cupping Notları alanının ilk “nn” karakterini göstermek için “nn” yerine 10, 15, 20, 25 ya da 30 yazın.
+Kavurma&gt;Özellikler&gt;Cupping Notları alanından</translation>
     </message>
     <message>
         <location filename="../help/autosave_help.py" line="107" />
         <source>The entire first line From Roast&gt;Properties&gt;Cupping Notes</source>
-        <translation>Roast&gt;Properties&gt;Cupping Notes'tan ilk satırın tamamı</translation>
+        <translation>Kavurma&gt;Özellikler&gt;Cupping Notları alanının ilk satırının tamamı</translation>
     </message>
     <message>
         <location filename="../help/autosave_help.py" line="108" />
@@ -11251,27 +11251,27 @@ Kızartma &gt; Özellikler &gt; Hacamat Notlarından</translation>
     <message>
         <location filename="../help/autosave_help.py" line="112" />
         <source>From the Profile Energy Use - Energy used during Between Batch Protocol in BTU</source>
-        <translation>Profilden Enerji Kullanımı - BTU'da Grup Arası Protokol sırasında kullanılan enerji</translation>
+        <translation>Profilden Enerji Kullanımı - BTU'da Parti Arası Protokol sırasında kullanılan enerji</translation>
     </message>
     <message>
         <location filename="../help/autosave_help.py" line="113" />
         <source>From the Profile Energy Use - CO2 produced during Between Batch Protocol in g</source>
-        <translation>Profilden Enerji Kullanımı - Grup Arası Protokol sırasında üretilen CO2 g cinsinden</translation>
+        <translation>Profilden Enerji Kullanımı - Parti Arası Protokol sırasında üretilen CO2 g cinsinden</translation>
     </message>
     <message>
         <location filename="../help/autosave_help.py" line="114" />
         <source>From the Profile Energy Use - Energy used from CHARGE to DROP in BTU</source>
-        <translation>Profilden Enerji Kullanımı - BTU cinsinden ŞARJ'dan DÜŞME'ye kadar kullanılan enerji</translation>
+        <translation>Profilden Enerji Kullanımı - BTU cinsinden CHARGE'dan DROP'a kadar kullanılan enerji</translation>
     </message>
     <message>
         <location filename="../help/autosave_help.py" line="115" />
         <source>From the Profile Energy Use - CO2 produced from CHARGE to DROP in g</source>
-        <translation>Profilden Enerji Kullanımı - ŞARJ'dan DAMLA'ya g cinsinden üretilen CO2</translation>
+        <translation>Profilden Enerji Kullanımı - CHARGE'dan DROP'a kadar üretilen CO2 (g)</translation>
     </message>
     <message>
         <location filename="../help/autosave_help.py" line="116" />
         <source>From the Profile Energy Use - CO2 produced per kg of green beans in g</source>
-        <translation>Profilden Enerji Kullanımı - g cinsinden bir kg yeşil fasulye başına üretilen CO2</translation>
+        <translation>Profilden Enerji Kullanımı - g cinsinden bir kg yeşil çekirdek başına üretilen CO2</translation>
     </message>
     <message>
         <location filename="../help/autosave_help.py" line="127" />
@@ -11322,7 +11322,7 @@ Kızartma &gt; Özellikler &gt; Hacamat Notlarından</translation>
     <message>
         <location filename="../help/symbolic_help.py" line="22" />
         <source>Absolute time (seconds) from begin of recording (not only the time after CHARGE!)</source>
-        <translation>Kaydın başlangıcından itibaren mutlak süre (saniye) (yalnızca ŞARJ'dan sonraki süre değil!)</translation>
+        <translation>Kaydın başlangıcından itibaren mutlak süre (saniye) (yalnızca CHARGE'dan sonraki süre değil!)</translation>
     </message>
     <message>
         <location filename="../help/symbolic_help.py" line="52" />
@@ -11487,14 +11487,14 @@ Kızartma &gt; Özellikler &gt; Hacamat Notlarından</translation>
     <message>
         <location filename="../help/symbolic_help.py" line="63" />
         <source>The symbolic variables t, b, Y&lt;n&gt;, B&lt;n&gt; and R&lt;n&gt; evaluate to the current value of a sequence of values that define a roast profile. To access earlier or later values one can apply a shift value.</source>
-        <translation>t, b, Y&lt;n&gt;, B&lt;n&gt; ve R&lt;n&gt; sembolik değişkenleri, bir kızartma profilini tanımlayan bir değerler dizisinin mevcut değerini değerlendirir. Önceki veya sonraki değerlere erişmek için bir kaydırma değeri uygulanabilir.</translation>
+        <translation>t, b, Y&lt;n&gt;, B&lt;n&gt; ve R&lt;n&gt; sembolik değişkenleri, bir kavurma profilini tanımlayan bir değerler dizisinin mevcut değerini değerlendirir. Önceki veya sonraki değerlere erişmek için bir kaydırma değeri uygulanabilir.</translation>
     </message>
     <message>
         <location filename="../help/symbolic_help.py" line="63" />
         <source>
 For example, while "Y2" returns the current bean temperature (BT), "Y2[-1]" returns the previous BT temperature and "Y2[-2]" the one before that. Formulas used in the Plotter are applied in sequence to all values, thus there "Y2" points to the current BT temperature processed, "Y2[-1]" the previous BT temperature processed and "Y2[+1]" the next BT temperature to be processed. A positive shift is only available in the Plotter, obviously not during recording.</source>
         <translation>
-Örneğin, "Y2" mevcut çekirdek sıcaklığını (BT) döndürürken, "Y2[-1]" önceki BT sıcaklığını ve "Y2[-2]" ondan önceki sıcaklığı döndürür. Çizicide kullanılan formüller sırayla tüm değerlere uygulanır, böylece "Y2" işlenen mevcut BT sıcaklığını, "Y2[-1]" işlenen önceki BT sıcaklığını ve "Y2[+1]" sonraki BT sıcaklığını gösterir. işlenecek. Pozitif bir kaydırma yalnızca Plotter'da mevcuttur, kayıt sırasında kesinlikle yoktur.</translation>
+Örneğin "Y2" mevcut çekirdek sıcaklığını (BT), "Y2[-1]" bir önceki BT sıcaklığını, "Y2[-2]" de ondan öncekini döndürür. Plotter'da kullanılan formüller tüm değerlere sırayla uygulanır; orada "Y2" o an işlenen BT sıcaklığını, "Y2[-1]" bir önce işlenen BT sıcaklığını, "Y2[+1]" ise sıradaki işlenecek BT sıcaklığını gösterir. İleriye kaydırma yalnız Plotter'da kullanılabilir; kayıt sırasında doğal olarak kullanılamaz.</translation>
     </message>
     <message>
         <location filename="../help/symbolic_help.py" line="67" />
@@ -11519,17 +11519,17 @@ For example, while "Y2" returns the current bean temperature (BT), "Y2[-1]" retu
     <message>
         <location filename="../help/symbolic_help.py" line="71" />
         <source>ExtraBackground #1-B delayed 6 indexes</source>
-        <translation>ExtraBackground #1-B, 6 dizini geciktirdi</translation>
+        <translation>ExtraBackground #1-B 6 dizin gecikmeli</translation>
     </message>
     <message>
         <location filename="../help/symbolic_help.py" line="72" />
         <source>ExtraBackground #2-A advanced 2 indexes (plotter only)</source>
-        <translation>ExtraBackground #2-A gelişmiş 2 dizin (yalnızca çizici)</translation>
+        <translation>ExtraBackground #2-A 2 dizin ileri alınmış (yalnızca çizici)</translation>
     </message>
     <message>
         <location filename="../help/symbolic_help.py" line="73" />
         <source>ET rate of rise delayed two indexes</source>
-        <translation>ET artış oranı iki endeksi geciktirdi</translation>
+        <translation>ET RoR iki dizin gecikmeli</translation>
     </message>
     <message>
         <location filename="../help/symbolic_help.py" line="76" />
@@ -11544,7 +11544,7 @@ For example, while "Y2" returns the current bean temperature (BT), "Y2[-1]" retu
     <message>
         <location filename="../help/symbolic_help.py" line="80" />
         <source>Previously recorded data assigned to the symbolic variables t, b, Y&lt;n&gt;, B&lt;n&gt; and R&lt;n&gt; can also directly accessed by index. "Y2{0}" evaluates to the first recorded bean temperature (BT) and "Y2{CHARGE}" to the bean temperature at CHARGE. Additionally, the symbolic variable b can be used to access the recording time at a certain index of the background profile. Thus "b{CHARGE}" returns the recording time at CHARGE of the background profile.</source>
-        <translation>t, b, Y&lt;n&gt;, B&lt;n&gt; ve R&lt;n&gt; sembolik değişkenlerine atanan önceden kaydedilmiş verilere de indeks tarafından doğrudan erişilebilir. "Y2{0}", kaydedilen ilk çekirdek sıcaklığını (BT) ve "Y2{CHARGE}", DOLDURMA sırasındaki çekirdek sıcaklığını değerlendirir. Ek olarak, sembolik değişken b, arka plan profilinin belirli bir dizinindeki kayıt süresine erişmek için kullanılabilir. Böylece "b{CHARGE}", arka plan profilinin CHARGE durumundaki kayıt süresini döndürür.</translation>
+        <translation>t, b, Y&lt;n&gt;, B&lt;n&gt; ve R&lt;n&gt; sembolik değişkenlerine atanan önceden kaydedilmiş verilere de indeksle doğrudan erişilebilir. "Y2{0}", kaydedilen ilk çekirdek sıcaklığını (BT) ve "Y2{CHARGE}", CHARGE anındaki çekirdek sıcaklığını değerlendirir. Ek olarak, sembolik değişken b, arka plan profilinin belirli bir dizinindeki kayıt süresine erişmek için kullanılabilir. Böylece "b{CHARGE}", arka plan profilinin CHARGE durumundaki kayıt süresini döndürür.</translation>
     </message>
     <message>
         <location filename="../help/symbolic_help.py" line="83" />
@@ -11564,7 +11564,7 @@ For example, while "Y2" returns the current bean temperature (BT), "Y2[-1]" retu
     <message>
         <location filename="../help/symbolic_help.py" line="92" />
         <source>Note: RoR values r can be scaled to the temperature axis using a linear approximation of the form "r*k + o". As the variables k and o depend on the actual axis settings which can be changed by the user without triggering a recomputation, those variable are less useful for use in a recording, but useful in the Plotter to plot w.r.t. the RoR y-axis instead of the temperature y-axis.</source>
-        <translation>Not: RoR değerleri r, "r*k + o" biçiminde doğrusal bir yaklaşım kullanılarak sıcaklık eksenine göre ölçeklendirilebilir. k ve o değişkenleri, yeniden hesaplamayı tetiklemeden kullanıcı tarafından değiştirilebilen gerçek eksen ayarlarına bağlı olduğundan, bu değişkenler bir kayıtta kullanım için daha az kullanışlıdır, ancak Plotter'da w.r.t. sıcaklık y ekseni yerine RoR y ekseni.</translation>
+        <translation>Not: RoR değerleri r, "r*k + o" biçiminde doğrusal bir yaklaşımla sıcaklık eksenine ölçeklenebilir. k ve o değişkenleri, kullanıcının yeniden hesaplama tetiklemeden değiştirebildiği eksen ayarlarına bağlı olduğundan kayıt sırasında pek işe yaramaz; ancak Plotter'da sıcaklık y ekseni yerine RoR y eksenine göre çizim yapmak için kullanışlıdır.</translation>
     </message>
     <message>
         <location filename="../help/symbolic_help.py" line="95" />
@@ -11584,7 +11584,7 @@ For example, while "Y2" returns the current bean temperature (BT), "Y2[-1]" retu
     <message>
         <location filename="../help/symbolic_help.py" line="102" />
         <source>Time distance in seconds after the corresponding event. Thus dCHARGE is bound to the current roast time (after CHARGE) in seconds while t is bound to the time in seconds from the start of the recording.</source>
-        <translation>İlgili olaydan sonraki saniye cinsinden zaman mesafesi. Böylece dCHARGE, kaydın başlangıcından itibaren geçerli kızartma süresine (CHARGE'den sonra) saniye cinsinden, t ise saniye cinsinden süreye bağlıdır.</translation>
+        <translation>İlgili olaydan sonraki saniye cinsinden zaman mesafesi. Böylece dCHARGE, kaydın başlangıcından itibaren geçerli kavurma süresine (CHARGE'den sonra) saniye cinsinden, t ise saniye cinsinden süreye bağlıdır.</translation>
     </message>
     <message>
         <location filename="../help/symbolic_help.py" line="105" />
@@ -11624,28 +11624,28 @@ For example, while "Y2" returns the current bean temperature (BT), "Y2[-1]" retu
     <message>
         <location filename="../help/symbolic_help.py" line="123" />
         <source>Note: The same rules as for the corresponding PhasesLCDs apply to pDRY and pFCs:</source>
-        <translation>Not: Karşılık gelen PhasesLCD'lerle aynı kurallar, pDRY ve pFC'ler için geçerlidir:</translation>
+        <translation>Not: Karşılık gelen PhasesLCD'lerle aynı kurallar, pDRY ve pFCs için geçerlidir:</translation>
     </message>
     <message>
         <location filename="../help/symbolic_help.py" line="123" />
         <source>
 If there is no background profile the DRY or FCs bean temperature used for the prediction is taken from the Config&gt;Phases setup.</source>
         <translation>
-Arka plan profili yoksa tahmin için kullanılan DRY veya FCs fasulye sıcaklığı Yapılandırma&gt;Aşamalar kurulumundan alınır.</translation>
+Arka plan profili yoksa tahmin için kullanılan DRY veya FCs çekirdek sıcaklığı Yapılandırma&gt;Aşamalar kurulumundan alınır.</translation>
     </message>
     <message>
         <location filename="../help/symbolic_help.py" line="123" />
         <source>
 If there is a background profile and there is DRY or FCs event in the background profile, the DRY or FCs bean temperature used for the prediction is taken from the background profile.</source>
         <translation>
-Bir arka plan profili varsa ve arka plan profilinde DRY veya FCs olayı varsa, tahmin için kullanılan DRY veya FCs fasulye sıcaklığı arka plan profilinden alınır.</translation>
+Bir arka plan profili varsa ve arka plan profilinde DRY veya FCs olayı varsa, tahmin için kullanılan DRY veya FCs çekirdek sıcaklığı arka plan profilinden alınır.</translation>
     </message>
     <message>
         <location filename="../help/symbolic_help.py" line="123" />
         <source>
 Exception to the above for DRY only: if AutoDRY is checked the DRY temperature used for the prediction is taken from the Config&gt;Phases setup.  This does not apply to FCs and AutoFCs.</source>
         <translation>
-Yalnızca DRY için yukarıdakilerin istisnası: AutoDRY işaretlenirse, tahmin için kullanılan DRY sıcaklığı Yapılandırma&gt;Aşamalar kurulumundan alınır. Bu, FC'ler ve AutoFC'ler için geçerli değildir.</translation>
+Yalnızca DRY için yukarıdakilerin istisnası: AutoDRY işaretlenirse, tahmin için kullanılan DRY sıcaklığı Yapılandırma&gt;Aşamalar kurulumundan alınır. Bu, FCs ve AutoFCs için geçerli değildir.</translation>
     </message>
     <message>
         <location filename="../help/symbolic_help.py" line="123" />
@@ -11712,7 +11712,7 @@ Tahmin değeri, DRY veya FCs sıcaklığına ulaşmak için saniye cinsinden hes
     <message>
         <location filename="../help/symbolic_help.py" line="152" />
         <source>Conditional. Evaluates to the value of the expression &lt;true-expr&gt; if the condition &lt;cond&gt; holds, otherwise to the value of the expression &lt;false-expr&gt;. The rules of Python are applied to decide if a value holds or not. Thus the boolean values "True" and "False" have the obvious semantic. Any number unequal to 0 evaluates to True and 0 evaluates to False. The value "None" is also evaluated to False.</source>
-        <translation>şartlı. &lt;cond&gt; koşulu sağlanıyorsa &lt;true-expr&gt; ifadesinin değerini, aksi halde &lt;false-expr&gt; ifadesinin değerini değerlendirir. Bir değerin tutulup tutulmadığına karar vermek için Python kuralları uygulanır. Dolayısıyla, "Doğru" ve "Yanlış" boolean değerleri bariz semantiğe sahiptir. 0'a eşit olmayan herhangi bir sayı Doğru olarak değerlendirilir ve 0, Yanlış olarak değerlendirilir. "Yok" değeri de Yanlış olarak değerlendirilir.</translation>
+        <translation>Koşullu. &lt;cond&gt; koşulu sağlanıyorsa &lt;true-expr&gt; ifadesinin değerini, sağlanmıyorsa &lt;false-expr&gt; ifadesinin değerini verir. Bir değerin koşulu sağlayıp sağlamadığına Python kurallarıyla karar verilir. Yani "True" ve "False" mantıksal değerleri bilinen anlamlarını taşır. 0'dan farklı her sayı True, 0 ise False sayılır. "None" değeri de False sayılır.</translation>
     </message>
     <message>
         <location filename="../help/symbolic_help.py" line="156" />
@@ -11727,42 +11727,42 @@ Tahmin değeri, DRY veya FCs sıcaklığına ulaşmak için saniye cinsinden hes
     <message>
         <location filename="../help/symbolic_help.py" line="162" />
         <source>Formula</source>
-        <translation>formül</translation>
+        <translation>Formül</translation>
     </message>
     <message>
         <location filename="../help/symbolic_help.py" line="163" />
         <source>Return the absolute value of x.</source>
-        <translation>Kesin değerini geri verdi.</translation>
+        <translation>x'in mutlak değerini döndürür.</translation>
     </message>
     <message>
         <location filename="../help/symbolic_help.py" line="164" />
         <source>Return the arc cosine (measured in radians) of x.</source>
-        <translation>Arccosinüs x geri verdi (radiant birimi).</translation>
+        <translation>x'in arkkosinüsünü (radyan cinsinden) döndürür.</translation>
     </message>
     <message>
         <location filename="../help/symbolic_help.py" line="165" />
         <source>Return the arc sine (measured in radians) of x.</source>
-        <translation>Arcsinüs x geri verdi (radiant birimi).</translation>
+        <translation>x'in arksinüsünü (radyan cinsinden) döndürür.</translation>
     </message>
     <message>
         <location filename="../help/symbolic_help.py" line="166" />
         <source>Return the arc tangent (measured in radians) of x.</source>
-        <translation>Arctanjant x geri verdi (radiant birimi).</translation>
+        <translation>x'in arktanjantını (radyan cinsinden) döndürür.</translation>
     </message>
     <message>
         <location filename="../help/symbolic_help.py" line="167" />
         <source>Return the cosine of x (measured in radians).</source>
-        <translation>Cosinüs x geri verdi (radiant birimi).</translation>
+        <translation>x'in kosinüsünü (radyan cinsinden) döndürür.</translation>
     </message>
     <message>
         <location filename="../help/symbolic_help.py" line="168" />
         <source>Convert angle x from radians to degrees.</source>
-        <translation>Açı x radiantan dereceye değişti.</translation>
+        <translation>x açısını radyandan dereceye çevirir.</translation>
     </message>
     <message>
         <location filename="../help/symbolic_help.py" line="169" />
         <source>Return e raised to the power of x.</source>
-        <translation>e^x geri verdi.</translation>
+        <translation>e üzeri x değerini döndürür.</translation>
     </message>
     <message>
         <location filename="../help/symbolic_help.py" line="170" />
@@ -11782,27 +11782,27 @@ Tahmin değeri, DRY veya FCs sıcaklığına ulaşmak için saniye cinsinden hes
     <message>
         <location filename="../help/symbolic_help.py" line="173" />
         <source>Return x**y (x to the power of y).</source>
-        <translation>x**y geri verdi (x^y).</translation>
+        <translation>x**y değerini döndürür (x üzeri y).</translation>
     </message>
     <message>
         <location filename="../help/symbolic_help.py" line="174" />
         <source>Convert angle x from degrees to radians.</source>
-        <translation>Açı x dereceden radianta değişti.</translation>
+        <translation>x açısını dereceden radyana çevirir.</translation>
     </message>
     <message>
         <location filename="../help/symbolic_help.py" line="175" />
         <source>Return the sine of x (measured in radians).</source>
-        <translation>Sinüs x geri verdi (radiant birimi).</translation>
+        <translation>x'in sinüsünü (radyan cinsinden) döndürür.</translation>
     </message>
     <message>
         <location filename="../help/symbolic_help.py" line="176" />
         <source>Return the square root of x.</source>
-        <translation>x-in karekökünü almak geri verdi.</translation>
+        <translation>x'in karekökünü döndürür.</translation>
     </message>
     <message>
         <location filename="../help/symbolic_help.py" line="177" />
         <source>Return the tangent of x (measured in radians).</source>
-        <translation>Tanjant x geri verdi (radiant birimi).</translation>
+        <translation>x'in tanjantını (radyan cinsinden) döndürür.</translation>
     </message>
     <message>
         <location filename="../help/symbolic_help.py" line="178" />
@@ -11822,7 +11822,7 @@ Tahmin değeri, DRY veya FCs sıcaklığına ulaşmak için saniye cinsinden hes
     <message>
         <location filename="../help/symbolic_help.py" line="185" />
         <source>Value</source>
-        <translation>Değerini</translation>
+        <translation>Değer</translation>
     </message>
     <message>
         <location filename="../help/symbolic_help.py" line="190" />
@@ -11845,6 +11845,10 @@ Using math formulas in the plotter also allows to use the symbolic variables P a
         <location filename="../help/symbolic_help.py" line="199" />
         <source>F1 refers to the previous result of the actual formula to realize a feedback loop. This is useful in filter designs. Similarly, F2 refers to the second previous result etc.</source>
         <translation>F1, bir geri besleme döngüsü gerçekleştirmek için gerçek formülün önceki sonucunu ifade eder. Bu, filtre tasarımlarında kullanışlıdır. Benzer şekilde, F2 önceki ikinci sonucu ifade eder vb.</translation>
+    </message>
+    <message>
+        <source>Burner entries require knowing the power rating of the burner.  Roasting machine manufacturer&amp;#39;s typically provide this information.  If this information can not be found for your machine this table provides approximate values based on roaster capacities.  https://artisan-scope.org/ratings/</source>
+        <translation type="vanished">Brülör girişleri, brülörün güç derecesinin bilinmesini gerektirir. Kavurma makinesi üreticileri genellikle bu bilgiyi sağlar. Bu bilgi makineniz için bulunamıyorsa, bu tabloda kavurma kapasitelerine göre yaklaşık değerler verilmektedir. https://artisan-scope.org/ratings/</translation>
     </message>
     <message>
         <source>upload current loaded profile to RoastHubs</source>
@@ -12148,7 +12152,7 @@ Klavye Kısayolları devre dışı bırakılmalıdır (ENTER)</translation>
         <translation>Stil</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="848" />
+        <location filename="../artisanlib/main.py" line="846" />
         <location filename="../artisanlib/axis.py" line="315" />
         <source>Width</source>
         <translation>Genişlik</translation>
@@ -12157,10 +12161,10 @@ Klavye Kısayolları devre dışı bırakılmalıdır (ENTER)</translation>
         <location filename="../artisanlib/colors.py" line="121" />
         <location filename="../artisanlib/axis.py" line="323" />
         <source>Opaqueness</source>
-        <translation>Opaklaşma</translation>
+        <translation>Opaklık</translation>
     </message>
     <message>
-        <location filename="../artisanlib/devices.py" line="975" />
+        <location filename="../artisanlib/devices.py" line="974" />
         <location filename="../artisanlib/wheels.py" line="100" />
         <source>Ratio</source>
         <translation>Oran</translation>
@@ -12171,7 +12175,7 @@ Klavye Kısayolları devre dışı bırakılmalıdır (ENTER)</translation>
         <translation>Köşe</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="845" />
+        <location filename="../artisanlib/main.py" line="843" />
         <location filename="../artisanlib/wheels.py" line="133" />
         <source>Line</source>
         <translation>Çizgi</translation>
@@ -12187,19 +12191,19 @@ Klavye Kısayolları devre dışı bırakılmalıdır (ENTER)</translation>
         <translation> dg</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="18122" />
-        <location filename="../artisanlib/canvas.py" line="18112" />
-        <location filename="../artisanlib/canvas.py" line="8845" />
-        <location filename="../artisanlib/canvas.py" line="8789" />
+        <location filename="../artisanlib/canvas.py" line="18155" />
+        <location filename="../artisanlib/canvas.py" line="18145" />
+        <location filename="../artisanlib/canvas.py" line="8857" />
+        <location filename="../artisanlib/canvas.py" line="8801" />
         <location filename="../artisanlib/main.py" line="19016" />
-        <location filename="../artisanlib/main.py" line="6063" />
-        <location filename="../artisanlib/main.py" line="6057" />
-        <location filename="../artisanlib/main.py" line="6033" />
-        <location filename="../artisanlib/main.py" line="6009" />
-        <location filename="../artisanlib/main.py" line="6003" />
-        <location filename="../artisanlib/main.py" line="3348" />
-        <location filename="../artisanlib/main.py" line="3102" />
-        <location filename="../artisanlib/main.py" line="3092" />
+        <location filename="../artisanlib/main.py" line="6062" />
+        <location filename="../artisanlib/main.py" line="6056" />
+        <location filename="../artisanlib/main.py" line="6032" />
+        <location filename="../artisanlib/main.py" line="6008" />
+        <location filename="../artisanlib/main.py" line="6002" />
+        <location filename="../artisanlib/main.py" line="3346" />
+        <location filename="../artisanlib/main.py" line="3100" />
+        <location filename="../artisanlib/main.py" line="3090" />
         <location filename="../artisanlib/curves.py" line="2373" />
         <location filename="../artisanlib/curves.py" line="1700" />
         <location filename="../artisanlib/curves.py" line="1454" />
@@ -12214,25 +12218,25 @@ Klavye Kısayolları devre dışı bırakılmalıdır (ENTER)</translation>
         <location filename="../artisanlib/events.py" line="315" />
         <location filename="../artisanlib/events.py" line="312" />
         <location filename="../artisanlib/events.py" line="310" />
-        <location filename="../artisanlib/comm.py" line="202" />
+        <location filename="../artisanlib/comm.py" line="211" />
         <location filename="../artisanlib/comparator.py" line="862" />
         <source>BT</source>
         <translation>BT</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="18119" />
-        <location filename="../artisanlib/canvas.py" line="18108" />
-        <location filename="../artisanlib/canvas.py" line="8818" />
-        <location filename="../artisanlib/canvas.py" line="8767" />
+        <location filename="../artisanlib/canvas.py" line="18152" />
+        <location filename="../artisanlib/canvas.py" line="18141" />
+        <location filename="../artisanlib/canvas.py" line="8830" />
+        <location filename="../artisanlib/canvas.py" line="8779" />
         <location filename="../artisanlib/main.py" line="19009" />
-        <location filename="../artisanlib/main.py" line="6060" />
-        <location filename="../artisanlib/main.py" line="6054" />
-        <location filename="../artisanlib/main.py" line="6030" />
-        <location filename="../artisanlib/main.py" line="6012" />
-        <location filename="../artisanlib/main.py" line="6006" />
-        <location filename="../artisanlib/main.py" line="3347" />
-        <location filename="../artisanlib/main.py" line="3097" />
-        <location filename="../artisanlib/main.py" line="3087" />
+        <location filename="../artisanlib/main.py" line="6059" />
+        <location filename="../artisanlib/main.py" line="6053" />
+        <location filename="../artisanlib/main.py" line="6029" />
+        <location filename="../artisanlib/main.py" line="6011" />
+        <location filename="../artisanlib/main.py" line="6005" />
+        <location filename="../artisanlib/main.py" line="3345" />
+        <location filename="../artisanlib/main.py" line="3095" />
+        <location filename="../artisanlib/main.py" line="3085" />
         <location filename="../artisanlib/curves.py" line="2368" />
         <location filename="../artisanlib/curves.py" line="1709" />
         <location filename="../artisanlib/curves.py" line="1450" />
@@ -12261,26 +12265,26 @@ Klavye Kısayolları devre dışı bırakılmalıdır (ENTER)</translation>
         <translation>Hizalama</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="18481" />
-        <location filename="../artisanlib/canvas.py" line="14260" />
-        <location filename="../artisanlib/canvas.py" line="14193" />
-        <location filename="../artisanlib/canvas.py" line="11874" />
-        <location filename="../artisanlib/canvas.py" line="11553" />
-        <location filename="../artisanlib/canvas.py" line="8294" />
-        <location filename="../artisanlib/canvas.py" line="8289" />
-        <location filename="../artisanlib/canvas.py" line="3961" />
-        <location filename="../artisanlib/canvas.py" line="946" />
+        <location filename="../artisanlib/canvas.py" line="18514" />
+        <location filename="../artisanlib/canvas.py" line="14291" />
+        <location filename="../artisanlib/canvas.py" line="14224" />
+        <location filename="../artisanlib/canvas.py" line="11890" />
+        <location filename="../artisanlib/canvas.py" line="11569" />
+        <location filename="../artisanlib/canvas.py" line="8306" />
+        <location filename="../artisanlib/canvas.py" line="8301" />
+        <location filename="../artisanlib/canvas.py" line="3967" />
+        <location filename="../artisanlib/canvas.py" line="952" />
         <location filename="../artisanlib/transposer.py" line="1254" />
-        <location filename="../artisanlib/devices.py" line="1227" />
-        <location filename="../artisanlib/alarms.py" line="990" />
-        <location filename="../artisanlib/alarms.py" line="920" />
+        <location filename="../artisanlib/devices.py" line="1226" />
+        <location filename="../artisanlib/alarms.py" line="992" />
+        <location filename="../artisanlib/alarms.py" line="922" />
         <location filename="../artisanlib/statistics.py" line="110" />
         <location filename="../artisanlib/curves.py" line="2254" />
         <location filename="../artisanlib/designer.py" line="713" />
         <location filename="../artisanlib/designer.py" line="420" />
         <location filename="../artisanlib/designer.py" line="59" />
-        <location filename="../artisanlib/roast_properties.py" line="4656" />
-        <location filename="../artisanlib/roast_properties.py" line="616" />
+        <location filename="../artisanlib/roast_properties.py" line="4658" />
+        <location filename="../artisanlib/roast_properties.py" line="618" />
         <location filename="../artisanlib/background.py" line="1099" />
         <location filename="../artisanlib/background.py" line="117" />
         <location filename="../artisanlib/ports.py" line="1460" />
@@ -12293,14 +12297,14 @@ Klavye Kısayolları devre dışı bırakılmalıdır (ENTER)</translation>
         <location filename="../artisanlib/pid_dialogs.py" line="899" />
         <location filename="../artisanlib/comparator.py" line="1037" />
         <source>CHARGE</source>
-        <translation>Şarj</translation>
+        <translation>CHARGE</translation>
     </message>
     <message>
         <location filename="../artisanlib/main.py" line="8147" />
         <location filename="../artisanlib/main.py" line="8141" />
         <location filename="../artisanlib/main.py" line="7974" />
         <location filename="../artisanlib/main.py" line="7942" />
-        <location filename="../artisanlib/main.py" line="3475" />
+        <location filename="../artisanlib/main.py" line="3473" />
         <location filename="../artisanlib/statistics.py" line="111" />
         <location filename="../artisanlib/events.py" line="651" />
         <location filename="../artisanlib/events.py" line="642" />
@@ -12309,14 +12313,14 @@ Klavye Kısayolları devre dışı bırakılmalıdır (ENTER)</translation>
         <translation>TP</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="947" />
-        <location filename="../artisanlib/devices.py" line="1228" />
+        <location filename="../artisanlib/canvas.py" line="953" />
+        <location filename="../artisanlib/devices.py" line="1227" />
         <location filename="../artisanlib/main.py" line="8148" />
         <location filename="../artisanlib/main.py" line="8034" />
         <location filename="../artisanlib/main.py" line="8032" />
         <location filename="../artisanlib/main.py" line="8020" />
         <location filename="../artisanlib/main.py" line="7999" />
-        <location filename="../artisanlib/main.py" line="3493" />
+        <location filename="../artisanlib/main.py" line="3491" />
         <location filename="../artisanlib/background.py" line="118" />
         <location filename="../artisanlib/ports.py" line="1532" />
         <location filename="../artisanlib/comparator.py" line="1039" />
@@ -12324,8 +12328,8 @@ Klavye Kısayolları devre dışı bırakılmalıdır (ENTER)</translation>
         <translation>Kuruma</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="948" />
-        <location filename="../artisanlib/devices.py" line="1229" />
+        <location filename="../artisanlib/canvas.py" line="954" />
+        <location filename="../artisanlib/devices.py" line="1228" />
         <location filename="../artisanlib/main.py" line="8149" />
         <location filename="../artisanlib/main.py" line="8112" />
         <location filename="../artisanlib/main.py" line="8108" />
@@ -12334,56 +12338,56 @@ Klavye Kısayolları devre dışı bırakılmalıdır (ENTER)</translation>
         <location filename="../artisanlib/main.py" line="8069" />
         <location filename="../artisanlib/main.py" line="7919" />
         <location filename="../artisanlib/main.py" line="7910" />
-        <location filename="../artisanlib/main.py" line="3511" />
+        <location filename="../artisanlib/main.py" line="3509" />
         <location filename="../artisanlib/background.py" line="119" />
         <location filename="../artisanlib/ports.py" line="1534" />
         <location filename="../artisanlib/comparator.py" line="1040" />
         <source>FCs</source>
-        <translation>FC'ler</translation>
+        <translation>FCs</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="949" />
-        <location filename="../artisanlib/devices.py" line="1230" />
+        <location filename="../artisanlib/canvas.py" line="955" />
+        <location filename="../artisanlib/devices.py" line="1229" />
         <location filename="../artisanlib/background.py" line="120" />
         <location filename="../artisanlib/ports.py" line="1536" />
         <location filename="../artisanlib/comparator.py" line="1041" />
         <source>FCe</source>
-        <translation />
+        <translation>FCe</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="950" />
-        <location filename="../artisanlib/devices.py" line="1231" />
+        <location filename="../artisanlib/canvas.py" line="956" />
+        <location filename="../artisanlib/devices.py" line="1230" />
         <location filename="../artisanlib/background.py" line="121" />
         <location filename="../artisanlib/ports.py" line="1538" />
         <location filename="../artisanlib/comparator.py" line="1042" />
         <source>SCs</source>
-        <translation>SC'ler</translation>
+        <translation>SCs</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="951" />
-        <location filename="../artisanlib/devices.py" line="1232" />
+        <location filename="../artisanlib/canvas.py" line="957" />
+        <location filename="../artisanlib/devices.py" line="1231" />
         <location filename="../artisanlib/background.py" line="122" />
         <location filename="../artisanlib/ports.py" line="1540" />
         <location filename="../artisanlib/comparator.py" line="1043" />
         <source>SCe</source>
-        <translation />
+        <translation>SCe</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="18499" />
-        <location filename="../artisanlib/canvas.py" line="11554" />
-        <location filename="../artisanlib/canvas.py" line="3967" />
-        <location filename="../artisanlib/canvas.py" line="952" />
+        <location filename="../artisanlib/canvas.py" line="18532" />
+        <location filename="../artisanlib/canvas.py" line="11570" />
+        <location filename="../artisanlib/canvas.py" line="3973" />
+        <location filename="../artisanlib/canvas.py" line="958" />
         <location filename="../artisanlib/transposer.py" line="1258" />
         <location filename="../artisanlib/transposer.py" line="1183" />
-        <location filename="../artisanlib/devices.py" line="1233" />
-        <location filename="../artisanlib/alarms.py" line="987" />
-        <location filename="../artisanlib/alarms.py" line="927" />
+        <location filename="../artisanlib/devices.py" line="1232" />
+        <location filename="../artisanlib/alarms.py" line="989" />
+        <location filename="../artisanlib/alarms.py" line="929" />
         <location filename="../artisanlib/curves.py" line="2261" />
         <location filename="../artisanlib/designer.py" line="719" />
         <location filename="../artisanlib/designer.py" line="426" />
         <location filename="../artisanlib/designer.py" line="72" />
-        <location filename="../artisanlib/roast_properties.py" line="4674" />
-        <location filename="../artisanlib/roast_properties.py" line="708" />
+        <location filename="../artisanlib/roast_properties.py" line="4676" />
+        <location filename="../artisanlib/roast_properties.py" line="710" />
         <location filename="../artisanlib/background.py" line="1117" />
         <location filename="../artisanlib/background.py" line="123" />
         <location filename="../artisanlib/ports.py" line="1462" />
@@ -12403,9 +12407,9 @@ Klavye Kısayolları devre dışı bırakılmalıdır (ENTER)</translation>
         <translation>/ dk</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="26816" />
-        <location filename="../artisanlib/main.py" line="26815" />
-        <location filename="../artisanlib/main.py" line="26814" />
+        <location filename="../artisanlib/main.py" line="26819" />
+        <location filename="../artisanlib/main.py" line="26818" />
+        <location filename="../artisanlib/main.py" line="26817" />
         <location filename="../artisanlib/ports.py" line="1228" />
         <location filename="../artisanlib/ports.py" line="735" />
         <location filename="../artisanlib/events.py" line="1540" />
@@ -12416,10 +12420,10 @@ Klavye Kısayolları devre dışı bırakılmalıdır (ENTER)</translation>
     <message>
         <location filename="../artisanlib/main.py" line="23488" />
         <location filename="../artisanlib/main.py" line="22119" />
-        <location filename="../artisanlib/main.py" line="6045" />
+        <location filename="../artisanlib/main.py" line="6044" />
         <location filename="../artisanlib/statistics.py" line="211" />
-        <location filename="../artisanlib/dashboard.py" line="303" />
-        <location filename="../artisanlib/roast_properties.py" line="834" />
+        <location filename="../artisanlib/dashboard.py" line="315" />
+        <location filename="../artisanlib/roast_properties.py" line="836" />
         <location filename="../artisanlib/comparator.py" line="1601" />
         <source>Title</source>
         <translation>Başlık</translation>
@@ -12432,11 +12436,11 @@ Klavye Kısayolları devre dışı bırakılmalıdır (ENTER)</translation>
     <message>
         <location filename="../artisanlib/pid_dialogs.py" line="188" />
         <source>PV</source>
-        <translation />
+        <translation>PV</translation>
     </message>
     <message>
         <location filename="../artisanlib/main.py" line="8373" />
-        <location filename="../artisanlib/main.py" line="3791" />
+        <location filename="../artisanlib/main.py" line="3789" />
         <location filename="../artisanlib/ports.py" line="1137" />
         <location filename="../artisanlib/ports.py" line="645" />
         <location filename="../artisanlib/events.py" line="838" />
@@ -12474,7 +12478,7 @@ Klavye Kısayolları devre dışı bırakılmalıdır (ENTER)</translation>
         <translation>Negatif</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="6118" />
+        <location filename="../artisanlib/main.py" line="6117" />
         <location filename="../artisanlib/pid_dialogs.py" line="505" />
         <location filename="../artisanlib/pid_dialogs.py" line="364" />
         <source>Slider</source>
@@ -12499,7 +12503,7 @@ Klavye Kısayolları devre dışı bırakılmalıdır (ENTER)</translation>
         <translation>Önden Bakış</translation>
     </message>
     <message>
-        <location filename="../artisanlib/devices.py" line="835" />
+        <location filename="../artisanlib/devices.py" line="834" />
         <location filename="../artisanlib/ports.py" line="1704" />
         <location filename="../artisanlib/ports.py" line="1561" />
         <location filename="../artisanlib/ports.py" line="1048" />
@@ -12519,7 +12523,7 @@ Klavye Kısayolları devre dışı bırakılmalıdır (ENTER)</translation>
         <translation>Rampa / Islatma</translation>
     </message>
     <message>
-        <location filename="../artisanlib/roast_properties.py" line="2024" />
+        <location filename="../artisanlib/roast_properties.py" line="2026" />
         <location filename="../artisanlib/pid_dialogs.py" line="494" />
         <source>Template</source>
         <translation>Şablon</translation>
@@ -12547,12 +12551,12 @@ Klavye Kısayolları devre dışı bırakılmalıdır (ENTER)</translation>
     <message>
         <location filename="../artisanlib/pid_dialogs.py" line="665" />
         <source>β</source>
-        <translation />
+        <translation>β</translation>
     </message>
     <message>
         <location filename="../artisanlib/pid_dialogs.py" line="676" />
         <source>γ</source>
-        <translation />
+        <translation>γ</translation>
     </message>
     <message>
         <location filename="../artisanlib/pid_dialogs.py" line="691" />
@@ -12562,27 +12566,27 @@ Klavye Kısayolları devre dışı bırakılmalıdır (ENTER)</translation>
     <message>
         <location filename="../artisanlib/pid_dialogs.py" line="707" />
         <source>PoE</source>
-        <translation>Yetki Belgesi</translation>
+        <translation>PoE</translation>
     </message>
     <message>
         <location filename="../artisanlib/pid_dialogs.py" line="709" />
         <source>PoM</source>
-        <translation />
+        <translation>PoM</translation>
     </message>
     <message>
         <location filename="../artisanlib/pid_dialogs.py" line="712" />
         <source>DoE</source>
-        <translation>Eğitim Bakanlığı</translation>
+        <translation>DoE</translation>
     </message>
     <message>
         <location filename="../artisanlib/pid_dialogs.py" line="714" />
         <source>DoM</source>
-        <translation />
+        <translation>DoM</translation>
     </message>
     <message>
         <location filename="../artisanlib/pid_dialogs.py" line="747" />
         <source>ILF</source>
-        <translation />
+        <translation>ILF</translation>
     </message>
     <message>
         <location filename="../artisanlib/pid_dialogs.py" line="757" />
@@ -12592,31 +12596,31 @@ Klavye Kısayolları devre dışı bırakılmalıdır (ENTER)</translation>
     <message>
         <location filename="../artisanlib/pid_dialogs.py" line="783" />
         <source>IWP</source>
-        <translation />
+        <translation>IWP</translation>
     </message>
     <message>
         <location filename="../artisanlib/pid_dialogs.py" line="786" />
         <source>IRoC</source>
-        <translation />
+        <translation>IRoC</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="844" />
+        <location filename="../artisanlib/main.py" line="842" />
         <location filename="../artisanlib/alarms.py" line="183" />
-        <location filename="../artisanlib/roast_properties.py" line="3083" />
-        <location filename="../artisanlib/roast_properties.py" line="3082" />
-        <location filename="../artisanlib/roast_properties.py" line="3061" />
+        <location filename="../artisanlib/roast_properties.py" line="3085" />
+        <location filename="../artisanlib/roast_properties.py" line="3084" />
+        <location filename="../artisanlib/roast_properties.py" line="3063" />
         <location filename="../artisanlib/pid_dialogs.py" line="1059" />
         <location filename="../artisanlib/pid_dialogs.py" line="852" />
         <source>Label</source>
         <translation>Etiket</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="18484" />
-        <location filename="../artisanlib/canvas.py" line="3962" />
+        <location filename="../artisanlib/canvas.py" line="18517" />
+        <location filename="../artisanlib/canvas.py" line="3968" />
         <location filename="../artisanlib/transposer.py" line="1255" />
         <location filename="../artisanlib/transposer.py" line="1180" />
-        <location filename="../artisanlib/alarms.py" line="982" />
-        <location filename="../artisanlib/alarms.py" line="922" />
+        <location filename="../artisanlib/alarms.py" line="984" />
+        <location filename="../artisanlib/alarms.py" line="924" />
         <location filename="../artisanlib/statistics.py" line="112" />
         <location filename="../artisanlib/curves.py" line="2256" />
         <location filename="../artisanlib/curves.py" line="1087" />
@@ -12624,8 +12628,8 @@ Klavye Kısayolları devre dışı bırakılmalıdır (ENTER)</translation>
         <location filename="../artisanlib/designer.py" line="714" />
         <location filename="../artisanlib/designer.py" line="421" />
         <location filename="../artisanlib/designer.py" line="62" />
-        <location filename="../artisanlib/roast_properties.py" line="4659" />
-        <location filename="../artisanlib/roast_properties.py" line="627" />
+        <location filename="../artisanlib/roast_properties.py" line="4661" />
+        <location filename="../artisanlib/roast_properties.py" line="629" />
         <location filename="../artisanlib/background.py" line="1102" />
         <location filename="../artisanlib/events.py" line="1442" />
         <location filename="../artisanlib/pid_dialogs.py" line="891" />
@@ -12633,19 +12637,19 @@ Klavye Kısayolları devre dışı bırakılmalıdır (ENTER)</translation>
         <translation>Kuruma Sonu</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="18487" />
-        <location filename="../artisanlib/canvas.py" line="3963" />
+        <location filename="../artisanlib/canvas.py" line="18520" />
+        <location filename="../artisanlib/canvas.py" line="3969" />
         <location filename="../artisanlib/transposer.py" line="1256" />
         <location filename="../artisanlib/transposer.py" line="1181" />
-        <location filename="../artisanlib/alarms.py" line="983" />
-        <location filename="../artisanlib/alarms.py" line="923" />
+        <location filename="../artisanlib/alarms.py" line="985" />
+        <location filename="../artisanlib/alarms.py" line="925" />
         <location filename="../artisanlib/statistics.py" line="113" />
         <location filename="../artisanlib/curves.py" line="2257" />
         <location filename="../artisanlib/designer.py" line="715" />
         <location filename="../artisanlib/designer.py" line="422" />
         <location filename="../artisanlib/designer.py" line="64" />
-        <location filename="../artisanlib/roast_properties.py" line="4662" />
-        <location filename="../artisanlib/roast_properties.py" line="643" />
+        <location filename="../artisanlib/roast_properties.py" line="4664" />
+        <location filename="../artisanlib/roast_properties.py" line="645" />
         <location filename="../artisanlib/background.py" line="1105" />
         <location filename="../artisanlib/events.py" line="1456" />
         <location filename="../artisanlib/pid_dialogs.py" line="892" />
@@ -12653,16 +12657,16 @@ Klavye Kısayolları devre dışı bırakılmalıdır (ENTER)</translation>
         <translation>İlk Çatlama Başlangıcı</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="18490" />
-        <location filename="../artisanlib/canvas.py" line="3964" />
-        <location filename="../artisanlib/alarms.py" line="984" />
-        <location filename="../artisanlib/alarms.py" line="924" />
+        <location filename="../artisanlib/canvas.py" line="18523" />
+        <location filename="../artisanlib/canvas.py" line="3970" />
+        <location filename="../artisanlib/alarms.py" line="986" />
+        <location filename="../artisanlib/alarms.py" line="926" />
         <location filename="../artisanlib/curves.py" line="2258" />
         <location filename="../artisanlib/designer.py" line="716" />
         <location filename="../artisanlib/designer.py" line="423" />
         <location filename="../artisanlib/designer.py" line="66" />
-        <location filename="../artisanlib/roast_properties.py" line="4665" />
-        <location filename="../artisanlib/roast_properties.py" line="660" />
+        <location filename="../artisanlib/roast_properties.py" line="4667" />
+        <location filename="../artisanlib/roast_properties.py" line="662" />
         <location filename="../artisanlib/background.py" line="1108" />
         <location filename="../artisanlib/events.py" line="1470" />
         <location filename="../artisanlib/pid_dialogs.py" line="893" />
@@ -12670,18 +12674,18 @@ Klavye Kısayolları devre dışı bırakılmalıdır (ENTER)</translation>
         <translation>İlk Çatlama Sonu</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="18493" />
-        <location filename="../artisanlib/canvas.py" line="3965" />
+        <location filename="../artisanlib/canvas.py" line="18526" />
+        <location filename="../artisanlib/canvas.py" line="3971" />
         <location filename="../artisanlib/transposer.py" line="1257" />
         <location filename="../artisanlib/transposer.py" line="1182" />
-        <location filename="../artisanlib/alarms.py" line="985" />
-        <location filename="../artisanlib/alarms.py" line="925" />
+        <location filename="../artisanlib/alarms.py" line="987" />
+        <location filename="../artisanlib/alarms.py" line="927" />
         <location filename="../artisanlib/curves.py" line="2259" />
         <location filename="../artisanlib/designer.py" line="717" />
         <location filename="../artisanlib/designer.py" line="424" />
         <location filename="../artisanlib/designer.py" line="68" />
-        <location filename="../artisanlib/roast_properties.py" line="4668" />
-        <location filename="../artisanlib/roast_properties.py" line="676" />
+        <location filename="../artisanlib/roast_properties.py" line="4670" />
+        <location filename="../artisanlib/roast_properties.py" line="678" />
         <location filename="../artisanlib/background.py" line="1111" />
         <location filename="../artisanlib/events.py" line="1484" />
         <location filename="../artisanlib/pid_dialogs.py" line="894" />
@@ -12689,16 +12693,16 @@ Klavye Kısayolları devre dışı bırakılmalıdır (ENTER)</translation>
         <translation>İkinci Çatlama Başlangıcı</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="18496" />
-        <location filename="../artisanlib/canvas.py" line="3966" />
-        <location filename="../artisanlib/alarms.py" line="986" />
-        <location filename="../artisanlib/alarms.py" line="926" />
+        <location filename="../artisanlib/canvas.py" line="18529" />
+        <location filename="../artisanlib/canvas.py" line="3972" />
+        <location filename="../artisanlib/alarms.py" line="988" />
+        <location filename="../artisanlib/alarms.py" line="928" />
         <location filename="../artisanlib/curves.py" line="2260" />
         <location filename="../artisanlib/designer.py" line="718" />
         <location filename="../artisanlib/designer.py" line="425" />
         <location filename="../artisanlib/designer.py" line="70" />
-        <location filename="../artisanlib/roast_properties.py" line="4671" />
-        <location filename="../artisanlib/roast_properties.py" line="692" />
+        <location filename="../artisanlib/roast_properties.py" line="4673" />
+        <location filename="../artisanlib/roast_properties.py" line="694" />
         <location filename="../artisanlib/background.py" line="1114" />
         <location filename="../artisanlib/events.py" line="1498" />
         <location filename="../artisanlib/pid_dialogs.py" line="895" />
@@ -12708,17 +12712,17 @@ Klavye Kısayolları devre dışı bırakılmalıdır (ENTER)</translation>
     <message>
         <location filename="../artisanlib/pid_dialogs.py" line="1997" />
         <source>Ramp Soak HH:MM&lt;BR&gt;(1-4)</source>
-        <translation>Rampa Islatma HH: MM &lt;BR&gt; (1-4)</translation>
+        <translation>Ramp Soak HH:MM&lt;BR&gt;(1-4)</translation>
     </message>
     <message>
         <location filename="../artisanlib/pid_dialogs.py" line="2001" />
         <source>Ramp Soak HH:MM&lt;BR&gt;(5-8)</source>
-        <translation>Rampa Islatma HH: MM &lt;BR&gt; (5-8)</translation>
+        <translation>Ramp Soak HH:MM&lt;BR&gt;(5-8)</translation>
     </message>
     <message>
         <location filename="../artisanlib/pid_dialogs.py" line="2002" />
         <source>Ramp/Soak Pattern</source>
-        <translation>Rampa/Yumuşatmak desen</translation>
+        <translation>Ramp/Soak Deseni</translation>
     </message>
     <message>
         <location filename="../artisanlib/pid_dialogs.py" line="3054" />
@@ -12736,7 +12740,7 @@ Klavye Kısayolları devre dışı bırakılmalıdır (ENTER)</translation>
         <location filename="../artisanlib/pid_dialogs.py" line="2060" />
         <location filename="../artisanlib/pid_dialogs.py" line="2056" />
         <source>WARNING</source>
-        <translation>Ibret</translation>
+        <translation>UYARI</translation>
     </message>
     <message>
         <location filename="../artisanlib/pid_dialogs.py" line="2057" />
@@ -12746,17 +12750,17 @@ Klavye Kısayolları devre dışı bırakılmalıdır (ENTER)</translation>
     <message>
         <location filename="../artisanlib/pid_dialogs.py" line="2058" />
         <source>&lt;u&gt;Max life&lt;/u&gt; 10,000 writes</source>
-        <translation>&lt;u&gt;Max Ömür&lt;/u&gt; 10,000 yazmak/silmek</translation>
+        <translation>&lt;u&gt;Maks. ömür&lt;/u&gt; 10.000 yazma</translation>
     </message>
     <message>
         <location filename="../artisanlib/pid_dialogs.py" line="2059" />
         <source>Infinite read life.</source>
-        <translation>Sonsuz Okuma Hayatı.</translation>
+        <translation>Sınırsız okuma ömrü.</translation>
     </message>
     <message>
         <location filename="../artisanlib/pid_dialogs.py" line="2061" />
         <source>After &lt;u&gt;writing&lt;/u&gt; an adjustment,&lt;br&gt;never power down the pid&lt;br&gt;for the next 5 seconds &lt;br&gt;or the pid may never recover.</source>
-        <translation>&lt;u&gt;Yazmadan sonra&lt;/u&gt; ayarlama,&lt;br&gt;asla pid gücü düşürme&lt;br&gt;gelecek 5 saniye icin&lt;br&gt;veya pid belki asla iyileştirmez.</translation>
+        <translation>Bir ayarı &lt;u&gt;yazdıktan&lt;/u&gt; sonra&lt;br&gt;sonraki 5 saniye boyunca&lt;br&gt;PID'in gücünü asla kesmeyin&lt;br&gt;aksi halde PID bir daha düzelmeyebilir.</translation>
     </message>
     <message>
         <location filename="../artisanlib/pid_dialogs.py" line="2062" />
@@ -12767,7 +12771,7 @@ Klavye Kısayolları devre dışı bırakılmalıdır (ENTER)</translation>
         <location filename="../artisanlib/pid_dialogs.py" line="3215" />
         <location filename="../artisanlib/pid_dialogs.py" line="2106" />
         <source>NOTE: BT Thermocouple type is not stored in the Artisan settings</source>
-        <translation>Not: BT Thermocouple cinsi Artisan ayarlarına eklenmemis</translation>
+        <translation>Not: BT termokupl tipi Artisan ayarlarında saklanmaz</translation>
     </message>
     <message>
         <location filename="../artisanlib/pid_dialogs.py" line="3264" />
@@ -12779,13 +12783,13 @@ Klavye Kısayolları devre dışı bırakılmalıdır (ENTER)</translation>
         <location filename="../artisanlib/pid_dialogs.py" line="3380" />
         <location filename="../artisanlib/pid_dialogs.py" line="2239" />
         <source>ET Thermocouple type</source>
-        <translation>ET Thermocouple cins</translation>
+        <translation>ET termokupl tipi</translation>
     </message>
     <message>
         <location filename="../artisanlib/pid_dialogs.py" line="3387" />
         <location filename="../artisanlib/pid_dialogs.py" line="2246" />
         <source>BT Thermocouple type</source>
-        <translation>BT Thermocouple Tipi</translation>
+        <translation>BT termokupl tipi</translation>
     </message>
     <message>
         <location filename="../artisanlib/pid_dialogs.py" line="2853" />
@@ -12816,7 +12820,7 @@ Klavye Kısayolları devre dışı bırakılmalıdır (ENTER)</translation>
     <message>
         <location filename="../artisanlib/pid_dialogs.py" line="3067" />
         <source>SV min</source>
-        <translation>SV dk.</translation>
+        <translation>SV min</translation>
     </message>
     <message>
         <location filename="../artisanlib/pid_dialogs.py" line="3075" />
@@ -12847,12 +12851,12 @@ Klavye Kısayolları devre dışı bırakılmalıdır (ENTER)</translation>
     <message>
         <location filename="../artisanlib/pid_dialogs.py" line="3266" />
         <source>Artisan Fuji PXG uses MINUTES:SECONDS units in Ramp/Soaks</source>
-        <translation>Artisan Fuji PXG Dakika: Saniye birim rampa/ıslatmak da kullanıyor</translation>
+        <translation>Artisan Fuji PXG, Ramp/Soak'larda DAKİKA:SANİYE birimini kullanır</translation>
     </message>
     <message>
         <location filename="../artisanlib/pid_dialogs.py" line="3268" />
         <source>Artisan Fuji PXF uses MINUTES:SECONDS units in Ramp/Soaks</source>
-        <translation>Artisan Fuji PXF, Ramp / Soaks'ta MINUTES: SECONDS birimleri kullanıyor</translation>
+        <translation>Artisan Fuji PXF, Ramp/Soak'larda DAKİKA:SANİYE birimini kullanır</translation>
     </message>
     <message>
         <location filename="../artisanlib/autosave.py" line="64" />
@@ -12882,12 +12886,12 @@ Klavye Kısayolları devre dışı bırakılmalıdır (ENTER)</translation>
     <message>
         <location filename="../artisanlib/events.py" line="182" />
         <source>Example before FCs</source>
-        <translation>FC'lerden önceki örnek</translation>
+        <translation>FCs'ten önceki örnek</translation>
     </message>
     <message>
         <location filename="../artisanlib/events.py" line="186" />
         <source>Example after FCs</source>
-        <translation>FC'lerden sonraki örnek</translation>
+        <translation>FCs'ten sonraki örnek</translation>
     </message>
     <message>
         <location filename="../artisanlib/events.py" line="264" />
@@ -12895,14 +12899,14 @@ Klavye Kısayolları devre dışı bırakılmalıdır (ENTER)</translation>
         <translation>İzin Verilen Ek Açıklama Örtüşmesi</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="6015" />
+        <location filename="../artisanlib/main.py" line="6014" />
         <location filename="../artisanlib/events.py" line="340" />
         <source>Markers</source>
         <translation>İşaretleyiciler</translation>
     </message>
     <message>
-        <location filename="../plus/schedule.py" line="2151" />
-        <location filename="../artisanlib/roast_properties.py" line="1100" />
+        <location filename="../plus/schedule.py" line="2153" />
+        <location filename="../artisanlib/roast_properties.py" line="1102" />
         <location filename="../artisanlib/events.py" line="476" />
         <source>Color</source>
         <translation>Renk</translation>
@@ -12913,7 +12917,7 @@ Klavye Kısayolları devre dışı bırakılmalıdır (ENTER)</translation>
         <translation>Metin rengi</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="850" />
+        <location filename="../artisanlib/main.py" line="848" />
         <location filename="../artisanlib/designer.py" line="85" />
         <location filename="../artisanlib/events.py" line="480" />
         <source>Marker</source>
@@ -12931,15 +12935,15 @@ Klavye Kısayolları devre dışı bırakılmalıdır (ENTER)</translation>
         <translation>Opaklık</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="852" />
+        <location filename="../artisanlib/main.py" line="850" />
         <location filename="../artisanlib/events.py" line="486" />
         <source>Size</source>
         <translation>Büyüklük</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="26840" />
-        <location filename="../artisanlib/main.py" line="26839" />
-        <location filename="../artisanlib/main.py" line="26835" />
+        <location filename="../artisanlib/main.py" line="26843" />
+        <location filename="../artisanlib/main.py" line="26842" />
+        <location filename="../artisanlib/main.py" line="26838" />
         <location filename="../artisanlib/events.py" line="1602" />
         <location filename="../artisanlib/events.py" line="613" />
         <location filename="../artisanlib/events.py" line="601" />
@@ -12947,8 +12951,8 @@ Klavye Kısayolları devre dışı bırakılmalıdır (ENTER)</translation>
         <translation>Start</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="15871" />
-        <location filename="../artisanlib/canvas.py" line="15862" />
+        <location filename="../artisanlib/canvas.py" line="15903" />
+        <location filename="../artisanlib/canvas.py" line="15894" />
         <location filename="../artisanlib/events.py" line="647" />
         <source>MET</source>
         <translation>MET</translation>
@@ -12974,10 +12978,10 @@ Klavye Kısayolları devre dışı bırakılmalıdır (ENTER)</translation>
         <translation>akım:</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="6121" />
-        <location filename="../artisanlib/main.py" line="6115" />
-        <location filename="../artisanlib/main.py" line="6112" />
-        <location filename="../artisanlib/roast_properties.py" line="3069" />
+        <location filename="../artisanlib/main.py" line="6120" />
+        <location filename="../artisanlib/main.py" line="6114" />
+        <location filename="../artisanlib/main.py" line="6111" />
+        <location filename="../artisanlib/roast_properties.py" line="3071" />
         <location filename="../artisanlib/ports.py" line="1527" />
         <location filename="../artisanlib/events.py" line="1142" />
         <location filename="../artisanlib/events.py" line="816" />
@@ -12988,7 +12992,7 @@ Klavye Kısayolları devre dışı bırakılmalıdır (ENTER)</translation>
         <location filename="../artisanlib/events.py" line="835" />
         <location filename="../artisanlib/events.py" line="818" />
         <source>Action</source>
-        <translation>Hareket</translation>
+        <translation>Eylem</translation>
     </message>
     <message>
         <location filename="../artisanlib/ports.py" line="1425" />
@@ -13000,7 +13004,7 @@ Klavye Kısayolları devre dışı bırakılmalıdır (ENTER)</translation>
         <location filename="../artisanlib/events.py" line="4080" />
         <location filename="../artisanlib/events.py" line="823" />
         <source>Offset</source>
-        <translation>Eşit kılmak</translation>
+        <translation>Ofset</translation>
     </message>
     <message>
         <location filename="../artisanlib/ports.py" line="1049" />
@@ -13020,17 +13024,17 @@ Klavye Kısayolları devre dışı bırakılmalıdır (ENTER)</translation>
         <translation>Sıcaklık</translation>
     </message>
     <message>
-        <location filename="../artisanlib/roast_properties.py" line="3085" />
-        <location filename="../artisanlib/roast_properties.py" line="3084" />
-        <location filename="../artisanlib/roast_properties.py" line="3065" />
-        <location filename="../artisanlib/roast_properties.py" line="126" />
+        <location filename="../artisanlib/roast_properties.py" line="3087" />
+        <location filename="../artisanlib/roast_properties.py" line="3086" />
+        <location filename="../artisanlib/roast_properties.py" line="3067" />
+        <location filename="../artisanlib/roast_properties.py" line="128" />
         <location filename="../artisanlib/events.py" line="843" />
         <source>Unit</source>
         <translation>Birim</translation>
     </message>
     <message>
-        <location filename="../artisanlib/roast_properties.py" line="3089" />
-        <location filename="../artisanlib/roast_properties.py" line="3088" />
+        <location filename="../artisanlib/roast_properties.py" line="3091" />
+        <location filename="../artisanlib/roast_properties.py" line="3090" />
         <location filename="../artisanlib/events.py" line="1144" />
         <source>Source</source>
         <translation>Kaynak</translation>
@@ -13041,9 +13045,9 @@ Klavye Kısayolları devre dışı bırakılmalıdır (ENTER)</translation>
         <translation>Küme</translation>
     </message>
     <message>
+        <location filename="../artisanlib/main.py" line="26819" />
+        <location filename="../artisanlib/main.py" line="26818" />
         <location filename="../artisanlib/main.py" line="26816" />
-        <location filename="../artisanlib/main.py" line="26815" />
-        <location filename="../artisanlib/main.py" line="26813" />
         <location filename="../artisanlib/ports.py" line="1224" />
         <location filename="../artisanlib/ports.py" line="731" />
         <location filename="../artisanlib/events.py" line="1563" />
@@ -13056,16 +13060,16 @@ Klavye Kısayolları devre dışı bırakılmalıdır (ENTER)</translation>
         <translation>Sıfırla</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="12955" />
-        <location filename="../artisanlib/main.py" line="12512" />
-        <location filename="../artisanlib/main.py" line="6127" />
+        <location filename="../artisanlib/main.py" line="12954" />
+        <location filename="../artisanlib/main.py" line="12511" />
+        <location filename="../artisanlib/main.py" line="6126" />
         <location filename="../artisanlib/events.py" line="3369" />
         <location filename="../artisanlib/events.py" line="3350" />
         <source>Event button</source>
         <translation>Olay Butonu</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="6127" />
+        <location filename="../artisanlib/main.py" line="6126" />
         <location filename="../artisanlib/events.py" line="3369" />
         <location filename="../artisanlib/events.py" line="3350" />
         <source>its text</source>
@@ -13172,21 +13176,21 @@ Klavye Kısayolları devre dışı bırakılmalıdır (ENTER)</translation>
     <message>
         <location filename="../artisanlib/ports.py" line="539" />
         <source>Divider</source>
-        <translation>Kesir Oranı</translation>
+        <translation>Bölen</translation>
     </message>
     <message>
         <location filename="../artisanlib/ports.py" line="607" />
         <source>little-endian</source>
-        <translation>küçük-uçtan</translation>
+        <translation>little-endian</translation>
     </message>
     <message>
-        <location filename="../artisanlib/devices.py" line="767" />
-        <location filename="../artisanlib/devices.py" line="761" />
-        <location filename="../artisanlib/devices.py" line="436" />
-        <location filename="../artisanlib/devices.py" line="201" />
-        <location filename="../artisanlib/roast_properties.py" line="3087" />
-        <location filename="../artisanlib/roast_properties.py" line="3086" />
-        <location filename="../artisanlib/roast_properties.py" line="3067" />
+        <location filename="../artisanlib/devices.py" line="766" />
+        <location filename="../artisanlib/devices.py" line="760" />
+        <location filename="../artisanlib/devices.py" line="435" />
+        <location filename="../artisanlib/devices.py" line="200" />
+        <location filename="../artisanlib/roast_properties.py" line="3089" />
+        <location filename="../artisanlib/roast_properties.py" line="3088" />
+        <location filename="../artisanlib/roast_properties.py" line="3069" />
         <location filename="../artisanlib/ports.py" line="1146" />
         <location filename="../artisanlib/ports.py" line="1047" />
         <location filename="../artisanlib/ports.py" line="613" />
@@ -13194,12 +13198,12 @@ Klavye Kısayolları devre dışı bırakılmalıdır (ENTER)</translation>
         <translation>Tür</translation>
     </message>
     <message>
-        <location filename="../artisanlib/devices.py" line="1309" />
-        <location filename="../artisanlib/devices.py" line="1302" />
-        <location filename="../artisanlib/devices.py" line="1289" />
-        <location filename="../artisanlib/devices.py" line="1262" />
-        <location filename="../artisanlib/devices.py" line="1211" />
-        <location filename="../artisanlib/devices.py" line="991" />
+        <location filename="../artisanlib/devices.py" line="1308" />
+        <location filename="../artisanlib/devices.py" line="1301" />
+        <location filename="../artisanlib/devices.py" line="1288" />
+        <location filename="../artisanlib/devices.py" line="1261" />
+        <location filename="../artisanlib/devices.py" line="1210" />
+        <location filename="../artisanlib/devices.py" line="990" />
         <location filename="../artisanlib/ports.py" line="1625" />
         <location filename="../artisanlib/ports.py" line="1308" />
         <location filename="../artisanlib/ports.py" line="999" />
@@ -13212,10 +13216,10 @@ Klavye Kısayolları devre dışı bırakılmalıdır (ENTER)</translation>
         <location filename="../artisanlib/devices.py" line="2285" />
         <location filename="../artisanlib/devices.py" line="1907" />
         <location filename="../artisanlib/devices.py" line="1851" />
-        <location filename="../artisanlib/devices.py" line="1295" />
-        <location filename="../artisanlib/devices.py" line="1269" />
-        <location filename="../artisanlib/devices.py" line="1218" />
-        <location filename="../artisanlib/devices.py" line="1005" />
+        <location filename="../artisanlib/devices.py" line="1294" />
+        <location filename="../artisanlib/devices.py" line="1268" />
+        <location filename="../artisanlib/devices.py" line="1217" />
+        <location filename="../artisanlib/devices.py" line="1004" />
         <location filename="../artisanlib/curves.py" line="1400" />
         <location filename="../artisanlib/ports.py" line="1633" />
         <location filename="../artisanlib/ports.py" line="1314" />
@@ -13228,13 +13232,13 @@ Klavye Kısayolları devre dışı bırakılmalıdır (ENTER)</translation>
         <location filename="../artisanlib/ports.py" line="1155" />
         <location filename="../artisanlib/ports.py" line="663" />
         <source>SV Factor</source>
-        <translation>SV Factor</translation>
+        <translation>SV Faktörü</translation>
     </message>
     <message>
         <location filename="../artisanlib/ports.py" line="1162" />
         <location filename="../artisanlib/ports.py" line="670" />
         <source>pid Factor</source>
-        <translation>pid factor</translation>
+        <translation>PID Faktörü</translation>
     </message>
     <message>
         <location filename="../artisanlib/ports.py" line="765" />
@@ -13318,7 +13322,7 @@ Klavye Kısayolları devre dışı bırakılmalıdır (ENTER)</translation>
     <message>
         <location filename="../artisanlib/ports.py" line="1645" />
         <source>Transport</source>
-        <translation>Ulaşım</translation>
+        <translation>Aktarım</translation>
     </message>
     <message>
         <location filename="../artisanlib/ports.py" line="1652" />
@@ -13331,7 +13335,7 @@ Klavye Kısayolları devre dışı bırakılmalıdır (ENTER)</translation>
         <translation>Kullanıcı adı</translation>
     </message>
     <message>
-        <location filename="../artisanlib/devices.py" line="997" />
+        <location filename="../artisanlib/devices.py" line="996" />
         <location filename="../artisanlib/ports.py" line="1666" />
         <source>Password</source>
         <translation>Parola</translation>
@@ -13339,16 +13343,16 @@ Klavye Kısayolları devre dışı bırakılmalıdır (ENTER)</translation>
     <message>
         <location filename="../artisanlib/ports.py" line="1684" />
         <source>Keepalive</source>
-        <translation>Hayatta Kal</translation>
+        <translation>Bağlantıyı Canlı Tut</translation>
     </message>
     <message>
         <location filename="../artisanlib/ports.py" line="1762" />
         <location filename="../artisanlib/ports.py" line="1700" />
         <source>Topic</source>
-        <translation>Başlık</translation>
+        <translation>Konu</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="953" />
+        <location filename="../artisanlib/canvas.py" line="959" />
         <location filename="../artisanlib/background.py" line="124" />
         <source>ALL</source>
         <translation>Hepsi</translation>
@@ -13399,7 +13403,7 @@ Klavye Kısayolları devre dışı bırakılmalıdır (ENTER)</translation>
     <message>
         <location filename="../artisanlib/background.py" line="304" />
         <source>sec</source>
-        <translation>dak</translation>
+        <translation>sn</translation>
     </message>
     <message>
         <location filename="../artisanlib/background.py" line="484" />
@@ -13407,327 +13411,327 @@ Klavye Kısayolları devre dışı bırakılmalıdır (ENTER)</translation>
         <translation>Rampa</translation>
     </message>
     <message>
-        <location filename="../artisanlib/roast_properties.py" line="134" />
+        <location filename="../artisanlib/roast_properties.py" line="136" />
         <source>ml</source>
         <translation>ml</translation>
     </message>
     <message>
-        <location filename="../artisanlib/roast_properties.py" line="234" />
-        <location filename="../artisanlib/roast_properties.py" line="154" />
+        <location filename="../artisanlib/roast_properties.py" line="236" />
+        <location filename="../artisanlib/roast_properties.py" line="156" />
         <source>Unit Weight</source>
         <translation>Birim Ağırlığı</translation>
     </message>
     <message>
-        <location filename="../artisanlib/roast_properties.py" line="240" />
-        <location filename="../artisanlib/roast_properties.py" line="160" />
+        <location filename="../artisanlib/roast_properties.py" line="242" />
+        <location filename="../artisanlib/roast_properties.py" line="162" />
         <source>g</source>
         <translation>g</translation>
     </message>
     <message>
-        <location filename="../plus/schedule.py" line="2094" />
+        <location filename="../plus/schedule.py" line="2096" />
         <location filename="../plus/blend.py" line="210" />
-        <location filename="../artisanlib/canvas.py" line="11657" />
-        <location filename="../artisanlib/roast_properties.py" line="892" />
-        <location filename="../artisanlib/roast_properties.py" line="242" />
-        <location filename="../artisanlib/roast_properties.py" line="162" />
+        <location filename="../artisanlib/canvas.py" line="11673" />
+        <location filename="../artisanlib/roast_properties.py" line="894" />
+        <location filename="../artisanlib/roast_properties.py" line="244" />
+        <location filename="../artisanlib/roast_properties.py" line="164" />
         <source>Weight</source>
         <translation>Ağırlık</translation>
     </message>
     <message>
-        <location filename="../artisanlib/roast_properties.py" line="967" />
-        <location filename="../artisanlib/roast_properties.py" line="259" />
-        <location filename="../artisanlib/roast_properties.py" line="179" />
+        <location filename="../artisanlib/roast_properties.py" line="969" />
+        <location filename="../artisanlib/roast_properties.py" line="261" />
+        <location filename="../artisanlib/roast_properties.py" line="181" />
         <source>Volume</source>
         <translation>Hacim</translation>
     </message>
     <message>
-        <location filename="../plus/schedule.py" line="4278" />
-        <location filename="../artisanlib/canvas.py" line="11657" />
-        <location filename="../artisanlib/canvas.py" line="11606" />
-        <location filename="../artisanlib/canvas.py" line="11601" />
+        <location filename="../plus/schedule.py" line="4277" />
+        <location filename="../artisanlib/canvas.py" line="11673" />
+        <location filename="../artisanlib/canvas.py" line="11622" />
+        <location filename="../artisanlib/canvas.py" line="11617" />
         <location filename="../artisanlib/devices.py" line="2111" />
-        <location filename="../artisanlib/roast_properties.py" line="890" />
-        <location filename="../artisanlib/roast_properties.py" line="226" />
+        <location filename="../artisanlib/roast_properties.py" line="892" />
+        <location filename="../artisanlib/roast_properties.py" line="228" />
         <source>Green</source>
         <translation>Yeşil</translation>
     </message>
     <message>
-        <location filename="../plus/schedule.py" line="4280" />
-        <location filename="../plus/schedule.py" line="2275" />
+        <location filename="../plus/schedule.py" line="4279" />
+        <location filename="../plus/schedule.py" line="2277" />
         <location filename="../artisanlib/devices.py" line="2122" />
-        <location filename="../artisanlib/roast_properties.py" line="891" />
-        <location filename="../artisanlib/roast_properties.py" line="306" />
+        <location filename="../artisanlib/roast_properties.py" line="893" />
+        <location filename="../artisanlib/roast_properties.py" line="308" />
         <source>Roasted</source>
         <translation>Kavrulmuş</translation>
     </message>
     <message>
-        <location filename="../artisanlib/roast_properties.py" line="850" />
+        <location filename="../artisanlib/roast_properties.py" line="852" />
         <source>Date</source>
         <translation>Tarih</translation>
     </message>
     <message>
-        <location filename="../artisanlib/roast_properties.py" line="3339" />
-        <location filename="../artisanlib/roast_properties.py" line="855" />
+        <location filename="../artisanlib/roast_properties.py" line="3341" />
+        <location filename="../artisanlib/roast_properties.py" line="857" />
         <source>Batch</source>
         <translation>Parti</translation>
     </message>
     <message>
         <location filename="../plus/blend.py" line="401" />
         <location filename="../artisanlib/statistics.py" line="217" />
-        <location filename="../artisanlib/dashboard.py" line="310" />
-        <location filename="../artisanlib/roast_properties.py" line="1127" />
-        <location filename="../artisanlib/roast_properties.py" line="881" />
+        <location filename="../artisanlib/dashboard.py" line="322" />
+        <location filename="../artisanlib/roast_properties.py" line="1129" />
+        <location filename="../artisanlib/roast_properties.py" line="883" />
         <source>Beans</source>
         <translation>Çekirdekler</translation>
     </message>
     <message>
-        <location filename="../plus/schedule.py" line="2140" />
-        <location filename="../artisanlib/canvas.py" line="11601" />
-        <location filename="../artisanlib/roast_properties.py" line="1006" />
+        <location filename="../plus/schedule.py" line="2142" />
+        <location filename="../artisanlib/canvas.py" line="11617" />
+        <location filename="../artisanlib/roast_properties.py" line="1008" />
         <source>Density</source>
         <translation>Yoğunluk</translation>
     </message>
     <message>
-        <location filename="../artisanlib/roast_properties.py" line="1080" />
+        <location filename="../artisanlib/roast_properties.py" line="1082" />
         <source>Screen</source>
         <translation>Ekran</translation>
     </message>
     <message>
-        <location filename="../artisanlib/roast_properties.py" line="1101" />
+        <location filename="../artisanlib/roast_properties.py" line="1103" />
         <source>Whole</source>
         <translation>Bütün</translation>
     </message>
     <message>
-        <location filename="../artisanlib/roast_properties.py" line="1109" />
+        <location filename="../artisanlib/roast_properties.py" line="1111" />
         <source>Ground</source>
         <translation>Öğütülmüş</translation>
     </message>
     <message>
-        <location filename="../plus/schedule.py" line="2162" />
-        <location filename="../artisanlib/canvas.py" line="11606" />
-        <location filename="../artisanlib/roast_properties.py" line="1140" />
+        <location filename="../plus/schedule.py" line="2164" />
+        <location filename="../artisanlib/canvas.py" line="11622" />
+        <location filename="../artisanlib/roast_properties.py" line="1142" />
         <source>Moisture</source>
         <translation>Nem</translation>
     </message>
     <message>
-        <location filename="../artisanlib/roast_properties.py" line="1170" />
-        <location filename="../artisanlib/roast_properties.py" line="1141" />
+        <location filename="../artisanlib/roast_properties.py" line="1172" />
+        <location filename="../artisanlib/roast_properties.py" line="1143" />
         <source>%</source>
         <translation>%</translation>
     </message>
     <message>
-        <location filename="../artisanlib/roast_properties.py" line="1168" />
+        <location filename="../artisanlib/roast_properties.py" line="1170" />
         <source>Ambient Conditions</source>
         <translation>Çevre Koşulları</translation>
     </message>
     <message>
-        <location filename="../plus/schedule.py" line="2173" />
-        <location filename="../plus/schedule.py" line="2172" />
+        <location filename="../plus/schedule.py" line="2175" />
+        <location filename="../plus/schedule.py" line="2174" />
         <location filename="../artisanlib/statistics.py" line="228" />
-        <location filename="../artisanlib/roast_properties.py" line="1219" />
+        <location filename="../artisanlib/roast_properties.py" line="1221" />
         <source>Roasting Notes</source>
         <translation>Kavurma Notları</translation>
     </message>
     <message>
-        <location filename="../plus/schedule.py" line="2186" />
-        <location filename="../plus/schedule.py" line="2185" />
+        <location filename="../plus/schedule.py" line="2188" />
+        <location filename="../plus/schedule.py" line="2187" />
         <location filename="../artisanlib/statistics.py" line="230" />
-        <location filename="../artisanlib/roast_properties.py" line="1226" />
+        <location filename="../artisanlib/roast_properties.py" line="1228" />
         <source>Cupping Notes</source>
         <translation>Tadım Notları</translation>
     </message>
     <message>
-        <location filename="../artisanlib/roast_properties.py" line="1427" />
+        <location filename="../artisanlib/roast_properties.py" line="1429" />
         <source>Stock</source>
         <translation>Stok</translation>
     </message>
     <message>
-        <location filename="../artisanlib/dashboard.py" line="312" />
-        <location filename="../artisanlib/roast_properties.py" line="1429" />
+        <location filename="../artisanlib/dashboard.py" line="324" />
+        <location filename="../artisanlib/roast_properties.py" line="1431" />
         <source>Space</source>
         <translation>Mağaza</translation>
     </message>
     <message>
-        <location filename="../artisanlib/dashboard.py" line="311" />
-        <location filename="../artisanlib/roast_properties.py" line="1431" />
+        <location filename="../artisanlib/dashboard.py" line="323" />
+        <location filename="../artisanlib/roast_properties.py" line="1433" />
         <source>Blend</source>
         <translation>Harman</translation>
     </message>
     <message>
-        <location filename="../plus/schedule.py" line="2129" />
+        <location filename="../plus/schedule.py" line="2131" />
         <location filename="../artisanlib/main.py" line="24014" />
-        <location filename="../artisanlib/roast_properties.py" line="1814" />
+        <location filename="../artisanlib/roast_properties.py" line="1816" />
         <source>Defects</source>
-        <translation>Kusurlular</translation>
+        <translation>Kusurlar</translation>
     </message>
     <message>
-        <location filename="../plus/schedule.py" line="2118" />
+        <location filename="../plus/schedule.py" line="2120" />
         <location filename="../artisanlib/statistics.py" line="246" />
-        <location filename="../artisanlib/roast_properties.py" line="1815" />
+        <location filename="../artisanlib/roast_properties.py" line="1817" />
         <source>Yield</source>
         <translation>Verim</translation>
     </message>
     <message>
-        <location filename="../artisanlib/roast_properties.py" line="2051" />
+        <location filename="../artisanlib/roast_properties.py" line="2053" />
         <source>Choose beans</source>
-        <translation>Fasulye seçin</translation>
+        <translation>Çekirdek seçin</translation>
     </message>
     <message>
         <location filename="../artisanlib/devices.py" line="2662" />
         <location filename="../artisanlib/devices.py" line="2603" />
-        <location filename="../artisanlib/roast_properties.py" line="2861" />
+        <location filename="../artisanlib/roast_properties.py" line="2863" />
         <source>edit</source>
-        <translation>düzenlemek</translation>
+        <translation>Düzenle</translation>
     </message>
     <message>
-        <location filename="../artisanlib/roast_properties.py" line="3013" />
+        <location filename="../artisanlib/roast_properties.py" line="3015" />
         <source>Results in</source>
         <translation>Sonuçlar</translation>
     </message>
     <message>
-        <location filename="../artisanlib/roast_properties.py" line="3063" />
+        <location filename="../artisanlib/roast_properties.py" line="3065" />
         <source>Rating</source>
         <translation>Değerlendirme</translation>
     </message>
     <message>
-        <location filename="../artisanlib/roast_properties.py" line="3071" />
+        <location filename="../artisanlib/roast_properties.py" line="3073" />
         <source>Pressure %</source>
         <translation>Basınç %</translation>
     </message>
     <message>
-        <location filename="../artisanlib/roast_properties.py" line="3073" />
+        <location filename="../artisanlib/roast_properties.py" line="3075" />
         <source>Electric Energy Mix:</source>
         <translation>Elektrik Enerjisi Karışımı:</translation>
     </message>
     <message>
-        <location filename="../artisanlib/roast_properties.py" line="3079" />
-        <location filename="../artisanlib/roast_properties.py" line="3075" />
+        <location filename="../artisanlib/roast_properties.py" line="3081" />
+        <location filename="../artisanlib/roast_properties.py" line="3077" />
         <source>Gas Energy Mix:</source>
         <translation>Gaz Enerji Karışımı:</translation>
     </message>
     <message>
-        <location filename="../artisanlib/roast_properties.py" line="3078" />
-        <location filename="../artisanlib/roast_properties.py" line="3077" />
+        <location filename="../artisanlib/roast_properties.py" line="3080" />
+        <location filename="../artisanlib/roast_properties.py" line="3079" />
         <source>Renewable</source>
         <translation>Yenilenebilir</translation>
     </message>
     <message>
-        <location filename="../artisanlib/roast_properties.py" line="3080" />
+        <location filename="../artisanlib/roast_properties.py" line="3082" />
         <source>Meter 1</source>
-        <translation>Metre 1</translation>
+        <translation>Sayaç 1</translation>
     </message>
     <message>
-        <location filename="../artisanlib/roast_properties.py" line="3081" />
+        <location filename="../artisanlib/roast_properties.py" line="3083" />
         <source>Meter 2</source>
-        <translation>Metre 2</translation>
+        <translation>Sayaç 2</translation>
     </message>
     <message>
-        <location filename="../artisanlib/roast_properties.py" line="5981" />
-        <location filename="../artisanlib/roast_properties.py" line="3099" />
+        <location filename="../artisanlib/roast_properties.py" line="5983" />
+        <location filename="../artisanlib/roast_properties.py" line="3101" />
         <source>Pre-Heating</source>
         <translation>Ön Isıtma</translation>
     </message>
     <message>
-        <location filename="../artisanlib/roast_properties.py" line="5991" />
-        <location filename="../artisanlib/roast_properties.py" line="3100" />
+        <location filename="../artisanlib/roast_properties.py" line="5993" />
+        <location filename="../artisanlib/roast_properties.py" line="3102" />
         <source>Between Batches</source>
         <translation>Partiler Arası</translation>
     </message>
     <message>
-        <location filename="../artisanlib/roast_properties.py" line="6001" />
-        <location filename="../artisanlib/roast_properties.py" line="3101" />
+        <location filename="../artisanlib/roast_properties.py" line="6003" />
+        <location filename="../artisanlib/roast_properties.py" line="3103" />
         <source>Cooling</source>
         <translation>Soğutma</translation>
     </message>
     <message>
-        <location filename="../artisanlib/roast_properties.py" line="3102" />
+        <location filename="../artisanlib/roast_properties.py" line="3104" />
         <source>Between Batches after Pre-Heating</source>
         <translation>Ön Isıtma Sonrası Partiler Arası</translation>
     </message>
     <message>
-        <location filename="../artisanlib/roast_properties.py" line="3107" />
+        <location filename="../artisanlib/roast_properties.py" line="3109" />
         <source>(mm:ss)</source>
         <translation>(mm: ss)</translation>
     </message>
     <message>
         <location filename="../artisanlib/main.py" line="7328" />
-        <location filename="../artisanlib/roast_properties.py" line="3112" />
+        <location filename="../artisanlib/roast_properties.py" line="3114" />
         <source>Duration</source>
         <translation>Süresi</translation>
     </message>
     <message>
-        <location filename="../artisanlib/roast_properties.py" line="3113" />
+        <location filename="../artisanlib/roast_properties.py" line="3115" />
         <source>Measured Energy or Output %</source>
         <translation>Ölçülen Enerji veya Çıktı%</translation>
     </message>
     <message>
-        <location filename="../artisanlib/roast_properties.py" line="3755" />
-        <location filename="../artisanlib/roast_properties.py" line="3726" />
+        <location filename="../artisanlib/roast_properties.py" line="3757" />
+        <location filename="../artisanlib/roast_properties.py" line="3728" />
         <source>Preheat</source>
         <translation>Ön ısıtma</translation>
     </message>
     <message>
-        <location filename="../artisanlib/roast_properties.py" line="3757" />
-        <location filename="../artisanlib/roast_properties.py" line="3728" />
+        <location filename="../artisanlib/roast_properties.py" line="3759" />
+        <location filename="../artisanlib/roast_properties.py" line="3730" />
         <source>BBP</source>
         <translation>BBP</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="15995" />
-        <location filename="../artisanlib/roast_properties.py" line="3764" />
-        <location filename="../artisanlib/roast_properties.py" line="3759" />
-        <location filename="../artisanlib/roast_properties.py" line="3735" />
-        <location filename="../artisanlib/roast_properties.py" line="3730" />
+        <location filename="../artisanlib/canvas.py" line="16027" />
+        <location filename="../artisanlib/roast_properties.py" line="3766" />
+        <location filename="../artisanlib/roast_properties.py" line="3761" />
+        <location filename="../artisanlib/roast_properties.py" line="3737" />
+        <location filename="../artisanlib/roast_properties.py" line="3732" />
         <source>Roast</source>
         <translation>Kavur</translation>
     </message>
     <message>
-        <location filename="../artisanlib/roast_properties.py" line="3773" />
-        <location filename="../artisanlib/roast_properties.py" line="3744" />
+        <location filename="../artisanlib/roast_properties.py" line="3775" />
+        <location filename="../artisanlib/roast_properties.py" line="3746" />
         <source>per kg green coffee</source>
         <translation>kg başına yeşil kahve</translation>
     </message>
     <message>
-        <location filename="../artisanlib/roast_properties.py" line="3804" />
+        <location filename="../artisanlib/roast_properties.py" line="3806" />
         <source>Load</source>
-        <translation>yüklemek</translation>
+        <translation>Yükle</translation>
     </message>
     <message>
-        <location filename="../artisanlib/roast_properties.py" line="4333" />
+        <location filename="../artisanlib/roast_properties.py" line="4335" />
         <source>Organization</source>
         <translation>Kurum/Şirket</translation>
     </message>
     <message>
-        <location filename="../artisanlib/roast_properties.py" line="4334" />
+        <location filename="../artisanlib/roast_properties.py" line="4336" />
         <source>Operator</source>
         <translation>Operatör</translation>
     </message>
     <message>
-        <location filename="../artisanlib/roast_properties.py" line="4335" />
+        <location filename="../artisanlib/roast_properties.py" line="4337" />
         <source>Machine</source>
         <translation>Makine</translation>
     </message>
     <message>
-        <location filename="../artisanlib/devices.py" line="1752" />
-        <location filename="../artisanlib/devices.py" line="1667" />
-        <location filename="../artisanlib/roast_properties.py" line="4336" />
+        <location filename="../artisanlib/devices.py" line="1751" />
+        <location filename="../artisanlib/devices.py" line="1666" />
+        <location filename="../artisanlib/roast_properties.py" line="4338" />
         <source>Model</source>
         <translation>Modeli</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="5853" />
-        <location filename="../artisanlib/roast_properties.py" line="4337" />
+        <location filename="../artisanlib/main.py" line="5852" />
+        <location filename="../artisanlib/roast_properties.py" line="4339" />
         <source>Heating</source>
         <translation>Isıtma</translation>
     </message>
     <message>
         <location filename="../artisanlib/statistics.py" line="216" />
-        <location filename="../artisanlib/roast_properties.py" line="4338" />
+        <location filename="../artisanlib/roast_properties.py" line="4340" />
         <source>Drum Speed</source>
         <translation>Tambur Hızı</translation>
     </message>
     <message>
-        <location filename="../artisanlib/roast_properties.py" line="5398" />
+        <location filename="../artisanlib/roast_properties.py" line="5400" />
         <source>organic material</source>
         <translation>organik materyal</translation>
     </message>
@@ -13782,47 +13786,47 @@ LCDs All</source>
 LCD'ler Tümü</translation>
     </message>
     <message>
-        <location filename="../artisanlib/dashboard.py" line="304" />
+        <location filename="../artisanlib/dashboard.py" line="316" />
         <source>Batch size</source>
         <translation>Parti boyutu</translation>
     </message>
     <message>
-        <location filename="../artisanlib/dashboard.py" line="305" />
+        <location filename="../artisanlib/dashboard.py" line="317" />
         <source>Beans description</source>
-        <translation>Fasulye açıklaması</translation>
+        <translation>Çekirdek açıklaması</translation>
     </message>
     <message>
-        <location filename="../artisanlib/dashboard.py" line="341" />
+        <location filename="../artisanlib/dashboard.py" line="353" />
         <source>TEMPLATE</source>
         <translation>ŞABLON</translation>
     </message>
     <message>
-        <location filename="../artisanlib/dashboard.py" line="355" />
+        <location filename="../artisanlib/dashboard.py" line="367" />
         <source>QUICK LINKS</source>
         <translation>HIZLI BAĞLANTILAR</translation>
     </message>
     <message>
-        <location filename="../artisanlib/dashboard.py" line="369" />
+        <location filename="../artisanlib/dashboard.py" line="381" />
         <source>RELEASE SPONSOR</source>
-        <translation>SPONSORLUK YAYININI DESTEKLEYİN</translation>
+        <translation>SÜRÜM SPONSORU</translation>
     </message>
     <message>
-        <location filename="../artisanlib/dashboard.py" line="375" />
+        <location filename="../artisanlib/dashboard.py" line="387" />
         <source>SUPPORT ARTISAN</source>
-        <translation>ARTISAN'I DESTEKLEYIN</translation>
+        <translation>ARTISAN'I DESTEKLEYİN</translation>
     </message>
     <message>
-        <location filename="../artisanlib/dashboard.py" line="514" />
+        <location filename="../artisanlib/dashboard.py" line="532" />
         <source>You've roasted {} batches</source>
         <translation>{} parti kavurma işlemi gerçekleştirdiniz.</translation>
     </message>
     <message>
-        <location filename="../artisanlib/dashboard.py" line="639" />
+        <location filename="../artisanlib/dashboard.py" line="657" />
         <source>Hello {}!</source>
         <translation>Merhaba {}!</translation>
     </message>
     <message>
-        <location filename="../artisanlib/devices.py" line="126" />
+        <location filename="../artisanlib/devices.py" line="125" />
         <location filename="../artisanlib/logs.py" line="54" />
         <source>Logging</source>
         <translation>Günlük Kaydı</translation>
@@ -13830,10 +13834,10 @@ LCD'ler Tümü</translation>
     <message>
         <location filename="../artisanlib/logs.py" line="119" />
         <source>Number of errors found {0}</source>
-        <translation>Adet Hata Bulundu {0}</translation>
+        <translation>Bulunan hata sayısı: {0}</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="1255" />
+        <location filename="../artisanlib/main.py" line="1253" />
         <location filename="../artisanlib/designer.py" line="87" />
         <source>Time</source>
         <translation>Süre</translation>
@@ -13861,7 +13865,7 @@ LCD'ler Tümü</translation>
     <message>
         <location filename="../artisanlib/calculator.py" line="57" />
         <source>Start (00:00)</source>
-        <translation>Start (00:00)</translation>
+        <translation>Başlangıç (00:00)</translation>
     </message>
     <message>
         <location filename="../artisanlib/calculator.py" line="58" />
@@ -13901,12 +13905,12 @@ LCD'ler Tümü</translation>
     <message>
         <location filename="../artisanlib/calculator.py" line="256" />
         <source>Error: End time smaller than Start time</source>
-        <translation>Yanlışlık. Bitiş Zamanı Başlangıç Zamanından Küçük</translation>
+        <translation>Hata: Bitiş zamanı başlangıç zamanından küçük</translation>
     </message>
     <message>
         <location filename="../artisanlib/calculator.py" line="271" />
         <source>Best approximation was made from {0} to {1}</source>
-        <translation>En iyi yaklaştırma  {0} dan {1} yapıldı</translation>
+        <translation>{0} ile {1} arasında en iyi yaklaşım yapıldı</translation>
     </message>
     <message>
         <location filename="../artisanlib/calculator.py" line="272" />
@@ -13921,7 +13925,7 @@ LCD'ler Tümü</translation>
     <message>
         <location filename="../artisanlib/calculator.py" line="281" />
         <source>No profile found</source>
-        <translation>Profiil bulunamadı</translation>
+        <translation>Profil bulunamadı</translation>
     </message>
     <message>
         <location filename="../artisanlib/sampling.py" line="52" />
@@ -13931,7 +13935,7 @@ LCD'ler Tümü</translation>
     <message>
         <location filename="../artisanlib/sampling.py" line="58" />
         <source>Open completed roasts in viewer</source>
-        <translation>Tamamlanmış kızartmaları görüntüleyicide açın.</translation>
+        <translation>Tamamlanmış kavurmaları görüntüleyicide açın.</translation>
     </message>
     <message>
         <location filename="../artisanlib/sampling.py" line="64" />
@@ -13964,16 +13968,16 @@ LCD'ler Tümü</translation>
         <translation>Delta Aralığı</translation>
     </message>
     <message>
-        <location filename="../artisanlib/devices.py" line="276" />
+        <location filename="../artisanlib/devices.py" line="275" />
         <location filename="../artisanlib/curves.py" line="607" />
         <source>ET Y(x)</source>
         <translation>ET Y(x)</translation>
     </message>
     <message>
-        <location filename="../artisanlib/devices.py" line="277" />
+        <location filename="../artisanlib/devices.py" line="276" />
         <location filename="../artisanlib/curves.py" line="608" />
         <source>BT Y(x)</source>
-        <translation>ET Y(x)</translation>
+        <translation>BT Y(x)</translation>
     </message>
     <message>
         <location filename="../artisanlib/curves.py" line="732" />
@@ -13988,47 +13992,47 @@ LCD'ler Tümü</translation>
     <message>
         <location filename="../artisanlib/curves.py" line="798" />
         <source>P1</source>
-        <translation />
+        <translation>P1</translation>
     </message>
     <message>
         <location filename="../artisanlib/curves.py" line="799" />
         <source>P2</source>
-        <translation />
+        <translation>P2</translation>
     </message>
     <message>
         <location filename="../artisanlib/curves.py" line="800" />
         <source>P3</source>
-        <translation />
+        <translation>P3</translation>
     </message>
     <message>
         <location filename="../artisanlib/curves.py" line="801" />
         <source>P4</source>
-        <translation />
+        <translation>P4</translation>
     </message>
     <message>
         <location filename="../artisanlib/curves.py" line="802" />
         <source>P5</source>
-        <translation />
+        <translation>P5</translation>
     </message>
     <message>
         <location filename="../artisanlib/curves.py" line="803" />
         <source>P6</source>
-        <translation />
+        <translation>P6</translation>
     </message>
     <message>
         <location filename="../artisanlib/curves.py" line="804" />
         <source>P7</source>
-        <translation />
+        <translation>P7</translation>
     </message>
     <message>
         <location filename="../artisanlib/curves.py" line="805" />
         <source>P8</source>
-        <translation />
+        <translation>P8</translation>
     </message>
     <message>
         <location filename="../artisanlib/curves.py" line="806" />
         <source>P9</source>
-        <translation />
+        <translation>P9</translation>
     </message>
     <message>
         <location filename="../artisanlib/curves.py" line="1045" />
@@ -14044,7 +14048,7 @@ LCD'ler Tümü</translation>
         <location filename="../artisanlib/curves.py" line="1096" />
         <location filename="../artisanlib/curves.py" line="1061" />
         <source>Custom offset seconds from CHARGE</source>
-        <translation>Şarj'dan özel ofset saniyeleri</translation>
+        <translation>CHARGE'dan özel ofset saniyeleri</translation>
     </message>
     <message>
         <location filename="../artisanlib/curves.py" line="1071" />
@@ -14083,7 +14087,7 @@ LCD'ler Tümü</translation>
         <translation>ArtisanViewer'da mevcut değil</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="3985" />
+        <location filename="../artisanlib/canvas.py" line="3991" />
         <location filename="../artisanlib/curves.py" line="2267" />
         <source>EVENT</source>
         <translation>Olay</translation>
@@ -14091,7 +14095,7 @@ LCD'ler Tümü</translation>
     <message>
         <location filename="../artisanlib/statistics.py" line="108" />
         <source>From</source>
-        <translation>Kimden</translation>
+        <translation>Başlangıç</translation>
     </message>
     <message>
         <location filename="../artisanlib/statistics.py" line="122" />
@@ -14109,7 +14113,7 @@ LCD'ler Tümü</translation>
         <translation>Kavurma Makinesi</translation>
     </message>
     <message>
-        <location filename="../plus/schedule.py" line="2179" />
+        <location filename="../plus/schedule.py" line="2181" />
         <location filename="../artisanlib/statistics.py" line="229" />
         <source>Cupping Score</source>
         <translation>Tadım Puanı</translation>
@@ -14140,34 +14144,34 @@ LCD'ler Tümü</translation>
         <translation>Satır başına maksimum karakter</translation>
     </message>
     <message>
-        <location filename="../artisanlib/dialogs.py" line="252" />
+        <location filename="../artisanlib/dialogs.py" line="251" />
         <source>Enter text to search</source>
         <translation>Aramak için metin girin</translation>
     </message>
     <message>
-        <location filename="../artisanlib/dialogs.py" line="268" />
+        <location filename="../artisanlib/dialogs.py" line="267" />
         <source>For more details visit</source>
         <translation>Daha fazla ayrıntı için ziyaret edin</translation>
     </message>
     <message>
-        <location filename="../artisanlib/dialogs.py" line="1329" />
+        <location filename="../artisanlib/dialogs.py" line="1330" />
         <source>container</source>
         <translation>konteyner</translation>
     </message>
     <message>
-        <location filename="../artisanlib/dialogs.py" line="1416" />
+        <location filename="../artisanlib/dialogs.py" line="1417" />
         <source>Choose how to convert the profile</source>
         <translation>Profilin nasıl dönüştürüleceğini seçin</translation>
     </message>
     <message>
-        <location filename="../artisanlib/dialogs.py" line="1421" />
+        <location filename="../artisanlib/dialogs.py" line="1422" />
         <source>More nodes: better fit but harder to edit
 Fewer nodes: simpler curve but may lose detail</source>
         <translation>Daha fazla düğüm: daha iyi uyum ancak düzenlemesi daha zor
 Daha az düğüm: daha basit eğri ancak ayrıntı kaybı olabilir</translation>
     </message>
     <message>
-        <location filename="../artisanlib/dialogs.py" line="1434" />
+        <location filename="../artisanlib/dialogs.py" line="1435" />
         <source>Number of spline nodes</source>
         <translation>Spline düğümlerinin sayısı</translation>
     </message>
@@ -14187,244 +14191,244 @@ Daha az düğüm: daha basit eğri ancak ayrıntı kaybı olabilir</translation>
         <translation>Mevcut Alarm Seti</translation>
     </message>
     <message>
-        <location filename="../artisanlib/alarms.py" line="1020" />
-        <location filename="../artisanlib/alarms.py" line="540" />
+        <location filename="../artisanlib/alarms.py" line="1022" />
+        <location filename="../artisanlib/alarms.py" line="542" />
         <source>Enter description</source>
         <translation>Açıklama Girin</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="3107" />
+        <location filename="../artisanlib/main.py" line="3105" />
         <location filename="../artisanlib/large_lcds.py" line="621" />
         <source>PID SV</source>
         <translation>PID SV</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="3111" />
+        <location filename="../artisanlib/main.py" line="3109" />
         <location filename="../artisanlib/large_lcds.py" line="629" />
         <source>PID %</source>
         <translation>PID %</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="846" />
+        <location filename="../artisanlib/main.py" line="844" />
         <source>Line style</source>
         <translation>Çizgi stili</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="847" />
+        <location filename="../artisanlib/main.py" line="845" />
         <source>Draw style</source>
         <translation>Çizim stili</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="849" />
+        <location filename="../artisanlib/main.py" line="847" />
         <source>Color (RGBA)</source>
         <translation>Renk (RGBA)</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="851" />
+        <location filename="../artisanlib/main.py" line="849" />
         <source>Symbol</source>
         <translation>Sembol</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="853" />
+        <location filename="../artisanlib/main.py" line="851" />
         <source>Face color (RGBA)</source>
         <translation>Yüz rengi (RGBA)</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="854" />
+        <location filename="../artisanlib/main.py" line="852" />
         <source>Edge color (RGBA)</source>
         <translation>Kenar rengi (RGBA)</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="15872" />
-        <location filename="../artisanlib/canvas.py" line="15859" />
+        <location filename="../artisanlib/canvas.py" line="15904" />
+        <location filename="../artisanlib/canvas.py" line="15891" />
         <location filename="../artisanlib/main.py" line="7824" />
         <location filename="../artisanlib/main.py" line="6936" />
         <location filename="../artisanlib/main.py" line="6934" />
-        <location filename="../artisanlib/main.py" line="3520" />
+        <location filename="../artisanlib/main.py" line="3518" />
         <source>AUC</source>
-        <translation>EAA</translation>
+        <translation>AUC</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="2417" />
-        <location filename="../artisanlib/canvas.py" line="2415" />
+        <location filename="../artisanlib/canvas.py" line="2423" />
+        <location filename="../artisanlib/canvas.py" line="2421" />
         <location filename="../artisanlib/devices.py" line="3659" />
         <location filename="../artisanlib/devices.py" line="3645" />
-        <location filename="../artisanlib/main.py" line="6118" />
-        <location filename="../artisanlib/main.py" line="6112" />
-        <location filename="../artisanlib/main.py" line="6103" />
-        <location filename="../artisanlib/main.py" line="6096" />
-        <location filename="../artisanlib/main.py" line="6070" />
-        <location filename="../artisanlib/main.py" line="6037" />
-        <location filename="../artisanlib/main.py" line="6034" />
+        <location filename="../artisanlib/main.py" line="6117" />
+        <location filename="../artisanlib/main.py" line="6111" />
+        <location filename="../artisanlib/main.py" line="6102" />
+        <location filename="../artisanlib/main.py" line="6095" />
+        <location filename="../artisanlib/main.py" line="6069" />
+        <location filename="../artisanlib/main.py" line="6036" />
         <location filename="../artisanlib/main.py" line="6033" />
-        <location filename="../artisanlib/main.py" line="6031" />
+        <location filename="../artisanlib/main.py" line="6032" />
         <location filename="../artisanlib/main.py" line="6030" />
-        <location filename="../artisanlib/main.py" line="6028" />
-        <location filename="../artisanlib/main.py" line="6025" />
-        <location filename="../artisanlib/main.py" line="6022" />
-        <location filename="../artisanlib/main.py" line="6019" />
-        <location filename="../artisanlib/main.py" line="6016" />
-        <location filename="../artisanlib/main.py" line="6013" />
-        <location filename="../artisanlib/main.py" line="6010" />
-        <location filename="../artisanlib/main.py" line="6007" />
-        <location filename="../artisanlib/main.py" line="6004" />
+        <location filename="../artisanlib/main.py" line="6029" />
+        <location filename="../artisanlib/main.py" line="6027" />
+        <location filename="../artisanlib/main.py" line="6024" />
+        <location filename="../artisanlib/main.py" line="6021" />
+        <location filename="../artisanlib/main.py" line="6018" />
+        <location filename="../artisanlib/main.py" line="6015" />
+        <location filename="../artisanlib/main.py" line="6012" />
+        <location filename="../artisanlib/main.py" line="6009" />
+        <location filename="../artisanlib/main.py" line="6006" />
+        <location filename="../artisanlib/main.py" line="6003" />
         <source>Background</source>
         <translation>Arkaplan</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="6121" />
-        <location filename="../artisanlib/main.py" line="6018" />
+        <location filename="../artisanlib/main.py" line="6120" />
+        <location filename="../artisanlib/main.py" line="6017" />
         <source>Text</source>
         <translation>Yazı</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="6021" />
+        <location filename="../artisanlib/main.py" line="6020" />
         <source>Time Guide</source>
         <translation>Zaman Rehberi</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="6024" />
+        <location filename="../artisanlib/main.py" line="6023" />
         <source>Background ET</source>
         <translation>Arkaplan ET</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="6027" />
+        <location filename="../artisanlib/main.py" line="6026" />
         <source>Background BT</source>
         <translation>Arkaplan BT</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="6036" />
+        <location filename="../artisanlib/main.py" line="6035" />
         <source>Background Extra</source>
         <translation>Arkaplan Ekstra</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="6039" />
+        <location filename="../artisanlib/main.py" line="6038" />
         <source>X Label</source>
         <translation>x etiket</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="6046" />
-        <location filename="../artisanlib/main.py" line="6043" />
-        <location filename="../artisanlib/main.py" line="6040" />
+        <location filename="../artisanlib/main.py" line="6045" />
+        <location filename="../artisanlib/main.py" line="6042" />
+        <location filename="../artisanlib/main.py" line="6039" />
         <source>Canvas</source>
         <translation>Tuval</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="6042" />
+        <location filename="../artisanlib/main.py" line="6041" />
         <source>Y Label</source>
         <translation>Y etiket</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="6048" />
+        <location filename="../artisanlib/main.py" line="6047" />
         <source>SpecialEventText</source>
-        <translation>ÖzelEtkinlikMetni</translation>
+        <translation>Özel Olay Metni</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="6049" />
+        <location filename="../artisanlib/main.py" line="6048" />
         <source>SpecialEventBox</source>
-        <translation>ÖzelEtkinlik Kutusu</translation>
+        <translation>Özel Olay Kutusu</translation>
+    </message>
+    <message>
+        <location filename="../artisanlib/main.py" line="6050" />
+        <source>Bg SpecialEventText</source>
+        <translation>Arka Plan Özel Olay Metni</translation>
     </message>
     <message>
         <location filename="../artisanlib/main.py" line="6051" />
-        <source>Bg SpecialEventText</source>
-        <translation>Bg ÖzelEtkinlikMetni</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/main.py" line="6052" />
         <source>Bg SpecialEventBox</source>
-        <translation>Bg ÖzelEtkinlik Kutusu</translation>
+        <translation>Arka Plan Özel Olay Kutusu</translation>
     </message>
     <message>
         <location filename="../artisanlib/devices.py" line="3660" />
         <location filename="../artisanlib/devices.py" line="3646" />
-        <location filename="../artisanlib/main.py" line="6115" />
-        <location filename="../artisanlib/main.py" line="6106" />
-        <location filename="../artisanlib/main.py" line="6099" />
-        <location filename="../artisanlib/main.py" line="6064" />
-        <location filename="../artisanlib/main.py" line="6061" />
-        <location filename="../artisanlib/main.py" line="6058" />
-        <location filename="../artisanlib/main.py" line="6055" />
+        <location filename="../artisanlib/main.py" line="6114" />
+        <location filename="../artisanlib/main.py" line="6105" />
+        <location filename="../artisanlib/main.py" line="6098" />
+        <location filename="../artisanlib/main.py" line="6063" />
+        <location filename="../artisanlib/main.py" line="6060" />
+        <location filename="../artisanlib/main.py" line="6057" />
+        <location filename="../artisanlib/main.py" line="6054" />
         <source>Legend bkgnd</source>
-        <translation>Efsane bkgnd</translation>
+        <translation>Lejant arka planı</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="6066" />
+        <location filename="../artisanlib/main.py" line="6065" />
         <source>MET Text</source>
         <translation>MET Metni</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="6069" />
-        <location filename="../artisanlib/main.py" line="6067" />
+        <location filename="../artisanlib/main.py" line="6068" />
+        <location filename="../artisanlib/main.py" line="6066" />
         <source>MET Box</source>
         <translation>MET Kutusu</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="6073" />
+        <location filename="../artisanlib/main.py" line="6072" />
         <source>Timer LCD Digits</source>
         <translation>Zamanlayıcı LCD Rakamları</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="6074" />
+        <location filename="../artisanlib/main.py" line="6073" />
         <source>Timer LCD Background</source>
         <translation>Zamanlayıcı LCD Arkaplanı</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="6082" />
-        <location filename="../artisanlib/main.py" line="6076" />
+        <location filename="../artisanlib/main.py" line="6081" />
+        <location filename="../artisanlib/main.py" line="6075" />
         <source>ET LCD Digits</source>
         <translation>ET LCD Rakamları</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="6083" />
-        <location filename="../artisanlib/main.py" line="6077" />
+        <location filename="../artisanlib/main.py" line="6082" />
+        <location filename="../artisanlib/main.py" line="6076" />
         <source>ET LCD Background</source>
         <translation>ET LCD Arka Planı</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="6085" />
-        <location filename="../artisanlib/main.py" line="6079" />
+        <location filename="../artisanlib/main.py" line="6084" />
+        <location filename="../artisanlib/main.py" line="6078" />
         <source>BT LCD Digits</source>
         <translation>BT LCD Rakamları</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="6086" />
-        <location filename="../artisanlib/main.py" line="6080" />
+        <location filename="../artisanlib/main.py" line="6085" />
+        <location filename="../artisanlib/main.py" line="6079" />
         <source>BT LCD Background</source>
-        <translation>BT LCD Arkaplanıı</translation>
+        <translation>BT LCD Arka Planı</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="6088" />
+        <location filename="../artisanlib/main.py" line="6087" />
         <source>Extra/PID LCD Digits</source>
         <translation>Ekstra / PID LCD Rakamları</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="6089" />
+        <location filename="../artisanlib/main.py" line="6088" />
         <source>Extra/PID LCD Background</source>
         <translation>Ekstra / PID LCD Arkaplan</translation>
     </message>
     <message>
         <location filename="../artisanlib/main.py" line="6938" />
         <source>AUC FCs</source>
-        <translation>AUC FC'ler</translation>
+        <translation>AUC FCs</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="17397" />
-        <location filename="../artisanlib/main.py" line="27518" />
+        <location filename="../artisanlib/canvas.py" line="17429" />
+        <location filename="../artisanlib/main.py" line="27521" />
         <location filename="../artisanlib/main.py" line="7305" />
         <source>ln()</source>
         <translation>ln ()</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="27516" />
-        <location filename="../artisanlib/main.py" line="27514" />
+        <location filename="../artisanlib/main.py" line="27519" />
+        <location filename="../artisanlib/main.py" line="27517" />
         <location filename="../artisanlib/main.py" line="7308" />
         <location filename="../artisanlib/main.py" line="7307" />
         <source>x</source>
         <translation>x</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="27512" />
-        <location filename="../artisanlib/main.py" line="27463" />
+        <location filename="../artisanlib/main.py" line="27515" />
+        <location filename="../artisanlib/main.py" line="27466" />
         <location filename="../artisanlib/main.py" line="7309" />
         <source>Bkgnd</source>
         <translation>Arkaplan</translation>
@@ -14451,7 +14455,7 @@ Daha az düğüm: daha basit eğri ancak ayrıntı kaybı olabilir</translation>
     <message>
         <location filename="../artisanlib/main.py" line="7330" />
         <source>Swing</source>
-        <translation>Salıncak</translation>
+        <translation>Salınım</translation>
     </message>
     <message>
         <location filename="../artisanlib/main.py" line="7331" />
@@ -14461,7 +14465,7 @@ Daha az düğüm: daha basit eğri ancak ayrıntı kaybı olabilir</translation>
     <message>
         <location filename="../artisanlib/main.py" line="7342" />
         <source>Segment Analysis (rise, crash and flick)</source>
-        <translation>Segment Analizi (yükselme, çarpma ve fiske)</translation>
+        <translation>Segment Analizi (rise, crash ve flick)</translation>
     </message>
     <message>
         <location filename="../artisanlib/main.py" line="7347" />
@@ -14476,7 +14480,7 @@ Daha az düğüm: daha basit eğri ancak ayrıntı kaybı olabilir</translation>
     <message>
         <location filename="../artisanlib/main.py" line="7362" />
         <source>Samples Threshold</source>
-        <translation>Numuneler Eşiği</translation>
+        <translation>Örnek Sayısı Eşiği</translation>
     </message>
     <message>
         <location filename="../artisanlib/main.py" line="7362" />
@@ -14511,7 +14515,7 @@ Daha az düğüm: daha basit eğri ancak ayrıntı kaybı olabilir</translation>
     <message>
         <location filename="../artisanlib/main.py" line="7365" />
         <source>Actual RoR at FCs</source>
-        <translation>FC'lerde Gerçek RoR</translation>
+        <translation>FCs'te Gerçek RoR</translation>
     </message>
     <message>
         <location filename="../artisanlib/main.py" line="7909" />
@@ -14578,115 +14582,115 @@ Daha az düğüm: daha basit eğri ancak ayrıntı kaybı olabilir</translation>
         <translation>kavrulmuş</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="26831" />
-        <location filename="../artisanlib/main.py" line="26818" />
-        <location filename="../artisanlib/main.py" line="26817" />
+        <location filename="../artisanlib/main.py" line="26834" />
+        <location filename="../artisanlib/main.py" line="26821" />
+        <location filename="../artisanlib/main.py" line="26820" />
         <source>AUTO</source>
         <translation>OTO</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="26831" />
-        <location filename="../artisanlib/main.py" line="26830" />
-        <location filename="../artisanlib/main.py" line="26818" />
+        <location filename="../artisanlib/main.py" line="26834" />
+        <location filename="../artisanlib/main.py" line="26833" />
+        <location filename="../artisanlib/main.py" line="26821" />
         <source>MANUAL</source>
         <translation>MANUEL</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="26819" />
+        <location filename="../artisanlib/main.py" line="26822" />
         <source>FLAP</source>
         <translation>Kanat</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="26833" />
-        <location filename="../artisanlib/main.py" line="26821" />
-        <location filename="../artisanlib/main.py" line="26820" />
+        <location filename="../artisanlib/main.py" line="26836" />
+        <location filename="../artisanlib/main.py" line="26824" />
+        <location filename="../artisanlib/main.py" line="26823" />
         <source>CLOSE</source>
         <translation>Kapat</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="26833" />
-        <location filename="../artisanlib/main.py" line="26832" />
-        <location filename="../artisanlib/main.py" line="26821" />
+        <location filename="../artisanlib/main.py" line="26836" />
+        <location filename="../artisanlib/main.py" line="26835" />
+        <location filename="../artisanlib/main.py" line="26824" />
         <source>OPEN</source>
         <translation>AÇIK</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="26822" />
+        <location filename="../artisanlib/main.py" line="26825" />
         <source>CONTROL</source>
         <translation>Kontrol</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="26823" />
+        <location filename="../artisanlib/main.py" line="26826" />
         <source>DISCHARGE</source>
         <translation>TAHLİYE</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="26825" />
+        <location filename="../artisanlib/main.py" line="26828" />
         <source>HEATING</source>
         <translation>Isıtma</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="26826" />
+        <location filename="../artisanlib/main.py" line="26829" />
         <source>STIRRER</source>
         <translation>KARIŞTIRICI</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="26827" />
+        <location filename="../artisanlib/main.py" line="26830" />
         <source>FILL</source>
         <translation>Doldurma</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="26829" />
+        <location filename="../artisanlib/main.py" line="26832" />
         <source>COOLING</source>
         <translation>Soğutma</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="26840" />
-        <location filename="../artisanlib/main.py" line="26835" />
-        <location filename="../artisanlib/main.py" line="26834" />
-        <source>STOP</source>
-        <translation>DURMAK</translation>
-    </message>
-    <message>
+        <location filename="../artisanlib/main.py" line="26843" />
         <location filename="../artisanlib/main.py" line="26838" />
-        <source>RELEASE</source>
-        <translation>SERBEST BIRAKMAK</translation>
+        <location filename="../artisanlib/main.py" line="26837" />
+        <source>STOP</source>
+        <translation>DURDUR</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="27505" />
+        <location filename="../artisanlib/main.py" line="26841" />
+        <source>RELEASE</source>
+        <translation>SERBEST BIRAK</translation>
+    </message>
+    <message>
+        <location filename="../artisanlib/main.py" line="27508" />
         <source>Fit</source>
         <comment>Curve Fit Type</comment>
-        <translation>Yerleştirmek</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/main.py" line="27506" />
-        <source>RMSE BT</source>
-        <translation />
-    </message>
-    <message>
-        <location filename="../artisanlib/main.py" line="27507" />
-        <source>MSE BT</source>
-        <translation />
-    </message>
-    <message>
-        <location filename="../artisanlib/canvas.py" line="15872" />
-        <location filename="../artisanlib/canvas.py" line="15861" />
-        <location filename="../artisanlib/main.py" line="27508" />
-        <source>RoR</source>
-        <translation />
-    </message>
-    <message>
-        <location filename="../artisanlib/main.py" line="27508" />
-        <source>@FCs</source>
-        <translation>@FC'ler</translation>
+        <translation>Uydur</translation>
     </message>
     <message>
         <location filename="../artisanlib/main.py" line="27509" />
+        <source>RMSE BT</source>
+        <translation>RMSE BT</translation>
+    </message>
+    <message>
+        <location filename="../artisanlib/main.py" line="27510" />
+        <source>MSE BT</source>
+        <translation>MSE BT</translation>
+    </message>
+    <message>
+        <location filename="../artisanlib/canvas.py" line="15904" />
+        <location filename="../artisanlib/canvas.py" line="15893" />
+        <location filename="../artisanlib/main.py" line="27511" />
+        <source>RoR</source>
+        <translation>RoR</translation>
+    </message>
+    <message>
+        <location filename="../artisanlib/main.py" line="27511" />
+        <source>@FCs</source>
+        <translation>@FCs</translation>
+    </message>
+    <message>
+        <location filename="../artisanlib/main.py" line="27512" />
         <source>Max+/Max- RoR</source>
         <translation>Maks + / Maks- RoR</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="27519" />
+        <location filename="../artisanlib/main.py" line="27522" />
         <source>Curve Fit Analysis</source>
         <translation>Eğri Uyum Analizi</translation>
     </message>
@@ -14701,183 +14705,183 @@ Daha az düğüm: daha basit eğri ancak ayrıntı kaybı olabilir</translation>
         <translation>Sayaç</translation>
     </message>
     <message>
-        <location filename="../artisanlib/devices.py" line="129" />
+        <location filename="../artisanlib/devices.py" line="128" />
         <source>Control</source>
         <translation>Control</translation>
     </message>
     <message>
-        <location filename="../artisanlib/devices.py" line="189" />
+        <location filename="../artisanlib/devices.py" line="188" />
         <source>Control ET</source>
         <translation>Kontrol ET</translation>
     </message>
     <message>
-        <location filename="../artisanlib/devices.py" line="196" />
+        <location filename="../artisanlib/devices.py" line="195" />
         <source>Read BT</source>
-        <translation>BT okku</translation>
+        <translation>BT oku</translation>
     </message>
     <message>
-        <location filename="../artisanlib/devices.py" line="202" />
+        <location filename="../artisanlib/devices.py" line="201" />
         <source>RS485 Unit ID</source>
-        <translation>RS 485 alet ID</translation>
+        <translation>RS485 Birim ID</translation>
     </message>
     <message>
-        <location filename="../artisanlib/devices.py" line="221" />
+        <location filename="../artisanlib/devices.py" line="220" />
         <source>ET Channel</source>
         <translation>ET kanal</translation>
     </message>
     <message>
-        <location filename="../artisanlib/devices.py" line="224" />
+        <location filename="../artisanlib/devices.py" line="223" />
         <source>BT Channel</source>
         <translation>BT Kanalı</translation>
     </message>
     <message>
-        <location filename="../artisanlib/devices.py" line="250" />
+        <location filename="../artisanlib/devices.py" line="249" />
         <source>AT Channel</source>
         <translation>AT kanal</translation>
     </message>
     <message>
-        <location filename="../artisanlib/devices.py" line="259" />
+        <location filename="../artisanlib/devices.py" line="258" />
         <source>Filter</source>
-        <translation>Filtrele</translation>
+        <translation>Filtre</translation>
     </message>
     <message>
-        <location filename="../artisanlib/devices.py" line="972" />
-        <location filename="../artisanlib/devices.py" line="769" />
-        <location filename="../artisanlib/devices.py" line="763" />
-        <location filename="../artisanlib/devices.py" line="611" />
-        <location filename="../artisanlib/devices.py" line="484" />
-        <location filename="../artisanlib/devices.py" line="437" />
+        <location filename="../artisanlib/devices.py" line="971" />
+        <location filename="../artisanlib/devices.py" line="768" />
+        <location filename="../artisanlib/devices.py" line="762" />
+        <location filename="../artisanlib/devices.py" line="610" />
+        <location filename="../artisanlib/devices.py" line="483" />
+        <location filename="../artisanlib/devices.py" line="436" />
         <source>Async</source>
         <translation>Eşzamansız</translation>
     </message>
     <message>
-        <location filename="../artisanlib/devices.py" line="974" />
-        <location filename="../artisanlib/devices.py" line="770" />
-        <location filename="../artisanlib/devices.py" line="764" />
-        <location filename="../artisanlib/devices.py" line="485" />
-        <location filename="../artisanlib/devices.py" line="438" />
+        <location filename="../artisanlib/devices.py" line="973" />
+        <location filename="../artisanlib/devices.py" line="769" />
+        <location filename="../artisanlib/devices.py" line="763" />
+        <location filename="../artisanlib/devices.py" line="484" />
+        <location filename="../artisanlib/devices.py" line="437" />
         <source>Change</source>
         <translation>Değişiklik</translation>
     </message>
     <message>
-        <location filename="../artisanlib/devices.py" line="973" />
-        <location filename="../artisanlib/devices.py" line="771" />
-        <location filename="../artisanlib/devices.py" line="765" />
-        <location filename="../artisanlib/devices.py" line="612" />
-        <location filename="../artisanlib/devices.py" line="486" />
-        <location filename="../artisanlib/devices.py" line="439" />
+        <location filename="../artisanlib/devices.py" line="972" />
+        <location filename="../artisanlib/devices.py" line="770" />
+        <location filename="../artisanlib/devices.py" line="764" />
+        <location filename="../artisanlib/devices.py" line="611" />
+        <location filename="../artisanlib/devices.py" line="485" />
+        <location filename="../artisanlib/devices.py" line="438" />
         <source>Rate</source>
         <translation>Puanla</translation>
     </message>
     <message>
-        <location filename="../artisanlib/devices.py" line="1066" />
-        <location filename="../artisanlib/devices.py" line="505" />
+        <location filename="../artisanlib/devices.py" line="1065" />
+        <location filename="../artisanlib/devices.py" line="504" />
         <source>Emissivity</source>
         <translation>Emisyon</translation>
     </message>
     <message>
-        <location filename="../artisanlib/devices.py" line="609" />
+        <location filename="../artisanlib/devices.py" line="608" />
         <source>Gain</source>
         <translation>Kazanç</translation>
     </message>
     <message>
-        <location filename="../artisanlib/devices.py" line="768" />
-        <location filename="../artisanlib/devices.py" line="762" />
-        <location filename="../artisanlib/devices.py" line="610" />
+        <location filename="../artisanlib/devices.py" line="767" />
+        <location filename="../artisanlib/devices.py" line="761" />
+        <location filename="../artisanlib/devices.py" line="609" />
         <source>Wiring</source>
         <translation>Kablolama</translation>
     </message>
     <message>
-        <location filename="../artisanlib/devices.py" line="834" />
+        <location filename="../artisanlib/devices.py" line="833" />
         <source>Power</source>
         <translation>Güç</translation>
     </message>
     <message>
-        <location filename="../artisanlib/devices.py" line="976" />
+        <location filename="../artisanlib/devices.py" line="975" />
         <source>Range</source>
-        <translation>Menzil</translation>
+        <translation>Aralık</translation>
     </message>
     <message>
-        <location filename="../artisanlib/devices.py" line="1010" />
+        <location filename="../artisanlib/devices.py" line="1009" />
         <source>Remote Only</source>
         <translation>Yalnızca Uzaktan</translation>
     </message>
     <message>
-        <location filename="../artisanlib/devices.py" line="1055" />
+        <location filename="../artisanlib/devices.py" line="1054" />
         <source>VirtualHub</source>
         <translation>SanalHub</translation>
     </message>
     <message>
-        <location filename="../artisanlib/devices.py" line="1127" />
+        <location filename="../artisanlib/devices.py" line="1126" />
         <source>Ambient Source</source>
         <translation>Çevre Kaynağı</translation>
     </message>
     <message>
-        <location filename="../artisanlib/devices.py" line="1178" />
+        <location filename="../artisanlib/devices.py" line="1177" />
         <source>MASL</source>
-        <translation />
+        <translation>MASL</translation>
+    </message>
+    <message>
+        <location filename="../artisanlib/devices.py" line="1178" />
+        <source>Temperature</source>
+        <translation>Sıcaklık</translation>
     </message>
     <message>
         <location filename="../artisanlib/devices.py" line="1179" />
-        <source>Temperature</source>
-        <translation>Derece</translation>
+        <source>Humidity</source>
+        <translation>Nem</translation>
     </message>
     <message>
         <location filename="../artisanlib/devices.py" line="1180" />
-        <source>Humidity</source>
-        <translation>Nemli</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/devices.py" line="1181" />
         <source>Pressure</source>
         <translation>Basınç</translation>
     </message>
     <message>
-        <location filename="../artisanlib/devices.py" line="1182" />
+        <location filename="../artisanlib/devices.py" line="1181" />
         <source>Elevation</source>
         <translation>Yükseklik</translation>
     </message>
     <message>
-        <location filename="../artisanlib/devices.py" line="1244" />
+        <location filename="../artisanlib/devices.py" line="1243" />
         <source>Serial</source>
         <translation>Seri</translation>
     </message>
     <message>
-        <location filename="../artisanlib/devices.py" line="1276" />
-        <location filename="../artisanlib/devices.py" line="1248" />
+        <location filename="../artisanlib/devices.py" line="1275" />
+        <location filename="../artisanlib/devices.py" line="1247" />
         <source>WiFi</source>
         <translation>Wifi</translation>
     </message>
     <message>
-        <location filename="../artisanlib/devices.py" line="1252" />
+        <location filename="../artisanlib/devices.py" line="1251" />
         <source>Bluetooth</source>
-        <translation />
+        <translation>Bluetooth</translation>
     </message>
     <message>
-        <location filename="../artisanlib/devices.py" line="1316" />
+        <location filename="../artisanlib/devices.py" line="1315" />
         <source>Mean Filter</source>
-        <translation>Filtre Anlamında</translation>
+        <translation>Ortalama Filtresi</translation>
     </message>
     <message>
-        <location filename="../artisanlib/devices.py" line="1322" />
+        <location filename="../artisanlib/devices.py" line="1321" />
         <source>Median Filter</source>
         <translation>Medyan Filtresi</translation>
     </message>
     <message>
-        <location filename="../artisanlib/devices.py" line="1672" />
+        <location filename="../artisanlib/devices.py" line="1671" />
         <source>Greens only</source>
         <translation>Sadece Yeşiller</translation>
     </message>
     <message>
         <location filename="../artisanlib/devices.py" line="2453" />
         <location filename="../artisanlib/devices.py" line="2286" />
-        <location filename="../artisanlib/devices.py" line="1760" />
-        <location filename="../artisanlib/devices.py" line="1675" />
+        <location filename="../artisanlib/devices.py" line="1759" />
+        <location filename="../artisanlib/devices.py" line="1674" />
         <source>Name</source>
-        <translation>İsim Soyisim</translation>
+        <translation>Ad</translation>
     </message>
     <message>
-        <location filename="../artisanlib/devices.py" line="1757" />
+        <location filename="../artisanlib/devices.py" line="1756" />
         <source>Roasted only</source>
         <translation>Sadece kavrulmuş</translation>
     </message>
@@ -14909,245 +14913,245 @@ Daha az düğüm: daha basit eğri ancak ayrıntı kaybı olabilir</translation>
         <translation>Haritalama</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="2100" />
+        <location filename="../artisanlib/canvas.py" line="2106" />
         <source>Preheat Measured</source>
         <translation>Ön Isıtma Ölçüldü</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="2101" />
+        <location filename="../artisanlib/canvas.py" line="2107" />
         <source>Preheat %</source>
         <translation>Ön ısıtma%</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="2102" />
+        <location filename="../artisanlib/canvas.py" line="2108" />
         <source>BBP Measured</source>
         <translation>BBP Ölçümü</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="2103" />
+        <location filename="../artisanlib/canvas.py" line="2109" />
         <source>BBP %</source>
-        <translation>PAP%</translation>
+        <translation>BBP%</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="2104" />
+        <location filename="../artisanlib/canvas.py" line="2110" />
         <source>Cooling Measured</source>
         <translation>Ölçülen Soğutma</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="2105" />
+        <location filename="../artisanlib/canvas.py" line="2111" />
         <source>Cooling %</source>
         <translation>Soğutma%</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="2106" />
+        <location filename="../artisanlib/canvas.py" line="2112" />
         <source>Continuous Roast</source>
         <translation>Sürekli Kavurma</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="2107" />
+        <location filename="../artisanlib/canvas.py" line="2113" />
         <source>Roast Event</source>
-        <translation>Kavurma Etkinliği</translation>
+        <translation>Kavurma Olayı</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="2108" />
+        <location filename="../artisanlib/canvas.py" line="2114" />
         <source>Meter Batch</source>
         <translation>Sayaç Partisi</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="2109" />
+        <location filename="../artisanlib/canvas.py" line="2115" />
         <source>PID Duty %</source>
         <translation>PID Görevi %</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="2110" />
+        <location filename="../artisanlib/canvas.py" line="2116" />
         <source>Meter Preheat</source>
         <translation>Sayaç Ön Isıtma</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="2111" />
+        <location filename="../artisanlib/canvas.py" line="2117" />
         <source>Meter BBP</source>
-        <translation>Metre BBP</translation>
+        <translation>Sayaç BBP</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="2112" />
+        <location filename="../artisanlib/canvas.py" line="2118" />
         <source>Meter Roast</source>
         <translation>Sayaç Kavurması</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="2113" />
+        <location filename="../artisanlib/canvas.py" line="2119" />
         <source>Meter Cooling</source>
         <translation>Sayaç Soğutma</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="2114" />
+        <location filename="../artisanlib/canvas.py" line="2120" />
         <source>PID Duty % BBP</source>
         <translation>PID Görevi % BBP</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="2115" />
+        <location filename="../artisanlib/canvas.py" line="2121" />
         <source>PID Duty % Roast</source>
         <translation>PID Görevi % Kavurma</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="2116" />
+        <location filename="../artisanlib/canvas.py" line="2122" />
         <source>PID Duty % Cooling</source>
         <translation>PID Görevi % Soğutma</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="2117" />
+        <location filename="../artisanlib/canvas.py" line="2123" />
         <source>Preheat Event</source>
-        <translation>Ön Isıtma Etkinliği</translation>
+        <translation>Ön Isıtma Olayı</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="2118" />
+        <location filename="../artisanlib/canvas.py" line="2124" />
         <source>BBP Event</source>
-        <translation>BBP Etkinliği</translation>
+        <translation>BBP Olayı</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="2119" />
+        <location filename="../artisanlib/canvas.py" line="2125" />
         <source>Cooling Event</source>
         <translation>Soğutma Olayı</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="2120" />
+        <location filename="../artisanlib/canvas.py" line="2126" />
         <source>PID Duty % Preheat</source>
         <translation>PID Görevi % Ön Isıtma</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="2121" />
+        <location filename="../artisanlib/canvas.py" line="2127" />
         <source>Continuous Batch</source>
         <translation>Sürekli Parti</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="2122" />
+        <location filename="../artisanlib/canvas.py" line="2128" />
         <source>Continuous Preheat</source>
         <translation>Sürekli Ön Isıtma</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="2123" />
+        <location filename="../artisanlib/canvas.py" line="2129" />
         <source>Continuous BBP</source>
         <translation>Sürekli BBP</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="2124" />
+        <location filename="../artisanlib/canvas.py" line="2130" />
         <source>Continuous Cooling</source>
         <translation>Sürekli Soğutma</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="2125" />
+        <location filename="../artisanlib/canvas.py" line="2131" />
         <source>Event Batch</source>
-        <translation>Olay Grubu</translation>
+        <translation>Olay Partisi</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="3958" />
-        <location filename="../artisanlib/canvas.py" line="3956" />
+        <location filename="../artisanlib/canvas.py" line="3964" />
+        <location filename="../artisanlib/canvas.py" line="3962" />
         <source>at</source>
         <translation>at</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="3968" />
+        <location filename="../artisanlib/canvas.py" line="3974" />
         <source>COOL</source>
         <translation>Soğutma</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="9478" />
+        <location filename="../artisanlib/canvas.py" line="9490" />
         <source>BackgroundXT</source>
         <translation>Arkaplan XT</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="9537" />
+        <location filename="../artisanlib/canvas.py" line="9549" />
         <source>BackgroundYT</source>
         <translation>Arkaplan YT</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="18087" />
-        <location filename="../artisanlib/canvas.py" line="9571" />
+        <location filename="../artisanlib/canvas.py" line="18120" />
+        <location filename="../artisanlib/canvas.py" line="9583" />
         <source>BackgroundET</source>
         <translation>Arkaplan ET</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="18091" />
-        <location filename="../artisanlib/canvas.py" line="9602" />
+        <location filename="../artisanlib/canvas.py" line="18124" />
+        <location filename="../artisanlib/canvas.py" line="9614" />
         <source>BackgroundBT</source>
         <translation>Arkaplan BT</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="9628" />
+        <location filename="../artisanlib/canvas.py" line="9640" />
         <source>BackgroundDeltaET</source>
         <translation>Arkaplan DeltaET</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="9647" />
+        <location filename="../artisanlib/canvas.py" line="9659" />
         <source>BackgroundDeltaBT</source>
         <translation>Arkaplan DeltaBT</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="11059" />
+        <location filename="../artisanlib/canvas.py" line="11075" />
         <source>ETprojection</source>
         <translation>ET projeksiyonu</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="11066" />
+        <location filename="../artisanlib/canvas.py" line="11082" />
         <source>DeltaETprojection</source>
         <translation>DeltaET projeksiyonu</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="11072" />
+        <location filename="../artisanlib/canvas.py" line="11088" />
         <source>BTprojection</source>
         <translation>BT projeksiyonu</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="11079" />
+        <location filename="../artisanlib/canvas.py" line="11095" />
         <source>DeltaBTprojection</source>
         <translation>DeltaBT projeksiyonu</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="11083" />
+        <location filename="../artisanlib/canvas.py" line="11099" />
         <source>TIMEguide</source>
         <translation>ZAMAN kılavuzu</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="11088" />
+        <location filename="../artisanlib/canvas.py" line="11104" />
         <source>AUCguide</source>
         <translation>AUC kılavuzu</translation>
     </message>
     <message>
         <location filename="../artisanlib/cup_profile.py" line="103" />
-        <location filename="../artisanlib/canvas.py" line="12650" />
-        <location filename="../artisanlib/canvas.py" line="12485" />
-        <location filename="../artisanlib/canvas.py" line="11724" />
+        <location filename="../artisanlib/canvas.py" line="12680" />
+        <location filename="../artisanlib/canvas.py" line="12515" />
+        <location filename="../artisanlib/canvas.py" line="11740" />
         <source>Correction</source>
         <translation>Düzeltme</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="15653" />
+        <location filename="../artisanlib/canvas.py" line="15685" />
         <source>Event #&lt;b&gt;{0} &lt;/b&gt;</source>
         <translation>Olay #&lt;b&gt;{0} &lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="15874" />
-        <location filename="../artisanlib/canvas.py" line="15865" />
+        <location filename="../artisanlib/canvas.py" line="15906" />
+        <location filename="../artisanlib/canvas.py" line="15897" />
         <source>CM</source>
-        <translation>SANTİMETRE</translation>
+        <translation>CM</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="15876" />
-        <location filename="../artisanlib/canvas.py" line="15867" />
+        <location filename="../artisanlib/canvas.py" line="15908" />
+        <location filename="../artisanlib/canvas.py" line="15899" />
         <source>FC</source>
-        <translation />
+        <translation>FC</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="18058" />
+        <location filename="../artisanlib/canvas.py" line="18091" />
         <source>Designer</source>
         <translation>Designer</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="18892" />
+        <location filename="../artisanlib/canvas.py" line="18925" />
         <source>BT {0} {1}/min for {2}</source>
-        <translation>{2}dk için / BT {0} {1}</translation>
+        <translation>BT {0} {1}/dk, {2} boyunca</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="18905" />
+        <location filename="../artisanlib/canvas.py" line="18938" />
         <source>ET {0} {1}/min for {2}</source>
         <translation>ET {0} {1} / dk, {2} için</translation>
     </message>
@@ -15172,9 +15176,9 @@ Daha az düğüm: daha basit eğri ancak ayrıntı kaybı olabilir</translation>
         <translation>En/Boy Oranı</translation>
     </message>
     <message>
-        <location filename="../plus/schedule.py" line="2178" />
+        <location filename="../plus/schedule.py" line="2180" />
         <source>Score</source>
-        <translation>Gol</translation>
+        <translation>Puan</translation>
     </message>
     <message>
         <source>Open Completed Roast in Viewer</source>
@@ -15223,42 +15227,42 @@ Daha az düğüm: daha basit eğri ancak ayrıntı kaybı olabilir</translation>
 </context><context>
     <name>MAC_APPLICATION_MENU</name>
     <message>
-        <location filename="../artisanlib/main.py" line="2019" />
+        <location filename="../artisanlib/main.py" line="2017" />
         <source>Services</source>
-        <translation>Servisler</translation>
+        <translation>Hizmetler</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="2020" />
+        <location filename="../artisanlib/main.py" line="2018" />
         <source>Hide {0}</source>
         <translation>Gizle {0}</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="2021" />
+        <location filename="../artisanlib/main.py" line="2019" />
         <source>Hide Others</source>
-        <translation>Diğerleri gizle</translation>
+        <translation>Diğerlerini Gizle</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="2022" />
+        <location filename="../artisanlib/main.py" line="2020" />
         <source>Show All</source>
         <translation>Tümünü göster</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="2023" />
+        <location filename="../artisanlib/main.py" line="2021" />
         <source>Preferences...</source>
-        <translation>Tercihleri...</translation>
+        <translation>Tercihler...</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="2389" />
-        <location filename="../artisanlib/main.py" line="2024" />
+        <location filename="../artisanlib/main.py" line="2387" />
+        <location filename="../artisanlib/main.py" line="2022" />
         <source>Quit {0}</source>
-        <translation>Çık{0}</translation>
+        <translation>{0} Uygulamasından Çık</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="2712" />
         <location filename="../artisanlib/main.py" line="2710" />
-        <location filename="../artisanlib/main.py" line="2025" />
+        <location filename="../artisanlib/main.py" line="2708" />
+        <location filename="../artisanlib/main.py" line="2023" />
         <source>About {0}</source>
-        <translation>Hakkında{0}</translation>
+        <translation>{0} Hakkında</translation>
     </message>
 </context><context>
     <name>Marker</name>
@@ -15310,575 +15314,575 @@ Daha az düğüm: daha basit eğri ancak ayrıntı kaybı olabilir</translation>
     <message>
         <location filename="../artisanlib/events.py" line="440" />
         <source>None</source>
-        <translation>Hiç</translation>
+        <translation>Yok</translation>
     </message>
 </context><context>
     <name>Menu</name>
     <message>
-        <location filename="../artisanlib/main.py" line="4083" />
+        <location filename="../artisanlib/main.py" line="4081" />
         <location filename="../artisanlib/pid_dialogs.py" line="807" />
         <source>Config</source>
         <translation>Yapılandırma</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="4071" />
-        <location filename="../artisanlib/main.py" line="2330" />
-        <location filename="../artisanlib/dashboard.py" line="302" />
+        <location filename="../artisanlib/main.py" line="4069" />
+        <location filename="../artisanlib/main.py" line="2328" />
+        <location filename="../artisanlib/dashboard.py" line="314" />
         <source>Roast</source>
         <translation>Kavur</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="2588" />
-        <location filename="../artisanlib/dashboard.py" line="338" />
+        <location filename="../artisanlib/main.py" line="2586" />
+        <location filename="../artisanlib/dashboard.py" line="350" />
         <source>Comparator</source>
         <translation>Karşılaştırıcı</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="2593" />
-        <location filename="../artisanlib/dashboard.py" line="352" />
+        <location filename="../artisanlib/main.py" line="2591" />
+        <location filename="../artisanlib/dashboard.py" line="364" />
         <source>Designer</source>
         <translation>Tasarım Modu</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="2668" />
+        <location filename="../artisanlib/main.py" line="2666" />
         <location filename="../artisanlib/large_lcds.py" line="393" />
         <source>Main LCDs</source>
         <translation>Ana LCD'ler</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="2674" />
+        <location filename="../artisanlib/main.py" line="2672" />
         <location filename="../artisanlib/large_lcds.py" line="560" />
         <source>Delta LCDs</source>
         <translation>Delta LCD'leri</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="2679" />
+        <location filename="../artisanlib/main.py" line="2677" />
         <location filename="../artisanlib/large_lcds.py" line="614" />
         <source>PID LCDs</source>
         <translation>PID LCD'ler</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="2684" />
+        <location filename="../artisanlib/main.py" line="2682" />
         <location filename="../artisanlib/large_lcds.py" line="662" />
         <source>Extra LCDs</source>
         <translation>Ekstra LCD'ler</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="2689" />
+        <location filename="../artisanlib/main.py" line="2687" />
         <location filename="../artisanlib/large_lcds.py" line="784" />
         <source>Phases LCDs</source>
         <translation>Aşama LCD'leri</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="2694" />
+        <location filename="../artisanlib/main.py" line="2692" />
         <location filename="../artisanlib/large_lcds.py" line="890" />
         <source>Scale LCDs</source>
-        <translation>Ölçek LCDs</translation>
+        <translation>Terazi LCD'leri</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="5450" />
-        <location filename="../artisanlib/main.py" line="2041" />
+        <location filename="../artisanlib/main.py" line="5449" />
+        <location filename="../artisanlib/main.py" line="2039" />
         <source>New</source>
         <translation>Yeni</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="2045" />
+        <location filename="../artisanlib/main.py" line="2043" />
         <source>Open...</source>
         <translation>Aç...</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="2052" />
+        <location filename="../artisanlib/main.py" line="2050" />
         <source>Open Recent</source>
         <translation>Son kullanılanı aç</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="2062" />
+        <location filename="../artisanlib/main.py" line="2060" />
         <source>Import</source>
         <translation>İçe Aktar</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="2149" />
+        <location filename="../artisanlib/main.py" line="2147" />
         <source>Convert From</source>
-        <translation>Dönüştür</translation>
+        <translation>Şundan Dönüştür</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="2203" />
+        <location filename="../artisanlib/main.py" line="2201" />
         <source>Save</source>
         <translation>Kaydet</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="2209" />
+        <location filename="../artisanlib/main.py" line="2207" />
         <source>Save As...</source>
         <translation>Farklı kaydet...</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="2216" />
+        <location filename="../artisanlib/main.py" line="2214" />
         <source>Save a Copy As...</source>
         <translation>Bir Kopyayı Farklı Kaydet ...</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="2219" />
+        <location filename="../artisanlib/main.py" line="2217" />
         <source>Export</source>
-        <translation>Aktar</translation>
+        <translation>Dışa Aktar</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="2262" />
-        <location filename="../artisanlib/main.py" line="2222" />
+        <location filename="../artisanlib/main.py" line="2260" />
+        <location filename="../artisanlib/main.py" line="2220" />
         <source>artisan CSV...</source>
-        <translation>zanaatkar CSV...</translation>
+        <translation>Artisan CSV...</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="2266" />
-        <location filename="../artisanlib/main.py" line="2226" />
+        <location filename="../artisanlib/main.py" line="2264" />
+        <location filename="../artisanlib/main.py" line="2224" />
         <source>artisan JSON...</source>
-        <translation>zanaatkar JSON...</translation>
+        <translation>Artisan JSON...</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="2367" />
-        <location filename="../artisanlib/main.py" line="2352" />
-        <location filename="../artisanlib/main.py" line="2286" />
-        <location filename="../artisanlib/main.py" line="2232" />
+        <location filename="../artisanlib/main.py" line="2365" />
+        <location filename="../artisanlib/main.py" line="2350" />
+        <location filename="../artisanlib/main.py" line="2284" />
+        <location filename="../artisanlib/main.py" line="2230" />
         <source>Excel...</source>
         <translation>Excel ...</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="2250" />
+        <location filename="../artisanlib/main.py" line="2248" />
         <source>Convert To</source>
-        <translation>Dönüştür</translation>
+        <translation>Şuna Dönüştür</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="2252" />
+        <location filename="../artisanlib/main.py" line="2250" />
         <source>Fahrenheit...</source>
         <translation>Fahrenheit ...</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="2256" />
+        <location filename="../artisanlib/main.py" line="2254" />
         <source>Celsius...</source>
         <translation>Santigrat ...</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="2321" />
-        <location filename="../artisanlib/main.py" line="2292" />
+        <location filename="../artisanlib/main.py" line="2319" />
+        <location filename="../artisanlib/main.py" line="2290" />
         <source>PNG...</source>
         <translation>PNG ...</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="2296" />
+        <location filename="../artisanlib/main.py" line="2294" />
         <source>JPEG...</source>
         <translation>JPEG ...</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="2300" />
+        <location filename="../artisanlib/main.py" line="2298" />
         <source>SVG...</source>
         <translation>SVG ...</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="2372" />
-        <location filename="../artisanlib/main.py" line="2358" />
-        <location filename="../artisanlib/main.py" line="2343" />
-        <location filename="../artisanlib/main.py" line="2332" />
-        <location filename="../artisanlib/main.py" line="2304" />
+        <location filename="../artisanlib/main.py" line="2370" />
+        <location filename="../artisanlib/main.py" line="2356" />
+        <location filename="../artisanlib/main.py" line="2341" />
+        <location filename="../artisanlib/main.py" line="2330" />
+        <location filename="../artisanlib/main.py" line="2302" />
         <source>PDF...</source>
         <translation>PDF ...</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="2308" />
+        <location filename="../artisanlib/main.py" line="2306" />
         <source>Roast Report PDF...</source>
         <translation>Kavurma Raporu PDF...</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="2312" />
+        <location filename="../artisanlib/main.py" line="2310" />
         <source>Save Graph</source>
         <translation>Grafiği Kaydet</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="2329" />
+        <location filename="../artisanlib/main.py" line="2327" />
         <source>Report</source>
-        <translation>Bildiri</translation>
+        <translation>Rapor</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="2361" />
-        <location filename="../artisanlib/main.py" line="2346" />
-        <location filename="../artisanlib/main.py" line="2336" />
+        <location filename="../artisanlib/main.py" line="2359" />
+        <location filename="../artisanlib/main.py" line="2344" />
+        <location filename="../artisanlib/main.py" line="2334" />
         <source>Web...</source>
-        <translation>Ağ...</translation>
+        <translation>Web...</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="2341" />
+        <location filename="../artisanlib/main.py" line="2339" />
         <source>Batches</source>
         <translation>Partiler</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="2364" />
-        <location filename="../artisanlib/main.py" line="2349" />
+        <location filename="../artisanlib/main.py" line="2362" />
+        <location filename="../artisanlib/main.py" line="2347" />
         <source>CSV...</source>
         <translation>CSV...</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="2356" />
+        <location filename="../artisanlib/main.py" line="2354" />
         <source>Ranking</source>
         <translation>Sıralama</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="2379" />
+        <location filename="../artisanlib/main.py" line="2377" />
         <source>Print...</source>
         <translation>Yazdır...</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="2395" />
+        <location filename="../artisanlib/main.py" line="2393" />
         <source>Cut</source>
         <translation>Kes</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="2398" />
+        <location filename="../artisanlib/main.py" line="2396" />
         <source>Copy</source>
         <translation>Kopyala</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="2401" />
+        <location filename="../artisanlib/main.py" line="2399" />
         <source>Paste</source>
         <translation>Yapıştır</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="2406" />
+        <location filename="../artisanlib/main.py" line="2404" />
         <source>Properties...</source>
         <translation>Özellikleri göster...</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="2411" />
+        <location filename="../artisanlib/main.py" line="2409" />
         <source>Template...</source>
         <translation>Şablon...</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="2415" />
+        <location filename="../artisanlib/main.py" line="2413" />
         <source>Cup Profile...</source>
         <translation>Tadım Profili...</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="2418" />
+        <location filename="../artisanlib/main.py" line="2416" />
         <source>Switch Profiles</source>
         <translation>Profil Değiştir</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="2422" />
+        <location filename="../artisanlib/main.py" line="2420" />
         <source>Switch ET&lt;-&gt;BT</source>
         <translation>ET &lt;-&gt; BT değiştir</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="2428" />
+        <location filename="../artisanlib/main.py" line="2426" />
         <source>Machine</source>
         <translation>Makine</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="2433" />
+        <location filename="../artisanlib/main.py" line="2431" />
         <source>Machine Display Name</source>
         <translation>Makine Görüntüleme Adı</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="2436" />
+        <location filename="../artisanlib/main.py" line="2434" />
         <source>Device...</source>
         <translation>Cihaz...</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="2440" />
+        <location filename="../artisanlib/main.py" line="2438" />
         <source>Port...</source>
         <translation>Port...</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="2443" />
+        <location filename="../artisanlib/main.py" line="2441" />
         <source>Sampling...</source>
         <translation>Veri Alma Sıklığı...</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="2446" />
+        <location filename="../artisanlib/main.py" line="2444" />
         <source>Curves...</source>
         <translation>Eğriler ...</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="2450" />
+        <location filename="../artisanlib/main.py" line="2448" />
         <source>Events...</source>
         <translation>Olaylar...</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="2454" />
+        <location filename="../artisanlib/main.py" line="2452" />
         <source>Alarms...</source>
         <translation>Alarmlar...</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="2462" />
+        <location filename="../artisanlib/main.py" line="2460" />
         <source>Phases...</source>
         <translation>Aşamalar...</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="2465" />
+        <location filename="../artisanlib/main.py" line="2463" />
         <source>Statistics...</source>
-        <translation>Istatistik...</translation>
+        <translation>İstatistik...</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="2468" />
+        <location filename="../artisanlib/main.py" line="2466" />
         <source>Axes...</source>
         <translation>Eksenler...</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="2472" />
+        <location filename="../artisanlib/main.py" line="2470" />
         <source>Colors...</source>
         <translation>Renkler...</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="2475" />
+        <location filename="../artisanlib/main.py" line="2473" />
         <source>Themes</source>
         <translation>Temalar</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="2481" />
+        <location filename="../artisanlib/main.py" line="2479" />
         <source>Autosave...</source>
         <translation>Otomatik Kaydet...</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="2484" />
+        <location filename="../artisanlib/main.py" line="2482" />
         <source>Batch...</source>
         <translation>Parti ...</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="2487" />
+        <location filename="../artisanlib/main.py" line="2485" />
         <source>Temperature</source>
-        <translation>Derece</translation>
+        <translation>Sıcaklık</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="2491" />
+        <location filename="../artisanlib/main.py" line="2489" />
         <source>Fahrenheit Mode</source>
         <translation>Fahrenheit Modu</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="2494" />
+        <location filename="../artisanlib/main.py" line="2492" />
         <source>Celsius Mode</source>
         <translation>Santigrat Modu</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="2498" />
+        <location filename="../artisanlib/main.py" line="2496" />
         <source>Language</source>
         <translation>Dil</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="4273" />
-        <location filename="../artisanlib/main.py" line="2541" />
+        <location filename="../artisanlib/main.py" line="4271" />
+        <location filename="../artisanlib/main.py" line="2539" />
         <source>Mode</source>
         <translation>Mod</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="4267" />
-        <location filename="../artisanlib/main.py" line="2542" />
+        <location filename="../artisanlib/main.py" line="4265" />
+        <location filename="../artisanlib/main.py" line="2540" />
         <source>Production</source>
-        <translation>Üretme</translation>
+        <translation>Üretim</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="4271" />
-        <location filename="../artisanlib/main.py" line="2548" />
+        <location filename="../artisanlib/main.py" line="4269" />
+        <location filename="../artisanlib/main.py" line="2546" />
         <source>Standard</source>
         <translation>Standart</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="4269" />
-        <location filename="../artisanlib/main.py" line="2554" />
+        <location filename="../artisanlib/main.py" line="4267" />
+        <location filename="../artisanlib/main.py" line="2552" />
         <source>Expert</source>
         <translation>Uzman</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="2563" />
+        <location filename="../artisanlib/main.py" line="2561" />
         <source>Analyzer</source>
         <translation>Analizör</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="2564" />
+        <location filename="../artisanlib/main.py" line="2562" />
         <source>Auto All</source>
         <translation>Otomatik Mod</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="2575" />
-        <location filename="../artisanlib/main.py" line="2572" />
-        <location filename="../artisanlib/main.py" line="2569" />
+        <location filename="../artisanlib/main.py" line="2573" />
+        <location filename="../artisanlib/main.py" line="2570" />
+        <location filename="../artisanlib/main.py" line="2567" />
         <source>Fit BT to</source>
         <translation>BT'yi Sığdır</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="2579" />
+        <location filename="../artisanlib/main.py" line="2577" />
         <source>Fit BT to Bkgnd</source>
-        <translation>BT'yi Arkplna sığdır</translation>
+        <translation>BT'yi Arka Plana Uydur</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="2583" />
+        <location filename="../artisanlib/main.py" line="2581" />
         <source>Clear results</source>
         <translation>Sonuçları temizle</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="2598" />
+        <location filename="../artisanlib/main.py" line="2596" />
         <source>Simulator</source>
         <translation>Simülatör</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="2603" />
+        <location filename="../artisanlib/main.py" line="2601" />
         <source>Wheel Graph</source>
         <translation>Teker Grafiği</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="2608" />
+        <location filename="../artisanlib/main.py" line="2606" />
         <source>Transposer</source>
         <translation>Tablo Döndürücü</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="2611" />
+        <location filename="../artisanlib/main.py" line="2609" />
         <source>Convert Profile Temperature</source>
         <translation>Profil Sıcaklığını Dönüştür</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="2612" />
+        <location filename="../artisanlib/main.py" line="2610" />
         <source>Convert to Fahrenheit</source>
         <translation>Fahrenheita Dönüştür</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="2615" />
+        <location filename="../artisanlib/main.py" line="2613" />
         <source>Convert to Celsius</source>
         <translation>Celsiusa Dönüştür</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="2626" />
+        <location filename="../artisanlib/main.py" line="2624" />
         <source>Calculator</source>
         <translation>Hesap Makinesi</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="2631" />
+        <location filename="../artisanlib/main.py" line="2629" />
         <source>Controls</source>
         <translation>Kontroller</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="2637" />
+        <location filename="../artisanlib/main.py" line="2635" />
         <source>Readings</source>
         <translation>Okumalar</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="2643" />
+        <location filename="../artisanlib/main.py" line="2641" />
         <source>Events Editor</source>
         <translation>Olay Editörü</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="2649" />
+        <location filename="../artisanlib/main.py" line="2647" />
         <source>Buttons</source>
         <translation>Butonlar</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="2655" />
+        <location filename="../artisanlib/main.py" line="2653" />
         <source>Sliders</source>
         <translation>Kaydırıcı Düğmeleri</translation>
     </message>
     <message>
-        <location filename="../plus/schedule.py" line="2528" />
-        <location filename="../artisanlib/main.py" line="2661" />
+        <location filename="../plus/schedule.py" line="2530" />
+        <location filename="../artisanlib/main.py" line="2659" />
         <source>Schedule</source>
         <translation>Plan</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="2699" />
+        <location filename="../artisanlib/main.py" line="2697" />
         <source>Full Screen</source>
         <translation>Tam ekran</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="2718" />
+        <location filename="../artisanlib/main.py" line="2716" />
         <source>About Qt</source>
         <translation>Qt Hakkında</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="2722" />
+        <location filename="../artisanlib/main.py" line="2720" />
         <source>Documentation</source>
         <translation>Dokümanlar</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="2728" />
+        <location filename="../artisanlib/main.py" line="2726" />
         <source>Keyboard Shortcuts</source>
         <translation>Klavye Kısayolları</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="2731" />
+        <location filename="../artisanlib/main.py" line="2729" />
         <source>Check for Updates</source>
         <translation>Güncellemeleri kontrol et</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="2735" />
+        <location filename="../artisanlib/main.py" line="2733" />
         <source>Errors</source>
         <translation>Hatalar</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="2738" />
+        <location filename="../artisanlib/main.py" line="2736" />
         <source>Messages</source>
         <translation>Mesajlar</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="2741" />
+        <location filename="../artisanlib/main.py" line="2739" />
         <source>Serial</source>
         <translation>Seri</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="2745" />
+        <location filename="../artisanlib/main.py" line="2743" />
         <source>Platform</source>
         <translation>Platform</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="2751" />
+        <location filename="../artisanlib/main.py" line="2749" />
         <source>Load Settings...</source>
         <translation>Ayarları Yükle ...</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="2755" />
+        <location filename="../artisanlib/main.py" line="2753" />
         <source>Load Recent Settings</source>
         <translation>Son Ayarları Yükle</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="2760" />
+        <location filename="../artisanlib/main.py" line="2758" />
         <source>Save Settings...</source>
         <translation>Ayarları kaydet...</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="2764" />
+        <location filename="../artisanlib/main.py" line="2762" />
         <source>Factory Reset</source>
-        <translation>Fabrika Ayarları</translation>
+        <translation>Fabrika Ayarlarına Sıfırla</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="4035" />
+        <location filename="../artisanlib/main.py" line="4033" />
         <source>File</source>
         <translation>Dosya</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="4064" />
+        <location filename="../artisanlib/main.py" line="4062" />
         <source>Edit</source>
         <translation>Düzenle</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="4121" />
+        <location filename="../artisanlib/main.py" line="4119" />
         <source>Tools</source>
-        <translation>Aletler</translation>
+        <translation>Araçlar</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="4140" />
+        <location filename="../artisanlib/main.py" line="4138" />
         <source>View</source>
         <translation>Görünüm</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="4175" />
+        <location filename="../artisanlib/main.py" line="4173" />
         <source>Help</source>
         <translation>Yardım</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="5953" />
+        <location filename="../artisanlib/main.py" line="5952" />
         <source>Load Theme...</source>
         <translation>Temayı Yükle ...</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="5957" />
+        <location filename="../artisanlib/main.py" line="5956" />
         <source>Save Theme...</source>
         <translation>Temayı Kaydet ...</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="24789" />
-        <location filename="../artisanlib/main.py" line="24788" />
+        <location filename="../artisanlib/main.py" line="24792" />
+        <location filename="../artisanlib/main.py" line="24791" />
         <source>Machine Name</source>
         <translation>Makine Adı</translation>
     </message>
@@ -15924,63 +15928,63 @@ Daha az düğüm: daha basit eğri ancak ayrıntı kaybı olabilir</translation>
     <message>
         <location filename="../artisanlib/wheels.py" line="820" />
         <source>Save Wheel graph</source>
-        <translation>Teker grafiki kaydet</translation>
+        <translation>Çark grafiğini kaydet</translation>
     </message>
     <message>
         <location filename="../artisanlib/wheels.py" line="824" />
         <source>Wheel Graph saved</source>
-        <translation>Teker grafiki kaydet edildi</translation>
+        <translation>Çark grafiği kaydedildi</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="19034" />
+        <location filename="../artisanlib/canvas.py" line="19067" />
         <location filename="../artisanlib/wheels.py" line="830" />
         <source>Open Wheel Graph</source>
-        <translation>Teker grafiki aç</translation>
+        <translation>Çark grafiğini aç</translation>
     </message>
     <message>
+        <location filename="../artisanlib/canvas.py" line="13131" />
+        <location filename="../artisanlib/canvas.py" line="13114" />
         <location filename="../artisanlib/canvas.py" line="13101" />
-        <location filename="../artisanlib/canvas.py" line="13084" />
-        <location filename="../artisanlib/canvas.py" line="13071" />
-        <location filename="../artisanlib/canvas.py" line="13058" />
-        <location filename="../artisanlib/canvas.py" line="13052" />
-        <location filename="../artisanlib/canvas.py" line="13031" />
-        <location filename="../artisanlib/canvas.py" line="13023" />
-        <location filename="../artisanlib/canvas.py" line="13008" />
-        <location filename="../artisanlib/canvas.py" line="12989" />
-        <location filename="../artisanlib/main.py" line="4303" />
-        <location filename="../artisanlib/mqttport.py" line="99" />
-        <location filename="../artisanlib/comm.py" line="1849" />
-        <location filename="../artisanlib/comm.py" line="1104" />
-        <location filename="../artisanlib/wsport.py" line="292" />
+        <location filename="../artisanlib/canvas.py" line="13088" />
+        <location filename="../artisanlib/canvas.py" line="13082" />
+        <location filename="../artisanlib/canvas.py" line="13061" />
+        <location filename="../artisanlib/canvas.py" line="13053" />
+        <location filename="../artisanlib/canvas.py" line="13038" />
+        <location filename="../artisanlib/canvas.py" line="13019" />
+        <location filename="../artisanlib/main.py" line="4301" />
+        <location filename="../artisanlib/mqttport.py" line="101" />
+        <location filename="../artisanlib/comm.py" line="1867" />
+        <location filename="../artisanlib/comm.py" line="1122" />
+        <location filename="../artisanlib/wsport.py" line="293" />
         <source>{} connected</source>
         <translation>{} bağlı</translation>
     </message>
     <message>
+        <location filename="../artisanlib/canvas.py" line="13132" />
+        <location filename="../artisanlib/canvas.py" line="13115" />
         <location filename="../artisanlib/canvas.py" line="13102" />
-        <location filename="../artisanlib/canvas.py" line="13085" />
-        <location filename="../artisanlib/canvas.py" line="13072" />
-        <location filename="../artisanlib/canvas.py" line="13059" />
-        <location filename="../artisanlib/canvas.py" line="13053" />
-        <location filename="../artisanlib/canvas.py" line="13032" />
-        <location filename="../artisanlib/canvas.py" line="13024" />
-        <location filename="../artisanlib/canvas.py" line="13009" />
-        <location filename="../artisanlib/canvas.py" line="12990" />
-        <location filename="../artisanlib/main.py" line="4310" />
-        <location filename="../artisanlib/mqttport.py" line="127" />
-        <location filename="../artisanlib/comm.py" line="1850" />
-        <location filename="../artisanlib/comm.py" line="1105" />
-        <location filename="../artisanlib/wsport.py" line="343" />
-        <location filename="../artisanlib/wsport.py" line="328" />
-        <location filename="../artisanlib/wsport.py" line="321" />
+        <location filename="../artisanlib/canvas.py" line="13089" />
+        <location filename="../artisanlib/canvas.py" line="13083" />
+        <location filename="../artisanlib/canvas.py" line="13062" />
+        <location filename="../artisanlib/canvas.py" line="13054" />
+        <location filename="../artisanlib/canvas.py" line="13039" />
+        <location filename="../artisanlib/canvas.py" line="13020" />
+        <location filename="../artisanlib/main.py" line="4308" />
+        <location filename="../artisanlib/mqttport.py" line="129" />
+        <location filename="../artisanlib/comm.py" line="1868" />
+        <location filename="../artisanlib/comm.py" line="1123" />
+        <location filename="../artisanlib/wsport.py" line="344" />
+        <location filename="../artisanlib/wsport.py" line="329" />
+        <location filename="../artisanlib/wsport.py" line="322" />
         <source>{} disconnected</source>
         <translation>{} bağlantı kesildi</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="27946" />
-        <location filename="../artisanlib/main.py" line="15668" />
-        <location filename="../artisanlib/main.py" line="14740" />
-        <location filename="../artisanlib/main.py" line="14716" />
-        <location filename="../artisanlib/main.py" line="13847" />
+        <location filename="../artisanlib/main.py" line="27949" />
+        <location filename="../artisanlib/main.py" line="15667" />
+        <location filename="../artisanlib/main.py" line="14738" />
+        <location filename="../artisanlib/main.py" line="14714" />
+        <location filename="../artisanlib/main.py" line="13845" />
         <location filename="../artisanlib/comparator.py" line="2073" />
         <source>Invalid artisan format</source>
         <translation>Hatalı Artisan formatı</translation>
@@ -15988,12 +15992,12 @@ Daha az düğüm: daha basit eğri ancak ayrıntı kaybı olabilir</translation>
     <message>
         <location filename="../artisanlib/pid_dialogs.py" line="1438" />
         <source>Load Ramp/Soak Table</source>
-        <translation>Yükleme Rampası/Islanma Tablosu</translation>
+        <translation>Ramp/Soak Tablosunu Yükle</translation>
     </message>
     <message>
         <location filename="../artisanlib/pid_dialogs.py" line="1546" />
         <source>Save Ramp/Soak Table</source>
-        <translation>Rampa/Soak Tablosunu Kaydet</translation>
+        <translation>Ramp/Soak Tablosunu Kaydet</translation>
     </message>
     <message>
         <location filename="../artisanlib/pid_dialogs.py" line="4497" />
@@ -16137,17 +16141,17 @@ Daha az düğüm: daha basit eğri ancak ayrıntı kaybı olabilir</translation>
         <location filename="../artisanlib/pid_dialogs.py" line="2495" />
         <location filename="../artisanlib/pid_dialogs.py" line="2489" />
         <source>STANDBY MODE</source>
-        <translation>Teneffüs sıygası</translation>
+        <translation>BEKLEME MODU</translation>
     </message>
     <message>
         <location filename="../artisanlib/pid_dialogs.py" line="2571" />
         <source>The rampsoak-mode tells how to start and end the ramp/soak</source>
-        <translation>Yumuşatmak rampa mod nasıl yumuşatmak/rampayı açıp kapanmasını anlatıyor</translation>
+        <translation>Ramp/Soak modu, ramp/soak'un nasıl başlayıp biteceğini belirler</translation>
     </message>
     <message>
         <location filename="../artisanlib/pid_dialogs.py" line="2572" />
         <source>Your rampsoak mode in this pid is:</source>
-        <translation>Yumuşatmak rampa mod bu pid de:</translation>
+        <translation>Bu PID'deki ramp/soak modunuz:</translation>
     </message>
     <message>
         <location filename="../artisanlib/pid_dialogs.py" line="2573" />
@@ -16157,24 +16161,24 @@ Daha az düğüm: daha basit eğri ancak ayrıntı kaybı olabilir</translation>
     <message>
         <location filename="../artisanlib/pid_dialogs.py" line="2575" />
         <source>Start to run from PV value: {0}</source>
-        <translation>PV değer: {0} den start</translation>
+        <translation>PV değerinden çalışmaya başla: {0}</translation>
     </message>
     <message>
         <location filename="../artisanlib/pid_dialogs.py" line="2576" />
         <source>End output status at the end of ramp/soak: {0}</source>
-        <translation>Yumuşatmak rampası çıktı statü: {0}</translation>
+        <translation>Ramp/soak sonunda çıkış durumu: {0}</translation>
     </message>
     <message>
         <location filename="../artisanlib/pid_dialogs.py" line="2577" />
         <source>Output status while ramp/soak operation set to OFF: {0}</source>
-        <translation>Yumuşatmak rampası kapanınça çıktı statü {0}</translation>
+        <translation>Ramp/soak KAPALI iken çıkış durumu: {0}</translation>
     </message>
     <message>
         <location filename="../artisanlib/pid_dialogs.py" line="2578" />
         <source>
 Repeat Operation at the end: {0}</source>
         <translation>
-Komando sondan tekrarlamak: {0}</translation>
+Sonunda işlemi tekrarla: {0}</translation>
     </message>
     <message>
         <location filename="../artisanlib/pid_dialogs.py" line="2580" />
@@ -16184,28 +16188,28 @@ Komando sondan tekrarlamak: {0}</translation>
     <message>
         <location filename="../artisanlib/pid_dialogs.py" line="2581" />
         <source>If you need to change it, change it now and come back later</source>
-        <translation>Değişmesini istersen şimdi değiştir ve sonra geri dön</translation>
+        <translation>Değiştirmeniz gerekirse şimdi değiştirin, sonra geri dönün</translation>
     </message>
     <message>
         <location filename="../artisanlib/pid_dialogs.py" line="2582" />
         <source>Use the Parameter Loader Software by Fuji if you need to
 
 </source>
-        <translation>Istersen Fujiden parametre kaydet eden programı kullan
+        <translation>Gerekirse Fuji'nin Parametre Yükleyici yazılımını kullanın
 
 </translation>
     </message>
     <message>
         <location filename="../artisanlib/pid_dialogs.py" line="2583" />
         <source>Continue?</source>
-        <translation>Devam?</translation>
+        <translation>Devam edilsin mi?</translation>
     </message>
     <message>
         <location filename="../artisanlib/pid_dialogs.py" line="4696" />
         <location filename="../artisanlib/pid_dialogs.py" line="4526" />
         <location filename="../artisanlib/pid_dialogs.py" line="2591" />
         <source>Ramp Soak start-end mode</source>
-        <translation>Yumuşatmak rampası start-son mod</translation>
+        <translation>Ramp/Soak başlangıç-bitiş modu</translation>
     </message>
     <message>
         <location filename="../artisanlib/pid_dialogs.py" line="3478" />
@@ -16225,7 +16229,7 @@ Komando sondan tekrarlamak: {0}</translation>
     <message>
         <location filename="../artisanlib/pid_dialogs.py" line="3782" />
         <source>Current sv = {0}. Change now to sv = {1}?</source>
-        <translation>Aktüel sv = {0}. şimdi sv = {1} değişsinmi?</translation>
+        <translation>Mevcut SV = {0}. Şimdi SV = {1} olarak değiştirilsin mi?</translation>
     </message>
     <message>
         <location filename="../artisanlib/pid_dialogs.py" line="3869" />
@@ -16236,248 +16240,248 @@ Komando sondan tekrarlamak: {0}</translation>
     <message>
         <location filename="../artisanlib/pid_dialogs.py" line="3868" />
         <source>Current pid = {0}. Change now to pid ={1}?</source>
-        <translation>Aktüel pid = {0}. şimdi pid = {1} değişsinmi?</translation>
+        <translation>Mevcut PID = {0}. Şimdi PID = {1} olarak değiştirilsin mi?</translation>
     </message>
     <message>
-        <location filename="../artisanlib/comm.py" line="4002" />
+        <location filename="../artisanlib/comm.py" line="4019" />
         <source>Phidget Temperature Sensor IR attached</source>
         <translation>Phidget Sıcaklık Sensörü IR takılı</translation>
     </message>
     <message>
-        <location filename="../artisanlib/comm.py" line="4005" />
+        <location filename="../artisanlib/comm.py" line="4022" />
         <source>Phidget Temperature Sensor 1-input attached</source>
         <translation>Phidget Sıcaklık Sensörü 1 girişi takılı</translation>
     </message>
     <message>
-        <location filename="../artisanlib/comm.py" line="4008" />
+        <location filename="../artisanlib/comm.py" line="4025" />
         <source>Phidget Isolated Thermocouple 1-input attached</source>
         <translation>Phidget İzole Termokupl 1-giriş ekli</translation>
     </message>
     <message>
-        <location filename="../artisanlib/comm.py" line="4014" />
+        <location filename="../artisanlib/comm.py" line="4031" />
         <source>Phidget VINT RTD 1-input attached</source>
         <translation>Phidget VINT RTD 1 girişi eklendi</translation>
     </message>
     <message>
-        <location filename="../artisanlib/comm.py" line="4026" />
+        <location filename="../artisanlib/comm.py" line="4043" />
         <source>Phidget Temperature Sensor IR detached</source>
         <translation>Phidget Sıcaklık Sensörü IR ayrılmış</translation>
     </message>
     <message>
-        <location filename="../artisanlib/comm.py" line="4028" />
+        <location filename="../artisanlib/comm.py" line="4045" />
         <source>Phidget Temperature Sensor 1-input detached</source>
-        <translation>Phidget Sıcaklık Sensörü 1 girişli müstakil</translation>
+        <translation>Phidget Sıcaklık Sensörü 1 girişli çıkarıldı</translation>
     </message>
     <message>
-        <location filename="../artisanlib/comm.py" line="4030" />
+        <location filename="../artisanlib/comm.py" line="4047" />
         <source>Phidget Isolated Thermocouple 1-input detached</source>
-        <translation>Phidget Yalıtılmış Termokupl 1 girişli müstakil</translation>
+        <translation>Phidget Yalıtılmış Termokupl 1 girişli çıkarıldı</translation>
     </message>
     <message>
-        <location filename="../artisanlib/comm.py" line="4032" />
+        <location filename="../artisanlib/comm.py" line="4049" />
         <source>Phidget VINT RTD 1-input detached</source>
         <translation>Phidget VINT RTD 1 girişli ayrılmış</translation>
     </message>
     <message>
-        <location filename="../artisanlib/comm.py" line="4319" />
+        <location filename="../artisanlib/comm.py" line="4337" />
         <source>Phidget Temperature Sensor 4-input attached</source>
         <translation>Phidget Sıcaklık Sensörü 4 girişli ekli</translation>
     </message>
     <message>
-        <location filename="../artisanlib/comm.py" line="4330" />
+        <location filename="../artisanlib/comm.py" line="4348" />
         <source>Phidget Temperature Sensor 4-input detached</source>
-        <translation>Phidget Sıcaklık Sensörü 4 girişli müstakil</translation>
+        <translation>Phidget Sıcaklık Sensörü 4 girişli çıkarıldı</translation>
     </message>
     <message>
-        <location filename="../artisanlib/comm.py" line="4629" />
+        <location filename="../artisanlib/comm.py" line="4648" />
         <source>Phidget 1046 attached</source>
         <translation>Phidget 1046 eklendi</translation>
     </message>
     <message>
-        <location filename="../artisanlib/comm.py" line="4631" />
+        <location filename="../artisanlib/comm.py" line="4650" />
         <source>Phidget DAQ1500 attached</source>
         <translation>Phidget DAQ1500 takılı</translation>
     </message>
     <message>
-        <location filename="../artisanlib/comm.py" line="4643" />
+        <location filename="../artisanlib/comm.py" line="4662" />
         <source>Phidget 1046 detached</source>
-        <translation>Phidget 1046 müstakil</translation>
+        <translation>Phidget 1046 çıkarıldı</translation>
     </message>
     <message>
-        <location filename="../artisanlib/comm.py" line="4645" />
+        <location filename="../artisanlib/comm.py" line="4664" />
         <source>Phidget DAQ1500 detached</source>
-        <translation>Phidget DAQ1500 bağımsız</translation>
+        <translation>Phidget DAQ1500 çıkarıldı</translation>
     </message>
     <message>
-        <location filename="../artisanlib/comm.py" line="6326" />
+        <location filename="../artisanlib/comm.py" line="6347" />
         <source>Phidget IO 2/2/2 attached</source>
         <translation>Phidget IO 2/2/2 takılı</translation>
     </message>
     <message>
-        <location filename="../artisanlib/comm.py" line="6328" />
+        <location filename="../artisanlib/comm.py" line="6349" />
         <source>Phidget IO 6/6/6 attached</source>
-        <translation>Phidget GÇ 6/6/6 takılı</translation>
+        <translation>Phidget IO 6/6/6 takılı</translation>
     </message>
     <message>
-        <location filename="../artisanlib/comm.py" line="6330" />
+        <location filename="../artisanlib/comm.py" line="6351" />
         <source>Phidget IO 8/8/8 attached</source>
         <translation>Phidget IO 8/8/8 ekli</translation>
     </message>
     <message>
-        <location filename="../artisanlib/comm.py" line="6332" />
+        <location filename="../artisanlib/comm.py" line="6353" />
         <source>Phidget DAQ1000 attached</source>
         <translation>Phidget DAQ1000 takılı</translation>
     </message>
     <message>
-        <location filename="../artisanlib/comm.py" line="6334" />
+        <location filename="../artisanlib/comm.py" line="6355" />
         <source>Phidget DAQ1200 attached</source>
         <translation>Phidget DAQ1200 eklendi</translation>
     </message>
     <message>
-        <location filename="../artisanlib/comm.py" line="6336" />
+        <location filename="../artisanlib/comm.py" line="6357" />
         <source>Phidget DAQ1300 attached</source>
         <translation>Phidget DAQ1300 eklendi</translation>
     </message>
     <message>
-        <location filename="../artisanlib/comm.py" line="6338" />
+        <location filename="../artisanlib/comm.py" line="6359" />
         <source>Phidget DAQ1301 attached</source>
         <translation>Phidget DAQ1301 eklendi</translation>
     </message>
     <message>
-        <location filename="../artisanlib/comm.py" line="6340" />
+        <location filename="../artisanlib/comm.py" line="6361" />
         <source>Phidget DAQ1400 attached</source>
         <translation>Phidget DAQ1400 takılı</translation>
     </message>
     <message>
-        <location filename="../artisanlib/comm.py" line="6342" />
+        <location filename="../artisanlib/comm.py" line="6363" />
         <source>Phidget VCP1000 attached</source>
         <translation>Phidget VCP1000 takılı</translation>
     </message>
     <message>
-        <location filename="../artisanlib/comm.py" line="6344" />
+        <location filename="../artisanlib/comm.py" line="6365" />
         <source>Phidget VCP1001 attached</source>
         <translation>Phidget VCP1001 eklendi</translation>
     </message>
     <message>
-        <location filename="../artisanlib/comm.py" line="6346" />
+        <location filename="../artisanlib/comm.py" line="6367" />
         <source>Phidget VCP1002 attached</source>
         <translation>Phidget VCP1002 eklendi</translation>
     </message>
     <message>
-        <location filename="../artisanlib/comm.py" line="6348" />
+        <location filename="../artisanlib/comm.py" line="6369" />
         <source>Phidget IO attached</source>
-        <translation>Phidget GÇ eklendi</translation>
+        <translation>Phidget IO takıldı</translation>
     </message>
     <message>
-        <location filename="../artisanlib/comm.py" line="6360" />
+        <location filename="../artisanlib/comm.py" line="6381" />
         <source>Phidget IO 2/2/2 detached</source>
-        <translation>Phidget IO 2/2/2 bağımsız</translation>
+        <translation>Phidget IO 2/2/2 çıkarıldı</translation>
     </message>
     <message>
-        <location filename="../artisanlib/comm.py" line="6362" />
+        <location filename="../artisanlib/comm.py" line="6383" />
         <source>Phidget IO 6/6/6 detached</source>
         <translation>Phidget IO 6/6/6 ayrılmış</translation>
     </message>
     <message>
-        <location filename="../artisanlib/comm.py" line="6364" />
+        <location filename="../artisanlib/comm.py" line="6385" />
         <source>Phidget IO 8/8/8 detached</source>
-        <translation>Phidget IO 8/8/8 bağımsız</translation>
+        <translation>Phidget IO 8/8/8 çıkarıldı</translation>
     </message>
     <message>
-        <location filename="../artisanlib/comm.py" line="6366" />
+        <location filename="../artisanlib/comm.py" line="6387" />
         <source>Phidget DAQ1000 detached</source>
-        <translation>Phidget DAQ1000 bağımsız</translation>
+        <translation>Phidget DAQ1000 çıkarıldı</translation>
     </message>
     <message>
-        <location filename="../artisanlib/comm.py" line="6368" />
+        <location filename="../artisanlib/comm.py" line="6389" />
         <source>Phidget DAQ1200 detached</source>
         <translation>Phidget DAQ1200 ayrıldı</translation>
     </message>
     <message>
-        <location filename="../artisanlib/comm.py" line="6370" />
+        <location filename="../artisanlib/comm.py" line="6391" />
         <source>Phidget DAQ1300 detached</source>
         <translation>Phidget DAQ1300 ayrıldı</translation>
     </message>
     <message>
-        <location filename="../artisanlib/comm.py" line="6372" />
+        <location filename="../artisanlib/comm.py" line="6393" />
         <source>Phidget DAQ1301 detached</source>
         <translation>Phidget DAQ1301 ayrıldı</translation>
     </message>
     <message>
-        <location filename="../artisanlib/comm.py" line="6374" />
+        <location filename="../artisanlib/comm.py" line="6395" />
         <source>Phidget DAQ1400 detached</source>
-        <translation>Phidget DAQ1400 bağımsız</translation>
+        <translation>Phidget DAQ1400 çıkarıldı</translation>
     </message>
     <message>
-        <location filename="../artisanlib/comm.py" line="6376" />
+        <location filename="../artisanlib/comm.py" line="6397" />
         <source>Phidget VCP1000 detached</source>
-        <translation>Phidget VCP1000 bağımsız</translation>
+        <translation>Phidget VCP1000 çıkarıldı</translation>
     </message>
     <message>
-        <location filename="../artisanlib/comm.py" line="6378" />
+        <location filename="../artisanlib/comm.py" line="6399" />
         <source>Phidget VCP1001 detached</source>
         <translation>Phidget VCP1001 ayrılmış</translation>
     </message>
     <message>
-        <location filename="../artisanlib/comm.py" line="6380" />
+        <location filename="../artisanlib/comm.py" line="6401" />
         <source>Phidget VCP1002 detached</source>
-        <translation>Phidget VCP1002 bağımsız</translation>
+        <translation>Phidget VCP1002 çıkarıldı</translation>
     </message>
     <message>
-        <location filename="../artisanlib/comm.py" line="6382" />
+        <location filename="../artisanlib/comm.py" line="6403" />
         <source>Phidget IO detached</source>
         <translation>Phidget IO ayrılmış</translation>
     </message>
     <message>
-        <location filename="../artisanlib/comm.py" line="6687" />
+        <location filename="../artisanlib/comm.py" line="6708" />
         <source>Yocto Thermocouple attached</source>
         <translation>Yocto termokupl takılı</translation>
     </message>
     <message>
-        <location filename="../artisanlib/comm.py" line="6689" />
+        <location filename="../artisanlib/comm.py" line="6710" />
         <source>Yocto IR attached</source>
         <translation>Yocto IR eklendi</translation>
     </message>
     <message>
-        <location filename="../artisanlib/comm.py" line="6746" />
+        <location filename="../artisanlib/comm.py" line="6767" />
         <source>Yocto PT100 attached</source>
         <translation>Yocto PT100 takılı</translation>
     </message>
     <message>
-        <location filename="../artisanlib/comm.py" line="6847" />
-        <location filename="../artisanlib/comm.py" line="6785" />
+        <location filename="../artisanlib/comm.py" line="6868" />
+        <location filename="../artisanlib/comm.py" line="6806" />
         <source>Yocto Sensor attached</source>
         <translation>Yocto Sensörü takılı</translation>
     </message>
     <message>
-        <location filename="../artisanlib/comm.py" line="6791" />
+        <location filename="../artisanlib/comm.py" line="6812" />
         <source>Yocto Watt Power attached</source>
         <translation>Yocto Watt Gücü takılı</translation>
     </message>
     <message>
-        <location filename="../artisanlib/comm.py" line="6797" />
+        <location filename="../artisanlib/comm.py" line="6818" />
         <source>Yocto Watt Energy attached</source>
         <translation>Yocto Watt Enerji eklendi</translation>
     </message>
     <message>
-        <location filename="../artisanlib/comm.py" line="6814" />
+        <location filename="../artisanlib/comm.py" line="6835" />
         <source>Yocto Watt Voltage attached</source>
         <translation>Yocto Watt Gerilim eklendi</translation>
     </message>
     <message>
-        <location filename="../artisanlib/comm.py" line="6831" />
+        <location filename="../artisanlib/comm.py" line="6852" />
         <source>Yocto Watt Current attached</source>
         <translation>Yocto Watt Akımı eklendi</translation>
     </message>
     <message>
-        <location filename="../artisanlib/comm.py" line="7116" />
+        <location filename="../artisanlib/comm.py" line="7137" />
         <source>TC4 initialized</source>
         <translation>TC4 başlatıldı</translation>
     </message>
     <message>
         <location filename="../artisanlib/autosave.py" line="217" />
         <source>Autosave ON. Prefix: {0}</source>
-        <translation>Otomatik kaydetmek aç. Prefix: {0}</translation>
+        <translation>Otomatik kaydetme AÇIK. Önek: {0}</translation>
     </message>
     <message>
         <location filename="../artisanlib/autosave.py" line="222" />
@@ -16502,12 +16506,12 @@ DİKKAT: Kaydedilen veriler onay alınmadan silinecektir.</translation>
         <location filename="../artisanlib/statistics.py" line="699" />
         <location filename="../artisanlib/events.py" line="3184" />
         <source>Event Button table copied to clipboard</source>
-        <translation>Etkinlik Düğmesi tablosu panoya kopyalandı</translation>
+        <translation>Olay Düğmesi tablosu panoya kopyalandı</translation>
     </message>
     <message>
         <location filename="../artisanlib/events.py" line="3954" />
         <source>Event configuration saved</source>
-        <translation>Olay konfigürasyonu kaydet edildi</translation>
+        <translation>Olay yapılandırması kaydedildi</translation>
     </message>
     <message>
         <location filename="../artisanlib/events.py" line="3968" />
@@ -16517,35 +16521,35 @@ DİKKAT: Kaydedilen veriler onay alınmadan silinecektir.</translation>
     <message>
         <location filename="../artisanlib/ports.py" line="2117" />
         <source>Serial Port Settings: {0}, {1}, {2}, {3}, {4}, {5}</source>
-        <translation>Serial koneksiyon ayarlar: {0}, {1}, {2}, {3}, {4}, {5}</translation>
+        <translation>Seri port ayarları: {0}, {1}, {2}, {3}, {4}, {5}</translation>
     </message>
     <message>
         <location filename="../artisanlib/curves.py" line="304" />
-        <location filename="../artisanlib/roast_properties.py" line="4856" />
-        <location filename="../artisanlib/roast_properties.py" line="3913" />
-        <location filename="../artisanlib/roast_properties.py" line="2829" />
+        <location filename="../artisanlib/roast_properties.py" line="4858" />
+        <location filename="../artisanlib/roast_properties.py" line="3915" />
+        <location filename="../artisanlib/roast_properties.py" line="2831" />
         <location filename="../artisanlib/background.py" line="1172" />
         <location filename="../artisanlib/background.py" line="657" />
         <source>Data table copied to clipboard</source>
-        <translation>Panoya kopyalanan veri tablosu</translation>
+        <translation>Veri tablosu panoya kopyalandı</translation>
     </message>
     <message>
         <location filename="../artisanlib/background.py" line="694" />
         <source>Playback Events set ON</source>
-        <translation>Oynatma Etkinlikleri AÇIK olarak ayarlandı</translation>
+        <translation>Oynatma Olayları AÇIK olarak ayarlandı</translation>
     </message>
     <message>
         <location filename="../artisanlib/background.py" line="757" />
         <source>Playback DROP set ON</source>
-        <translation>Oynatma BIRAKMA AÇIK olarak ayarlandı</translation>
+        <translation>DROP oynatma AÇIK</translation>
     </message>
     <message>
         <location filename="../artisanlib/background.py" line="778" />
         <source>Playback Aid set ON at {0} secs</source>
-        <translation>Geri vermek yardımı açık {0} sanye sonra</translation>
+        <translation>Oynatma yardımı {0} sn sonra AÇIK</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="12616" />
+        <location filename="../artisanlib/main.py" line="12615" />
         <location filename="../artisanlib/background.py" line="899" />
         <source>Load Background Roast Template</source>
         <translation>Arka Plan Kavurma Şablonunu Yükle</translation>
@@ -16553,74 +16557,74 @@ DİKKAT: Kaydedilen veriler onay alınmadan silinecektir.</translation>
     <message>
         <location filename="../artisanlib/background.py" line="902" />
         <source>Reading template profile...</source>
-        <translation>Şablon profilini okuyorsunuz...</translation>
+        <translation>Şablon profili okunuyor...</translation>
     </message>
     <message>
-        <location filename="../artisanlib/roast_properties.py" line="4914" />
+        <location filename="../artisanlib/roast_properties.py" line="4916" />
         <location filename="../artisanlib/background.py" line="1177" />
         <source>Event table copied to clipboard</source>
         <translation>Olay tablosu panoya kopyalandı</translation>
     </message>
     <message>
-        <location filename="../artisanlib/mqttport.py" line="221" />
+        <location filename="../artisanlib/mqttport.py" line="223" />
         <source>Error: Failed to store MQTT password</source>
         <translation>Hata: MQTT şifresi kaydedilemedi.</translation>
     </message>
     <message>
-        <location filename="../artisanlib/mqttport.py" line="239" />
-        <location filename="../artisanlib/mqttport.py" line="232" />
+        <location filename="../artisanlib/mqttport.py" line="241" />
+        <location filename="../artisanlib/mqttport.py" line="234" />
         <source>Error: failed to retrieve MQTT password</source>
         <translation>Hata: MQTT şifresi alınamadı</translation>
     </message>
     <message>
-        <location filename="../artisanlib/mqttport.py" line="250" />
+        <location filename="../artisanlib/mqttport.py" line="252" />
         <source>Error: failed to clear MQTT password</source>
         <translation>Hata: MQTT şifresi temizlenemedi.</translation>
     </message>
     <message>
-        <location filename="../artisanlib/roast_properties.py" line="4055" />
+        <location filename="../artisanlib/roast_properties.py" line="4057" />
         <source>The 0% value must be less than the 100% value.</source>
         <translation>%0 değeri, %100 değerinden küçük olmalıdır.</translation>
     </message>
     <message>
-        <location filename="../artisanlib/roast_properties.py" line="4994" />
-        <location filename="../artisanlib/roast_properties.py" line="4990" />
+        <location filename="../artisanlib/roast_properties.py" line="4996" />
+        <location filename="../artisanlib/roast_properties.py" line="4992" />
         <source>Alarms from events #{0} created</source>
-        <translation>Oluşturulan {0} numaralı etkinliklerden alarmlar</translation>
+        <translation>Oluşturulan {0} numaralı olaylardan alarmlar</translation>
     </message>
     <message>
-        <location filename="../artisanlib/roast_properties.py" line="5071" />
-        <location filename="../artisanlib/roast_properties.py" line="4997" />
+        <location filename="../artisanlib/roast_properties.py" line="5073" />
+        <location filename="../artisanlib/roast_properties.py" line="4999" />
         <source>No events found</source>
         <translation>Olaylar yok</translation>
     </message>
     <message>
-        <location filename="../artisanlib/roast_properties.py" line="5037" />
+        <location filename="../artisanlib/roast_properties.py" line="5039" />
         <source>Event #{0} added</source>
         <translation>Olay #{0} eklendi</translation>
     </message>
     <message>
-        <location filename="../artisanlib/roast_properties.py" line="5040" />
+        <location filename="../artisanlib/roast_properties.py" line="5042" />
         <source>No profile found</source>
         <translation>Profil bulunmadı</translation>
     </message>
     <message>
-        <location filename="../artisanlib/roast_properties.py" line="5056" />
+        <location filename="../artisanlib/roast_properties.py" line="5058" />
         <source> Events #{0} deleted</source>
-        <translation> {0} numaralı etkinlikler silindi</translation>
+        <translation> {0} numaralı olaylar silindi</translation>
     </message>
     <message>
-        <location filename="../artisanlib/roast_properties.py" line="5059" />
+        <location filename="../artisanlib/roast_properties.py" line="5061" />
         <source> Event #{0} deleted</source>
         <translation> Olay #{0} silindi</translation>
     </message>
     <message>
-        <location filename="../artisanlib/roast_properties.py" line="5923" />
+        <location filename="../artisanlib/roast_properties.py" line="5925" />
         <source>Roast properties updated but profile not saved to disk</source>
-        <translation>Kavurma tercihleri yenileşti ama profiler kaydetmek olmadı</translation>
+        <translation>Kavurma özellikleri güncellendi ancak profil diske kaydedilemedi</translation>
     </message>
     <message>
-        <location filename="../artisanlib/dialogs.py" line="1586" />
+        <location filename="../artisanlib/dialogs.py" line="1588" />
         <location filename="../artisanlib/platformdlg.py" line="114" />
         <source>unoffical build</source>
         <translation>resmi olmayan sürüm</translation>
@@ -16628,27 +16632,27 @@ DİKKAT: Kaydedilen veriler onay alınmadan silinecektir.</translation>
     <message>
         <location filename="../artisanlib/phases.py" line="385" />
         <source>Phases changed to {0} default: {1}</source>
-        <translation>Dönemler {0} ilk ayarlara: {1} değişti</translation>
+        <translation>Aşamalar {0} varsayılanına değişti: {1}</translation>
     </message>
     <message>
-        <location filename="../artisanlib/dashboard.py" line="1485" />
+        <location filename="../artisanlib/dashboard.py" line="1503" />
         <source>Load roast template</source>
-        <translation>Kızartma şablonunu yükle</translation>
+        <translation>Kavurma şablonunu yükle</translation>
     </message>
     <message>
-        <location filename="../artisanlib/modbusport.py" line="278" />
+        <location filename="../artisanlib/modbusport.py" line="281" />
         <source>MODBUS disconnected</source>
         <translation>MODBUS bağlantısı kesildi</translation>
     </message>
     <message>
-        <location filename="../artisanlib/modbusport.py" line="376" />
+        <location filename="../artisanlib/modbusport.py" line="379" />
         <source>Connected via MODBUS</source>
         <translation>MODBUS üzerinden bağlandı</translation>
     </message>
     <message>
         <location filename="../artisanlib/designer.py" line="403" />
         <source>Not enough time points for an ET curviness of {0}. Set curviness to {1}</source>
-        <translation>ET {0} kavisi icin yeterli kadar zaman noktalar yok . Kavisini {1} tak</translation>
+        <translation>ET eğriliği {0} için yeterli zaman noktası yok. Eğrilik {1} olarak ayarlandı</translation>
     </message>
     <message>
         <location filename="../artisanlib/designer.py" line="724" />
@@ -16662,23 +16666,23 @@ DİKKAT: Kaydedilen veriler onay alınmadan silinecektir.</translation>
     <message>
         <location filename="../artisanlib/designer.py" line="413" />
         <source>Not enough time points for an BT curviness of {0}. Set curviness to {1}</source>
-        <translation>BT {0} kavisi icin yeterli kadar zaman noktalar yok . Kavisini {1} tak</translation>
+        <translation>BT eğriliği {0} için yeterli zaman noktası yok. Eğrilik {1} olarak ayarlandı</translation>
     </message>
     <message>
         <location filename="../artisanlib/designer.py" line="432" />
         <source>Incorrect time format. Please recheck {0} time</source>
-        <translation>Hatalı süre şekili. Lütfen {0} süre kontrol et</translation>
+        <translation>Yanlış zaman biçimi. Lütfen {0} süresini kontrol edin</translation>
     </message>
     <message>
         <location filename="../artisanlib/designer.py" line="723" />
         <location filename="../artisanlib/designer.py" line="437" />
         <source>Times need to be in ascending order. Please recheck {0} time</source>
-        <translation>Süre yükselen şekilde lazım. Lütfen {0} süre kontrol et</translation>
+        <translation>Zamanlar artan sırada olmalı. Lütfen {0} süresini kontrol edin</translation>
     </message>
     <message>
         <location filename="../artisanlib/designer.py" line="676" />
         <source>Designer has been reset</source>
-        <translation>Designer ilk ayarlarnan başladı</translation>
+        <translation>Designer sıfırlandı</translation>
     </message>
     <message>
         <location filename="../artisanlib/pid_control.py" line="682" />
@@ -16696,7 +16700,7 @@ DİKKAT: Kaydedilen veriler onay alınmadan silinecektir.</translation>
         <location filename="../artisanlib/pid_control.py" line="687" />
         <location filename="../artisanlib/pid_control.py" line="673" />
         <source>RS on HOLD</source>
-        <translation>RS teneffüsde</translation>
+        <translation>RS beklemede</translation>
     </message>
     <message>
         <location filename="../artisanlib/pid_control.py" line="778" />
@@ -16711,53 +16715,53 @@ DİKKAT: Kaydedilen veriler onay alınmadan silinecektir.</translation>
     <message>
         <location filename="../artisanlib/pid_control.py" line="856" />
         <source>SV{0} changed from {1} to {2})</source>
-        <translation>SV{0} {1} to {2}) değişti</translation>
+        <translation>SV{0}, {1} değerinden {2} değerine değişti)</translation>
     </message>
     <message>
         <location filename="../artisanlib/pid_control.py" line="866" />
         <source>Unable to set sv{0}</source>
-        <translation>sv{0} değişmesi olmıyor</translation>
+        <translation>sv{0} ayarlanamadı</translation>
     </message>
     <message>
         <location filename="../artisanlib/pid_control.py" line="878" />
         <source>SV changed from {0} to {1}</source>
-        <translation>SV {0} {1} değişti</translation>
+        <translation>SV {0} değerinden {1} değerine değişti</translation>
     </message>
     <message>
         <location filename="../artisanlib/pid_control.py" line="888" />
         <source>Unable to set sv</source>
-        <translation>SV değişmesi olmıyor</translation>
+        <translation>SV ayarlanamadı</translation>
     </message>
     <message>
         <location filename="../artisanlib/pid_control.py" line="890" />
         <source>Unable to set new sv</source>
-        <translation>SV yeni değişmesi olmıyor</translation>
+        <translation>Yeni SV ayarlanamadı</translation>
     </message>
     <message>
-        <location filename="../artisanlib/pid_control.py" line="1567" />
+        <location filename="../artisanlib/pid_control.py" line="1570" />
         <source>PID turned on</source>
         <translation>PID açık</translation>
     </message>
     <message>
-        <location filename="../artisanlib/pid_control.py" line="1600" />
+        <location filename="../artisanlib/pid_control.py" line="1608" />
         <source>PID OFF</source>
         <translation>PID KAPALI</translation>
     </message>
     <message>
-        <location filename="../artisanlib/pid_control.py" line="1634" />
+        <location filename="../artisanlib/pid_control.py" line="1642" />
         <source>PID turned off</source>
         <translation>PID kapalı</translation>
     </message>
     <message>
-        <location filename="../artisanlib/pid_control.py" line="1722" />
+        <location filename="../artisanlib/pid_control.py" line="1734" />
         <source>Ramp/Soak pattern finished</source>
-        <translation>Rampa/Soak modeli tamamlandı</translation>
+        <translation>Ramp/Soak deseni tamamlandı</translation>
     </message>
     <message>
-        <location filename="../artisanlib/pid_control.py" line="1999" />
+        <location filename="../artisanlib/pid_control.py" line="2023" />
+        <location filename="../artisanlib/pid_control.py" line="2008" />
         <location filename="../artisanlib/pid_control.py" line="1987" />
-        <location filename="../artisanlib/pid_control.py" line="1966" />
-        <location filename="../artisanlib/pid_control.py" line="1960" />
+        <location filename="../artisanlib/pid_control.py" line="1981" />
         <source>p-i-d values updated</source>
         <translation>p-i-d değerleri güncellendi</translation>
     </message>
@@ -16772,13 +16776,13 @@ DİKKAT: Kaydedilen veriler onay alınmadan silinecektir.</translation>
         <translation>Sıkı bir örnekleme aralığı, bazı makinelerde kararsızlığa neden olabilir. En az 1 sn öneriyoruz.</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="27752" />
+        <location filename="../artisanlib/main.py" line="27755" />
         <location filename="../artisanlib/curves.py" line="1888" />
         <source>Incompatible variables found in {}</source>
         <translation>Uyumsuz değişkenler {} içinde bulundu.</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="27753" />
+        <location filename="../artisanlib/main.py" line="27756" />
         <location filename="../artisanlib/curves.py" line="1889" />
         <source>Assignment problem</source>
         <translation>atama sorunu</translation>
@@ -16796,12 +16800,12 @@ DİKKAT: Kaydedilen veriler onay alınmadan silinecektir.</translation>
     <message>
         <location filename="../artisanlib/curves.py" line="2441" />
         <source>Sound turned ON</source>
-        <translation>Tonlar kapanık</translation>
+        <translation>Ses AÇILDI</translation>
     </message>
     <message>
         <location filename="../artisanlib/curves.py" line="2445" />
         <source>Sound turned OFF</source>
-        <translation>Tonlar açık</translation>
+        <translation>Ses KAPATILDI</translation>
     </message>
     <message>
         <location filename="../artisanlib/statistics.py" line="805" />
@@ -16824,244 +16828,244 @@ DİKKAT: Kaydedilen veriler onay alınmadan silinecektir.</translation>
         <translation>S7 bağlantısı başarısız oldu</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="5824" />
-        <location filename="../artisanlib/main.py" line="5631" />
-        <location filename="../artisanlib/dialogs.py" line="670" />
+        <location filename="../artisanlib/main.py" line="5823" />
+        <location filename="../artisanlib/main.py" line="5630" />
+        <location filename="../artisanlib/dialogs.py" line="671" />
         <source>Warning</source>
         <translation>Uyarı</translation>
     </message>
     <message>
-        <location filename="../artisanlib/dialogs.py" line="676" />
+        <location filename="../artisanlib/dialogs.py" line="677" />
         <source>Information</source>
         <translation>Bilgi</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="5801" />
-        <location filename="../artisanlib/dialogs.py" line="1135" />
+        <location filename="../artisanlib/main.py" line="5800" />
+        <location filename="../artisanlib/dialogs.py" line="1136" />
         <source>Port Configuration</source>
         <translation>Bağlantı Noktası Yapılandırması</translation>
     </message>
     <message>
-        <location filename="../artisanlib/dialogs.py" line="1138" />
+        <location filename="../artisanlib/dialogs.py" line="1139" />
         <source>Comm Port</source>
-        <translation>Comm koneksiyon</translation>
+        <translation>Comm Port</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="12621" />
-        <location filename="../artisanlib/alarms.py" line="691" />
+        <location filename="../artisanlib/main.py" line="12620" />
+        <location filename="../artisanlib/alarms.py" line="693" />
         <source>Load Alarms</source>
         <translation>Alarmları oku</translation>
     </message>
     <message>
-        <location filename="../artisanlib/alarms.py" line="735" />
+        <location filename="../artisanlib/alarms.py" line="737" />
         <source>Error loading alarm file</source>
         <translation>Alarm dosyası yüklenirken hata oluştu</translation>
     </message>
     <message>
-        <location filename="../artisanlib/alarms.py" line="741" />
+        <location filename="../artisanlib/alarms.py" line="743" />
         <source>Save Alarms</source>
         <translation>Alarmları kaydet</translation>
     </message>
     <message>
-        <location filename="../artisanlib/alarms.py" line="1235" />
+        <location filename="../artisanlib/alarms.py" line="1237" />
         <source>Alarm table copied to clipboard</source>
         <translation>Alarm tablosu panoya kopyalandı</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="374" />
-        <location filename="../artisanlib/main.py" line="356" />
+        <location filename="../artisanlib/main.py" line="378" />
+        <location filename="../artisanlib/main.py" line="360" />
         <source>URL open profile: {0}</source>
         <translation>URL açık profil: {0}</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="26436" />
-        <location filename="../artisanlib/main.py" line="26429" />
-        <location filename="../artisanlib/main.py" line="26423" />
-        <location filename="../artisanlib/main.py" line="26417" />
-        <location filename="../artisanlib/main.py" line="26411" />
-        <location filename="../artisanlib/main.py" line="26405" />
-        <location filename="../artisanlib/main.py" line="26399" />
-        <location filename="../artisanlib/main.py" line="26393" />
-        <location filename="../artisanlib/main.py" line="26387" />
-        <location filename="../artisanlib/main.py" line="26381" />
-        <location filename="../artisanlib/main.py" line="26375" />
-        <location filename="../artisanlib/main.py" line="26369" />
-        <location filename="../artisanlib/main.py" line="26363" />
-        <location filename="../artisanlib/main.py" line="26357" />
-        <location filename="../artisanlib/main.py" line="26351" />
-        <location filename="../artisanlib/main.py" line="26345" />
-        <location filename="../artisanlib/main.py" line="26137" />
-        <location filename="../artisanlib/main.py" line="26071" />
+        <location filename="../artisanlib/main.py" line="26439" />
+        <location filename="../artisanlib/main.py" line="26432" />
+        <location filename="../artisanlib/main.py" line="26426" />
+        <location filename="../artisanlib/main.py" line="26420" />
+        <location filename="../artisanlib/main.py" line="26414" />
+        <location filename="../artisanlib/main.py" line="26408" />
+        <location filename="../artisanlib/main.py" line="26402" />
+        <location filename="../artisanlib/main.py" line="26396" />
+        <location filename="../artisanlib/main.py" line="26390" />
+        <location filename="../artisanlib/main.py" line="26384" />
+        <location filename="../artisanlib/main.py" line="26378" />
+        <location filename="../artisanlib/main.py" line="26372" />
+        <location filename="../artisanlib/main.py" line="26366" />
+        <location filename="../artisanlib/main.py" line="26360" />
+        <location filename="../artisanlib/main.py" line="26354" />
+        <location filename="../artisanlib/main.py" line="26348" />
+        <location filename="../artisanlib/main.py" line="26140" />
+        <location filename="../artisanlib/main.py" line="26074" />
         <location filename="../artisanlib/main.py" line="17908" />
         <location filename="../artisanlib/main.py" line="17903" />
         <location filename="../artisanlib/main.py" line="17896" />
-        <location filename="../artisanlib/main.py" line="427" />
-        <location filename="../artisanlib/main.py" line="422" />
-        <location filename="../artisanlib/main.py" line="417" />
-        <location filename="../artisanlib/main.py" line="412" />
+        <location filename="../artisanlib/main.py" line="431" />
+        <location filename="../artisanlib/main.py" line="426" />
+        <location filename="../artisanlib/main.py" line="421" />
+        <location filename="../artisanlib/main.py" line="416" />
         <source>Import {}</source>
-        <translation>{} ithal etmek</translation>
+        <translation>{} içe aktar</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="11028" />
-        <location filename="../artisanlib/main.py" line="1007" />
+        <location filename="../artisanlib/main.py" line="11037" />
+        <location filename="../artisanlib/main.py" line="1005" />
         <source>follow on</source>
-        <translation>takip et</translation>
+        <translation>takip açık</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="11031" />
-        <location filename="../artisanlib/main.py" line="1009" />
+        <location filename="../artisanlib/main.py" line="11040" />
+        <location filename="../artisanlib/main.py" line="1007" />
         <source>follow off</source>
-        <translation>takip etmek</translation>
+        <translation>takip kapalı</translation>
     </message>
     <message>
         <location filename="../artisanlib/main.py" line="22212" />
         <location filename="../artisanlib/main.py" line="22173" />
-        <location filename="../artisanlib/main.py" line="2371" />
+        <location filename="../artisanlib/main.py" line="2369" />
         <source>Save Statistics</source>
         <translation>İstatistikleri Kaydet</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="3906" />
+        <location filename="../artisanlib/main.py" line="3904" />
         <source>Welcome to the artisanViewer!</source>
         <translation>ArtisanViewer'a hoş geldiniz!</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="3907" />
+        <location filename="../artisanlib/main.py" line="3905" />
         <source>This is a one time message to introduce you to the artisanViewer.</source>
         <translation>Bu, sizi artisanViewer ile tanıştırmak için gönderilen tek seferlik bir mesajdır.</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="3908" />
+        <location filename="../artisanlib/main.py" line="3906" />
         <source>The artisanViewer opens whenever a copy of artisan is already running.</source>
         <translation>ArtisanViewer, Artisan'ın bir kopyası zaten çalışıyor olduğunda açılır.</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="3909" />
+        <location filename="../artisanlib/main.py" line="3907" />
         <source>artisanViewer will preserve all your configuration settings when you exit so they will automatically be available the next time you start artisanViewer.</source>
         <translation>ArtisanViewer'dan çıktığınızda tüm yapılandırma ayarlarınız korunacak, böylece bir sonraki başlatışınızda bu ayarlar otomatik olarak kullanılabilir olacaktır.</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="3910" />
+        <location filename="../artisanlib/main.py" line="3908" />
         <source>Caution, the only way to share settings between artisan and artisanViewer is to explicitly save and load them using 'Help&gt;Save Settings' and 'Help&gt;Load Settings'.</source>
         <translation>Dikkat, Artisan ve ArtisanViewer arasında ayarları paylaşmanın tek yolu, 'Yardım &gt; Ayarları Kaydet' ve 'Yardım &gt; Ayarları Yükle' seçeneklerini kullanarak bunları açıkça kaydetmek ve yüklemektir.</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="3911" />
+        <location filename="../artisanlib/main.py" line="3909" />
         <source>Enjoy using artisanViewer,</source>
         <translation>ArtisanViewer'ı kullanmanın keyfini çıkarın.</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="3912" />
+        <location filename="../artisanlib/main.py" line="3910" />
         <source>The artisan team</source>
-        <translation>zanaatkâr ekibi</translation>
+        <translation>Artisan ekibi</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="3914" />
+        <location filename="../artisanlib/main.py" line="3912" />
         <source>One time message about artisanViewer</source>
         <translation>ArtisanViewer hakkında tek seferlik mesaj</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="4011" />
+        <location filename="../artisanlib/main.py" line="4009" />
         <source>Load background image</source>
         <translation>Arka plan resmini yükle</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="5563" />
+        <location filename="../artisanlib/main.py" line="5562" />
         <source>Configure for {0}?</source>
         <translation>{0} için yapılandırılsın mı?</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="5564" />
+        <location filename="../artisanlib/main.py" line="5563" />
         <source>Adjust Settings</source>
-        <translation>Ayarları Ayarla</translation>
+        <translation>Ayarları Düzenle</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="5603" />
+        <location filename="../artisanlib/main.py" line="5602" />
         <source>Ambient</source>
         <translation>Ortam</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="5604" />
+        <location filename="../artisanlib/main.py" line="5603" />
         <source>Elevation (MASL)</source>
         <translation>Yükseklik (MASL)</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="7662" />
-        <location filename="../artisanlib/main.py" line="5934" />
-        <location filename="../artisanlib/main.py" line="5666" />
-        <location filename="../artisanlib/main.py" line="5618" />
+        <location filename="../artisanlib/canvas.py" line="7671" />
+        <location filename="../artisanlib/main.py" line="5933" />
+        <location filename="../artisanlib/main.py" line="5665" />
+        <location filename="../artisanlib/main.py" line="5617" />
         <source>Action canceled</source>
-        <translation>Hareket etmeden vazgeçildi</translation>
+        <translation>İşlem iptal edildi</translation>
     </message>
     <message>
         <location filename="../artisanlib/devices.py" line="4812" />
         <location filename="../artisanlib/devices.py" line="4549" />
-        <location filename="../artisanlib/main.py" line="5821" />
-        <location filename="../artisanlib/main.py" line="5628" />
+        <location filename="../artisanlib/main.py" line="5820" />
+        <location filename="../artisanlib/main.py" line="5627" />
         <source>Bluetootooth access denied</source>
         <translation>Bluetooth erişimi reddedildi</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="5852" />
-        <location filename="../artisanlib/main.py" line="5829" />
+        <location filename="../artisanlib/main.py" line="5851" />
+        <location filename="../artisanlib/main.py" line="5828" />
+        <location filename="../artisanlib/main.py" line="5782" />
+        <location filename="../artisanlib/main.py" line="5758" />
+        <location filename="../artisanlib/main.py" line="5734" />
+        <location filename="../artisanlib/main.py" line="5709" />
+        <location filename="../artisanlib/main.py" line="5684" />
+        <source>Machine</source>
+        <translation>makine</translation>
+    </message>
+    <message>
         <location filename="../artisanlib/main.py" line="5783" />
         <location filename="../artisanlib/main.py" line="5759" />
         <location filename="../artisanlib/main.py" line="5735" />
         <location filename="../artisanlib/main.py" line="5710" />
         <location filename="../artisanlib/main.py" line="5685" />
-        <source>Machine</source>
-        <translation>makine</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/main.py" line="5784" />
-        <location filename="../artisanlib/main.py" line="5760" />
-        <location filename="../artisanlib/main.py" line="5736" />
-        <location filename="../artisanlib/main.py" line="5711" />
-        <location filename="../artisanlib/main.py" line="5686" />
         <source>Network name or IP address</source>
         <translation>Ağ adı veya IP adresi</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="5830" />
+        <location filename="../artisanlib/main.py" line="5829" />
         <source>Machine Capacity (kg)</source>
         <translation>Makina Kapasitesi (kg)</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="5908" />
+        <location filename="../artisanlib/main.py" line="5907" />
         <source>Energy loads configured for {0} {1}kg</source>
         <translation>{0} {1} kg için yapılandırılmış enerji yükleri</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="5909" />
+        <location filename="../artisanlib/main.py" line="5908" />
         <source>artisan configured for {0}</source>
-        <translation>{0} için yapılandırılmış zanaatkar</translation>
+        <translation>Artisan {0} için yapılandırıldı</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="5914" />
+        <location filename="../artisanlib/main.py" line="5913" />
         <source>Configured</source>
         <translation>Yapılandırılmış</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="25437" />
-        <location filename="../artisanlib/main.py" line="5985" />
+        <location filename="../artisanlib/main.py" line="25440" />
+        <location filename="../artisanlib/main.py" line="5984" />
         <source>Load theme {0}?</source>
         <translation>{0} teması yüklensin mi?</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="25444" />
-        <location filename="../artisanlib/main.py" line="5996" />
+        <location filename="../artisanlib/main.py" line="25447" />
+        <location filename="../artisanlib/main.py" line="5995" />
         <source>Loaded theme {0}</source>
         <translation>{0} teması yüklendi</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="6190" />
+        <location filename="../artisanlib/main.py" line="6195" />
         <source>Detected a color pair that may be hard to see: </source>
         <translation>Görmesi zor olabilecek bir renk çifti algılandı:</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="27943" />
-        <location filename="../artisanlib/main.py" line="27883" />
+        <location filename="../artisanlib/main.py" line="27946" />
+        <location filename="../artisanlib/main.py" line="27886" />
         <location filename="../artisanlib/main.py" line="6908" />
         <source>Simulator started @{}x</source>
         <translation>Simülatör @{}x'te başladı</translation>
@@ -17077,179 +17081,179 @@ DİKKAT: Kaydedilen veriler onay alınmadan silinecektir.</translation>
         <translation>süper kapalı</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="9296" />
+        <location filename="../artisanlib/main.py" line="9305" />
         <source>Failed to toggle ({})</source>
-        <translation />
+        <translation>Geçiş başarısız ({})</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="9317" />
+        <location filename="../artisanlib/main.py" line="9326" />
         <source>Pulse out of range (%d)</source>
         <translation>Nabız aralığın dışında (%d)</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="9610" />
+        <location filename="../artisanlib/main.py" line="9619" />
         <source>IO Command {}] unknown</source>
         <translation>IO Komutu {}] bilinmiyor</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="10131" />
+        <location filename="../artisanlib/main.py" line="10140" />
         <source>Alarms on</source>
         <translation>alarmlar açık</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="10134" />
+        <location filename="../artisanlib/main.py" line="10143" />
         <source>Alarms off</source>
         <translation>alarmlar kapalı</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="10143" />
+        <location filename="../artisanlib/main.py" line="10152" />
         <source>autoCHARGE on</source>
-        <translation>otomatik ŞARJ açık</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/main.py" line="10146" />
-        <source>autoCHARGE off</source>
-        <translation>otomatik ŞARJ kapalı</translation>
+        <translation>otomatik CHARGE açık</translation>
     </message>
     <message>
         <location filename="../artisanlib/main.py" line="10155" />
+        <source>autoCHARGE off</source>
+        <translation>otomatik CHARGE kapalı</translation>
+    </message>
+    <message>
+        <location filename="../artisanlib/main.py" line="10164" />
         <source>autoDROP on</source>
         <translation>autoDROP açık</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="10158" />
+        <location filename="../artisanlib/main.py" line="10167" />
         <source>autoDROP off</source>
         <translation>autoDROP kapalı</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="25125" />
-        <location filename="../artisanlib/main.py" line="10206" />
-        <location filename="../artisanlib/main.py" line="10184" />
+        <location filename="../artisanlib/main.py" line="25128" />
+        <location filename="../artisanlib/main.py" line="10215" />
+        <location filename="../artisanlib/main.py" line="10193" />
         <source>PID set to OFF</source>
         <translation>PID kapalı konuma koyuldu</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="25129" />
-        <location filename="../artisanlib/main.py" line="10203" />
-        <location filename="../artisanlib/main.py" line="10193" />
+        <location filename="../artisanlib/main.py" line="25132" />
+        <location filename="../artisanlib/main.py" line="10212" />
+        <location filename="../artisanlib/main.py" line="10202" />
         <source>PID set to ON</source>
         <translation>PID açık konuma koyuldu</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="10231" />
-        <location filename="../artisanlib/main.py" line="10219" />
+        <location filename="../artisanlib/main.py" line="10240" />
+        <location filename="../artisanlib/main.py" line="10228" />
         <source>PID mode manual</source>
-        <translation>PID modu kılavuzu</translation>
+        <translation>PID modu manuel</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="10234" />
-        <location filename="../artisanlib/main.py" line="10223" />
+        <location filename="../artisanlib/main.py" line="10243" />
+        <location filename="../artisanlib/main.py" line="10232" />
         <source>PID mode Ramp/Soak</source>
         <translation>PID modu Rampa/Soak</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="10237" />
-        <location filename="../artisanlib/main.py" line="10227" />
+        <location filename="../artisanlib/main.py" line="10246" />
+        <location filename="../artisanlib/main.py" line="10236" />
         <source>PID mode background</source>
-        <translation>PID modu arka planı</translation>
+        <translation>PID modu: arka plan</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="10247" />
+        <location filename="../artisanlib/main.py" line="10256" />
         <source>playback off</source>
         <translation>oynatma kapalı</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="10251" />
+        <location filename="../artisanlib/main.py" line="10260" />
         <source>playback by time</source>
         <translation>zamana göre oynatma</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="10255" />
+        <location filename="../artisanlib/main.py" line="10264" />
         <source>playback by BT</source>
-        <translation>BT tarafından oynatma</translation>
+        <translation>BT'ye göre oynatma</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="10259" />
+        <location filename="../artisanlib/main.py" line="10268" />
         <source>playback by ET</source>
-        <translation>ET tarafından oynatma</translation>
+        <translation>ET'ye göre oynatma</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="10263" />
+        <location filename="../artisanlib/main.py" line="10272" />
         <source>playback by time/BT</source>
         <translation>zaman/BT'ye göre oynatma</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="10267" />
+        <location filename="../artisanlib/main.py" line="10276" />
         <source>playback by time/ET</source>
         <translation>zaman/ET'ye göre oynatma</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="10278" />
+        <location filename="../artisanlib/main.py" line="10287" />
         <source>playback DROP off</source>
-        <translation>oynatma BIRAK kapalı</translation>
+        <translation>DROP oynatma kapalı</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="10282" />
+        <location filename="../artisanlib/main.py" line="10291" />
         <source>playback DROP by time</source>
-        <translation>zamana göre oynatma DÜŞÜŞ</translation>
+        <translation>DROP oynatma zamana göre</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="10286" />
+        <location filename="../artisanlib/main.py" line="10295" />
         <source>playback DROP by BT</source>
-        <translation>BT tarafından DROP oynatma</translation>
+        <translation>BT'ye göre DROP oynatma</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="10290" />
+        <location filename="../artisanlib/main.py" line="10299" />
         <source>playback DROP by ET</source>
-        <translation>ET tarafından DROP oynatma</translation>
+        <translation>ET'ye göre DROP oynatma</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="10399" />
+        <location filename="../artisanlib/main.py" line="10408" />
         <source>Notifications on</source>
         <translation>Bildirimler açık</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="10402" />
+        <location filename="../artisanlib/main.py" line="10411" />
         <source>Notifications off</source>
         <translation>bildirimler kapalı</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="10502" />
+        <location filename="../artisanlib/main.py" line="10511" />
         <source>PID SV buttons on</source>
         <translation>PID SV düğmeleri açık</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="10506" />
+        <location filename="../artisanlib/main.py" line="10515" />
         <source>PID SV buttons off</source>
         <translation>PID SV düğmeleri kapalı</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="12688" />
-        <location filename="../artisanlib/main.py" line="12685" />
-        <location filename="../artisanlib/main.py" line="12671" />
-        <location filename="../artisanlib/main.py" line="12668" />
-        <location filename="../artisanlib/main.py" line="10840" />
-        <location filename="../artisanlib/main.py" line="10837" />
+        <location filename="../artisanlib/main.py" line="12687" />
+        <location filename="../artisanlib/main.py" line="12684" />
+        <location filename="../artisanlib/main.py" line="12670" />
+        <location filename="../artisanlib/main.py" line="12667" />
+        <location filename="../artisanlib/main.py" line="10849" />
+        <location filename="../artisanlib/main.py" line="10846" />
         <source>PID Lookahead: {0}</source>
         <translation>PID Önden Bakış: {0}</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="10848" />
+        <location filename="../artisanlib/main.py" line="10857" />
         <source>Replay Lookahead: {0}</source>
-        <translation>Tekrar İzleme İlerisi: {0}</translation>
+        <translation>Oynatma Ön Bakış: {0}</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="10896" />
+        <location filename="../artisanlib/main.py" line="10905" />
         <source>Keep ON enabled</source>
         <translation>AÇIK durumda tut</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="10899" />
+        <location filename="../artisanlib/main.py" line="10908" />
         <source>Keep ON disable</source>
         <translation>AÇIK tut devre dışı bırak</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="11737" />
+        <location filename="../artisanlib/main.py" line="11736" />
         <source>Do you want to reset all settings?
 ArtisanViewer has to be restarted!</source>
         <translation>Tüm ayarları sıfırlamak ister misiniz?
@@ -17257,7 +17261,7 @@ ArtisanViewer has to be restarted!</source>
 ArtisanViewer'ın yeniden başlatılması gerekiyor!</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="11739" />
+        <location filename="../artisanlib/main.py" line="11738" />
         <source>Do you want to reset all settings?
 Artisan has to be restarted!</source>
         <translation>Tüm ayarları sıfırlamak ister misiniz?
@@ -17265,232 +17269,232 @@ Artisan has to be restarted!</source>
 Artisan'ın yeniden başlatılması gerekiyor!</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="11758" />
+        <location filename="../artisanlib/main.py" line="11757" />
         <source>Factory Reset</source>
-        <translation>Ana duruma geriye almak</translation>
+        <translation>Fabrika Ayarlarına Sıfırla</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="12445" />
+        <location filename="../artisanlib/main.py" line="12444" />
         <source>Show full foreground curve ON</source>
         <translation>Ön plan eğrisinin tamamını göster AÇIK</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="12447" />
+        <location filename="../artisanlib/main.py" line="12446" />
         <source>Show full foreground curve OFF</source>
         <translation>Ön plan eğrisinin tamamını göster KAPALI</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="12459" />
+        <location filename="../artisanlib/main.py" line="12458" />
         <source>Show full background curve ON</source>
         <translation>Arka plan eğrisinin tamamını göster AÇIK</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="12461" />
+        <location filename="../artisanlib/main.py" line="12460" />
         <source>Show full background curve OFF</source>
         <translation>Arka plan eğrisinin tamamını göster KAPALI</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="12582" />
+        <location filename="../artisanlib/main.py" line="12581" />
         <source>Auto Axis Graph Mode: Roast</source>
-        <translation>Otomatik Eksen Grafik Modu: Kızartma</translation>
+        <translation>Otomatik Eksen Grafik Modu: Kavurma</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="12584" />
+        <location filename="../artisanlib/main.py" line="12583" />
         <source>Auto Axis Graph Mode: BBP+Roast</source>
         <translation>Otomatik Eksen Grafik Modu: BBP+Roast</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="12586" />
+        <location filename="../artisanlib/main.py" line="12585" />
         <source>Auto Axis Graph Mode: BBP</source>
         <translation>Otomatik Eksen Grafik Modu: BBP</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="12592" />
+        <location filename="../artisanlib/main.py" line="12591" />
         <source>Auto Axis Graph Mode is off</source>
         <translation>Otomatik Eksen Grafik Modu kapalı</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="12652" />
-        <location filename="../artisanlib/main.py" line="12636" />
+        <location filename="../artisanlib/main.py" line="12651" />
+        <location filename="../artisanlib/main.py" line="12635" />
         <source>PID Mode: Ramp/Soak</source>
         <translation>PID Modu: Rampa/Soak</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="12654" />
-        <location filename="../artisanlib/main.py" line="12641" />
+        <location filename="../artisanlib/main.py" line="12653" />
+        <location filename="../artisanlib/main.py" line="12640" />
         <source>PID Mode: Background</source>
         <translation>PID Modu: Arkaplan</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="12650" />
-        <location filename="../artisanlib/main.py" line="12645" />
+        <location filename="../artisanlib/main.py" line="12649" />
+        <location filename="../artisanlib/main.py" line="12644" />
         <source>PID Mode: Manual</source>
         <translation>PID Modu: Manuel</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="25913" />
-        <location filename="../artisanlib/main.py" line="12808" />
+        <location filename="../artisanlib/main.py" line="25916" />
+        <location filename="../artisanlib/main.py" line="12807" />
         <source>Exit Designer?</source>
-        <translation>Designer'ten çık?</translation>
+        <translation>Designer'dan çıkılsın mı?</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="12898" />
+        <location filename="../artisanlib/main.py" line="12897" />
         <source>LCD cursor on profile data</source>
         <translation>Profil verilerinde LCD imleci</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="12901" />
+        <location filename="../artisanlib/main.py" line="12900" />
         <source>LCD cursor on template data</source>
         <translation>Şablon verilerinde LCD imleci</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="12904" />
+        <location filename="../artisanlib/main.py" line="12903" />
         <source>LCD cursor OFF</source>
         <translation>LCD imleci KAPALI</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="13126" />
+        <location filename="../artisanlib/main.py" line="13125" />
         <source>Keyboard moves turned ON</source>
-        <translation>Klavye hareketler açıldı</translation>
+        <translation>Klavye hareketleri açıldı</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="13134" />
+        <location filename="../artisanlib/main.py" line="13133" />
         <source>Keyboard moves turned OFF</source>
-        <translation>Klavye hareketler kapandı</translation>
+        <translation>Klavye hareketleri kapandı</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="13468" />
+        <location filename="../artisanlib/main.py" line="13467" />
         <source>Profile {0} saved in: {1}</source>
-        <translation>Profil {0}: {1} kaydedilmiş</translation>
+        <translation>Profil {0}, {1} konumuna kaydedildi</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="13472" />
+        <location filename="../artisanlib/main.py" line="13471" />
         <source>Autosave path does not exist. Autosave failed.</source>
         <translation>Otomatik kaydetme yolu mevcut değil. Otomatik kaydetme başarısız oldu.</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="13609" />
+        <location filename="../artisanlib/main.py" line="13608" />
         <source>Event #{0}:  {1} has been updated</source>
-        <translation>Olaylar #{0}:  {1} yenileşti</translation>
+        <translation>Olay #{0}: {1} güncellendi</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="13687" />
+        <location filename="../artisanlib/main.py" line="13686" />
         <source>Select</source>
-        <translation>seçmek</translation>
+        <translation>Seç</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="13714" />
-        <location filename="../artisanlib/main.py" line="13702" />
+        <location filename="../artisanlib/main.py" line="13713" />
+        <location filename="../artisanlib/main.py" line="13701" />
         <source>Open</source>
-        <translation>açmak</translation>
+        <translation>Aç</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="13716" />
+        <location filename="../artisanlib/main.py" line="13715" />
         <source>URL</source>
-        <translation />
+        <translation>URL</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="13735" />
+        <location filename="../artisanlib/main.py" line="13734" />
         <source>Save</source>
         <translation>Kaydet</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="13753" />
+        <location filename="../artisanlib/main.py" line="13751" />
         <source>Select Directory</source>
-        <translation>Içindekiler listesini seç</translation>
+        <translation>Klasör Seç</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="13791" />
+        <location filename="../artisanlib/main.py" line="13789" />
         <source>NEW ROAST canceled: incomplete profile lacking CHARGE and DROP found</source>
-        <translation>YENİ ROAST iptal edildi: CHARGE ve DROP bulunmayan tamamlanmamış profil bulundu</translation>
+        <translation>YENİ KAVURMA iptal edildi: CHARGE ve DROP içermeyen eksik profil bulundu</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="13796" />
+        <location filename="../artisanlib/main.py" line="13794" />
         <source>NEW ROAST canceled: incomplete profile lacking DROP found</source>
-        <translation>YENİ ROAST iptal edildi: DROP bulunmayan tamamlanmamış profil bulundu</translation>
+        <translation>YENİ KAVURMA iptal edildi: DROP içermeyen eksik profil bulundu</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="13812" />
+        <location filename="../artisanlib/main.py" line="13810" />
         <source>New roast has started</source>
         <translation>Yeni kavurma başladı.</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="13958" />
+        <location filename="../artisanlib/main.py" line="13956" />
         <source>{0}  loaded </source>
         <translation>{0} okundu </translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="14224" />
+        <location filename="../artisanlib/main.py" line="14222" />
         <source>No profile data.  ET/BT not recalculated</source>
         <translation>Profil verisi yok. ET/BT yeniden hesaplanmadı</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="14227" />
+        <location filename="../artisanlib/main.py" line="14225" />
         <source>Problem with the profile data.  ET/BT not recalculated</source>
         <translation>Profil verileriyle ilgili sorun. ET/BT yeniden hesaplanmadı</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="14353" />
-        <location filename="../artisanlib/main.py" line="14349" />
+        <location filename="../artisanlib/main.py" line="14351" />
+        <location filename="../artisanlib/main.py" line="14347" />
         <source>Loading background template failed</source>
         <translation>Arka plan şablonu yükleme başarısız oldu</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="14376" />
+        <location filename="../artisanlib/main.py" line="14374" />
         <source>Reading background profile...</source>
-        <translation>Arka plan profileri okumak...</translation>
+        <translation>Arka plan profili okunuyor...</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="14701" />
+        <location filename="../artisanlib/main.py" line="14699" />
         <source>Background {0} loaded successfully {1}</source>
         <translation>Arka plan {0} okundu {1}</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="14721" />
+        <location filename="../artisanlib/main.py" line="14719" />
         <source>Not a genuine artisan profile</source>
-        <translation>Gerçek bir zanaatkar profili değil.</translation>
+        <translation>Gerçek bir artisan profili değil.</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="14726" />
+        <location filename="../artisanlib/main.py" line="14724" />
         <source>Modified artisan profile</source>
-        <translation>Değiştirilmiş zanaatkar profili</translation>
+        <translation>Değiştirilmiş artisan profili</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="14982" />
-        <location filename="../artisanlib/main.py" line="14872" />
-        <location filename="../artisanlib/main.py" line="14859" />
+        <location filename="../artisanlib/main.py" line="14980" />
+        <location filename="../artisanlib/main.py" line="14870" />
+        <location filename="../artisanlib/main.py" line="14857" />
         <source>{} file saved successfully</source>
         <translation>{} dosyası başarıyla kaydedildi</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="14931" />
-        <location filename="../artisanlib/main.py" line="14909" />
+        <location filename="../artisanlib/main.py" line="14929" />
+        <location filename="../artisanlib/main.py" line="14907" />
         <source>artisan JSON file loaded successfully</source>
         <translation>Artisan JSON dosyası başarıyla yüklendi.</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="14984" />
+        <location filename="../artisanlib/main.py" line="14982" />
         <source>Empty {} file not saved</source>
         <translation>Boş {} dosya kaydedilmedi</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="15634" />
+        <location filename="../artisanlib/main.py" line="15633" />
         <source>Not a genuine Artisan profile. Load it anyway?</source>
         <translation>Bu gerçek bir Artisan profili değil. Yine de yükleyelim mi?</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="15655" />
-        <location filename="../artisanlib/main.py" line="15635" />
+        <location filename="../artisanlib/main.py" line="15654" />
+        <location filename="../artisanlib/main.py" line="15634" />
         <source>Load Profile</source>
-        <translation>Yük Profili</translation>
+        <translation>Profil Yükle</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="15654" />
+        <location filename="../artisanlib/main.py" line="15653" />
         <source>Modified Artisan profile. Load it anyway?</source>
         <translation>Değiştirilmiş Artisan profili. Yine de yükleyelim mi?</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="15714" />
+        <location filename="../artisanlib/main.py" line="15713" />
         <source>To fully load this profile the extra device configuration needs to be modified.
 
 Overwrite your extra device definitions using the values from the profile?
@@ -17503,36 +17507,36 @@ Profildeki değerler kullanılarak ekstra cihaz tanımlarınızın üzerine yaz�
 Mevcut ayarlarınızı önceden Yardım &gt;&gt; Ayarları Kaydet menüsü aracılığıyla kaydetmeniz önerilir.</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="15720" />
+        <location filename="../artisanlib/main.py" line="15719" />
         <source>Found a different set of extra devices</source>
         <translation>Farklı bir ekstra cihaz seti bulundu</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="17338" />
+        <location filename="../artisanlib/main.py" line="17337" />
         <source>Save Profile</source>
         <translation>Profili kaydet</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="17348" />
+        <location filename="../artisanlib/main.py" line="17347" />
         <source>Profile saved</source>
-        <translation>Profili kaydedildi</translation>
+        <translation>Profil kaydedildi</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="25495" />
-        <location filename="../artisanlib/main.py" line="25418" />
-        <location filename="../artisanlib/main.py" line="25350" />
-        <location filename="../artisanlib/main.py" line="25276" />
-        <location filename="../artisanlib/main.py" line="17869" />
-        <location filename="../artisanlib/main.py" line="17392" />
-        <location filename="../artisanlib/main.py" line="17376" />
-        <location filename="../artisanlib/main.py" line="17374" />
+        <location filename="../artisanlib/main.py" line="25498" />
+        <location filename="../artisanlib/main.py" line="25421" />
+        <location filename="../artisanlib/main.py" line="25353" />
+        <location filename="../artisanlib/main.py" line="25279" />
+        <location filename="../artisanlib/main.py" line="17868" />
+        <location filename="../artisanlib/main.py" line="17391" />
+        <location filename="../artisanlib/main.py" line="17375" />
+        <location filename="../artisanlib/main.py" line="17373" />
         <source>Cancelled</source>
         <translation>Vazgeç</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="17390" />
+        <location filename="../artisanlib/main.py" line="17389" />
         <source>Readings exported</source>
-        <translation>Okunanlar ihracat oldu</translation>
+        <translation>Okumalar dışa aktarıldı</translation>
     </message>
     <message>
         <location filename="../artisanlib/main.py" line="23808" />
@@ -17542,68 +17546,68 @@ Mevcut ayarlarınızı önceden Yardım &gt;&gt; Ayarları Kaydet menüsü arac�
         <location filename="../artisanlib/main.py" line="22293" />
         <location filename="../artisanlib/main.py" line="22232" />
         <location filename="../artisanlib/main.py" line="22135" />
-        <location filename="../artisanlib/main.py" line="17415" />
-        <location filename="../artisanlib/main.py" line="17410" />
-        <location filename="../artisanlib/main.py" line="17405" />
-        <location filename="../artisanlib/main.py" line="17400" />
+        <location filename="../artisanlib/main.py" line="17414" />
+        <location filename="../artisanlib/main.py" line="17409" />
+        <location filename="../artisanlib/main.py" line="17404" />
+        <location filename="../artisanlib/main.py" line="17399" />
         <source>Export {}</source>
-        <translation>{} ihracat etmek</translation>
+        <translation>{} dışa aktar</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="17822" />
-        <location filename="../artisanlib/main.py" line="17769" />
-        <location filename="../artisanlib/main.py" line="17728" />
-        <location filename="../artisanlib/main.py" line="17665" />
-        <location filename="../artisanlib/main.py" line="17580" />
-        <location filename="../artisanlib/main.py" line="17523" />
+        <location filename="../artisanlib/main.py" line="17821" />
+        <location filename="../artisanlib/main.py" line="17768" />
+        <location filename="../artisanlib/main.py" line="17727" />
+        <location filename="../artisanlib/main.py" line="17664" />
+        <location filename="../artisanlib/main.py" line="17579" />
+        <location filename="../artisanlib/main.py" line="17522" />
         <source>Converting...</source>
         <translation>dönüştürülüyor...</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="17844" />
-        <location filename="../artisanlib/main.py" line="17791" />
-        <location filename="../artisanlib/main.py" line="17750" />
-        <location filename="../artisanlib/main.py" line="17697" />
-        <location filename="../artisanlib/main.py" line="17602" />
-        <location filename="../artisanlib/main.py" line="17559" />
-        <location filename="../artisanlib/main.py" line="17557" />
+        <location filename="../artisanlib/main.py" line="17843" />
+        <location filename="../artisanlib/main.py" line="17790" />
+        <location filename="../artisanlib/main.py" line="17749" />
+        <location filename="../artisanlib/main.py" line="17696" />
+        <location filename="../artisanlib/main.py" line="17601" />
+        <location filename="../artisanlib/main.py" line="17558" />
+        <location filename="../artisanlib/main.py" line="17556" />
         <source>Target file {0} exists. {1} not converted.</source>
         <translation>{0} hedef dosyası var. {1} dönüştürülmedi.</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="17865" />
+        <location filename="../artisanlib/main.py" line="17864" />
         <source>Readings imported</source>
-        <translation>Girmeler ithal edildi</translation>
+        <translation>Okumalar içe aktarıldı</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="17867" />
+        <location filename="../artisanlib/main.py" line="17866" />
         <source>Import failed</source>
         <translation>İçe aktarma başarısız oldu</translation>
     </message>
     <message>
         <location filename="../artisanlib/main.py" line="18097" />
         <source>Your batch counter is currently turned off. Turn it on and set it to {} from the settings file to be imported?</source>
-        <translation>Toplu işlem sayacınız şu anda kapalı. Açın ve içe aktarılacak ayarlar dosyasından {} olarak ayarlayın.</translation>
+        <translation>Parti sayacınız şu anda kapalı. Açın ve içe aktarılacak ayarlar dosyasından {} olarak ayarlayın.</translation>
     </message>
     <message>
         <location filename="../artisanlib/main.py" line="18099" />
         <source>Your batch counter is set to {}. Turn it off as in the settings file to be imported?</source>
-        <translation>Toplu işlem sayacınız {} olarak ayarlı. İçeri aktarılacak ayarlar dosyasındaki gibi kapatılsın mı?</translation>
+        <translation>Parti sayacınız {} olarak ayarlı. İçeri aktarılacak ayarlar dosyasındaki gibi kapatılsın mı?</translation>
     </message>
     <message>
         <location filename="../artisanlib/main.py" line="18101" />
         <source>Overwrite your current batch counter {} by {} from the settings file to be imported?</source>
-        <translation>İçeri aktarılacak ayarlar dosyasındaki mevcut toplu sayaç {} değerini {} ile değiştirmek ister misiniz?</translation>
+        <translation>İçeri aktarılacak ayarlar dosyasındaki mevcut parti sayacı {} değerini {} ile değiştirmek ister misiniz?</translation>
     </message>
     <message>
         <location filename="../artisanlib/main.py" line="18105" />
         <source>Batch Counter</source>
-        <translation>Toplu Sayaç</translation>
+        <translation>Parti Sayacı</translation>
     </message>
     <message>
         <location filename="../artisanlib/main.py" line="18107" />
         <source>Load Settings canceled</source>
-        <translation>Yükleme Ayarları iptal edildi</translation>
+        <translation>Ayarları yükleme iptal edildi</translation>
     </message>
     <message>
         <location filename="../artisanlib/main.py" line="22217" />
@@ -17639,7 +17643,7 @@ Mevcut ayarlarınızı önceden Yardım &gt;&gt; Ayarları Kaydet menüsü arac�
     <message>
         <location filename="../artisanlib/main.py" line="23726" />
         <source>CSV Ranking Report exported to {0}</source>
-        <translation>{0} için dışa aktarılan CSV Sıralaması Raporu</translation>
+        <translation>CSV Sıralama Raporu {0} dosyasına aktarıldı</translation>
     </message>
     <message>
         <location filename="../artisanlib/main.py" line="23794" />
@@ -17647,238 +17651,238 @@ Mevcut ayarlarınızı önceden Yardım &gt;&gt; Ayarları Kaydet menüsü arac�
         <translation>Excel Sıralaması Raporu {0} olarak dışa aktarıldı</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="25076" />
+        <location filename="../artisanlib/main.py" line="25079" />
         <source>Hottop control turned off</source>
         <translation>Hottop kontrolü kapatıldı</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="25103" />
+        <location filename="../artisanlib/main.py" line="25106" />
         <source>Hottop control turned on</source>
         <translation>Hottop kontrolü açık</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="25110" />
+        <location filename="../artisanlib/main.py" line="25113" />
         <source>To control a Hottop you need to activate the super user mode via a right click on the timer LCD first!</source>
         <translation>Bir Hottop'ı kontrol etmek için önce zamanlayıcı LCD'sine sağ tıklayarak süper kullanıcı modunu etkinleştirmeniz gerekir!</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="25390" />
-        <location filename="../artisanlib/main.py" line="25320" />
+        <location filename="../artisanlib/main.py" line="25393" />
+        <location filename="../artisanlib/main.py" line="25323" />
         <source>Settings not found</source>
         <translation>ayarlar bulunamadı</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="25330" />
+        <location filename="../artisanlib/main.py" line="25333" />
         <source>artisan-settings</source>
-        <translation>esnaf ayarları</translation>
+        <translation>artisan-settings</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="25331" />
+        <location filename="../artisanlib/main.py" line="25334" />
         <source>Save Settings</source>
         <translation>Ayarları kaydet</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="25335" />
+        <location filename="../artisanlib/main.py" line="25338" />
         <source>Settings saved</source>
         <translation>Ayarlar kaydedildi</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="25397" />
+        <location filename="../artisanlib/main.py" line="25400" />
         <source>artisan-theme</source>
-        <translation>esnaf teması</translation>
+        <translation>artisan-theme</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="25398" />
+        <location filename="../artisanlib/main.py" line="25401" />
         <source>Save Theme</source>
         <translation>Temayı Kaydet</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="25401" />
+        <location filename="../artisanlib/main.py" line="25404" />
         <source>Theme saved</source>
         <translation>Tema kaydedildi</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="25429" />
+        <location filename="../artisanlib/main.py" line="25432" />
         <source>Load Theme</source>
         <translation>Temayı Yükle</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="25461" />
+        <location filename="../artisanlib/main.py" line="25464" />
         <source>Theme loaded</source>
         <translation>Tema yüklendi</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="25831" />
+        <location filename="../artisanlib/main.py" line="25834" />
         <source>Background profile removed</source>
         <translation>Arka plan profili kaldırıldı</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="25915" />
+        <location filename="../artisanlib/main.py" line="25918" />
         <source>Exit Wheel Graph?</source>
-        <translation>Çıkış Çarkı Grafiği?</translation>
+        <translation>Çark Grafiğinden çıkılsın mı?</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="25944" />
+        <location filename="../artisanlib/main.py" line="25947" />
         <source>Save as background roast template?</source>
-        <translation>Arka plan kızartma şablonu olarak kaydedilsin mi?</translation>
+        <translation>Arka plan kavurma şablonu olarak kaydedilsin mi?</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="25953" />
+        <location filename="../artisanlib/main.py" line="25956" />
         <source>Save Background Roast Template</source>
-        <translation>Arka Plan Kızartma Şablonunu Kaydet</translation>
+        <translation>Arka Plan Kavurma Şablonunu Kaydet</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="26002" />
+        <location filename="../artisanlib/main.py" line="26005" />
         <source>Alarm Config</source>
-        <translation>Alarm ayarlar</translation>
+        <translation>Alarm Ayarları</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="26002" />
+        <location filename="../artisanlib/main.py" line="26005" />
         <source>Alarms are not available for device None</source>
-        <translation>Alarmlar yok olan alet için yok</translation>
+        <translation>Cihaz "Yok" iken alarmlar kullanılamaz</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="26026" />
+        <location filename="../artisanlib/main.py" line="26029" />
         <source>Switching the language needs a restart. Restart now?</source>
         <translation>Dili değiştirmek için yeniden başlatma gerekir. Şimdi yeniden başlat?</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="26027" />
+        <location filename="../artisanlib/main.py" line="26030" />
         <source>Restart</source>
         <translation>Tekrar başlat</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="26121" />
+        <location filename="../artisanlib/main.py" line="26124" />
         <source>K202 file loaded successfully</source>
         <translation>K202 okundu</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="26201" />
+        <location filename="../artisanlib/main.py" line="26204" />
         <source>K204 file loaded successfully</source>
         <translation>K204 okundu</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="26328" />
-        <location filename="../artisanlib/main.py" line="26282" />
+        <location filename="../artisanlib/main.py" line="26331" />
+        <location filename="../artisanlib/main.py" line="26285" />
         <source>{0} imported</source>
         <translation>{0} içe aktarıldı</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="26285" />
+        <location filename="../artisanlib/main.py" line="26288" />
         <source>an error occurred on importing {0}</source>
         <translation>{0} içe aktarılırken bir hata oluştu</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="26485" />
+        <location filename="../artisanlib/main.py" line="26488" />
         <source>HH506RA file loaded successfully</source>
         <translation>HH506RA CSV okundu</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="26565" />
+        <location filename="../artisanlib/main.py" line="26568" />
         <source>Save Graph as</source>
         <translation>Grafiği farklı kaydet</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="26626" />
+        <location filename="../artisanlib/main.py" line="26629" />
         <source>{0}  size({1},{2}) saved</source>
-        <translation>{0}  boy({1},{2}) kaydedili</translation>
+        <translation>{0}  boyut({1},{2}) kaydedildi</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="26637" />
+        <location filename="../artisanlib/main.py" line="26640" />
         <source>Save Graph as PDF</source>
-        <translation />
+        <translation>Grafiği PDF olarak kaydet</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="26639" />
+        <location filename="../artisanlib/main.py" line="26642" />
         <source>Save Graph as SVG</source>
-        <translation>Grafiki SVG olarak kaydet</translation>
+        <translation>Grafiği SVG olarak kaydet</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="26678" />
+        <location filename="../artisanlib/main.py" line="26681" />
         <source>{0} saved</source>
-        <translation>{0} kaydedili</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/main.py" line="26739" />
-        <source>Wheel {0} loaded</source>
-        <translation>{0} tekerleği yüklendi</translation>
+        <translation>{0} kaydedildi</translation>
     </message>
     <message>
         <location filename="../artisanlib/main.py" line="26742" />
-        <source>Invalid Wheel graph format</source>
-        <translation>Hatalı grafik teker formatı</translation>
+        <source>Wheel {0} loaded</source>
+        <translation>Çark {0} yüklendi</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="27001" />
+        <location filename="../artisanlib/main.py" line="26745" />
+        <source>Invalid Wheel graph format</source>
+        <translation>Geçersiz Çark grafiği biçimi</translation>
+    </message>
+    <message>
+        <location filename="../artisanlib/main.py" line="27004" />
         <source>Buttons copied to Palette #</source>
         <translation>Palete kopyalanan düğmeler #</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="27066" />
+        <location filename="../artisanlib/main.py" line="27069" />
         <source>Palette #%i restored</source>
         <translation>Palet #%i geri yüklendi</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="27071" />
+        <location filename="../artisanlib/main.py" line="27074" />
         <source>Palette #%i empty</source>
         <translation>Palet #%i boş</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="27096" />
+        <location filename="../artisanlib/main.py" line="27099" />
         <source>Save Palettes</source>
         <translation>Paletleri kaydet</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="27100" />
+        <location filename="../artisanlib/main.py" line="27103" />
         <source>Palettes saved</source>
         <translation>Paletleri kaydedildi</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="27237" />
+        <location filename="../artisanlib/main.py" line="27240" />
         <source>Palettes loaded</source>
         <translation>Paletler yüklendi</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="27240" />
+        <location filename="../artisanlib/main.py" line="27243" />
         <source>Invalid palettes file format</source>
         <translation>Hatalı paletler dosya formatı</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="27278" />
+        <location filename="../artisanlib/main.py" line="27281" />
         <source>Alarms loaded</source>
         <translation>Alarmlar yüklendi</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="27356" />
+        <location filename="../artisanlib/main.py" line="27359" />
         <source>Fitting curves...</source>
-        <translation>Uydurma eğriler...</translation>
+        <translation>Eğriler uyduruluyor...</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="27619" />
+        <location filename="../artisanlib/main.py" line="27622" />
         <source>Warning: The start of the analysis interval of interest is earlier than the start of curve fitting.
 Correct this on the Config&gt;Curves&gt;Analyze tab.</source>
         <translation>Uyarı: İlgili analiz aralığının başlangıcı, eğri uydurmanın başlangıcından daha erkendir.
 Bunu Yapılandırma&gt;Eğriler&gt;Analiz Et sekmesinde düzeltin.</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="27620" />
+        <location filename="../artisanlib/main.py" line="27623" />
         <source>Analysis earlier than Curve fit</source>
         <translation>Eğri sığdırmadan önce analiz</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="27901" />
+        <location filename="../artisanlib/main.py" line="27904" />
         <source>Simulator stopped</source>
         <translation>Simülatör durduruldu</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="28234" />
+        <location filename="../artisanlib/main.py" line="28237" />
         <source>debug logging ON</source>
         <translation>hata ayıklama günlüğü AÇIK</translation>
     </message>
     <message>
         <location filename="../artisanlib/batches.py" line="69" />
         <source>Next batch: counter+1</source>
-        <translation>Sonraki grup: sayaç+1</translation>
+        <translation>Sonraki parti: sayaç+1</translation>
     </message>
     <message>
         <location filename="../artisanlib/devices.py" line="3306" />
@@ -17919,7 +17923,7 @@ Bunu Yapılandırma&gt;Eğriler&gt;Analiz Et sekmesinde düzeltin.</translation>
     <message>
         <location filename="../artisanlib/devices.py" line="3732" />
         <source>Device not set</source>
-        <translation>Alet ayarda değil</translation>
+        <translation>Cihaz ayarlanmadı</translation>
     </message>
     <message>
         <location filename="../artisanlib/devices.py" line="4026" />
@@ -17927,7 +17931,7 @@ Bunu Yapılandırma&gt;Eğriler&gt;Analiz Et sekmesinde düzeltin.</translation>
         <location filename="../artisanlib/devices.py" line="3834" />
         <location filename="../artisanlib/devices.py" line="3829" />
         <source>Device set to {0}. Now, check Serial Port settings</source>
-        <translation>Aleti {0} tak. şimdi serial koneksiyonun ayarlarına bak</translation>
+        <translation>Cihaz {0} olarak ayarlandı. Şimdi seri port ayarlarını kontrol edin</translation>
     </message>
     <message>
         <location filename="../artisanlib/devices.py" line="4629" />
@@ -17950,19 +17954,19 @@ Bunu Yapılandırma&gt;Eğriler&gt;Analiz Et sekmesinde düzeltin.</translation>
         <location filename="../artisanlib/devices.py" line="3855" />
         <location filename="../artisanlib/devices.py" line="3845" />
         <source>Device set to {0}. Now, choose serial port</source>
-        <translation>Alet {0} takıldı. şimdi serial koneksiyonun seç</translation>
+        <translation>Cihaz {0} olarak ayarlandı. Şimdi seri portu seçin</translation>
     </message>
     <message>
         <location filename="../artisanlib/devices.py" line="3882" />
         <source>Device set to CENTER 305, which is equivalent to CENTER 306. Now, choose serial port</source>
-        <translation>Alet CENTER 305 e kaydet edildi, bu CENTER 306 aynı şekilde. şimdi seri koneksiyonu seç</translation>
+        <translation>Cihaz CENTER 305 olarak ayarlandı (CENTER 306 ile eşdeğer). Şimdi seri portu seçin</translation>
     </message>
     <message>
         <location filename="../artisanlib/devices.py" line="4718" />
         <location filename="../artisanlib/devices.py" line="3936" />
         <location filename="../artisanlib/devices.py" line="3891" />
         <source>Device set to {0}, which is equivalent to CENTER 309. Now, choose serial port</source>
-        <translation>Alet {0} e kaydet edildi, bu CENTER 309 aynı şekilde. şimdi seri koneksiyonu seç</translation>
+        <translation>Cihaz {0} olarak ayarlandı (CENTER 309 ile eşdeğer). Şimdi seri portu seçin</translation>
     </message>
     <message>
         <location filename="../artisanlib/devices.py" line="3963" />
@@ -17971,23 +17975,23 @@ Bunu Yapılandırma&gt;Eğriler&gt;Analiz Et sekmesinde düzeltin.</translation>
         <location filename="../artisanlib/devices.py" line="3918" />
         <location filename="../artisanlib/devices.py" line="3909" />
         <source>Device set to {0}, which is equivalent to CENTER 303. Now, choose serial port</source>
-        <translation>Alet {0} e kaydet edildi, bu CENTER 303 aynı şekilde. şimdi seri koneksiyonu seç</translation>
+        <translation>Cihaz {0} olarak ayarlandı (CENTER 303 ile eşdeğer). Şimdi seri portu seçin</translation>
     </message>
     <message>
         <location filename="../artisanlib/devices.py" line="3945" />
         <source>Device set to {0}, which is equivalent to CENTER 306. Now, choose serial port</source>
-        <translation>Alet {0} e kaydet edildi, bu CENTER 306 aynı şekilde. şimdi seri koneksiyonu seç</translation>
+        <translation>Cihaz {0} olarak ayarlandı (CENTER 306 ile eşdeğer). Şimdi seri portu seçin</translation>
     </message>
     <message>
         <location filename="../artisanlib/devices.py" line="3972" />
         <source>Device set to {0}, which is equivalent to Omega HH506RA. Now, choose serial port</source>
-        <translation>Alet {0} e kaydet edildi, bu Omega HH506RA aynı şekilde. şimdi seri koneksiyonu seç</translation>
+        <translation>Cihaz {0} olarak ayarlandı (Omega HH506RA ile eşdeğer). Şimdi seri portu seçin</translation>
     </message>
     <message>
         <location filename="../artisanlib/devices.py" line="4069" />
         <location filename="../artisanlib/devices.py" line="3981" />
         <source>Device set to {0}, which is equivalent to Omega HH806AU. Now, choose serial port</source>
-        <translation>Alet {0} e kaydet edildi, bu Omega HH806AU aynı şekilde. şimdi seri koneksiyonu seç</translation>
+        <translation>Cihaz {0} olarak ayarlandı (Omega HH806AU ile eşdeğer). Şimdi seri portu seçin</translation>
     </message>
     <message>
         <location filename="../artisanlib/devices.py" line="4805" />
@@ -18050,12 +18054,12 @@ Bunu Yapılandırma&gt;Eğriler&gt;Analiz Et sekmesinde düzeltin.</translation>
         <location filename="../artisanlib/devices.py" line="4078" />
         <location filename="../artisanlib/devices.py" line="3994" />
         <source>Device set to {0}</source>
-        <translation>Alet {0} e kaydet edildi</translation>
+        <translation>Cihaz {0} olarak ayarlandı</translation>
     </message>
     <message>
         <location filename="../artisanlib/devices.py" line="3999" />
         <source>Device set to {0}{1}</source>
-        <translation>Alet {0}{1} e kaydet edildi</translation>
+        <translation>Cihaz {0}{1} olarak ayarlandı</translation>
     </message>
     <message>
         <location filename="../artisanlib/devices.py" line="4051" />
@@ -18065,416 +18069,417 @@ Bunu Yapılandırma&gt;Eğriler&gt;Analiz Et sekmesinde düzeltin.</translation>
     <message>
         <location filename="../artisanlib/devices.py" line="4060" />
         <source>Device set to {0}, which is equivalent to CENTER 302. Now, choose serial port</source>
-        <translation>Alet {0} e kaydet edildi, bu CENTER 302 aynı şekilde. şimdi seri koneksiyonu seç</translation>
+        <translation>Cihaz {0} olarak ayarlandı (CENTER 302 ile eşdeğer). Şimdi seri portu seçin</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="2418" />
+        <location filename="../artisanlib/canvas.py" line="2424" />
         <source>set y-coordinate to {}</source>
         <translation>y koordinatını {} olarak ayarla</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="2933" />
+        <location filename="../artisanlib/canvas.py" line="2939" />
         <source>seconds before FCs</source>
-        <translation>FC'lerden saniyeler önce</translation>
+        <translation>FCs'ten saniyeler önce</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="2936" />
+        <location filename="../artisanlib/canvas.py" line="2942" />
         <source>seconds after FCs</source>
-        <translation>FC'lerden saniyeler sonra</translation>
+        <translation>FCs'ten saniyeler sonra</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="4182" />
+        <location filename="../artisanlib/canvas.py" line="4188" />
         <source>Alarm notice</source>
-        <translation>Alarm not</translation>
+        <translation>Alarm bildirimi</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="5977" />
+        <location filename="../artisanlib/canvas.py" line="5986" />
         <source>Alarm is calling: {0}</source>
         <translation>Alarm çalıyor: {0}</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="5979" />
+        <location filename="../artisanlib/canvas.py" line="5988" />
         <source>Calling alarm failed on {0}</source>
-        <translation>Arama alarmı {0} tarihinde başarısız oldu</translation>
+        <translation>{0} için alarm çağrısı başarısız oldu</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="5994" />
+        <location filename="../artisanlib/canvas.py" line="6003" />
         <source>Alarm trigger button error, description '{0}' not a number</source>
-        <translation>Alarm deklanşör düğmesi hatalı, tasvir '{0}' numara değil</translation>
+        <translation>Alarm tetikleyici düğmesi hatası, '{0}' açıklaması sayı değil</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="6022" />
+        <location filename="../artisanlib/canvas.py" line="6031" />
         <source>Alarm trigger slider error, description '{0}' not a valid number [0-100]</source>
-        <translation>Alarm deklanşör itmek düğmesi hatalı, tasvir '{0}' numara değil [0-100]</translation>
+        <translation>Alarm tetikleyici kaydırıcı hatası, '{0}' açıklaması geçerli bir sayı değil [0-100]</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="6104" />
+        <location filename="../artisanlib/canvas.py" line="6113" />
         <source>Alarm trigger SV slider error, description '{0}' not a valid number</source>
         <translation>Alarm tetikleyici SV kaydırıcı hatası, '{0}' açıklaması geçerli bir sayı değil</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="6124" />
+        <location filename="../artisanlib/canvas.py" line="6133" />
         <source>Alarm {0} triggered</source>
         <translation>Alarm {0} tetiklendi</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="7641" />
+        <location filename="../artisanlib/canvas.py" line="7650" />
         <source>Save profile?</source>
         <translation>Profili kaydet?</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="7654" />
+        <location filename="../artisanlib/canvas.py" line="7663" />
         <source>Profile unsaved</source>
-        <translation>Profiler kaydet etmedi</translation>
+        <translation>Profil kaydedilmedi</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="8133" />
+        <location filename="../artisanlib/canvas.py" line="8145" />
         <source>Scope has been reset</source>
-        <translation>Çerçeve</translation>
+        <translation>Scope sıfırlandı</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="11477" />
+        <location filename="../artisanlib/canvas.py" line="11493" />
         <source>Load Image File</source>
         <translation>Resim Dosyasını Yükle</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="11484" />
+        <location filename="../artisanlib/canvas.py" line="11500" />
         <source>Loaded watermark image {0}</source>
         <translation>Filigran resmi yüklendi {0}</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="11495" />
+        <location filename="../artisanlib/canvas.py" line="11511" />
         <source>Unable to load watermark image {0}</source>
         <translation>Filigran resmi yüklenemiyor {0}</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="12200" />
+        <location filename="../artisanlib/canvas.py" line="12216" />
         <source>Convert profile data to Fahrenheit?</source>
-        <translation>Profil verileri Fahrenheita değiştir?</translation>
+        <translation>Profil verileri Fahrenheit'e dönüştürülsün mü?</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="12305" />
-        <location filename="../artisanlib/canvas.py" line="12255" />
-        <location filename="../artisanlib/canvas.py" line="12248" />
-        <location filename="../artisanlib/canvas.py" line="12201" />
+        <location filename="../artisanlib/canvas.py" line="12321" />
+        <location filename="../artisanlib/canvas.py" line="12271" />
+        <location filename="../artisanlib/canvas.py" line="12264" />
+        <location filename="../artisanlib/canvas.py" line="12217" />
         <source>Convert Profile Temperature</source>
-        <translation>Derece profilini değiştir</translation>
+        <translation>Profil Sıcaklığını Dönüştür</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="12243" />
+        <location filename="../artisanlib/canvas.py" line="12259" />
         <source>Profile changed to Fahrenheit</source>
         <translation>Profil Fahrenheita değişti</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="12247" />
+        <location filename="../artisanlib/canvas.py" line="12263" />
         <source>Unable to comply. You already are in Fahrenheit</source>
-        <translation>Değişme olmıyor. Profil verileri Fahrenheitda</translation>
+        <translation>İşlem yapılamıyor. Zaten Fahrenheit kullanıyorsunuz</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="12306" />
-        <location filename="../artisanlib/canvas.py" line="12249" />
+        <location filename="../artisanlib/canvas.py" line="12322" />
+        <location filename="../artisanlib/canvas.py" line="12265" />
         <source>Profile not changed</source>
         <translation>Profil verileri değişmedi</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="12254" />
+        <location filename="../artisanlib/canvas.py" line="12270" />
         <source>Convert profile data to Celsius?</source>
-        <translation>Profil verileri Celsiusa değiştir?</translation>
+        <translation>Profil verileri Celsius'a dönüştürülsün mü?</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="12300" />
+        <location filename="../artisanlib/canvas.py" line="12316" />
         <source>Profile changed to Celsius</source>
         <translation>Profil Celsiusa değişti</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="12304" />
+        <location filename="../artisanlib/canvas.py" line="12320" />
         <source>Unable to comply. You already are in Celsius</source>
-        <translation>Değişme olmıyor. Profil verileri Celsiusda</translation>
+        <translation>İşlem yapılamıyor. Zaten Celsius kullanıyorsunuz</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="12316" />
+        <location filename="../artisanlib/canvas.py" line="12332" />
         <source>No profile data found</source>
         <translation>Profil veriler yok</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="12317" />
+        <location filename="../artisanlib/canvas.py" line="12333" />
         <source>Convert Profile Scale</source>
-        <translation>Profil birimi değiştir</translation>
+        <translation>Profil Birimini Dönüştür</translation>
     </message>
     <message>
+        <location filename="../artisanlib/canvas.py" line="12360" />
         <location filename="../artisanlib/canvas.py" line="12344" />
-        <location filename="../artisanlib/canvas.py" line="12328" />
         <source>Colors set to defaults</source>
-        <translation>Renkler </translation>
+        <translation>Renkler varsayılana döndürüldü</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="12332" />
+        <location filename="../artisanlib/canvas.py" line="12348" />
         <source>Colors set to Default Theme</source>
         <translation>Renkler Varsayılan Tema olarak ayarlandı</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="12347" />
+        <location filename="../artisanlib/canvas.py" line="12363" />
         <source>Colors set to grey</source>
         <translation>Renkler griye değişti</translation>
     </message>
     <message>
         <location filename="../artisanlib/cup_profile.py" line="316" />
-        <location filename="../artisanlib/canvas.py" line="12541" />
+        <location filename="../artisanlib/canvas.py" line="12571" />
         <source>Background does not match number of labels</source>
-        <translation>Arka plan yazı sayısınan denk gelmiyor</translation>
+        <translation>Arka plan etiket sayısıyla eşleşmiyor</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="12804" />
+        <location filename="../artisanlib/canvas.py" line="12834" />
         <source>Phidget service discovery started...</source>
         <translation>Phidget hizmet keşfi başladı...</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="13075" />
-        <location filename="../artisanlib/canvas.py" line="13062" />
+        <location filename="../artisanlib/canvas.py" line="13105" />
+        <location filename="../artisanlib/canvas.py" line="13092" />
         <source>scanning for device</source>
         <translation>cihaz için tarama</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="13130" />
+        <location filename="../artisanlib/canvas.py" line="13160" />
         <source>Scope monitoring...</source>
-        <translation>Çerçevesi gözetim...</translation>
+        <translation>Scope izliyor...</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="13337" />
+        <location filename="../artisanlib/canvas.py" line="13367" />
         <source>Scope stopped</source>
-        <translation>Çerçevesi durdu</translation>
+        <translation>Scope durdu</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="13645" />
+        <location filename="../artisanlib/canvas.py" line="13675" />
         <source>Humidity: {}%</source>
         <translation>Nem: %{}</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="13653" />
+        <location filename="../artisanlib/canvas.py" line="13683" />
         <source>Temperature: {}{}</source>
         <translation>Sıcaklık: {}{}</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="13659" />
+        <location filename="../artisanlib/canvas.py" line="13689" />
         <source>Pressure: {}hPa</source>
         <translation>Basınç: {} hPa</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="13977" />
+        <location filename="../artisanlib/canvas.py" line="14008" />
         <source>Scope recording...</source>
-        <translation>Çerçevesi teybe almak...</translation>
+        <translation>Scope kaydediyor...</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="14086" />
+        <location filename="../artisanlib/canvas.py" line="14117" />
         <source>Scope recording stopped</source>
-        <translation>Çerçevesi teybe almak durdu</translation>
+        <translation>Scope kaydı durdu</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="14130" />
+        <location filename="../artisanlib/canvas.py" line="14161" />
         <source>artisan platform needs to know the beans you are roasting</source>
-        <translation>Zanaatkâr platformunun kavurduğunuz kahve çekirdeklerini bilmesi gerekiyor.</translation>
+        <translation>Artisan platformunun kavurduğunuz kahve çekirdeklerini bilmesi gerekiyor.</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="14232" />
+        <location filename="../artisanlib/canvas.py" line="14263" />
         <source>Not enough data collected yet. Try again in a few seconds</source>
         <translation>Henüz yeterli veri toplanmadı. Birkaç saniye içinde tekrar deneyin</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="14292" />
+        <location filename="../artisanlib/canvas.py" line="14323" />
         <source>CHARGE: Scope is not recording</source>
-        <translation>ŞARJ: Kapsam kaydedilmiyor</translation>
+        <translation>CHARGE: Kapsam kaydedilmiyor</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="14317" />
+        <location filename="../artisanlib/canvas.py" line="14348" />
         <source>Roast time starts now 00:00 BT = {0}</source>
-        <translation>Kavurmak süresi şimdi start ediyor 00:00 BT = {0}</translation>
+        <translation>Kavurma süresi şimdi başlıyor 00:00 BT = {0}</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="14351" />
+        <location filename="../artisanlib/canvas.py" line="14382" />
         <source>[TP] recorded at {0} BT = {1}</source>
         <translation>{0} BT = {1}'de kaydedilen [TP]</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="14437" />
+        <location filename="../artisanlib/canvas.py" line="14468" />
         <source>DRY END: Scope is not recording</source>
         <translation>DRY END: Kapsam kaydedilmiyor</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="14473" />
+        <location filename="../artisanlib/canvas.py" line="14504" />
         <source>[DRY END] recorded at {0} BT = {1}</source>
-        <translation>[Kurutma sonu] {0} BT = {1} den sonra Kaydedildi</translation>
+        <translation>[DRY END] {0} anında kaydedildi BT = {1}</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="14552" />
+        <location filename="../artisanlib/canvas.py" line="14583" />
         <source>FC START: Scope is not recording</source>
         <translation>FC START: Kapsam kaydedilmiyor</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="14590" />
+        <location filename="../artisanlib/canvas.py" line="14621" />
         <source>[FC START] recorded at {0} BT = {1}</source>
-        <translation>[FC START] {0} BT = {1} den sonra teybe çekildi</translation>
+        <translation>[FC START] {0} anında kaydedildi BT = {1}</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="14660" />
+        <location filename="../artisanlib/canvas.py" line="14691" />
         <source>FC END: Scope is not recording</source>
         <translation>FC END: Kapsam kaydedilmiyor</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="14702" />
+        <location filename="../artisanlib/canvas.py" line="14733" />
         <source>[FC END] recorded at {0} BT = {1}</source>
-        <translation>[FC END] {0} BT = {1} den sonra teybe çekildi</translation>
+        <translation>[FC END] {0} anında kaydedildi BT = {1}</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="14772" />
+        <location filename="../artisanlib/canvas.py" line="14803" />
         <source>SC START: Scope is not recording</source>
         <translation>SC START: Kapsam kaydedilmiyor</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="14820" />
+        <location filename="../artisanlib/canvas.py" line="14851" />
         <source>[SC START] recorded at {0} BT = {1}</source>
-        <translation>[SC START] {0} BT = {1} den sonra teybe çekildi</translation>
+        <translation>[SC START] {0} anında kaydedildi BT = {1}</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="14890" />
+        <location filename="../artisanlib/canvas.py" line="14921" />
         <source>SC END: Scope is not recording</source>
         <translation>SC END: Kapsam kaydedilmiyor</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="14937" />
+        <location filename="../artisanlib/canvas.py" line="14968" />
         <source>[SC END] recorded at {0} BT = {1}</source>
-        <translation>[SC END] {0} BT = {1} den sonra teybe çekildi</translation>
+        <translation>[SC END] {0} anında kaydedildi BT = {1}</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="14946" />
+        <location filename="../artisanlib/canvas.py" line="14977" />
         <source>Uploaded to {} platform</source>
         <translation>{} platformuna yüklendi</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="14948" />
+        <location filename="../artisanlib/canvas.py" line="14979" />
         <source>Upload to {} platform failed</source>
         <translation>{} platformuna yükleme başarısız oldu</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="15116" />
+        <location filename="../artisanlib/canvas.py" line="15148" />
         <source>DROP: Scope is not recording</source>
         <translation>DROP: Kapsam kaydedilmiyor</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="15169" />
+        <location filename="../artisanlib/canvas.py" line="15201" />
         <source>Roast ended at {0} BT = {1}</source>
-        <translation>Kavurmak {0} BT = {1} de bitti</translation>
+        <translation>Kavurma {0} anında bitti, BT = {1}</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="15251" />
+        <location filename="../artisanlib/canvas.py" line="15283" />
         <source>COOL: Scope is not recording</source>
-        <translation>SOĞUK: Kapsam kaydedilmiyor</translation>
+        <translation>COOL: Scope kayıt yapmıyor</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="15300" />
+        <location filename="../artisanlib/canvas.py" line="15332" />
         <source>[COOL END] recorded at {0} BT = {1}</source>
-        <translation>[Soğutma Sonu] {0} BT = {1} den sonra kaydedildi</translation>
+        <translation>[COOL END] {0} anında kaydedildi BT = {1}</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="15700" />
-        <location filename="../artisanlib/canvas.py" line="15650" />
+        <location filename="../artisanlib/canvas.py" line="15732" />
+        <location filename="../artisanlib/canvas.py" line="15682" />
         <source>Event # {0} recorded at BT = {1}{2} Time = {3}</source>
-        <translation>Olay # {0} BT = {1}{2} Time = {3} den sonra teybe çekildi</translation>
+        <translation>Olay # {0} BT = {1}{2} Zaman = {3} anında kaydedildi</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="15670" />
+        <location filename="../artisanlib/canvas.py" line="15702" />
         <source>Timer is OFF</source>
         <translation>Timer kapalı</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="17155" />
+        <location filename="../artisanlib/canvas.py" line="17187" />
         <source>Unable to move background</source>
         <translation>Arka planı hareket ettirmek olmıyor</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="17207" />
+        <location filename="../artisanlib/canvas.py" line="17239" />
         <source>No finished profile found</source>
         <translation>Hazır profil yok</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="17224" />
+        <location filename="../artisanlib/canvas.py" line="17256" />
         <source>Polynomial coefficients (Horner form):</source>
-        <translation>Polinom kat sayı (Horner cinsi):</translation>
+        <translation>Polinom katsayıları (Horner biçimi):</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="17226" />
+        <location filename="../artisanlib/canvas.py" line="17258" />
         <source>Knots:</source>
         <translation>Düğüm:</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="17228" />
+        <location filename="../artisanlib/canvas.py" line="17260" />
         <source>Residual:</source>
         <translation>Kalan:</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="17230" />
+        <location filename="../artisanlib/canvas.py" line="17262" />
         <source>Roots:</source>
         <translation>Kök:</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="17234" />
+        <location filename="../artisanlib/canvas.py" line="17266" />
         <source>Profile information</source>
         <translation>Profil bilgi</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="17731" />
+        <location filename="../artisanlib/canvas.py" line="17763" />
         <source>Save Points</source>
-        <translation>Puan Kaydet</translation>
+        <translation>Noktaları Kaydet</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="17740" />
+        <location filename="../artisanlib/canvas.py" line="17772" />
         <source>Points saved</source>
-        <translation>Kaydedilen puanlar</translation>
+        <translation>Noktalar kaydedildi</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="17750" />
+        <location filename="../artisanlib/canvas.py" line="17782" />
         <source>Load Points</source>
-        <translation>Yükleme Noktaları</translation>
+        <translation>Noktaları Yükle</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="17762" />
+        <location filename="../artisanlib/canvas.py" line="17795" />
         <source>Points loaded</source>
         <translation>Yüklenen puanlar</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="17845" />
+        <location filename="../artisanlib/canvas.py" line="17878" />
         <source>Unable to start designer.
 Profile missing [CHARGE] or [DROP]</source>
-        <translation>Designer açılmıyor. Profil eksik [şarj]veya[damla]</translation>
+        <translation>Designer başlatılamıyor.
+Profilde [CHARGE] ya da [DROP] eksik</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="17846" />
+        <location filename="../artisanlib/canvas.py" line="17879" />
         <source>Designer Init</source>
         <translation>Designeri ilk duruma getir</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="18824" />
+        <location filename="../artisanlib/canvas.py" line="18857" />
         <source>New profile created</source>
-        <translation>Zeni profil vermek</translation>
+        <translation>Yeni profil oluşturuldu</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="19048" />
+        <location filename="../artisanlib/canvas.py" line="19081" />
         <source> added to cupping notes</source>
         <translation> Tadım notları eklendi</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="19059" />
+        <location filename="../artisanlib/canvas.py" line="19092" />
         <source> added to roasting notes</source>
-        <translation> Kqvurma notları eklendi</translation>
+        <translation> kavurma notlarına eklendi</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="19331" />
+        <location filename="../artisanlib/canvas.py" line="19364" />
         <source>Mouse Cross ON: move mouse around</source>
-        <translation>Fare haçı aç: fareyi hafif oynat</translation>
+        <translation>Fare artısı AÇIK: fareyi hareket ettirin</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="19376" />
+        <location filename="../artisanlib/canvas.py" line="19409" />
         <source>Mouse cross OFF</source>
-        <translation>Fare haçı kapat</translation>
+        <translation>Fare artısı KAPALI</translation>
     </message>
     <message>
         <location filename="../artisanlib/colors.py" line="1018" />
@@ -18498,61 +18503,61 @@ Profile missing [CHARGE] or [DROP]</source>
         <translation>Arka plan profili bulunmadı</translation>
     </message>
     <message>
-        <location filename="../plus/schedule.py" line="1561" />
+        <location filename="../plus/schedule.py" line="1563" />
         <source>Register the currently loaded roast profile in the selected entry.
 This will overwrite some roast properties.</source>
         <translation>Seçilen girişe şu anda yüklü olan kavurma profilini kaydedin.
 Bu, bazı kavurma özelliklerini geçersiz kılacaktır.</translation>
     </message>
     <message>
-        <location filename="../plus/schedule.py" line="1562" />
+        <location filename="../plus/schedule.py" line="1564" />
         <source>Register Roast</source>
-        <translation>Kayıt Kızartma</translation>
+        <translation>Kayıt Kavurma</translation>
     </message>
     <message>
-        <location filename="../plus/schedule.py" line="2585" />
+        <location filename="../plus/schedule.py" line="2587" />
         <source>Scheduler started</source>
         <translation>Planlayıcı başlatıldı</translation>
     </message>
     <message>
-        <location filename="../plus/schedule.py" line="2958" />
+        <location filename="../plus/schedule.py" line="2957" />
         <source>Roasts will not adjust the schedule while the schedule window is closed</source>
         <translation>Program penceresi kapalıyken, kavurma işlemleri programda herhangi bir değişikliğe yol açmayacaktır.</translation>
     </message>
     <message>
-        <location filename="../plus/schedule.py" line="2959" />
+        <location filename="../plus/schedule.py" line="2958" />
         <source>Close Scheduler</source>
         <translation>Planlayıcıyı Kapat</translation>
     </message>
     <message>
-        <location filename="../plus/schedule.py" line="3017" />
+        <location filename="../plus/schedule.py" line="3016" />
         <source>Scheduler stopped</source>
-        <translation>Zamanlayıcı durduruldu</translation>
+        <translation>Planlayıcı durduruldu</translation>
     </message>
     <message>
-        <location filename="../plus/schedule.py" line="3749" />
-        <location filename="../plus/schedule.py" line="3328" />
+        <location filename="../plus/schedule.py" line="3748" />
+        <location filename="../plus/schedule.py" line="3327" />
         <source>Updating completed roast properties failed</source>
-        <translation>Tamamlanan kızartma özellikleri güncellenemedi</translation>
+        <translation>Tamamlanan kavurma özellikleri güncellenemedi</translation>
     </message>
     <message>
-        <location filename="../plus/schedule.py" line="3921" />
-        <location filename="../plus/schedule.py" line="3447" />
+        <location filename="../plus/schedule.py" line="3920" />
+        <location filename="../plus/schedule.py" line="3446" />
         <source>1 batch</source>
         <translation>1 parti</translation>
     </message>
     <message>
-        <location filename="../plus/schedule.py" line="3936" />
-        <location filename="../plus/schedule.py" line="3927" />
-        <location filename="../plus/schedule.py" line="3455" />
-        <location filename="../plus/schedule.py" line="3449" />
+        <location filename="../plus/schedule.py" line="3935" />
+        <location filename="../plus/schedule.py" line="3926" />
+        <location filename="../plus/schedule.py" line="3454" />
+        <location filename="../plus/schedule.py" line="3448" />
         <source>{} batches</source>
-        <translation>{} partiler</translation>
+        <translation>{} parti</translation>
     </message>
     <message>
-        <location filename="../plus/schedule.py" line="3815" />
+        <location filename="../plus/schedule.py" line="3814" />
         <source>Fetching completed roast properties failed</source>
-        <translation>Tamamlanan kızartma özellikleri getirilemedi</translation>
+        <translation>Tamamlanan kavurma özellikleri getirilemedi</translation>
     </message>
     <message>
         <source>Uploaded to {}</source>
@@ -18951,272 +18956,272 @@ Devam et?</translation>
 </context><context>
     <name>Plus</name>
     <message>
-        <location filename="../artisanlib/mqttport.py" line="219" />
+        <location filename="../artisanlib/mqttport.py" line="221" />
         <source>Keyring Error: Ensure that gnome-keyring is installed.</source>
         <translation>Anahtarlık Hatası: gnome-keyring'in yüklü olduğundan emin olun.</translation>
     </message>
     <message>
         <location filename="../plus/login.py" line="94" />
-        <location filename="../plus/schedule.py" line="2482" />
-        <location filename="../artisanlib/main.py" line="5118" />
-        <location filename="../artisanlib/dashboard.py" line="324" />
+        <location filename="../plus/schedule.py" line="2484" />
+        <location filename="../artisanlib/main.py" line="5117" />
+        <location filename="../artisanlib/dashboard.py" line="336" />
         <source>Sign in to your artisan account</source>
-        <translation>Zanaatkar hesabınıza giriş yapın</translation>
+        <translation>Artisan hesabınıza giriş yapın</translation>
     </message>
     <message>
-        <location filename="../artisanlib/dashboard.py" line="325" />
+        <location filename="../artisanlib/dashboard.py" line="337" />
         <source>Links to selected beans, blend and space on the platform</source>
         <translation>Platformdaki seçili kahve çekirdeklerine, karışımlara ve alanlara ait bağlantılar.</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="1158" />
+        <location filename="../artisanlib/main.py" line="1156" />
         <source>debug logging ON</source>
         <translation>hata ayıklama günlüğü AÇIK</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="1159" />
+        <location filename="../artisanlib/main.py" line="1157" />
         <source>debug logging OFF</source>
         <translation>hata ayıklama günlüğü KAPALI</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="1173" />
+        <location filename="../artisanlib/main.py" line="1171" />
         <source>1 day left</source>
         <translation>1 gün kaldı</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="1175" />
+        <location filename="../artisanlib/main.py" line="1173" />
         <source>{} days left</source>
-        <translation>{} Kalan günler</translation>
+        <translation>{} gün kaldı</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="1177" />
+        <location filename="../artisanlib/main.py" line="1175" />
         <source>Paid until</source>
         <translation>Tarihine kadar ödendi</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="1205" />
+        <location filename="../artisanlib/main.py" line="1203" />
         <source>Please visit our {0}shop{1} to extend your subscription</source>
         <translation>Aboneliğinizi uzatmak için lütfen {0} mağazamızı {1} ziyaret edin</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="1222" />
+        <location filename="../artisanlib/main.py" line="1220" />
         <source>Do you want to extend your subscription?</source>
         <translation>Aboneliğinizi uzatmak istiyor musunuz?</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="1223" />
+        <location filename="../artisanlib/main.py" line="1221" />
         <source>Your subscription ends on</source>
         <translation>Aboneliğiniz şu tarihte sona eriyor</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="1223" />
+        <location filename="../artisanlib/main.py" line="1221" />
         <source>Your subscription ended on</source>
-        <translation>Aboneliğiniz tarihinde sona erdi</translation>
+        <translation>Aboneliğiniz şu tarihte sona erdi</translation>
     </message>
     <message>
-        <location filename="../plus/queue.py" line="147" />
+        <location filename="../plus/queue.py" line="148" />
         <source>Roast successfully uploaded to the artisan platform</source>
-        <translation>Kavurma işlemi, zanaatkar platformuna başarıyla yüklendi.</translation>
+        <translation>Kavurma işlemi, artisan platformuna başarıyla yüklendi.</translation>
     </message>
     <message>
-        <location filename="../plus/queue.py" line="459" />
+        <location filename="../plus/queue.py" line="460" />
         <source>Queuing roast for upload to the artisan platform</source>
-        <translation>El yapımı ürünler platformuna yüklenmek üzere kavrulmuş etlerin sırasına alınıyor.</translation>
+        <translation>Kavurma, artisan platformuna yüklenmek üzere sıraya alınıyor</translation>
     </message>
     <message>
-        <location filename="../plus/sync.py" line="742" />
+        <location filename="../plus/sync.py" line="747" />
         <source>Updated data received from artisan platform</source>
-        <translation>Zanaatkâr platformundan güncellenmiş veriler alındı.</translation>
+        <translation>Artisan platformundan güncellenmiş veriler alındı.</translation>
     </message>
     <message>
-        <location filename="../plus/controller.py" line="220" />
+        <location filename="../plus/controller.py" line="224" />
         <source>Keyring error: Ensure that gnome-keyring is installed.</source>
         <translation>Anahtarlık hatası: Gnome-keyring'in kurulu olduğundan emin olun.</translation>
     </message>
     <message>
-        <location filename="../plus/controller.py" line="243" />
+        <location filename="../plus/controller.py" line="247" />
         <source>Login aborted</source>
         <translation>Giriş iptal edildi</translation>
     </message>
     <message>
-        <location filename="../plus/controller.py" line="252" />
+        <location filename="../plus/controller.py" line="256" />
         <source>authentified</source>
         <translation>onaylanmış</translation>
     </message>
     <message>
-        <location filename="../plus/controller.py" line="257" />
+        <location filename="../plus/controller.py" line="261" />
         <source>Connected to the artisan platform</source>
-        <translation>Zanaatkâr platformuna bağlı.</translation>
+        <translation>Artisan platformuna bağlı.</translation>
     </message>
     <message>
-        <location filename="../plus/controller.py" line="387" />
-        <location filename="../plus/controller.py" line="374" />
-        <location filename="../plus/controller.py" line="299" />
-        <location filename="../plus/controller.py" line="275" />
+        <location filename="../plus/controller.py" line="391" />
+        <location filename="../plus/controller.py" line="378" />
+        <location filename="../plus/controller.py" line="303" />
+        <location filename="../plus/controller.py" line="279" />
         <source>artisan platform disconnected</source>
-        <translation>zanaatkar platformu bağlantısı kesildi</translation>
+        <translation>artisan platformu bağlantısı kesildi</translation>
     </message>
     <message>
-        <location filename="../plus/controller.py" line="282" />
+        <location filename="../plus/controller.py" line="286" />
         <source>Authentication failed</source>
         <translation>Kimlik doğrulama başarısız oldu</translation>
     </message>
     <message>
-        <location filename="../plus/controller.py" line="308" />
+        <location filename="../plus/controller.py" line="312" />
         <source>Couldn't connect to the artisan platform</source>
-        <translation>Zanaatkâr platformuna bağlanılamadı.</translation>
+        <translation>Artisan platformuna bağlanılamadı.</translation>
     </message>
     <message>
-        <location filename="../plus/controller.py" line="338" />
+        <location filename="../plus/controller.py" line="342" />
         <source>Disconnect?</source>
         <translation>Bağlantıyı kes?</translation>
     </message>
     <message>
-        <location filename="../plus/controller.py" line="383" />
+        <location filename="../plus/controller.py" line="387" />
         <source>Connection to the artisan platform lost. Reconnecting automatically...</source>
-        <translation>Zanaatkar platformuyla bağlantı kesildi. Otomatik olarak yeniden bağlanılıyor...</translation>
+        <translation>Artisan platformuyla bağlantı kesildi. Otomatik olarak yeniden bağlanılıyor...</translation>
     </message>
     <message>
-        <location filename="../plus/controller.py" line="421" />
+        <location filename="../plus/controller.py" line="425" />
         <source>artisan platform reconnected</source>
-        <translation>zanaatkâr platformu yeniden bağlantı kurdu</translation>
+        <translation>artisan platformu yeniden bağlantı kurdu</translation>
     </message>
     <message>
-        <location filename="../plus/stock.py" line="484" />
+        <location filename="../plus/stock.py" line="487" />
         <source>bag</source>
-        <translation>sırt çantası</translation>
+        <translation>çuval</translation>
     </message>
     <message>
-        <location filename="../plus/stock.py" line="485" />
+        <location filename="../plus/stock.py" line="488" />
         <source>box</source>
         <translation>Kutu</translation>
     </message>
     <message>
-        <location filename="../plus/stock.py" line="486" />
+        <location filename="../plus/stock.py" line="489" />
         <source>barrel</source>
         <translation>varil</translation>
     </message>
     <message>
-        <location filename="../plus/stock.py" line="489" />
+        <location filename="../plus/stock.py" line="492" />
         <source>bags</source>
-        <translation>çanta</translation>
+        <translation>çuval</translation>
     </message>
     <message>
-        <location filename="../plus/stock.py" line="490" />
+        <location filename="../plus/stock.py" line="493" />
         <source>boxes</source>
-        <translation>kutuları</translation>
+        <translation>kutu</translation>
     </message>
     <message>
-        <location filename="../plus/stock.py" line="491" />
+        <location filename="../plus/stock.py" line="494" />
         <source>barrels</source>
         <translation>variller</translation>
     </message>
     <message>
-        <location filename="../plus/schedule.py" line="1356" />
+        <location filename="../plus/schedule.py" line="1358" />
         <source>Yesterday</source>
         <translation>Dün</translation>
     </message>
     <message>
-        <location filename="../plus/schedule.py" line="1982" />
-        <location filename="../plus/schedule.py" line="1431" />
+        <location filename="../plus/schedule.py" line="1984" />
+        <location filename="../plus/schedule.py" line="1433" />
         <source>Today</source>
         <translation>Bugün</translation>
     </message>
     <message>
-        <location filename="../plus/schedule.py" line="1433" />
+        <location filename="../plus/schedule.py" line="1435" />
         <source>Tomorrow</source>
         <translation>Yarın</translation>
     </message>
     <message>
-        <location filename="../plus/schedule.py" line="1445" />
+        <location filename="../plus/schedule.py" line="1447" />
         <source>by anybody</source>
         <translation>herhangi biri tarafından</translation>
     </message>
     <message>
-        <location filename="../plus/schedule.py" line="1447" />
-        <location filename="../plus/schedule.py" line="1446" />
+        <location filename="../plus/schedule.py" line="1449" />
+        <location filename="../plus/schedule.py" line="1448" />
         <source>by</source>
         <translation>ile</translation>
     </message>
     <message>
-        <location filename="../plus/schedule.py" line="1449" />
+        <location filename="../plus/schedule.py" line="1451" />
         <source>on</source>
         <translation>Açık</translation>
     </message>
     <message>
-        <location filename="../plus/schedule.py" line="1455" />
+        <location filename="../plus/schedule.py" line="1457" />
         <source>prepared</source>
-        <translation>tedarikli</translation>
+        <translation>hazırlandı</translation>
     </message>
     <message>
-        <location filename="../plus/schedule.py" line="1456" />
+        <location filename="../plus/schedule.py" line="1458" />
         <source>({} of {} done{})</source>
         <translation>({} / {} tamamlandı{})</translation>
     </message>
     <message>
-        <location filename="../plus/schedule.py" line="1978" />
+        <location filename="../plus/schedule.py" line="1980" />
         <source>Visible</source>
         <translation>Görünür</translation>
     </message>
     <message>
-        <location filename="../plus/schedule.py" line="1980" />
+        <location filename="../plus/schedule.py" line="1982" />
         <source>List only visible items</source>
         <translation>Yalnızca görünür öğeleri listele</translation>
     </message>
     <message>
-        <location filename="../plus/schedule.py" line="1985" />
+        <location filename="../plus/schedule.py" line="1987" />
         <source>List only items scheduled for today</source>
         <translation>Yalnızca bugün için planlanan öğeleri listeleyin</translation>
     </message>
     <message>
-        <location filename="../plus/schedule.py" line="1998" />
+        <location filename="../plus/schedule.py" line="2000" />
         <source>Filters</source>
         <translation>Filtreler</translation>
     </message>
     <message>
-        <location filename="../plus/schedule.py" line="2013" />
+        <location filename="../plus/schedule.py" line="2015" />
         <source>Create roast schedule on the platform</source>
         <translation>Platformda kavurma programı oluşturun.</translation>
     </message>
     <message>
-        <location filename="../plus/schedule.py" line="2305" />
+        <location filename="../plus/schedule.py" line="2307" />
         <source>No completed roasts</source>
-        <translation>Tamamlanmış kızartma yok</translation>
+        <translation>Tamamlanmış kavurma yok</translation>
     </message>
     <message>
-        <location filename="../plus/schedule.py" line="2353" />
+        <location filename="../plus/schedule.py" line="2355" />
         <source>Schedule Updated!</source>
         <translation>Program Güncellendi!</translation>
     </message>
     <message>
-        <location filename="../plus/schedule.py" line="3507" />
+        <location filename="../plus/schedule.py" line="3506" />
         <source>List only items scheduled for the current user {}</source>
         <translation>Yalnızca geçerli kullanıcı için planlanan öğeleri listele {}</translation>
     </message>
     <message>
-        <location filename="../plus/schedule.py" line="3515" />
+        <location filename="../plus/schedule.py" line="3514" />
         <source>List only items scheduled for the current machine {}</source>
         <translation>Yalnızca geçerli makine için planlanan öğeleri listele {}</translation>
     </message>
     <message>
-        <location filename="../plus/schedule.py" line="4209" />
+        <location filename="../plus/schedule.py" line="4208" />
         <source>Nothing scheduled for you today!{}Deactivate filters to see all items.{}</source>
-        <translation>Bugün sizin için planlanmış bir şey yok! Tüm öğeleri görmek için filtreleri devre dışı bırakın.</translation>
+        <translation>Bugün sizin için planlanmış bir iş yok!{}Tüm öğeleri görmek için filtreleri kapatın.{}</translation>
     </message>
     <message>
-        <location filename="../plus/schedule.py" line="4261" />
+        <location filename="../plus/schedule.py" line="4260" />
         <source>nothing to weight</source>
-        <translation>ağırlık yapacak bir şey yok</translation>
+        <translation>tartılacak bir şey yok</translation>
     </message>
     <message>
         <location filename="../plus/login.py" line="80" />
         <source>An artisan account unlocks more features.</source>
-        <translation>Bir zanaatkar hesabı daha fazla özelliğin kilidini açar.</translation>
+        <translation>Bir artisan hesabı daha fazla özelliğin kilidini açar.</translation>
     </message>
     <message>
         <location filename="../plus/login.py" line="80" />
-        <source>Register</source>
-        <translation>Kaydetmek</translation>
+        <source>Subscribe</source>
+        <translation>Abone ol</translation>
     </message>
     <message>
         <location filename="../plus/login.py" line="90" />
@@ -19232,6 +19237,10 @@ Devam et?</translation>
         <location filename="../plus/login.py" line="137" />
         <source>Email</source>
         <translation>E-posta adresi</translation>
+    </message>
+    <message>
+        <source>Register</source>
+        <translation type="vanished">Kaydetmek</translation>
     </message>
     <message>
         <source>Nothing scheduled for you today!{}Deactivate filters to see all items.</source>
@@ -19300,80 +19309,80 @@ Devam et?</translation>
 </context><context>
     <name>Radio Button</name>
     <message>
-        <location filename="../artisanlib/devices.py" line="134" />
+        <location filename="../artisanlib/devices.py" line="133" />
         <source>Meter</source>
         <translation>Meter</translation>
     </message>
     <message>
-        <location filename="../artisanlib/devices.py" line="135" />
+        <location filename="../artisanlib/devices.py" line="134" />
         <source>PID</source>
         <translation>PID</translation>
     </message>
     <message>
-        <location filename="../artisanlib/devices.py" line="136" />
+        <location filename="../artisanlib/devices.py" line="135" />
         <source>TC4</source>
-        <translation />
+        <translation>TC4</translation>
     </message>
     <message>
-        <location filename="../artisanlib/devices.py" line="137" />
+        <location filename="../artisanlib/devices.py" line="136" />
         <source>Prog</source>
-        <translation />
+        <translation>Prog</translation>
     </message>
 </context><context>
     <name>Scope Annotation</name>
     <message>
-        <location filename="../artisanlib/canvas.py" line="14342" />
+        <location filename="../artisanlib/canvas.py" line="14373" />
+        <location filename="../artisanlib/canvas.py" line="8330" />
         <location filename="../artisanlib/canvas.py" line="8318" />
-        <location filename="../artisanlib/canvas.py" line="8306" />
         <source>TP {0}</source>
         <translation>TP {0}</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="14421" />
-        <location filename="../artisanlib/canvas.py" line="14387" />
-        <location filename="../artisanlib/canvas.py" line="8332" />
+        <location filename="../artisanlib/canvas.py" line="14452" />
+        <location filename="../artisanlib/canvas.py" line="14418" />
+        <location filename="../artisanlib/canvas.py" line="8344" />
         <source>DE {0}</source>
         <translation>DE{0}</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="14538" />
-        <location filename="../artisanlib/canvas.py" line="14504" />
-        <location filename="../artisanlib/canvas.py" line="8347" />
+        <location filename="../artisanlib/canvas.py" line="14569" />
+        <location filename="../artisanlib/canvas.py" line="14535" />
+        <location filename="../artisanlib/canvas.py" line="8359" />
         <source>FCs {0}</source>
         <translation>FCs{0}</translation>
     </message>
     <message>
+        <location filename="../artisanlib/canvas.py" line="14679" />
         <location filename="../artisanlib/canvas.py" line="14648" />
-        <location filename="../artisanlib/canvas.py" line="14617" />
-        <location filename="../artisanlib/canvas.py" line="8361" />
+        <location filename="../artisanlib/canvas.py" line="8373" />
         <source>FCe {0}</source>
         <translation>FCe{0}</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="14760" />
-        <location filename="../artisanlib/canvas.py" line="14730" />
-        <location filename="../artisanlib/canvas.py" line="8383" />
+        <location filename="../artisanlib/canvas.py" line="14791" />
+        <location filename="../artisanlib/canvas.py" line="14761" />
+        <location filename="../artisanlib/canvas.py" line="8395" />
         <source>SCs {0}</source>
         <translation>SCs{0}</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="14878" />
-        <location filename="../artisanlib/canvas.py" line="14848" />
-        <location filename="../artisanlib/canvas.py" line="8397" />
+        <location filename="../artisanlib/canvas.py" line="14909" />
+        <location filename="../artisanlib/canvas.py" line="14879" />
+        <location filename="../artisanlib/canvas.py" line="8409" />
         <source>SCe {0}</source>
         <translation>SCe{0}</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="15056" />
-        <location filename="../artisanlib/canvas.py" line="15012" />
-        <location filename="../artisanlib/canvas.py" line="11872" />
-        <location filename="../artisanlib/canvas.py" line="8431" />
+        <location filename="../artisanlib/canvas.py" line="15088" />
+        <location filename="../artisanlib/canvas.py" line="15044" />
+        <location filename="../artisanlib/canvas.py" line="11888" />
+        <location filename="../artisanlib/canvas.py" line="8443" />
         <source>DROP {0}</source>
-        <translation>Çıkış {0}</translation>
+        <translation>DROP {0}</translation>
     </message>
     <message>
+        <location filename="../artisanlib/canvas.py" line="15271" />
         <location filename="../artisanlib/canvas.py" line="15239" />
-        <location filename="../artisanlib/canvas.py" line="15207" />
         <source>CE {0}</source>
         <translation>CE{0}</translation>
     </message>
@@ -19384,48 +19393,48 @@ Devam et?</translation>
 </context><context>
     <name>Scope Title</name>
     <message>
-        <location filename="../plus/schedule.py" line="3126" />
-        <location filename="../artisanlib/canvas.py" line="8678" />
-        <location filename="../artisanlib/canvas.py" line="7869" />
-        <location filename="../artisanlib/canvas.py" line="983" />
-        <location filename="../artisanlib/main.py" line="15925" />
-        <location filename="../artisanlib/main.py" line="14612" />
-        <location filename="../artisanlib/main.py" line="13179" />
-        <location filename="../artisanlib/dashboard.py" line="1373" />
-        <location filename="../artisanlib/dashboard.py" line="1285" />
-        <location filename="../artisanlib/dashboard.py" line="780" />
-        <location filename="../artisanlib/dashboard.py" line="767" />
-        <location filename="../artisanlib/roast_properties.py" line="2651" />
-        <location filename="../artisanlib/roast_properties.py" line="2616" />
-        <location filename="../artisanlib/roast_properties.py" line="2271" />
-        <location filename="../artisanlib/roast_properties.py" line="2258" />
-        <location filename="../artisanlib/orbiter.py" line="581" />
-        <location filename="../artisanlib/hibean.py" line="76" />
-        <location filename="../artisanlib/roastpath.py" line="56" />
+        <location filename="../plus/schedule.py" line="3125" />
+        <location filename="../artisanlib/canvas.py" line="8690" />
+        <location filename="../artisanlib/canvas.py" line="7878" />
+        <location filename="../artisanlib/canvas.py" line="989" />
+        <location filename="../artisanlib/main.py" line="15924" />
+        <location filename="../artisanlib/main.py" line="14610" />
+        <location filename="../artisanlib/main.py" line="13178" />
+        <location filename="../artisanlib/dashboard.py" line="1391" />
+        <location filename="../artisanlib/dashboard.py" line="1303" />
+        <location filename="../artisanlib/dashboard.py" line="798" />
+        <location filename="../artisanlib/dashboard.py" line="785" />
+        <location filename="../artisanlib/roast_properties.py" line="2653" />
+        <location filename="../artisanlib/roast_properties.py" line="2618" />
+        <location filename="../artisanlib/roast_properties.py" line="2273" />
+        <location filename="../artisanlib/roast_properties.py" line="2260" />
+        <location filename="../artisanlib/orbiter.py" line="599" />
+        <location filename="../artisanlib/hibean.py" line="75" />
+        <location filename="../artisanlib/roastpath.py" line="58" />
         <source>Roaster Scope</source>
-        <translation>Kavurmacının Tuvali</translation>
+        <translation>Roaster Scope</translation>
     </message>
 </context><context>
     <name>StatusBar</name>
     <message>
         <location filename="../artisanlib/pid_dialogs.py" line="1849" />
         <source>Decimal position successfully set to 1</source>
-        <translation>Decimal pozisyonu başarılı 1 yerleşti</translation>
+        <translation>Ondalık konumu başarıyla 1 olarak ayarlandı</translation>
     </message>
     <message>
         <location filename="../artisanlib/pid_dialogs.py" line="1852" />
         <source>Problem setting decimal position</source>
-        <translation>Decimal pozisyonu yerleştirmek olmadı</translation>
+        <translation>Ondalık konumu ayarlanamadı</translation>
     </message>
     <message>
         <location filename="../artisanlib/pid_dialogs.py" line="1906" />
         <source>Thermocouple type successfully set</source>
-        <translation>Thermocouple cinsi başarılı seçilmiş</translation>
+        <translation>Termokupl tipi başarıyla ayarlandı</translation>
     </message>
     <message>
         <location filename="../artisanlib/pid_dialogs.py" line="1909" />
         <source>Problem setting thermocouple type</source>
-        <translation>Thermocouple yerleştirmek olmadı</translation>
+        <translation>Termokupl tipi ayarlanamadı</translation>
     </message>
     <message>
         <location filename="../artisanlib/pid_dialogs.py" line="2848" />
@@ -19437,19 +19446,19 @@ Devam et?</translation>
         <location filename="../artisanlib/pid_dialogs.py" line="4675" />
         <location filename="../artisanlib/pid_dialogs.py" line="2373" />
         <source>setting autotune...</source>
-        <translation>otomatik ayarlama ayarlar...</translation>
+        <translation>otomatik ayar yapılıyor...</translation>
     </message>
     <message>
         <location filename="../artisanlib/pid_dialogs.py" line="4708" />
         <location filename="../artisanlib/pid_dialogs.py" line="2385" />
         <source>Autotune successfully turned OFF</source>
-        <translation>otomatik ayarlama kapalı</translation>
+        <translation>Otomatik ayar başarıyla kapatıldı</translation>
     </message>
     <message>
         <location filename="../artisanlib/pid_dialogs.py" line="4711" />
         <location filename="../artisanlib/pid_dialogs.py" line="2388" />
         <source>Autotune successfully turned ON</source>
-        <translation>otomatik ayarlama açık</translation>
+        <translation>Otomatik ayar başarıyla açıldı</translation>
     </message>
     <message>
         <location filename="../artisanlib/pid_dialogs.py" line="4632" />
@@ -19463,7 +19472,7 @@ Devam et?</translation>
         <translation>PID kapalı</translation>
     </message>
     <message>
-        <location filename="../artisanlib/pid_control.py" line="1525" />
+        <location filename="../artisanlib/pid_control.py" line="1528" />
         <location filename="../artisanlib/pid_dialogs.py" line="2412" />
         <source>PID ON</source>
         <translation>PID açık</translation>
@@ -19482,13 +19491,13 @@ Devam et?</translation>
     <message>
         <location filename="../artisanlib/pid_dialogs.py" line="2461" />
         <source>Unable to read SV</source>
-        <translation>SV okumak olmıyor</translation>
+        <translation>SV okunamıyor</translation>
     </message>
     <message>
         <location filename="../artisanlib/pid_dialogs.py" line="4546" />
         <location filename="../artisanlib/pid_dialogs.py" line="2609" />
         <source>Ramp/Soak operation cancelled</source>
-        <translation>Rampa/yumuşatmak açmakdan vazgeçmek</translation>
+        <translation>Ramp/Soak işlemi iptal edildi</translation>
     </message>
     <message>
         <location filename="../artisanlib/pid_dialogs.py" line="4549" />
@@ -19502,49 +19511,49 @@ Devam et?</translation>
         <location filename="../artisanlib/pid_dialogs.py" line="2635" />
         <location filename="../artisanlib/pid_dialogs.py" line="2613" />
         <source>RS ON</source>
-        <translation>RS Aç</translation>
+        <translation>RS AÇIK</translation>
     </message>
     <message>
         <location filename="../artisanlib/pid_dialogs.py" line="4555" />
         <location filename="../artisanlib/pid_dialogs.py" line="2623" />
         <source>Need to change pattern mode...</source>
-        <translation>desen sıygaya değiştirmek ihtiyaç var...</translation>
+        <translation>Desen modunu değiştirmek gerekiyor...</translation>
     </message>
     <message>
         <location filename="../artisanlib/pid_dialogs.py" line="4558" />
         <location filename="../artisanlib/pid_dialogs.py" line="2626" />
         <source>Pattern has been changed. Wait 5 secs.</source>
-        <translation>desen değişti. 5 saniye bekle.</translation>
+        <translation>Desen değiştirildi. 5 saniye bekleyin.</translation>
     </message>
     <message>
         <location filename="../artisanlib/pid_dialogs.py" line="4560" />
         <location filename="../artisanlib/pid_dialogs.py" line="2628" />
         <source>Pattern could not be changed</source>
-        <translation>desen değiştirmesi olmıyor</translation>
+        <translation>Desen değiştirilemedi</translation>
     </message>
     <message>
         <location filename="../artisanlib/pid_dialogs.py" line="4589" />
         <location filename="../artisanlib/pid_dialogs.py" line="2652" />
         <source>RampSoak could not be changed</source>
-        <translation>Yumuşatmak rampası değiştirmesi olmıyor</translation>
+        <translation>Ramp/Soak değiştirilemedi</translation>
     </message>
     <message>
         <location filename="../artisanlib/pid_dialogs.py" line="4592" />
         <location filename="../artisanlib/pid_dialogs.py" line="2659" />
         <source>RS OFF</source>
-        <translation>RS Kapat</translation>
+        <translation>RS KAPALI</translation>
     </message>
     <message>
         <location filename="../artisanlib/pid_dialogs.py" line="4651" />
         <location filename="../artisanlib/pid_dialogs.py" line="2666" />
         <source>Reading Ramp/Soak {0} ...</source>
-        <translation>Rampa/yumuşatmak oku {0}...</translation>
+        <translation>Ramp/Soak {0} okunuyor...</translation>
     </message>
     <message>
         <location filename="../artisanlib/pid_dialogs.py" line="4656" />
         <location filename="../artisanlib/pid_dialogs.py" line="2671" />
         <source>problem reading Ramp/Soak</source>
-        <translation>Rampa/yumuşatmak okumak olmıyor</translation>
+        <translation>Ramp/Soak okunamadı</translation>
     </message>
     <message>
         <location filename="../artisanlib/pid_dialogs.py" line="4659" />
@@ -19561,27 +19570,27 @@ Devam et?</translation>
         <location filename="../artisanlib/pid_dialogs.py" line="4863" />
         <location filename="../artisanlib/pid_dialogs.py" line="2830" />
         <source>Ramp/Soak successfully written</source>
-        <translation>Rampa/yumuşatmak başarılı yerleşti</translation>
+        <translation>Ramp/Soak başarıyla yazıldı</translation>
     </message>
     <message>
         <location filename="../artisanlib/pid_dialogs.py" line="3626" />
         <source>Time Units successfully set to MM:SS</source>
-        <translation>Süre birimi DD:SS yerleşti</translation>
+        <translation>Süre birimi başarıyla MM:SS olarak ayarlandı</translation>
     </message>
     <message>
         <location filename="../artisanlib/pid_dialogs.py" line="3629" />
         <source>Problem setting time units</source>
-        <translation>Süre birimi yerleştirmek olmadı</translation>
+        <translation>Süre birimi ayarlanamadı</translation>
     </message>
     <message>
         <location filename="../artisanlib/pid_dialogs.py" line="3797" />
         <source>SV{0} set to {1}</source>
-        <translation>SV{0} {1} yerleşti</translation>
+        <translation>SV{0} {1} olarak ayarlandı</translation>
     </message>
     <message>
         <location filename="../artisanlib/pid_dialogs.py" line="3801" />
         <source>Problem setting SV</source>
-        <translation>SV yerleştirmek olmıyor</translation>
+        <translation>SV ayarlanamadı</translation>
     </message>
     <message>
         <location filename="../artisanlib/pid_dialogs.py" line="3804" />
@@ -19591,7 +19600,7 @@ Devam et?</translation>
     <message>
         <location filename="../artisanlib/pid_dialogs.py" line="3822" />
         <source>PID already using sv{0}</source>
-        <translation>PID şimdikden sv{0} değerinde</translation>
+        <translation>PID zaten sv{0} kullanıyor</translation>
     </message>
     <message>
         <location filename="../artisanlib/pid_dialogs.py" line="3825" />
@@ -19601,7 +19610,7 @@ Devam et?</translation>
     <message>
         <location filename="../artisanlib/pid_dialogs.py" line="3882" />
         <source>pid changed to {0}</source>
-        <translation>pid başarılı {0} yerleşti</translation>
+        <translation>pid {0} olarak değiştirildi</translation>
     </message>
     <message>
         <location filename="../artisanlib/pid_dialogs.py" line="3885" />
@@ -19616,12 +19625,12 @@ Devam et?</translation>
     <message>
         <location filename="../artisanlib/pid_dialogs.py" line="3915" />
         <source>PID was already using pid {0}</source>
-        <translation>PID şimdikden pid{0} değerinde</translation>
+        <translation>PID zaten pid {0} kullanıyor</translation>
     </message>
     <message>
         <location filename="../artisanlib/pid_dialogs.py" line="3918" />
         <source>setNpid(): Unable to set pid {0} </source>
-        <translation>yerleştir Npid(): pid {0} yerleştirmesi olmıyor </translation>
+        <translation>setNpid(): pid {0} ayarlanamadı </translation>
     </message>
     <message>
         <location filename="../artisanlib/pid_dialogs.py" line="4039" />
@@ -19632,12 +19641,12 @@ Devam et?</translation>
         <location filename="../artisanlib/pid_dialogs.py" line="4004" />
         <location filename="../artisanlib/pid_dialogs.py" line="3997" />
         <source>SV{0} successfully set to {1}</source>
-        <translation>SV{0} {1} yerleşti</translation>
+        <translation>SV{0} başarıyla {1} olarak ayarlandı</translation>
     </message>
     <message>
         <location filename="../artisanlib/pid_dialogs.py" line="4048" />
         <source>setsv(): Unable to set SV</source>
-        <translation>setsv(): SV yerleştirmek olmıyor</translation>
+        <translation>setsv(): SV ayarlanamadı</translation>
     </message>
     <message>
         <location filename="../artisanlib/pid_control.py" line="374" />
@@ -19650,24 +19659,24 @@ Devam et?</translation>
         <location filename="../artisanlib/pid_dialogs.py" line="4143" />
         <location filename="../artisanlib/pid_dialogs.py" line="4135" />
         <source>pid #{0} successfully set to ({1},{2},{3})</source>
-        <translation>pid#{0} başarılı ({1},{2},{3}) yerleşti</translation>
+        <translation>pid #{0} başarıyla ({1},{2},{3}) olarak ayarlandı</translation>
     </message>
     <message>
         <location filename="../artisanlib/pid_control.py" line="381" />
         <location filename="../artisanlib/pid_control.py" line="336" />
         <location filename="../artisanlib/pid_dialogs.py" line="4191" />
         <source>pid command failed. Bad data at pid{0} (8,8,8): ({1},{2},{3}) </source>
-        <translation>pid komando olmıyor. Hatalı veriler burada pid{0}(888):({1},{2},{3}) </translation>
+        <translation>pid komutu başarısız. pid{0} (8,8,8) konumunda hatalı veri: ({1},{2},{3}) </translation>
     </message>
     <message>
         <location filename="../artisanlib/pid_dialogs.py" line="4206" />
         <source>sending commands for p{0} i{1} d{2}</source>
-        <translation>kumandalar p{0} i{1} d{2} için gönderiliyor</translation>
+        <translation>p{0} i{1} d{2} için komutlar gönderiliyor</translation>
     </message>
     <message>
         <location filename="../artisanlib/pid_dialogs.py" line="4294" />
         <source>getallpid(): Unable to read pid values</source>
-        <translation>getallpid(): pid değerini okumak olmıyor</translation>
+        <translation>getallpid(): pid değerleri okunamadı</translation>
     </message>
     <message>
         <location filename="../artisanlib/pid_dialogs.py" line="4322" />
@@ -19677,7 +19686,7 @@ Devam et?</translation>
     <message>
         <location filename="../artisanlib/pid_dialogs.py" line="4325" />
         <source>getallpid(): Unable to read current sv</source>
-        <translation>getallpid(): sv okumak olmıyor</translation>
+        <translation>getallpid(): mevcut sv okunamadı</translation>
     </message>
     <message>
         <location filename="../artisanlib/pid_dialogs.py" line="4403" />
@@ -19697,7 +19706,7 @@ Devam et?</translation>
     <message>
         <location filename="../artisanlib/pid_dialogs.py" line="4641" />
         <source>Unable</source>
-        <translation>Yetersiz</translation>
+        <translation>Yapılamadı</translation>
     </message>
     <message>
         <location filename="../artisanlib/pid_dialogs.py" line="4642" />
@@ -19707,12 +19716,12 @@ Devam et?</translation>
     <message>
         <location filename="../artisanlib/pid_dialogs.py" line="4686" />
         <source>Current pid = {0}. Proceed with autotune command?</source>
-        <translation>Aktüel PID ={0}. Otomatik ayarlamanan devam?</translation>
+        <translation>Mevcut PID = {0}. Otomatik ayar komutuyla devam edilsin mi?</translation>
     </message>
     <message>
         <location filename="../artisanlib/pid_dialogs.py" line="4713" />
         <source>UNABLE to set Autotune</source>
-        <translation>Otomatik ayarlama olmıyor</translation>
+        <translation>Otomatik ayar yapılamadı</translation>
     </message>
     <message>
         <location filename="../artisanlib/pid_dialogs.py" line="4776" />
@@ -19727,12 +19736,12 @@ Devam et?</translation>
     <message>
         <location filename="../artisanlib/pid_dialogs.py" line="4778" />
         <source>Soak (MM:SS)</source>
-        <translation>Yumuşatmak (DD:SS)</translation>
+        <translation>Soak (MM:SS)</translation>
     </message>
     <message>
         <location filename="../artisanlib/pid_dialogs.py" line="4880" />
         <source>Work in Progress</source>
-        <translation>iş yapmakda</translation>
+        <translation>Çalışma sürüyor</translation>
     </message>
     <message>
         <location filename="../artisanlib/pid_dialogs.py" line="4917" />
@@ -19742,27 +19751,27 @@ Devam et?</translation>
     <message>
         <location filename="../artisanlib/background.py" line="697" />
         <source>Playback Events set OFF</source>
-        <translation />
+        <translation>Olay oynatma KAPALI</translation>
     </message>
     <message>
         <location filename="../artisanlib/background.py" line="760" />
         <source>Playback DROP set OFF</source>
-        <translation />
+        <translation>DROP oynatma KAPALI</translation>
     </message>
     <message>
         <location filename="../artisanlib/background.py" line="781" />
         <source>Playback Aid set OFF</source>
-        <translation>Çalmak yardımi kapat</translation>
+        <translation>Oynatma Yardımı KAPALI</translation>
     </message>
     <message>
         <location filename="../artisanlib/pid_control.py" line="470" />
         <source>{0} successfully sent to pid</source>
-        <translation>{0} başarılı pid ye gönderildi</translation>
+        <translation>{0} başarıyla pid'e gönderildi</translation>
     </message>
     <message>
         <location filename="../artisanlib/pid_control.py" line="479" />
         <source>setpid(): There was a problem setting {0}</source>
-        <translation>setpid(): {0} yerleştirmek olmadı</translation>
+        <translation>setpid(): {0} ayarlanırken sorun oluştu</translation>
     </message>
     <message>
         <source>Autotune cancelled</source>
@@ -19784,7 +19793,7 @@ Devam et?</translation>
     <message>
         <location filename="../artisanlib/pid_dialogs.py" line="1026" />
         <source>Ramp/Soak</source>
-        <translation>Rampa / Islatma</translation>
+        <translation>Ramp/Soak</translation>
     </message>
     <message>
         <location filename="../artisanlib/pid_dialogs.py" line="3422" />
@@ -19803,7 +19812,7 @@ Devam et?</translation>
         <location filename="../artisanlib/pid_dialogs.py" line="3431" />
         <location filename="../artisanlib/pid_dialogs.py" line="2278" />
         <source>Set RS</source>
-        <translation>RS yerleştir</translation>
+        <translation>RS Ayarla</translation>
     </message>
     <message>
         <location filename="../artisanlib/ports.py" line="1842" />
@@ -19860,49 +19869,49 @@ Devam et?</translation>
         <translation>ET/ BT</translation>
     </message>
     <message>
-        <location filename="../artisanlib/roast_properties.py" line="1741" />
+        <location filename="../artisanlib/roast_properties.py" line="1743" />
         <location filename="../artisanlib/background.py" line="597" />
         <source>Events</source>
         <translation>Olaylar</translation>
     </message>
     <message>
-        <location filename="../artisanlib/roast_properties.py" line="1745" />
+        <location filename="../artisanlib/roast_properties.py" line="1747" />
         <location filename="../artisanlib/background.py" line="601" />
         <source>Data</source>
-        <translation>Variler</translation>
+        <translation>Veri</translation>
     </message>
     <message>
-        <location filename="../artisanlib/roast_properties.py" line="1734" />
+        <location filename="../artisanlib/roast_properties.py" line="1736" />
         <source>Roast</source>
-        <translation>Kavur</translation>
+        <translation>Kavurma</translation>
     </message>
     <message>
-        <location filename="../artisanlib/roast_properties.py" line="1737" />
+        <location filename="../artisanlib/roast_properties.py" line="1739" />
         <source>Notes</source>
         <translation>Notlar</translation>
     </message>
     <message>
-        <location filename="../artisanlib/roast_properties.py" line="1748" />
+        <location filename="../artisanlib/roast_properties.py" line="1750" />
         <source>Energy</source>
         <translation>Enerji</translation>
     </message>
     <message>
-        <location filename="../artisanlib/roast_properties.py" line="1751" />
+        <location filename="../artisanlib/roast_properties.py" line="1753" />
         <source>Setup</source>
         <translation>Kurulum</translation>
     </message>
     <message>
-        <location filename="../artisanlib/roast_properties.py" line="3010" />
+        <location filename="../artisanlib/roast_properties.py" line="3012" />
         <source>Details</source>
         <translation>Detaylar</translation>
     </message>
     <message>
-        <location filename="../artisanlib/roast_properties.py" line="3011" />
+        <location filename="../artisanlib/roast_properties.py" line="3013" />
         <source>Loads</source>
         <translation>Yükler</translation>
     </message>
     <message>
-        <location filename="../artisanlib/roast_properties.py" line="3012" />
+        <location filename="../artisanlib/roast_properties.py" line="3014" />
         <source>Protocol</source>
         <translation>Protokol</translation>
     </message>
@@ -19915,7 +19924,7 @@ Devam et?</translation>
     <message>
         <location filename="../artisanlib/curves.py" line="1532" />
         <source>RoR</source>
-        <translation />
+        <translation>RoR</translation>
     </message>
     <message>
         <location filename="../artisanlib/curves.py" line="1538" />
@@ -19958,15 +19967,15 @@ Devam et?</translation>
         <translation>Alarm Setleri</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="4309" />
-        <location filename="../artisanlib/main.py" line="4302" />
+        <location filename="../artisanlib/main.py" line="4307" />
+        <location filename="../artisanlib/main.py" line="4300" />
         <source>Scale</source>
         <translation>Ölçek</translation>
     </message>
     <message>
         <location filename="../artisanlib/devices.py" line="2146" />
         <source>Extra Devices</source>
-        <translation>Extra alet</translation>
+        <translation>Ek Cihazlar</translation>
     </message>
     <message>
         <location filename="../artisanlib/devices.py" line="2149" />
@@ -19986,7 +19995,7 @@ Devam et?</translation>
     <message>
         <location filename="../artisanlib/devices.py" line="2167" />
         <source>Batch Manager</source>
-        <translation>Toplu İş Yöneticisi</translation>
+        <translation>Parti Yöneticisi</translation>
     </message>
     <message>
         <location filename="../artisanlib/colors.py" line="577" />
@@ -19996,15 +20005,15 @@ Devam et?</translation>
     <message>
         <location filename="../artisanlib/colors.py" line="583" />
         <source>LCDs</source>
-        <translation>LCD's</translation>
+        <translation>LCD'ler</translation>
     </message>
     <message>
-        <location filename="../plus/schedule.py" line="2421" />
+        <location filename="../plus/schedule.py" line="2423" />
         <source>To-Do</source>
         <translation>Yapılacaklar</translation>
     </message>
     <message>
-        <location filename="../plus/schedule.py" line="2422" />
+        <location filename="../plus/schedule.py" line="2424" />
         <source>Completed</source>
         <translation>Tamamlanmış</translation>
     </message>
@@ -20045,12 +20054,12 @@ Devam et?</translation>
     <message>
         <location filename="../artisanlib/wheels.py" line="340" />
         <source>Opaqueness</source>
-        <translation>Transparan</translation>
+        <translation>Opaklık</translation>
     </message>
     <message>
         <location filename="../artisanlib/wheels.py" line="569" />
         <source>Edit Labels</source>
-        <translation>Etiketi işlemek</translation>
+        <translation>Etiketleri Düzenle</translation>
     </message>
     <message>
         <location filename="../artisanlib/wheels.py" line="570" />
@@ -20060,12 +20069,12 @@ Devam et?</translation>
     <message>
         <location filename="../artisanlib/wheels.py" line="571" />
         <source>Radius</source>
-        <translation>Hareket alanı</translation>
+        <translation>Yarıçap</translation>
     </message>
     <message>
         <location filename="../artisanlib/wheels.py" line="572" />
         <source>Starting angle</source>
-        <translation>Start açi</translation>
+        <translation>Başlangıç açısı</translation>
     </message>
     <message>
         <location filename="../artisanlib/wheels.py" line="573" />
@@ -20100,33 +20109,33 @@ Devam et?</translation>
         <location filename="../artisanlib/pid_dialogs.py" line="1049" />
         <location filename="../artisanlib/pid_dialogs.py" line="878" />
         <source>Soak</source>
-        <translation>Emmek</translation>
+        <translation>Soak</translation>
     </message>
     <message>
-        <location filename="../artisanlib/alarms.py" line="1083" />
+        <location filename="../artisanlib/alarms.py" line="1085" />
         <location filename="../artisanlib/events.py" line="2956" />
         <location filename="../artisanlib/pid_dialogs.py" line="1050" />
         <location filename="../artisanlib/pid_dialogs.py" line="879" />
         <source>Action</source>
-        <translation>Hareket</translation>
+        <translation>Eylem</translation>
     </message>
     <message>
-        <location filename="../artisanlib/alarms.py" line="1084" />
+        <location filename="../artisanlib/alarms.py" line="1086" />
         <location filename="../artisanlib/pid_dialogs.py" line="1051" />
         <location filename="../artisanlib/pid_dialogs.py" line="880" />
         <source>Beep</source>
-        <translation>Korna</translation>
+        <translation>Bip</translation>
     </message>
     <message>
-        <location filename="../artisanlib/alarms.py" line="1085" />
-        <location filename="../artisanlib/roast_properties.py" line="4730" />
+        <location filename="../artisanlib/alarms.py" line="1087" />
+        <location filename="../artisanlib/roast_properties.py" line="4732" />
         <location filename="../artisanlib/background.py" line="944" />
         <location filename="../artisanlib/events.py" line="4180" />
         <location filename="../artisanlib/events.py" line="2953" />
         <location filename="../artisanlib/pid_dialogs.py" line="1052" />
         <location filename="../artisanlib/pid_dialogs.py" line="881" />
         <source>Description</source>
-        <translation>Tasvir</translation>
+        <translation>Açıklama</translation>
     </message>
     <message>
         <location filename="../artisanlib/pid_dialogs.py" line="2747" />
@@ -20136,25 +20145,25 @@ Devam et?</translation>
     <message>
         <location filename="../artisanlib/pid_dialogs.py" line="2748" />
         <source>Soak HH:MM</source>
-        <translation>Yumuşatmak HH:MM</translation>
+        <translation>Soak HH:MM</translation>
     </message>
     <message>
-        <location filename="../artisanlib/roast_properties.py" line="4731" />
+        <location filename="../artisanlib/roast_properties.py" line="4733" />
         <location filename="../artisanlib/background.py" line="945" />
         <location filename="../artisanlib/events.py" line="4183" />
         <location filename="../artisanlib/events.py" line="2954" />
         <source>Type</source>
-        <translation>Cins</translation>
+        <translation>Tür</translation>
     </message>
     <message>
         <location filename="../artisanlib/cup_profile.py" line="277" />
-        <location filename="../artisanlib/alarms.py" line="1082" />
-        <location filename="../artisanlib/roast_properties.py" line="4732" />
+        <location filename="../artisanlib/alarms.py" line="1084" />
+        <location filename="../artisanlib/roast_properties.py" line="4734" />
         <location filename="../artisanlib/background.py" line="946" />
         <location filename="../artisanlib/events.py" line="4189" />
         <location filename="../artisanlib/events.py" line="2955" />
         <source>Value</source>
-        <translation>Değerini</translation>
+        <translation>Değer</translation>
     </message>
     <message>
         <location filename="../artisanlib/events.py" line="2957" />
@@ -20164,7 +20173,7 @@ Devam et?</translation>
     <message>
         <location filename="../artisanlib/events.py" line="2958" />
         <source>Visibility</source>
-        <translation>Görülenmesi</translation>
+        <translation>Görünürlük</translation>
     </message>
     <message>
         <location filename="../artisanlib/events.py" line="2960" />
@@ -20175,12 +20184,12 @@ Devam et?</translation>
         <location filename="../artisanlib/devices.py" line="2962" />
         <location filename="../artisanlib/ports.py" line="1938" />
         <source>Device</source>
-        <translation>Alet</translation>
+        <translation>Cihaz</translation>
     </message>
     <message>
         <location filename="../artisanlib/ports.py" line="1939" />
         <source>Comm Port</source>
-        <translation>Comm koneksiyon</translation>
+        <translation>Comm Port</translation>
     </message>
     <message>
         <location filename="../artisanlib/ports.py" line="1940" />
@@ -20190,12 +20199,12 @@ Devam et?</translation>
     <message>
         <location filename="../artisanlib/ports.py" line="1941" />
         <source>Byte Size</source>
-        <translation>bayt büyüklük</translation>
+        <translation>Bayt Boyutu</translation>
     </message>
     <message>
         <location filename="../artisanlib/ports.py" line="1942" />
         <source>Parity</source>
-        <translation>Eşitlik</translation>
+        <translation>Eşlik</translation>
     </message>
     <message>
         <location filename="../artisanlib/ports.py" line="1943" />
@@ -20205,105 +20214,105 @@ Devam et?</translation>
     <message>
         <location filename="../artisanlib/ports.py" line="1944" />
         <source>Timeout</source>
-        <translation>Süresi dolmuş</translation>
+        <translation>Zaman Aşımı</translation>
     </message>
     <message>
         <location filename="../artisanlib/transposer.py" line="223" />
-        <location filename="../artisanlib/alarms.py" line="1079" />
+        <location filename="../artisanlib/alarms.py" line="1081" />
         <location filename="../artisanlib/curves.py" line="150" />
-        <location filename="../artisanlib/roast_properties.py" line="4727" />
-        <location filename="../artisanlib/roast_properties.py" line="4568" />
+        <location filename="../artisanlib/roast_properties.py" line="4729" />
+        <location filename="../artisanlib/roast_properties.py" line="4570" />
         <location filename="../artisanlib/background.py" line="1029" />
         <location filename="../artisanlib/background.py" line="941" />
         <source>Time</source>
         <translation>Saat</translation>
     </message>
     <message>
-        <location filename="../artisanlib/roast_properties.py" line="4630" />
+        <location filename="../artisanlib/roast_properties.py" line="4632" />
         <location filename="../artisanlib/background.py" line="1124" />
         <source>#{0} {1}{2}</source>
         <translation># {0} {1} {2}</translation>
     </message>
     <message>
-        <location filename="../artisanlib/roast_properties.py" line="3025" />
+        <location filename="../artisanlib/roast_properties.py" line="3027" />
         <source>Power</source>
         <translation>Güç</translation>
     </message>
     <message>
-        <location filename="../artisanlib/roast_properties.py" line="3028" />
+        <location filename="../artisanlib/roast_properties.py" line="3030" />
         <source>Duration</source>
         <translation>Süresi</translation>
     </message>
     <message>
-        <location filename="../artisanlib/roast_properties.py" line="3034" />
+        <location filename="../artisanlib/roast_properties.py" line="3036" />
         <source>CO2</source>
-        <translation />
+        <translation>CO2</translation>
     </message>
     <message>
-        <location filename="../artisanlib/roast_properties.py" line="3037" />
+        <location filename="../artisanlib/roast_properties.py" line="3039" />
         <source>Load</source>
-        <translation>yüklemek</translation>
+        <translation>Yük</translation>
     </message>
     <message>
-        <location filename="../artisanlib/alarms.py" line="1080" />
-        <location filename="../artisanlib/roast_properties.py" line="3040" />
+        <location filename="../artisanlib/alarms.py" line="1082" />
+        <location filename="../artisanlib/roast_properties.py" line="3042" />
         <source>Source</source>
         <translation>Kaynak</translation>
     </message>
     <message>
-        <location filename="../artisanlib/roast_properties.py" line="3043" />
+        <location filename="../artisanlib/roast_properties.py" line="3045" />
         <source>Kind</source>
         <translation>Tür</translation>
     </message>
     <message>
         <location filename="../artisanlib/curves.py" line="149" />
         <source>t</source>
-        <translation />
+        <translation>t</translation>
     </message>
     <message>
         <location filename="../artisanlib/curves.py" line="151" />
         <source>P1</source>
-        <translation />
+        <translation>P1</translation>
     </message>
     <message>
         <location filename="../artisanlib/curves.py" line="152" />
         <source>P2</source>
-        <translation />
+        <translation>P2</translation>
     </message>
     <message>
         <location filename="../artisanlib/curves.py" line="153" />
         <source>P3</source>
-        <translation />
+        <translation>P3</translation>
     </message>
     <message>
         <location filename="../artisanlib/curves.py" line="154" />
         <source>P4</source>
-        <translation />
+        <translation>P4</translation>
     </message>
     <message>
         <location filename="../artisanlib/curves.py" line="155" />
         <source>P5</source>
-        <translation />
+        <translation>P5</translation>
     </message>
     <message>
         <location filename="../artisanlib/curves.py" line="156" />
         <source>P6</source>
-        <translation />
+        <translation>P6</translation>
     </message>
     <message>
         <location filename="../artisanlib/curves.py" line="157" />
         <source>P7</source>
-        <translation />
+        <translation>P7</translation>
     </message>
     <message>
         <location filename="../artisanlib/curves.py" line="158" />
         <source>P8</source>
-        <translation />
+        <translation>P8</translation>
     </message>
     <message>
         <location filename="../artisanlib/curves.py" line="159" />
         <source>P9</source>
-        <translation />
+        <translation>P9</translation>
     </message>
     <message>
         <location filename="../artisanlib/transposer.py" line="221" />
@@ -20314,44 +20323,44 @@ Devam et?</translation>
         <translation>Aşamalar</translation>
     </message>
     <message>
-        <location filename="../artisanlib/dialogs.py" line="1380" />
+        <location filename="../artisanlib/dialogs.py" line="1381" />
         <source>Name</source>
-        <translation>İsim Soyisim</translation>
+        <translation>Ad</translation>
     </message>
     <message>
-        <location filename="../artisanlib/dialogs.py" line="1381" />
+        <location filename="../artisanlib/dialogs.py" line="1382" />
         <source>Weight</source>
         <translation>Ağırlık</translation>
     </message>
     <message>
-        <location filename="../artisanlib/alarms.py" line="1074" />
+        <location filename="../artisanlib/alarms.py" line="1076" />
         <source>Nr</source>
-        <translation />
+        <translation>No</translation>
     </message>
     <message>
-        <location filename="../artisanlib/alarms.py" line="1075" />
+        <location filename="../artisanlib/alarms.py" line="1077" />
         <source>Status</source>
         <translation>Durum</translation>
     </message>
     <message>
-        <location filename="../artisanlib/alarms.py" line="1076" />
+        <location filename="../artisanlib/alarms.py" line="1078" />
         <source>If Alarm</source>
         <translation>If alarm</translation>
     </message>
     <message>
-        <location filename="../artisanlib/alarms.py" line="1077" />
+        <location filename="../artisanlib/alarms.py" line="1079" />
         <source>But Not</source>
         <translation>Ama değil</translation>
     </message>
     <message>
-        <location filename="../artisanlib/alarms.py" line="1078" />
+        <location filename="../artisanlib/alarms.py" line="1080" />
         <source>From</source>
-        <translation>Kimden</translation>
+        <translation>Başlangıç</translation>
     </message>
     <message>
-        <location filename="../artisanlib/alarms.py" line="1081" />
+        <location filename="../artisanlib/alarms.py" line="1083" />
         <source>Condition</source>
-        <translation>Kondüsyon</translation>
+        <translation>Koşul</translation>
     </message>
     <message>
         <location filename="../artisanlib/devices.py" line="2963" />
@@ -20406,7 +20415,7 @@ Devam et?</translation>
     <message>
         <location filename="../artisanlib/devices.py" line="2975" />
         <source>Fill 1</source>
-        <translation>1 doldur</translation>
+        <translation>Dolgu 1</translation>
     </message>
     <message>
         <location filename="../artisanlib/devices.py" line="2976" />
@@ -20482,256 +20491,256 @@ Devam et?</translation>
 </context><context>
     <name>Textbox</name>
     <message>
-        <location filename="../artisanlib/canvas.py" line="543" />
-        <location filename="../artisanlib/canvas.py" line="533" />
-        <location filename="../artisanlib/canvas.py" line="524" />
+        <location filename="../artisanlib/canvas.py" line="536" />
+        <location filename="../artisanlib/canvas.py" line="526" />
         <location filename="../artisanlib/canvas.py" line="517" />
-        <location filename="../artisanlib/canvas.py" line="509" />
-        <location filename="../artisanlib/canvas.py" line="506" />
-        <location filename="../artisanlib/canvas.py" line="485" />
-        <location filename="../artisanlib/canvas.py" line="473" />
-        <location filename="../artisanlib/canvas.py" line="462" />
-        <location filename="../artisanlib/canvas.py" line="446" />
+        <location filename="../artisanlib/canvas.py" line="510" />
+        <location filename="../artisanlib/canvas.py" line="502" />
+        <location filename="../artisanlib/canvas.py" line="499" />
+        <location filename="../artisanlib/canvas.py" line="478" />
+        <location filename="../artisanlib/canvas.py" line="466" />
+        <location filename="../artisanlib/canvas.py" line="455" />
+        <location filename="../artisanlib/canvas.py" line="439" />
         <source>Acidity</source>
         <translation>Asidite</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="542" />
-        <location filename="../artisanlib/canvas.py" line="520" />
-        <location filename="../artisanlib/canvas.py" line="512" />
-        <location filename="../artisanlib/canvas.py" line="504" />
-        <location filename="../artisanlib/canvas.py" line="487" />
-        <location filename="../artisanlib/canvas.py" line="472" />
-        <location filename="../artisanlib/canvas.py" line="461" />
-        <location filename="../artisanlib/canvas.py" line="447" />
+        <location filename="../artisanlib/canvas.py" line="535" />
+        <location filename="../artisanlib/canvas.py" line="513" />
+        <location filename="../artisanlib/canvas.py" line="505" />
+        <location filename="../artisanlib/canvas.py" line="497" />
+        <location filename="../artisanlib/canvas.py" line="480" />
+        <location filename="../artisanlib/canvas.py" line="465" />
+        <location filename="../artisanlib/canvas.py" line="454" />
+        <location filename="../artisanlib/canvas.py" line="440" />
         <source>Aftertaste</source>
         <translation>Ağızda kalan tat</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="492" />
-        <location filename="../artisanlib/canvas.py" line="478" />
-        <location filename="../artisanlib/canvas.py" line="466" />
-        <location filename="../artisanlib/canvas.py" line="448" />
+        <location filename="../artisanlib/canvas.py" line="485" />
+        <location filename="../artisanlib/canvas.py" line="471" />
+        <location filename="../artisanlib/canvas.py" line="459" />
+        <location filename="../artisanlib/canvas.py" line="441" />
         <source>Clean Cup</source>
         <translation>Temiz Fincan</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="449" />
+        <location filename="../artisanlib/canvas.py" line="442" />
         <source>Head</source>
         <translation>Başlangıç</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="531" />
-        <location filename="../artisanlib/canvas.py" line="500" />
-        <location filename="../artisanlib/canvas.py" line="450" />
+        <location filename="../artisanlib/canvas.py" line="524" />
+        <location filename="../artisanlib/canvas.py" line="493" />
+        <location filename="../artisanlib/canvas.py" line="443" />
         <source>Fragrance</source>
-        <translation>Kokusu</translation>
+        <translation>Koku</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="546" />
-        <location filename="../artisanlib/canvas.py" line="545" />
-        <location filename="../artisanlib/canvas.py" line="523" />
-        <location filename="../artisanlib/canvas.py" line="493" />
-        <location filename="../artisanlib/canvas.py" line="479" />
-        <location filename="../artisanlib/canvas.py" line="467" />
-        <location filename="../artisanlib/canvas.py" line="451" />
+        <location filename="../artisanlib/canvas.py" line="539" />
+        <location filename="../artisanlib/canvas.py" line="538" />
+        <location filename="../artisanlib/canvas.py" line="516" />
+        <location filename="../artisanlib/canvas.py" line="486" />
+        <location filename="../artisanlib/canvas.py" line="472" />
+        <location filename="../artisanlib/canvas.py" line="460" />
+        <location filename="../artisanlib/canvas.py" line="444" />
         <source>Sweetness</source>
         <translation>Tatlılık</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="540" />
-        <location filename="../artisanlib/canvas.py" line="516" />
-        <location filename="../artisanlib/canvas.py" line="501" />
-        <location filename="../artisanlib/canvas.py" line="483" />
-        <location filename="../artisanlib/canvas.py" line="452" />
+        <location filename="../artisanlib/canvas.py" line="533" />
+        <location filename="../artisanlib/canvas.py" line="509" />
+        <location filename="../artisanlib/canvas.py" line="494" />
+        <location filename="../artisanlib/canvas.py" line="476" />
+        <location filename="../artisanlib/canvas.py" line="445" />
         <source>Aroma</source>
         <translation>Aroma</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="548" />
-        <location filename="../artisanlib/canvas.py" line="547" />
-        <location filename="../artisanlib/canvas.py" line="538" />
-        <location filename="../artisanlib/canvas.py" line="521" />
-        <location filename="../artisanlib/canvas.py" line="513" />
-        <location filename="../artisanlib/canvas.py" line="477" />
-        <location filename="../artisanlib/canvas.py" line="465" />
-        <location filename="../artisanlib/canvas.py" line="453" />
+        <location filename="../artisanlib/canvas.py" line="541" />
+        <location filename="../artisanlib/canvas.py" line="540" />
+        <location filename="../artisanlib/canvas.py" line="531" />
+        <location filename="../artisanlib/canvas.py" line="514" />
+        <location filename="../artisanlib/canvas.py" line="506" />
+        <location filename="../artisanlib/canvas.py" line="470" />
+        <location filename="../artisanlib/canvas.py" line="458" />
+        <location filename="../artisanlib/canvas.py" line="446" />
         <source>Balance</source>
         <translation>Denge</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="544" />
-        <location filename="../artisanlib/canvas.py" line="532" />
+        <location filename="../artisanlib/canvas.py" line="537" />
         <location filename="../artisanlib/canvas.py" line="525" />
-        <location filename="../artisanlib/canvas.py" line="511" />
-        <location filename="../artisanlib/canvas.py" line="505" />
-        <location filename="../artisanlib/canvas.py" line="495" />
-        <location filename="../artisanlib/canvas.py" line="486" />
-        <location filename="../artisanlib/canvas.py" line="475" />
-        <location filename="../artisanlib/canvas.py" line="463" />
-        <location filename="../artisanlib/canvas.py" line="454" />
+        <location filename="../artisanlib/canvas.py" line="518" />
+        <location filename="../artisanlib/canvas.py" line="504" />
+        <location filename="../artisanlib/canvas.py" line="498" />
+        <location filename="../artisanlib/canvas.py" line="488" />
+        <location filename="../artisanlib/canvas.py" line="479" />
+        <location filename="../artisanlib/canvas.py" line="468" />
+        <location filename="../artisanlib/canvas.py" line="456" />
+        <location filename="../artisanlib/canvas.py" line="447" />
         <source>Body</source>
         <translation>Gövde</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="508" />
-        <location filename="../artisanlib/canvas.py" line="470" />
-        <location filename="../artisanlib/canvas.py" line="459" />
+        <location filename="../artisanlib/canvas.py" line="501" />
+        <location filename="../artisanlib/canvas.py" line="463" />
+        <location filename="../artisanlib/canvas.py" line="452" />
         <source>Fragrance-Aroma</source>
-        <translation>Kokusu aroma</translation>
+        <translation>Koku/Aroma</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="510" />
-        <location filename="../artisanlib/canvas.py" line="496" />
-        <location filename="../artisanlib/canvas.py" line="484" />
-        <location filename="../artisanlib/canvas.py" line="471" />
-        <location filename="../artisanlib/canvas.py" line="460" />
+        <location filename="../artisanlib/canvas.py" line="503" />
+        <location filename="../artisanlib/canvas.py" line="489" />
+        <location filename="../artisanlib/canvas.py" line="477" />
+        <location filename="../artisanlib/canvas.py" line="464" />
+        <location filename="../artisanlib/canvas.py" line="453" />
         <source>Flavor</source>
         <translation>Lezzet</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="490" />
-        <location filename="../artisanlib/canvas.py" line="476" />
-        <location filename="../artisanlib/canvas.py" line="464" />
+        <location filename="../artisanlib/canvas.py" line="483" />
+        <location filename="../artisanlib/canvas.py" line="469" />
+        <location filename="../artisanlib/canvas.py" line="457" />
         <source>Uniformity</source>
         <translation>Homojenlik</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="549" />
-        <location filename="../artisanlib/canvas.py" line="480" />
-        <location filename="../artisanlib/canvas.py" line="468" />
+        <location filename="../artisanlib/canvas.py" line="542" />
+        <location filename="../artisanlib/canvas.py" line="473" />
+        <location filename="../artisanlib/canvas.py" line="461" />
         <source>Overall</source>
         <translation>Genel</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="474" />
+        <location filename="../artisanlib/canvas.py" line="467" />
         <source>Intensity</source>
-        <translation>yoğunluk</translation>
+        <translation>Yoğunluk</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="482" />
+        <location filename="../artisanlib/canvas.py" line="475" />
         <source>Fragance</source>
         <translation>Koku</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="489" />
+        <location filename="../artisanlib/canvas.py" line="482" />
         <source>Dry Fragrance</source>
         <translation>Kuru kokusu</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="491" />
+        <location filename="../artisanlib/canvas.py" line="484" />
         <source>Complexity</source>
         <translation>Karmaşıklık</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="526" />
-        <location filename="../artisanlib/canvas.py" line="494" />
+        <location filename="../artisanlib/canvas.py" line="519" />
+        <location filename="../artisanlib/canvas.py" line="487" />
         <source>Finish</source>
         <translation>Bitiş</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="497" />
+        <location filename="../artisanlib/canvas.py" line="490" />
         <source>Brightness</source>
         <translation>Parlaklık</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="498" />
+        <location filename="../artisanlib/canvas.py" line="491" />
         <source>Wet Aroma</source>
         <translation>Islak Aroma</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="502" />
+        <location filename="../artisanlib/canvas.py" line="495" />
         <source>Taste</source>
         <translation>Tadı</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="503" />
+        <location filename="../artisanlib/canvas.py" line="496" />
         <source>Nose</source>
         <translation>Burun</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="518" />
+        <location filename="../artisanlib/canvas.py" line="511" />
         <source>Mouthfeel</source>
         <translation>Ağız hissi</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="541" />
-        <location filename="../artisanlib/canvas.py" line="519" />
+        <location filename="../artisanlib/canvas.py" line="534" />
+        <location filename="../artisanlib/canvas.py" line="512" />
         <source>Flavour</source>
         <translation>Tat</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="528" />
+        <location filename="../artisanlib/canvas.py" line="521" />
         <source>Roast Color</source>
         <translation>Kavurma Rengi</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="529" />
+        <location filename="../artisanlib/canvas.py" line="522" />
         <source>Crema Texture</source>
         <translation>Krema Dokusu</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="530" />
+        <location filename="../artisanlib/canvas.py" line="523" />
         <source>Crema Volume</source>
         <translation>Krema Hacmi</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="534" />
+        <location filename="../artisanlib/canvas.py" line="527" />
         <source>Bitterness</source>
-        <translation>Bitterlik</translation>
+        <translation>Acılık</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="535" />
+        <location filename="../artisanlib/canvas.py" line="528" />
         <source>Defects</source>
         <translation>Kusurlar</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="536" />
+        <location filename="../artisanlib/canvas.py" line="529" />
         <source>Aroma Intensity</source>
         <translation>Aroma yoğunluğu</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="537" />
+        <location filename="../artisanlib/canvas.py" line="530" />
         <source>Aroma Persistence</source>
         <translation>Aroma Süreğenliği</translation>
     </message>
 </context><context>
     <name>Toolbar</name>
     <message>
-        <location filename="../artisanlib/main.py" line="757" />
-        <location filename="../artisanlib/main.py" line="716" />
+        <location filename="../artisanlib/main.py" line="755" />
+        <location filename="../artisanlib/main.py" line="714" />
         <source>Home</source>
-        <translation>Ev</translation>
+        <translation>Ana Görünüm</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="758" />
-        <location filename="../artisanlib/main.py" line="717" />
+        <location filename="../artisanlib/main.py" line="756" />
+        <location filename="../artisanlib/main.py" line="715" />
         <source>Back</source>
         <translation>Geri</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="759" />
-        <location filename="../artisanlib/main.py" line="718" />
+        <location filename="../artisanlib/main.py" line="757" />
+        <location filename="../artisanlib/main.py" line="716" />
         <source>Forward</source>
-        <translation>ileri</translation>
+        <translation>İleri</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="760" />
-        <location filename="../artisanlib/main.py" line="720" />
+        <location filename="../artisanlib/main.py" line="758" />
+        <location filename="../artisanlib/main.py" line="718" />
         <source>Pan</source>
-        <translation>Tava</translation>
+        <translation>Kaydır</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="761" />
-        <location filename="../artisanlib/main.py" line="721" />
+        <location filename="../artisanlib/main.py" line="759" />
+        <location filename="../artisanlib/main.py" line="719" />
         <source>Zoom</source>
-        <translation>yakınlaştır</translation>
+        <translation>Yakınlaştır</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="909" />
-        <location filename="../artisanlib/main.py" line="795" />
+        <location filename="../artisanlib/main.py" line="907" />
+        <location filename="../artisanlib/main.py" line="793" />
         <source>Lines</source>
-        <translation>çizgiler</translation>
+        <translation>Çizgiler</translation>
     </message>
 </context><context>
     <name>Tooltip</name>
@@ -20758,7 +20767,7 @@ Devam et?</translation>
     <message>
         <location filename="../artisanlib/axis.py" line="194" />
         <source>Do not set time axis min and max from profile on load</source>
-        <translation>Yükte profilden zaman ekseni min ve maks ayarlamayın</translation>
+        <translation>Yüklemede zaman ekseni min ve maks değerlerini profilden ayarlama</translation>
     </message>
     <message>
         <location filename="../artisanlib/axis.py" line="199" />
@@ -20778,17 +20787,17 @@ Devam et?</translation>
         <location filename="../artisanlib/axis.py" line="227" />
         <location filename="../artisanlib/axis.py" line="225" />
         <source>Distance of major tick labels</source>
-        <translation>Büyük onay etiketlerinin mesafesi</translation>
+        <translation>Ana çentik etiketleri arası mesafe</translation>
     </message>
     <message>
         <location filename="../artisanlib/axis.py" line="256" />
         <source>Show time grid</source>
-        <translation>Zaman tablosunu göster</translation>
+        <translation>Zaman ızgarasını göster</translation>
     </message>
     <message>
         <location filename="../artisanlib/axis.py" line="260" />
         <source>Show temperature grid</source>
-        <translation>Sıcaklık tablosunu göster</translation>
+        <translation>Sıcaklık ızgarasını göster</translation>
     </message>
     <message>
         <location filename="../artisanlib/axis.py" line="292" />
@@ -20818,17 +20827,17 @@ Devam et?</translation>
     <message>
         <location filename="../artisanlib/wheels.py" line="115" />
         <source>Increase size of text in all the graph</source>
-        <translation>Grafikin icindeki yazıyı büyüt</translation>
+        <translation>Grafikteki tüm metnin boyutunu artır</translation>
     </message>
     <message>
         <location filename="../artisanlib/wheels.py" line="123" />
         <source>Decrease size of text in all the graph</source>
-        <translation>Grafikin icindeki yazıyı küçült</translation>
+        <translation>Grafikteki tüm metnin boyutunu küçült</translation>
     </message>
     <message>
         <location filename="../artisanlib/wheels.py" line="129" />
         <source>Decorative edge between wheels</source>
-        <translation>Tekerlekler arasında dekoratif kenar</translation>
+        <translation>Çarklar arasında dekoratif kenar</translation>
     </message>
     <message>
         <location filename="../artisanlib/wheels.py" line="137" />
@@ -20848,44 +20857,44 @@ Devam et?</translation>
     <message>
         <location filename="../artisanlib/wheels.py" line="157" />
         <source>Apply color pattern to whole graph</source>
-        <translation>Renk deseni tüm grafike tak</translation>
+        <translation>Renk desenini tüm grafiğe uygula</translation>
     </message>
     <message>
         <location filename="../artisanlib/wheels.py" line="173" />
         <location filename="../artisanlib/wheels.py" line="166" />
         <source>Add new wheel</source>
-        <translation>Yeni tekerlek tak</translation>
+        <translation>Yeni çark ekle</translation>
     </message>
     <message>
         <location filename="../artisanlib/wheels.py" line="180" />
         <source>Rotate graph 1 degree counter clockwise</source>
-        <translation>Grafiki 1 derece saat ibresinin dönüşü yönüne karşı dönder</translation>
+        <translation>Grafiği 1 derece saat yönünün tersine döndür</translation>
     </message>
     <message>
         <location filename="../artisanlib/wheels.py" line="189" />
         <source>Rotate graph 1 degree clockwise</source>
-        <translation>Grafiki 1 derece saat ibresinin dönüşü yönüne dönder</translation>
+        <translation>Grafiği 1 derece saat yönünde döndür</translation>
     </message>
     <message>
         <location filename="../artisanlib/wheels.py" line="203" />
         <source>Save graph to a text file.wg</source>
-        <translation>Grafiki yazı file.wg kaydet</translation>
+        <translation>Grafiği .wg metin dosyasına kaydet</translation>
     </message>
     <message>
         <location filename="../artisanlib/curves.py" line="927" />
         <location filename="../artisanlib/wheels.py" line="210" />
         <source>Save image using current graph size to a png format</source>
-        <translation>Resimi grafik boynan png formata kaydet</translation>
+        <translation>Görüntüyü mevcut grafik boyutunda PNG olarak kaydet</translation>
     </message>
     <message>
         <location filename="../artisanlib/wheels.py" line="218" />
         <source>Open wheel graph file</source>
-        <translation>Açık tekerlek grafiği dosyası</translation>
+        <translation>Çark grafiği dosyasını aç</translation>
     </message>
     <message>
         <location filename="../artisanlib/wheels.py" line="227" />
         <source>Sets Wheel graph to view mode</source>
-        <translation>Tekerlek grafiki görünüş sıygaya getir</translation>
+        <translation>Çark grafiğini görüntüleme moduna al</translation>
     </message>
     <message>
         <location filename="../artisanlib/pid_dialogs.py" line="186" />
@@ -21090,12 +21099,12 @@ Bu aralık, daha sıkı minimum ve maksimum limitler ayarlanarak daraltılabilir
     <message>
         <location filename="../artisanlib/pid_dialogs.py" line="784" />
         <source>Integral Windup Prevention</source>
-        <translation>Entegre Sarma Önleme</translation>
+        <translation>İntegral Windup Önleme</translation>
     </message>
     <message>
         <location filename="../artisanlib/pid_dialogs.py" line="816" />
         <source>Automatically turn the PID ON on CHARGE</source>
-        <translation>ŞARJ sırasında PID'yi otomatik olarak açın</translation>
+        <translation>CHARGE sırasında PID'yi otomatik olarak açın</translation>
     </message>
     <message>
         <location filename="../artisanlib/pid_dialogs.py" line="820" />
@@ -21132,7 +21141,7 @@ PID tarafından başlatılan</translation>
     <message>
         <location filename="../artisanlib/autosave.py" line="72" />
         <source>ON/OFF of automatic saving when pressing keyboard letter [a]</source>
-        <translation>Otomatik kaydet etmek (Aç/Kapat) harf [a] basın</translation>
+        <translation>[a] tuşuna basıldığında otomatik kaydetmeyi aç/kapat</translation>
     </message>
     <message>
         <location filename="../artisanlib/autosave.py" line="76" />
@@ -21147,7 +21156,7 @@ PID tarafından başlatılan</translation>
     <message>
         <location filename="../artisanlib/autosave.py" line="109" />
         <source>Sets the directory to store batch profiles when using the letter [a]</source>
-        <translation>Batch profileri takmak ve içindekiler listesini acmak için harf [a] basın</translation>
+        <translation>[a] tuşu kullanılırken parti profillerinin kaydedileceği klasörü ayarlar</translation>
     </message>
     <message>
         <location filename="../artisanlib/autosave.py" line="119" />
@@ -21165,19 +21174,19 @@ PID tarafından başlatılan</translation>
     <message>
         <location filename="../artisanlib/events.py" line="303" />
         <source>Display a button that registers events during the roast</source>
-        <translation>Kızartma sırasındaki olayları kaydeden bir düğme görüntüleyin</translation>
+        <translation>Kavurma sırasındaki olayları kaydeden bir düğme görüntüleyin</translation>
     </message>
     <message>
         <location filename="../artisanlib/events.py" line="308" />
         <source>Display roast events time and temperature on {} curve</source>
         <comment>Display roast events time and temperature on BT curve</comment>
-        <translation>{} eğrisinde kızartma olaylarının zamanını ve sıcaklığını görüntüleyin</translation>
+        <translation>{} eğrisinde kavurma olaylarının zamanını ve sıcaklığını görüntüleyin</translation>
     </message>
     <message>
         <location filename="../artisanlib/events.py" line="313" />
         <source>Show event type 5 flags anchored on {}, when un-ticked they anchor to the greater of {} or {}</source>
         <comment>Show event type 5 flags anchored on BT, when un-ticked they anchor to the greater of ET or BT</comment>
-        <translation>{} üzerinde sabitlenmiş etkinlik türü 5 bayrak göster, işaret kaldırıldığında bunlar {} veya {}'dan büyük olana sabitlenir</translation>
+        <translation>{} üzerinde sabitlenmiş olay türü 5 bayrak göster, işaret kaldırıldığında bunlar {} veya {}'dan büyük olana sabitlenir</translation>
     </message>
     <message>
         <location filename="../artisanlib/events.py" line="320" />
@@ -21187,17 +21196,17 @@ PID tarafından başlatılan</translation>
     <message>
         <location filename="../artisanlib/events.py" line="324" />
         <source>Custom event descriptions are shown instead of type/value tags</source>
-        <translation>Tür/değer etiketleri yerine özel etkinlik açıklamaları gösteriliyor</translation>
+        <translation>Tür/değer etiketleri yerine özel olay açıklamaları gösteriliyor</translation>
     </message>
     <message>
         <location filename="../artisanlib/events.py" line="334" />
         <source>Length of text in event marks</source>
-        <translation>Etkinlik işaretlerindeki metnin uzunluğu</translation>
+        <translation>Olay işaretlerindeki metnin uzunluğu</translation>
     </message>
     <message>
         <location filename="../artisanlib/events.py" line="349" />
         <source>Choose display style of custom events</source>
-        <translation>Özel etkinliklerin görüntülenme stilini seçin</translation>
+        <translation>Özel olayların görüntülenme stilini seçin</translation>
     </message>
     <message>
         <location filename="../artisanlib/events.py" line="372" />
@@ -21207,7 +21216,7 @@ PID tarafından başlatılan</translation>
         <location filename="../artisanlib/events.py" line="368" />
         <source>Tick to display events of type {}</source>
         <comment>Tick to display events of type 1</comment>
-        <translation>{} türündeki etkinlikleri görüntülemek için işaretleyin</translation>
+        <translation>{} türündeki olayları görüntülemek için işaretleyin</translation>
     </message>
     <message>
         <location filename="../artisanlib/events.py" line="400" />
@@ -21216,7 +21225,7 @@ PID tarafından başlatılan</translation>
         <location filename="../artisanlib/events.py" line="397" />
         <location filename="../artisanlib/events.py" line="396" />
         <source>Event type label</source>
-        <translation>Etkinlik türü etiketi</translation>
+        <translation>Olay türü etiketi</translation>
     </message>
     <message>
         <location filename="../artisanlib/events.py" line="592" />
@@ -21262,7 +21271,7 @@ PID tarafından başlatılan</translation>
     <message>
         <location filename="../artisanlib/events.py" line="656" />
         <source>During roast display a vertical line at the current time</source>
-        <translation>Kızartma sırasında geçerli saatte dikey bir çizgi görüntülenir</translation>
+        <translation>Kavurma sırasında geçerli saatte dikey bir çizgi görüntülenir</translation>
     </message>
     <message>
         <location filename="../artisanlib/events.py" line="693" />
@@ -21272,31 +21281,31 @@ PID tarafından başlatılan</translation>
     <message>
         <location filename="../artisanlib/events.py" line="697" />
         <source>Show custom event button specification as button tooltip</source>
-        <translation>Düğme araç ipucu olarak özel etkinlik düğmesi belirtimini göster</translation>
+        <translation>Düğme araç ipucu olarak özel olay düğmesi belirtimini göster</translation>
     </message>
     <message>
-        <location filename="../artisanlib/devices.py" line="312" />
+        <location filename="../artisanlib/devices.py" line="311" />
         <location filename="../artisanlib/alarms.py" line="127" />
         <location filename="../artisanlib/statistics.py" line="333" />
         <location filename="../artisanlib/curves.py" line="95" />
-        <location filename="../artisanlib/roast_properties.py" line="3022" />
-        <location filename="../artisanlib/roast_properties.py" line="830" />
-        <location filename="../artisanlib/roast_properties.py" line="808" />
+        <location filename="../artisanlib/roast_properties.py" line="3024" />
+        <location filename="../artisanlib/roast_properties.py" line="832" />
+        <location filename="../artisanlib/roast_properties.py" line="810" />
         <location filename="../artisanlib/background.py" line="252" />
         <location filename="../artisanlib/background.py" line="233" />
         <location filename="../artisanlib/events.py" line="720" />
         <source>Copy table to clipboard, OPTION or ALT click for tabular text</source>
-        <translation>Tabloyu panoya kopyalayın, tablo metni için SEÇENEK veya ALT tıklayın</translation>
+        <translation>Tabloyu panoya kopyalar; sekmeli metin için OPTION ya da ALT tuşuyla tıklayın</translation>
     </message>
     <message>
         <location filename="../artisanlib/events.py" line="727" />
         <source>Add new extra Event button</source>
-        <translation>Yeni extra olayı tak</translation>
+        <translation>Yeni ek olay düğmesi ekle</translation>
     </message>
     <message>
         <location filename="../artisanlib/events.py" line="735" />
         <source>Delete the last extra Event button</source>
-        <translation>Son extra olayı sil</translation>
+        <translation>Son ek olay düğmesini sil</translation>
     </message>
     <message>
         <location filename="../artisanlib/alarms.py" line="152" />
@@ -21308,12 +21317,12 @@ PID tarafından başlatılan</translation>
     <message>
         <location filename="../artisanlib/events.py" line="809" />
         <source>Backup all palettes to a text file</source>
-        <translation>Tüm paletleri yazıya yaz</translation>
+        <translation>Tüm paletleri metin dosyasına yedekle</translation>
     </message>
     <message>
         <location filename="../artisanlib/events.py" line="810" />
         <source>Restore all palettes from a text file</source>
-        <translation>Yazıdan tüm paletleri kurtar</translation>
+        <translation>Tüm paletleri metin dosyasından geri yükle</translation>
     </message>
     <message>
         <location filename="../artisanlib/events.py" line="837" />
@@ -21331,7 +21340,7 @@ PID tarafından başlatılan</translation>
         <location filename="../artisanlib/events.py" line="875" />
         <location filename="../artisanlib/events.py" line="867" />
         <source>Action Type</source>
-        <translation>Haraketin cinsi</translation>
+        <translation>Eylem Türü</translation>
     </message>
     <message>
         <location filename="../artisanlib/events.py" line="1030" />
@@ -21380,7 +21389,7 @@ has to be reduced by 4 times.</source>
         <location filename="../artisanlib/events.py" line="1201" />
         <location filename="../artisanlib/events.py" line="1196" />
         <source>fire slider action</source>
-        <translation>ateş kaydırıcı eylemi</translation>
+        <translation>kaydırıcı eylemini tetikle</translation>
     </message>
     <message>
         <location filename="../artisanlib/events.py" line="1231" />
@@ -21400,7 +21409,7 @@ has to be reduced by 4 times.</source>
         <location filename="../artisanlib/events.py" line="1443" />
         <location filename="../artisanlib/events.py" line="1430" />
         <source>Display the button during roast</source>
-        <translation>Kızartma sırasında düğmeyi görüntüleyin</translation>
+        <translation>Kavurma sırasında düğmeyi görüntüleyin</translation>
     </message>
     <message>
         <location filename="../artisanlib/events.py" line="1604" />
@@ -21452,7 +21461,7 @@ has to be reduced by 4 times.</source>
     <message>
         <location filename="../artisanlib/events.py" line="1657" />
         <source>Undoing of event markers by pressing the corresponding main event button again</source>
-        <translation>İlgili ana etkinlik düğmesine tekrar basarak etkinlik işaretleyicilerini geri alın.</translation>
+        <translation>İlgili ana olay düğmesine tekrar basarak olay işaretleyicilerini geri alın.</translation>
     </message>
     <message>
         <location filename="../artisanlib/ports.py" line="1227" />
@@ -21566,323 +21575,323 @@ specified by the lookahead</source>
         <translation>Rampalama sırasında rampa değeri, ileriye bakış tarafından belirtilen pozitif bir zaman ofseti ile alınır</translation>
     </message>
     <message>
-        <location filename="../artisanlib/roest.py" line="487" />
+        <location filename="../artisanlib/roest.py" line="488" />
         <source>Update machines</source>
-        <translation>Güncelleme makineleri</translation>
+        <translation>Makineleri güncelle</translation>
     </message>
     <message>
-        <location filename="../artisanlib/roast_properties.py" line="745" />
+        <location filename="../artisanlib/roast_properties.py" line="747" />
         <source>Open roast properties dialog on CHARGE</source>
         <translation>CHARGE üzerinde kavurma özellikleri iletişim kutusunu açın.</translation>
     </message>
     <message>
-        <location filename="../artisanlib/roast_properties.py" line="750" />
+        <location filename="../artisanlib/roast_properties.py" line="752" />
         <source>Open roast properties dialog on DROP</source>
         <translation>DROP işleminde kavurma özellikleri iletişim kutusunu açın.</translation>
     </message>
     <message>
-        <location filename="../artisanlib/dashboard.py" line="319" />
-        <location filename="../artisanlib/roast_properties.py" line="836" />
+        <location filename="../artisanlib/dashboard.py" line="331" />
+        <location filename="../artisanlib/roast_properties.py" line="838" />
         <source>Enter the roast title or set properties by choosing from a recent roast</source>
         <translation>Kavurma başlığını girin veya son kavurmalardan birini seçerek özellikleri ayarlayın.</translation>
     </message>
     <message>
-        <location filename="../artisanlib/roast_properties.py" line="847" />
+        <location filename="../artisanlib/roast_properties.py" line="849" />
         <source>Display the roast title while roasting</source>
-        <translation>Pişirme işlemi sırasında pişirme başlığını görüntüleyin.</translation>
+        <translation>Kavurma sırasında kavurma başlığını göster</translation>
     </message>
     <message>
-        <location filename="../artisanlib/roast_properties.py" line="878" />
-        <location filename="../artisanlib/roast_properties.py" line="856" />
+        <location filename="../artisanlib/roast_properties.py" line="880" />
+        <location filename="../artisanlib/roast_properties.py" line="858" />
         <source>Right-click to edit</source>
         <translation>Düzenlemek için sağ tıklayın</translation>
     </message>
     <message>
-        <location filename="../artisanlib/dashboard.py" line="335" />
-        <location filename="../artisanlib/roast_properties.py" line="899" />
+        <location filename="../artisanlib/dashboard.py" line="347" />
+        <location filename="../artisanlib/roast_properties.py" line="901" />
         <source>batch size</source>
-        <translation>toplu boyut</translation>
+        <translation>parti boyutu</translation>
     </message>
     <message>
-        <location filename="../artisanlib/roast_properties.py" line="910" />
+        <location filename="../artisanlib/roast_properties.py" line="912" />
         <source>weight of roasted coffee</source>
         <translation>kavrulmuş kahvenin ağırlığı</translation>
     </message>
     <message>
-        <location filename="../artisanlib/roast_properties.py" line="917" />
+        <location filename="../artisanlib/roast_properties.py" line="919" />
         <source>weight loss caused by roasting</source>
         <translation>kavurma sonucu oluşan kilo kaybı</translation>
     </message>
     <message>
-        <location filename="../artisanlib/dashboard.py" line="336" />
-        <location filename="../artisanlib/roast_properties.py" line="925" />
+        <location filename="../artisanlib/dashboard.py" line="348" />
+        <location filename="../artisanlib/roast_properties.py" line="927" />
         <source>weight unit</source>
         <translation>ağırlık birimi</translation>
     </message>
     <message>
-        <location filename="../artisanlib/roast_properties.py" line="943" />
+        <location filename="../artisanlib/roast_properties.py" line="945" />
         <source>weight of defects sorted from roasted coffee or weight of roasted coffee after defects have been removed</source>
         <translation>kavrulmuş kahveden ayıklanan kusurların ağırlığı veya kusurlar giderildikten sonra kavrulmuş kahvenin ağırlığı</translation>
     </message>
     <message>
-        <location filename="../artisanlib/roast_properties.py" line="952" />
+        <location filename="../artisanlib/roast_properties.py" line="954" />
         <source>weight unit of defects</source>
         <translation>kusurların ağırlık birimi</translation>
     </message>
     <message>
-        <location filename="../artisanlib/roast_properties.py" line="954" />
+        <location filename="../artisanlib/roast_properties.py" line="956" />
         <source>weight loss caused by defects</source>
         <translation>kusurlardan kaynaklanan kilo kaybı</translation>
     </message>
     <message>
-        <location filename="../artisanlib/roast_properties.py" line="960" />
+        <location filename="../artisanlib/roast_properties.py" line="962" />
         <source>toggle defects input mode</source>
-        <translation>geçiş kusurları giriş modu</translation>
+        <translation>kusur giriş modunu değiştir</translation>
     </message>
     <message>
-        <location filename="../artisanlib/roast_properties.py" line="972" />
+        <location filename="../artisanlib/roast_properties.py" line="974" />
         <source>batch volume</source>
-        <translation>toplu hacim</translation>
+        <translation>parti hacmi</translation>
     </message>
     <message>
-        <location filename="../artisanlib/roast_properties.py" line="979" />
+        <location filename="../artisanlib/roast_properties.py" line="981" />
         <source>volume of roasted coffee</source>
         <translation>kavrulmuş kahve hacmi</translation>
     </message>
     <message>
-        <location filename="../artisanlib/roast_properties.py" line="985" />
+        <location filename="../artisanlib/roast_properties.py" line="987" />
         <source>volume increase caused by roasting</source>
         <translation>kavurma nedeniyle oluşan hacim artışı</translation>
     </message>
     <message>
-        <location filename="../artisanlib/roast_properties.py" line="992" />
+        <location filename="../artisanlib/roast_properties.py" line="994" />
         <source>volume unit</source>
         <translation>hacim birimi</translation>
     </message>
     <message>
-        <location filename="../artisanlib/roast_properties.py" line="1008" />
+        <location filename="../artisanlib/roast_properties.py" line="1010" />
         <source>density unit</source>
         <translation>yoğunluk birimi</translation>
     </message>
     <message>
-        <location filename="../artisanlib/roast_properties.py" line="1011" />
+        <location filename="../artisanlib/roast_properties.py" line="1013" />
         <source>batch density</source>
         <translation>parti yoğunluğu</translation>
     </message>
     <message>
-        <location filename="../artisanlib/roast_properties.py" line="1018" />
+        <location filename="../artisanlib/roast_properties.py" line="1020" />
         <source>density of roasted coffee</source>
         <translation>kavrulmuş kahvenin yoğunluğu</translation>
     </message>
     <message>
-        <location filename="../artisanlib/roast_properties.py" line="1026" />
+        <location filename="../artisanlib/roast_properties.py" line="1028" />
         <source>density loss caused by roasting</source>
         <translation>kavurma nedeniyle oluşan yoğunluk kaybı</translation>
     </message>
     <message>
-        <location filename="../artisanlib/roast_properties.py" line="1032" />
+        <location filename="../artisanlib/roast_properties.py" line="1034" />
         <source>loss of organic matters caused by roasting</source>
         <translation>Kavurma nedeniyle oluşan organik madde kaybı</translation>
     </message>
     <message>
-        <location filename="../artisanlib/roast_properties.py" line="1039" />
+        <location filename="../artisanlib/roast_properties.py" line="1041" />
         <source>Volume calculator to determine coffee volume from sample weight measured in container of known volume</source>
-        <translation>fBilinen hacimli kapta ölçülen numune ağırlığından kahve hacmini belirlemek için hacim hesaplayıcısı</translation>
+        <translation>Bilinen hacimli kapta ölçülen numune ağırlığından kahve hacmini hesaplayıcı</translation>
     </message>
     <message>
-        <location filename="../artisanlib/dashboard.py" line="320" />
-        <location filename="../artisanlib/roast_properties.py" line="1061" />
+        <location filename="../artisanlib/dashboard.py" line="332" />
+        <location filename="../artisanlib/roast_properties.py" line="1063" />
         <source>Add roast properties to list of recent roasts</source>
         <translation>Kavurma özelliklerini son kavurma listesine ekleyin</translation>
     </message>
     <message>
-        <location filename="../artisanlib/dashboard.py" line="321" />
-        <location filename="../artisanlib/roast_properties.py" line="1073" />
+        <location filename="../artisanlib/dashboard.py" line="333" />
+        <location filename="../artisanlib/roast_properties.py" line="1075" />
         <source>Remove roast properties from list of recent roasts</source>
         <translation>Son kavurmaların listesinden kavurma özelliklerini kaldır</translation>
     </message>
     <message>
-        <location filename="../artisanlib/roast_properties.py" line="1083" />
+        <location filename="../artisanlib/roast_properties.py" line="1085" />
         <source>smallest screen size</source>
         <translation>en küçük ekran boyutu</translation>
     </message>
     <message>
-        <location filename="../artisanlib/roast_properties.py" line="1092" />
+        <location filename="../artisanlib/roast_properties.py" line="1094" />
         <source>largest screen size</source>
         <translation>en büyük ekran boyutu</translation>
     </message>
     <message>
-        <location filename="../artisanlib/roast_properties.py" line="1104" />
+        <location filename="../artisanlib/roast_properties.py" line="1106" />
         <source>color measurement of whole roasted beans</source>
         <translation>tam kavrulmuş çekirdeklerin renk ölçümü</translation>
     </message>
     <message>
-        <location filename="../artisanlib/roast_properties.py" line="1112" />
+        <location filename="../artisanlib/roast_properties.py" line="1114" />
         <source>color measurement of ground roasted beans</source>
         <translation>öğütülmüş kavrulmuş çekirdeklerin renk ölçümü</translation>
     </message>
     <message>
-        <location filename="../artisanlib/roast_properties.py" line="1120" />
+        <location filename="../artisanlib/roast_properties.py" line="1122" />
         <source>color scale</source>
         <translation>renk skalası</translation>
     </message>
     <message>
-        <location filename="../artisanlib/roast_properties.py" line="1131" />
+        <location filename="../artisanlib/roast_properties.py" line="1133" />
         <source>temperature of the green coffee</source>
         <translation>yeşil kahvenin sıcaklığı</translation>
     </message>
     <message>
-        <location filename="../artisanlib/roast_properties.py" line="1142" />
+        <location filename="../artisanlib/roast_properties.py" line="1144" />
         <source>moisture unit</source>
         <translation>nem ünitesi</translation>
     </message>
     <message>
-        <location filename="../artisanlib/roast_properties.py" line="1151" />
-        <location filename="../artisanlib/roast_properties.py" line="1145" />
+        <location filename="../artisanlib/roast_properties.py" line="1153" />
+        <location filename="../artisanlib/roast_properties.py" line="1147" />
         <source>batch moisture</source>
-        <translation>toplu nem</translation>
+        <translation>parti nemi</translation>
     </message>
     <message>
-        <location filename="../artisanlib/roast_properties.py" line="1154" />
+        <location filename="../artisanlib/roast_properties.py" line="1156" />
         <source>moisture of roasted coffee</source>
         <translation>kavrulmuş kahvenin nemi</translation>
     </message>
     <message>
-        <location filename="../artisanlib/roast_properties.py" line="1160" />
+        <location filename="../artisanlib/roast_properties.py" line="1162" />
         <source>moisture loss caused by roasting</source>
         <translation>kavurma sonucu oluşan nem kaybı</translation>
     </message>
     <message>
-        <location filename="../artisanlib/roast_properties.py" line="1173" />
+        <location filename="../artisanlib/roast_properties.py" line="1175" />
         <source>ambient humidity</source>
         <translation>ortam nemi</translation>
     </message>
     <message>
-        <location filename="../artisanlib/roast_properties.py" line="1182" />
+        <location filename="../artisanlib/roast_properties.py" line="1184" />
         <source>ambient air temperature</source>
         <translation>ortam hava sıcaklığı</translation>
     </message>
     <message>
-        <location filename="../artisanlib/roast_properties.py" line="1192" />
+        <location filename="../artisanlib/roast_properties.py" line="1194" />
         <source>ambient air pressure</source>
         <translation>ortam hava basıncı</translation>
     </message>
     <message>
-        <location filename="../artisanlib/roast_properties.py" line="1214" />
+        <location filename="../artisanlib/roast_properties.py" line="1216" />
         <source>weight measured by connected scale</source>
         <translation>bağlı terazi ile ölçülen ağırlık</translation>
     </message>
     <message>
-        <location filename="../artisanlib/roast_properties.py" line="1216" />
+        <location filename="../artisanlib/roast_properties.py" line="1218" />
         <source>accumulated weight received from connected scale</source>
         <translation>bağlı teraziden alınan toplam ağırlık</translation>
     </message>
     <message>
-        <location filename="../artisanlib/roast_properties.py" line="1266" />
+        <location filename="../artisanlib/roast_properties.py" line="1268" />
         <source>container selector</source>
         <translation>konteyner seçici</translation>
     </message>
     <message>
-        <location filename="../artisanlib/roast_properties.py" line="1285" />
+        <location filename="../artisanlib/roast_properties.py" line="1287" />
         <source>set scale weight as batch size</source>
-        <translation>ölçek ağırlığını parti boyutu olarak ayarla</translation>
+        <translation>terazi ağırlığını parti boyutu olarak ayarla</translation>
     </message>
     <message>
-        <location filename="../artisanlib/roast_properties.py" line="1299" />
+        <location filename="../artisanlib/roast_properties.py" line="1301" />
         <source>set scale weight as weight of roasted coffee</source>
-        <translation>kavrulmuş kahvenin ağırlığını ölçek ağırlığı olarak ayarlayın</translation>
+        <translation>terazi ağırlığını kavrulmuş kahve ağırlığı olarak ayarla</translation>
     </message>
     <message>
-        <location filename="../artisanlib/roast_properties.py" line="1314" />
+        <location filename="../artisanlib/roast_properties.py" line="1316" />
         <source>set scale weight as weight of defects or yield</source>
-        <translation>kusur veya verim ağırlığı olarak ölçek ağırlığını ayarlayın</translation>
+        <translation>terazi ağırlığını kusur veya verim ağırlığı olarak ayarla</translation>
     </message>
     <message>
-        <location filename="../artisanlib/roast_properties.py" line="1330" />
+        <location filename="../artisanlib/roast_properties.py" line="1332" />
         <source>retreive ambient data from connected devices or calculate from selected profile curve</source>
         <translation>Bağlı cihazlardan ortam verilerini alın veya seçili profil eğrisinden hesaplayın</translation>
     </message>
     <message>
-        <location filename="../artisanlib/dashboard.py" line="327" />
-        <location filename="../artisanlib/dashboard.py" line="326" />
-        <location filename="../artisanlib/roast_properties.py" line="1436" />
-        <location filename="../artisanlib/roast_properties.py" line="1428" />
+        <location filename="../artisanlib/dashboard.py" line="339" />
+        <location filename="../artisanlib/dashboard.py" line="338" />
+        <location filename="../artisanlib/roast_properties.py" line="1438" />
+        <location filename="../artisanlib/roast_properties.py" line="1430" />
         <source>Select beans from your inventory</source>
-        <translation>Envanterinizden fasulye seçin.</translation>
+        <translation>Envanterinizden çekirdek seçin.</translation>
     </message>
     <message>
-        <location filename="../artisanlib/roast_properties.py" line="1430" />
+        <location filename="../artisanlib/roast_properties.py" line="1432" />
         <source>Select a storage location</source>
         <translation>Bir depolama yeri seçin</translation>
     </message>
     <message>
-        <location filename="../artisanlib/dashboard.py" line="329" />
-        <location filename="../artisanlib/dashboard.py" line="328" />
-        <location filename="../artisanlib/roast_properties.py" line="1438" />
-        <location filename="../artisanlib/roast_properties.py" line="1432" />
+        <location filename="../artisanlib/dashboard.py" line="341" />
+        <location filename="../artisanlib/dashboard.py" line="340" />
+        <location filename="../artisanlib/roast_properties.py" line="1440" />
+        <location filename="../artisanlib/roast_properties.py" line="1434" />
         <source>Select a blend from your inventory</source>
         <translation>Stokunuzdan bir karışım seçin.</translation>
     </message>
     <message>
-        <location filename="../artisanlib/dashboard.py" line="331" />
-        <location filename="../artisanlib/dashboard.py" line="330" />
-        <location filename="../artisanlib/roast_properties.py" line="1434" />
+        <location filename="../artisanlib/dashboard.py" line="343" />
+        <location filename="../artisanlib/dashboard.py" line="342" />
+        <location filename="../artisanlib/roast_properties.py" line="1436" />
         <source>Select a storage space</source>
         <translation>Bir depolama alanı seçin</translation>
     </message>
     <message>
-        <location filename="../artisanlib/dashboard.py" line="332" />
-        <location filename="../artisanlib/roast_properties.py" line="1443" />
+        <location filename="../artisanlib/dashboard.py" line="344" />
+        <location filename="../artisanlib/roast_properties.py" line="1445" />
         <source>Define a custom blend</source>
         <translation>Özel bir karışım tanımlayın</translation>
     </message>
     <message>
-        <location filename="../artisanlib/roast_properties.py" line="1489" />
+        <location filename="../artisanlib/roast_properties.py" line="1491" />
         <source>Beans are listed as 'origin, name' if ticked, otherwise as 'name, origin'</source>
-        <translation>İşaretliyse fasulyeler 'köken, isim' şeklinde, aksi takdirde 'isim, köken' şeklinde listelenir.</translation>
+        <translation>İşaretliyse çekirdekler 'köken, isim' şeklinde, aksi takdirde 'isim, köken' şeklinde listelenir.</translation>
     </message>
     <message>
-        <location filename="../artisanlib/roast_properties.py" line="3062" />
+        <location filename="../artisanlib/roast_properties.py" line="3064" />
         <source>Load label for reference. If left blank the row label, 'A', 'B', 'C' or 'D' will be used in its place.</source>
         <translation>Referans için etiket yükleyin. Boş bırakılırsa, yerine 'A', 'B', 'C' veya 'D' satır etiketi kullanılacaktır.</translation>
     </message>
     <message>
-        <location filename="../artisanlib/roast_properties.py" line="3064" />
+        <location filename="../artisanlib/roast_properties.py" line="3066" />
         <source>Power rating of the load</source>
         <translation>Yükün güç değeri</translation>
     </message>
     <message>
-        <location filename="../artisanlib/roast_properties.py" line="3066" />
+        <location filename="../artisanlib/roast_properties.py" line="3068" />
         <source>Unit of the load matching the power rating</source>
         <translation>Yükün güç değerine karşılık gelen birimi</translation>
     </message>
     <message>
-        <location filename="../artisanlib/roast_properties.py" line="3068" />
+        <location filename="../artisanlib/roast_properties.py" line="3070" />
         <source>Energy source of the load</source>
         <translation>Yükün enerji kaynağı</translation>
     </message>
     <message>
-        <location filename="../artisanlib/roast_properties.py" line="3070" />
+        <location filename="../artisanlib/roast_properties.py" line="3072" />
         <source>Data source for the load. Either a recorded event type or the internal PID duty signal.</source>
         <translation>Yük için veri kaynağı. Kaydedilmiş bir olay türü veya dahili PID görev sinyali olabilir.</translation>
     </message>
     <message>
-        <location filename="../artisanlib/roast_properties.py" line="3072" />
+        <location filename="../artisanlib/roast_properties.py" line="3074" />
         <source>Ticked if readings are taken from a pressure gauge. Unticked for electric roasters and regular burner power output.</source>
         <translation>Basınç göstergesinden ölçüm alınıyorsa işaretlenir. Elektrikli kavurma makineleri ve normal brülör güç çıkışı için işaretlenmez.</translation>
     </message>
     <message>
-        <location filename="../artisanlib/roast_properties.py" line="3074" />
+        <location filename="../artisanlib/roast_properties.py" line="3076" />
         <source>Electric Energy Mix approximates the percentage of electricity that comes from renewable sources</source>
         <translation>Elektrik Enerjisi Karışımı, yenilenebilir kaynaklardan gelen elektriğin yüzdesini yaklaşık olarak ifade eder.</translation>
     </message>
     <message>
-        <location filename="../artisanlib/roast_properties.py" line="3076" />
+        <location filename="../artisanlib/roast_properties.py" line="3078" />
         <source>Gas Energy Mix approximates the percentage of gas that comes from renewable sources</source>
         <translation>Gaz Enerji Karışımı, yenilenebilir kaynaklardan gelen gazın yüzdesini yaklaşık olarak gösterir.</translation>
     </message>
     <message>
-        <location filename="../artisanlib/roast_properties.py" line="4332" />
+        <location filename="../artisanlib/roast_properties.py" line="4334" />
         <source>The maximum nominal batch size of the machine in kg</source>
         <translation>Makinenin kg cinsinden maksimum nominal parti boyutu</translation>
     </message>
@@ -21892,137 +21901,137 @@ specified by the lookahead</source>
         <translation>Son fazın tüm bilgilerini (zaman, yüzde ve sıcaklık) paralel olarak 3 fazın LCD ekranlarında görüntüleyin.</translation>
     </message>
     <message>
-        <location filename="../artisanlib/dashboard.py" line="314" />
+        <location filename="../artisanlib/dashboard.py" line="326" />
         <source>Essential roast properties</source>
         <translation>Temel kavurma özellikleri</translation>
     </message>
     <message>
-        <location filename="../artisanlib/dashboard.py" line="315" />
+        <location filename="../artisanlib/dashboard.py" line="327" />
         <source>Batch number</source>
         <translation>Parti numarası</translation>
     </message>
     <message>
-        <location filename="../artisanlib/dashboard.py" line="316" />
+        <location filename="../artisanlib/dashboard.py" line="328" />
         <source>Open roast on platform</source>
-        <translation>Platformda açık fırın</translation>
+        <translation>Kavurmayı platformda aç</translation>
     </message>
     <message>
-        <location filename="../artisanlib/dashboard.py" line="317" />
+        <location filename="../artisanlib/dashboard.py" line="329" />
         <source>Open your roast schedule</source>
         <translation>Kavurma programınızı açın.</translation>
     </message>
     <message>
-        <location filename="../artisanlib/dashboard.py" line="318" />
+        <location filename="../artisanlib/dashboard.py" line="330" />
         <source>Upload this roast</source>
-        <translation>Bu kızarmış eti yükle</translation>
+        <translation>Bu kavurmayı yükle</translation>
     </message>
     <message>
-        <location filename="../artisanlib/dashboard.py" line="323" />
+        <location filename="../artisanlib/dashboard.py" line="335" />
         <source>Green beans inventory</source>
-        <translation>Yeşil fasulye stoğu</translation>
+        <translation>Yeşil çekirdek stoğu</translation>
     </message>
     <message>
-        <location filename="../artisanlib/dashboard.py" line="333" />
+        <location filename="../artisanlib/dashboard.py" line="345" />
         <source>Update inventory from platform</source>
         <translation>Platformdan envanteri güncelle</translation>
     </message>
     <message>
-        <location filename="../artisanlib/dashboard.py" line="334" />
+        <location filename="../artisanlib/dashboard.py" line="346" />
         <source>Description of the green beans used</source>
-        <translation>Kullanılan yeşil fasulyelerin açıklaması</translation>
+        <translation>Kullanılan yeşil çekirdeklerin açıklaması</translation>
     </message>
     <message>
-        <location filename="../artisanlib/dashboard.py" line="337" />
+        <location filename="../artisanlib/dashboard.py" line="349" />
         <source>Open roast properties dialog</source>
         <translation>Kavurma özellikleri iletişim kutusunu açın.</translation>
     </message>
     <message>
-        <location filename="../artisanlib/dashboard.py" line="338" />
+        <location filename="../artisanlib/dashboard.py" line="350" />
         <source>Open roast in {}</source>
-        <translation>Açık kavurma işlemi {} içinde gerçekleştirilir.</translation>
+        <translation>Kavurmayı {} içinde aç</translation>
     </message>
     <message>
-        <location filename="../artisanlib/dashboard.py" line="346" />
+        <location filename="../artisanlib/dashboard.py" line="358" />
         <source>Background roast template</source>
         <translation>Arka plan kavurma şablonu</translation>
     </message>
     <message>
-        <location filename="../artisanlib/dashboard.py" line="347" />
+        <location filename="../artisanlib/dashboard.py" line="359" />
         <source>Name of current background template</source>
         <translation>Mevcut arka plan şablonunun adı</translation>
     </message>
     <message>
-        <location filename="../artisanlib/dashboard.py" line="348" />
+        <location filename="../artisanlib/dashboard.py" line="360" />
         <source>Open template on platform</source>
         <translation>Platformda şablonu açın</translation>
     </message>
     <message>
-        <location filename="../artisanlib/dashboard.py" line="349" />
+        <location filename="../artisanlib/dashboard.py" line="361" />
         <source>Load a profile as template into the background</source>
         <translation>Profili şablon olarak arka plana yükle</translation>
     </message>
     <message>
-        <location filename="../artisanlib/dashboard.py" line="350" />
+        <location filename="../artisanlib/dashboard.py" line="362" />
         <source>Choose a recent roast and load as roast template</source>
-        <translation>Son kavrulmuş bir ürünü seçin ve kavrulma şablonu olarak yükleyin.</translation>
+        <translation>Son kavurmalardan birini seçip kavurma şablonu olarak yükle</translation>
     </message>
     <message>
-        <location filename="../artisanlib/dashboard.py" line="351" />
+        <location filename="../artisanlib/dashboard.py" line="363" />
         <source>Remove the loaded background roast template</source>
         <translation>Yüklenen arka plan kavurma şablonunu kaldırın.</translation>
     </message>
     <message>
-        <location filename="../artisanlib/dashboard.py" line="352" />
+        <location filename="../artisanlib/dashboard.py" line="364" />
         <source>Start the {} and create a background roast template</source>
         <translation>{}'i başlatın ve arka plan kavurma şablonu oluşturun</translation>
     </message>
     <message>
-        <location filename="../artisanlib/dashboard.py" line="362" />
+        <location filename="../artisanlib/dashboard.py" line="374" />
         <source>Links to external information and services</source>
         <translation>Harici bilgi ve hizmetlere bağlantılar</translation>
     </message>
     <message>
-        <location filename="../artisanlib/dashboard.py" line="363" />
+        <location filename="../artisanlib/dashboard.py" line="375" />
         <source>Explore the documentation</source>
         <translation>Dokümantasyonu inceleyin</translation>
     </message>
     <message>
-        <location filename="../artisanlib/dashboard.py" line="364" />
+        <location filename="../artisanlib/dashboard.py" line="376" />
         <source>Ask questions, share tips, and connect with the community</source>
         <translation>Sorular sorun, ipuçları paylaşın ve toplulukla bağlantı kurun.</translation>
     </message>
     <message>
-        <location filename="../artisanlib/dashboard.py" line="365" />
+        <location filename="../artisanlib/dashboard.py" line="377" />
         <source>Report a bug or request a feature</source>
         <translation>Bir hata bildirin veya bir özellik isteyin.</translation>
     </message>
     <message>
-        <location filename="../artisanlib/dashboard.py" line="366" />
+        <location filename="../artisanlib/dashboard.py" line="378" />
         <source>Browse to the artisan platform</source>
-        <translation>El sanatları platformuna göz atın</translation>
+        <translation>artisan platformuna göz at</translation>
     </message>
     <message>
-        <location filename="../artisanlib/dashboard.py" line="371" />
+        <location filename="../artisanlib/dashboard.py" line="383" />
         <source>Sponsor of this release</source>
         <translation>Bu yayının sponsoru</translation>
     </message>
     <message>
-        <location filename="../artisanlib/dashboard.py" line="372" />
+        <location filename="../artisanlib/dashboard.py" line="384" />
         <source>Visit our sponsor</source>
         <translation>Sponsorumuzu ziyaret edin</translation>
     </message>
     <message>
-        <location filename="../artisanlib/dashboard.py" line="378" />
+        <location filename="../artisanlib/dashboard.py" line="390" />
         <source>Help to keep artisan going</source>
-        <translation>Zanaatkârın geçimini sağlamasına yardımcı olun.</translation>
+        <translation>Artisan'ın sürmesine destek olun</translation>
     </message>
     <message>
-        <location filename="../artisanlib/dashboard.py" line="379" />
+        <location filename="../artisanlib/dashboard.py" line="391" />
         <source>Send your donation</source>
         <translation>Bağışınızı gönderin</translation>
     </message>
     <message>
-        <location filename="../artisanlib/dashboard.py" line="380" />
+        <location filename="../artisanlib/dashboard.py" line="392" />
         <source>Counts total number of recordings</source>
         <translation>Kayıtların toplam sayısını gösterir.</translation>
     </message>
@@ -22039,12 +22048,12 @@ specified by the lookahead</source>
     <message>
         <location filename="../artisanlib/sampling.py" line="62" />
         <source>Open roasts in ArtisanViewer upon completion</source>
-        <translation>Pişirme işlemi tamamlandıktan sonra ArtisanViewer'da kavurma işlemlerini açın.</translation>
+        <translation>Tamamlanan kavurmaları ArtisanViewer'da aç</translation>
     </message>
     <message>
         <location filename="../artisanlib/sampling.py" line="68" />
         <source>Upload completed roast profiles to the artisan platform</source>
-        <translation>Tamamlanmış kavurma profillerini zanaatkar platformuna yükleyin.</translation>
+        <translation>Tamamlanmış kavurma profillerini artisan platformuna yükleyin.</translation>
     </message>
     <message>
         <location filename="../artisanlib/curves.py" line="367" />
@@ -22059,7 +22068,7 @@ specified by the lookahead</source>
     <message>
         <location filename="../artisanlib/curves.py" line="391" />
         <source>Compute the rate-of-rise over the delta span interval by a linear polyfit</source>
-        <translation>Delta yayılma aralığı boyunca artış oranını doğrusal bir çoklu uyum ile hesaplayın</translation>
+        <translation>Delta aralığında RoR'u doğrusal polinom uydurma ile hesapla</translation>
     </message>
     <message>
         <location filename="../artisanlib/curves.py" line="396" />
@@ -22121,7 +22130,9 @@ specified by the lookahead</source>
         <source>linear: linear interpolation
 cubic: 3rd order spline interpolation
 nearest: y value of the nearest point</source>
-        <translation>Çizgisel: çizgisel enterpolasyon: 3rd spline enterpolasyon en yakın: y en yakın değerinde</translation>
+        <translation>linear: doğrusal enterpolasyon
+cubic: 3. dereceden spline enterpolasyonu
+nearest: en yakın noktanın y değeri</translation>
     </message>
     <message>
         <location filename="../artisanlib/curves.py" line="1057" />
@@ -22215,22 +22226,22 @@ Not: Mevcut tüm arka plan eğrilerini siler.</translation>
     <message>
         <location filename="../artisanlib/statistics.py" line="115" />
         <source>Set start of AUC, must tick "From Event"</source>
-        <translation>AUC başlangıcını ayarlayın, "Etkinlikten" seçeneğini işaretlemeniz gerekir</translation>
+        <translation>AUC başlangıcını ayarlayın, "Olaydan" seçeneğini işaretlemeniz gerekir</translation>
     </message>
     <message>
         <location filename="../artisanlib/statistics.py" line="125" />
         <source>Set start temp of AUC, must un-tick "From Event"</source>
-        <translation>AUC'nin başlangıç ​​sıcaklığını ayarlayın, "Etkinlikten" seçeneğinin işareti kaldırılmalıdır</translation>
+        <translation>AUC'nin başlangıç ​​sıcaklığını ayarlayın, "Olaydan" seçeneğinin işareti kaldırılmalıdır</translation>
     </message>
     <message>
         <location filename="../artisanlib/statistics.py" line="135" />
         <source>When selected use From event to start AUC else use Base Temp</source>
-        <translation>Seçildiğinde AUC'yi başlatmak için From event'i kullanın, aksi halde Base Temp'i kullanın</translation>
+        <translation>Seçiliyse AUC başlangıcı için Başlangıç olayını, değilse Taban Sıcaklığını kullan</translation>
     </message>
     <message>
         <location filename="../artisanlib/statistics.py" line="142" />
         <source>Set a target total AUC to display during roast</source>
-        <translation>Kızartma sırasında görüntülenecek hedef toplam AUC'yi ayarlayın</translation>
+        <translation>Kavurma sırasında görüntülenecek hedef toplam AUC'yi ayarlayın</translation>
     </message>
     <message>
         <location filename="../artisanlib/statistics.py" line="147" />
@@ -22240,12 +22251,12 @@ Not: Mevcut tüm arka plan eğrilerini siler.</translation>
     <message>
         <location filename="../artisanlib/statistics.py" line="152" />
         <source>Show AUC Target guideline during roast</source>
-        <translation>Kızartma sırasında AUC Hedefi kılavuzunu göster</translation>
+        <translation>Kavurma sırasında AUC Hedefi kılavuzunu göster</translation>
     </message>
     <message>
         <location filename="../artisanlib/statistics.py" line="155" />
         <source>Show AUC LCD during roast</source>
-        <translation>Kızartma sırasında AUC LCD'yi göster</translation>
+        <translation>Kavurma sırasında AUC LCD'yi göster</translation>
     </message>
     <message>
         <location filename="../artisanlib/statistics.py" line="159" />
@@ -22290,238 +22301,238 @@ Yazı tipi türü Yapılandırma&gt;&gt; Eğriler&gt;&gt; Kullanıcı Arayüzü 
         <translation>Görüntülenecek bir istatistik seçin</translation>
     </message>
     <message>
-        <location filename="../artisanlib/dialogs.py" line="1428" />
+        <location filename="../artisanlib/dialogs.py" line="1429" />
         <source>Legacy mode extracts only key points (CHARGE, DRY, FC, SC, DROP).
 Unchecked: Fits a smooth spline to preserve curve shape.</source>
         <translation>Eski mod yalnızca önemli noktaları (CHARGE, DRY, FC, SC, DROP) çıkarır.
 İşaretlenmemiş: Eğri şeklini korumak için düzgün bir spline uygular.</translation>
     </message>
     <message>
-        <location filename="../artisanlib/dialogs.py" line="1441" />
+        <location filename="../artisanlib/dialogs.py" line="1442" />
         <source>Number of control points for spline fitting</source>
         <translation>Spline bağlantısı için kontrol noktası sayısı</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="711" />
+        <location filename="../artisanlib/main.py" line="709" />
         <source>Connect to plus service</source>
         <translation>Plus hizmetine bağlanın</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="712" />
+        <location filename="../artisanlib/main.py" line="710" />
         <source>Subscription</source>
         <translation>abonelik</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="714" />
+        <location filename="../artisanlib/main.py" line="712" />
         <source>View Dashboard</source>
         <translation>Kontrol Panelini Görüntüle</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="716" />
+        <location filename="../artisanlib/main.py" line="714" />
         <source>Reset original view / activate follow mode</source>
         <translation>Orijinal görünümü sıfırla / takip modunu etkinleştir</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="717" />
+        <location filename="../artisanlib/main.py" line="715" />
         <source>Back to  previous view</source>
         <translation>önceki görünüme dön</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="718" />
+        <location filename="../artisanlib/main.py" line="716" />
         <source>Forward to next view</source>
-        <translation>Sonraki görünüme ilet</translation>
+        <translation>Sonraki görünüme git</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="720" />
+        <location filename="../artisanlib/main.py" line="718" />
         <source>Pan axes with left mouse, zoom with right</source>
         <translation>Sol fare ile eksenleri kaydırın, sağ ile yakınlaştırın</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="721" />
+        <location filename="../artisanlib/main.py" line="719" />
         <source>Zoom to rectangle</source>
         <translation>Dikdörtgene yakınlaştır</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="797" />
+        <location filename="../artisanlib/main.py" line="795" />
         <source>Line styles</source>
         <translation>Çizgi stilleri</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="808" />
+        <location filename="../artisanlib/main.py" line="806" />
         <source>View graph</source>
         <translation>Grafiği görüntüle</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="811" />
+        <location filename="../artisanlib/main.py" line="809" />
         <source>View dashboard</source>
         <translation>Kontrol panelini görüntüle</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="13336" />
-        <location filename="../artisanlib/main.py" line="2871" />
+        <location filename="../artisanlib/canvas.py" line="13366" />
+        <location filename="../artisanlib/main.py" line="2869" />
         <source>Start monitoring</source>
-        <translation>Start gözetleme</translation>
+        <translation>İzlemeyi başlat</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="2883" />
+        <location filename="../artisanlib/main.py" line="2881" />
         <source>Start recording</source>
-        <translation>Start teybe almak</translation>
+        <translation>Kaydı başlat</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="2895" />
+        <location filename="../artisanlib/main.py" line="2893" />
         <source>Reset</source>
-        <translation>Geriye almak</translation>
+        <translation>Sıfırla</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="2932" />
+        <location filename="../artisanlib/main.py" line="2930" />
         <source>Charge</source>
-        <translation>Şarj</translation>
+        <translation>CHARGE</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="2937" />
+        <location filename="../artisanlib/main.py" line="2935" />
         <source>First Crack Start</source>
         <translation>İlk Çatlak Başlangıç</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="2941" />
+        <location filename="../artisanlib/main.py" line="2939" />
         <source>First Crack End</source>
         <translation>İlk Çatlak Sonu</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="2945" />
+        <location filename="../artisanlib/main.py" line="2943" />
         <source>Second Crack Start</source>
         <translation>İkinci Çatlak Başlangıç</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="2949" />
+        <location filename="../artisanlib/main.py" line="2947" />
         <source>Second Crack End</source>
         <translation>İkinci Çatlak Sonu</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="2954" />
+        <location filename="../artisanlib/main.py" line="2952" />
         <source>Drop</source>
-        <translation>Düşürmek</translation>
+        <translation>DROP</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="2959" />
+        <location filename="../artisanlib/main.py" line="2957" />
         <source>Event</source>
         <translation>Olay</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="2966" />
+        <location filename="../artisanlib/main.py" line="2964" />
         <source>Increases the current SV value by 5</source>
-        <translation>Cereyan SV 5 ile büyüt</translation>
+        <translation>Mevcut SV değerini 5 artırır</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="2970" />
+        <location filename="../artisanlib/main.py" line="2968" />
         <source>Increases the current SV value by 10</source>
-        <translation>Cereyan SV 10 ile büyüt</translation>
+        <translation>Mevcut SV değerini 10 artırır</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="2974" />
+        <location filename="../artisanlib/main.py" line="2972" />
         <source>Increases the current SV value by 20</source>
-        <translation>Cereyan SV 20 ile büyüt</translation>
+        <translation>Mevcut SV değerini 20 artırır</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="2978" />
+        <location filename="../artisanlib/main.py" line="2976" />
         <source>Decreases the current SV value by 20</source>
-        <translation>Cereyan SV 20 ile küçült</translation>
+        <translation>Mevcut SV değerini 20 azaltır</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="2982" />
+        <location filename="../artisanlib/main.py" line="2980" />
         <source>Decreases the current SV value by 10</source>
-        <translation>Cereyan SV 10 ile küçült</translation>
+        <translation>Mevcut SV değerini 10 azaltır</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="2986" />
+        <location filename="../artisanlib/main.py" line="2984" />
         <source>Decreases the current SV value by 5</source>
-        <translation>Cereyan SV 5 ile küçült</translation>
+        <translation>Mevcut SV değerini 5 azaltır</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="3016" />
+        <location filename="../artisanlib/main.py" line="3014" />
         <source>Dry End</source>
-        <translation>Kuru Son</translation>
+        <translation>DRY END</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="3021" />
+        <location filename="../artisanlib/main.py" line="3019" />
         <source>Cool End</source>
-        <translation>Soğuk Son</translation>
+        <translation>COOL END</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="3072" />
+        <location filename="../artisanlib/main.py" line="3070" />
         <source>Timer</source>
-        <translation>Saat</translation>
+        <translation>Zamanlayıcı</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="3073" />
+        <location filename="../artisanlib/main.py" line="3071" />
         <source>ET Temperature</source>
         <translation>ET sıcaklık derecesi</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="3074" />
+        <location filename="../artisanlib/main.py" line="3072" />
         <source>BT Temperature</source>
         <translation>BT sıcaklık derecesi</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="3075" />
+        <location filename="../artisanlib/main.py" line="3073" />
         <source>ET/time (degrees/min)</source>
         <translation>ET süre (derece/ dakika)</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="3076" />
+        <location filename="../artisanlib/main.py" line="3074" />
         <source>BT/time (degrees/min)</source>
         <translation>BT süre (derece/ dakika)</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="3077" />
+        <location filename="../artisanlib/main.py" line="3075" />
         <source>Value of SV in PID</source>
-        <translation>ET süre (derece/ dakika)</translation>
+        <translation>PID'deki SV değeri</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="3078" />
+        <location filename="../artisanlib/main.py" line="3076" />
         <source>PID power %</source>
         <translation>PID güç %</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="3186" />
+        <location filename="../artisanlib/main.py" line="3184" />
         <source>Number of events found</source>
-        <translation>Çeşitli olaylar bulundu</translation>
+        <translation>Bulunan olay sayısı</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="3201" />
+        <location filename="../artisanlib/main.py" line="3199" />
         <source>Type of event</source>
-        <translation>Olay cinsi</translation>
+        <translation>Olay türü</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="3209" />
+        <location filename="../artisanlib/main.py" line="3207" />
         <source>Value of event</source>
         <translation>Olay değeri</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="3222" />
+        <location filename="../artisanlib/main.py" line="3220" />
         <source>Updates the event</source>
-        <translation>Olaylari yenilemek</translation>
+        <translation>Olayı günceller</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="3557" />
+        <location filename="../artisanlib/main.py" line="3555" />
         <source>Phase LCDs: right-click to cycle through TIME, PERCENTAGE and TEMP MODE</source>
         <translation>Faz LCD'leri: ZAMAN, YÜZDE ve SICAKLIK MODU arasında geçiş yapmak için sağ tıklayın</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="5106" />
+        <location filename="../artisanlib/main.py" line="5105" />
         <source>Syncing with the artisan platform</source>
-        <translation>Zanaatkâr platformuyla senkronizasyon</translation>
+        <translation>Artisan platformuyla senkronizasyon</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="5115" />
-        <location filename="../artisanlib/main.py" line="5109" />
+        <location filename="../artisanlib/main.py" line="5114" />
+        <location filename="../artisanlib/main.py" line="5108" />
         <source>Disconnect from the artisan platform</source>
-        <translation>Zanaatkâr platformundan bağlantıyı kesin</translation>
+        <translation>Artisan platformundan bağlantıyı kesin</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="5112" />
+        <location filename="../artisanlib/main.py" line="5111" />
         <source>Upload to the artisan platform</source>
-        <translation>El sanatları platformuna yükleyin</translation>
+        <translation>artisan platformuna yükle</translation>
     </message>
     <message>
         <location filename="../artisanlib/main.py" line="7904" />
@@ -22552,49 +22563,49 @@ Currently in TEMP MODE</source>
 Şu anda SICAKLIK MODUNDA</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="25744" />
+        <location filename="../artisanlib/main.py" line="25747" />
         <source>Set background image</source>
         <translation>Arka plan resmini ayarla</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="25745" />
+        <location filename="../artisanlib/main.py" line="25748" />
         <source>Remove background image</source>
         <translation>Arka plan resmini kaldır</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="26960" />
+        <location filename="../artisanlib/main.py" line="26963" />
         <source>&lt;b&gt;Label&lt;/b&gt;= </source>
         <translation>&lt;b&gt;Etiket&lt;/b&gt;=</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="26961" />
+        <location filename="../artisanlib/main.py" line="26964" />
         <source>&lt;b&gt;Description &lt;/b&gt;= </source>
-        <translation>&lt;b&gt;Etiket&lt;/b&gt;=</translation>
+        <translation>&lt;b&gt;Açıklama &lt;/b&gt;= </translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="26962" />
+        <location filename="../artisanlib/main.py" line="26965" />
         <source>&lt;b&gt;Type &lt;/b&gt;= </source>
         <translation>&lt;b&gt;Cins&lt;/b&gt;=</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="26964" />
+        <location filename="../artisanlib/main.py" line="26967" />
         <source>&lt;b&gt;Value &lt;/b&gt;= </source>
         <translation>&lt;b&gt;Sayı&lt;/b&gt;=</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="26966" />
+        <location filename="../artisanlib/main.py" line="26969" />
         <source>&lt;b&gt;Documentation &lt;/b&gt;= </source>
         <translation>&lt;b&gt;Doküman&lt;/b&gt;=</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="26967" />
+        <location filename="../artisanlib/main.py" line="26970" />
         <source>&lt;b&gt;Button# &lt;/b&gt;= </source>
-        <translation>&lt;b&gt;Düğme&lt;/b&gt;=</translation>
+        <translation>&lt;b&gt;Düğme# &lt;/b&gt;= </translation>
     </message>
     <message>
         <location filename="../artisanlib/batches.py" line="50" />
         <source>Batch prefix</source>
-        <translation>Toplu önek</translation>
+        <translation>Parti öneki</translation>
     </message>
     <message>
         <location filename="../artisanlib/batches.py" line="58" />
@@ -22607,80 +22618,80 @@ Currently in TEMP MODE</source>
         <translation>İşaretlenirse, parti sayacı bir ayar dosyası yüklenerek asla değiştirilmez</translation>
     </message>
     <message>
-        <location filename="../artisanlib/devices.py" line="132" />
+        <location filename="../artisanlib/devices.py" line="131" />
         <source>Enable PID control</source>
         <translation>PID kontrolünü etkinleştir</translation>
     </message>
     <message>
-        <location filename="../artisanlib/devices.py" line="354" />
+        <location filename="../artisanlib/devices.py" line="353" />
         <source>Recaclulates all Virtual Devices and updates their values in the profile</source>
         <translation>Tüm Sanal Aygıtları yeniden hesaplar ve profildeki değerlerini günceller</translation>
     </message>
     <message>
-        <location filename="../artisanlib/devices.py" line="1004" />
+        <location filename="../artisanlib/devices.py" line="1003" />
         <source>Phidget server password</source>
         <translation>Phidget sunucu şifresi</translation>
     </message>
     <message>
-        <location filename="../artisanlib/devices.py" line="1061" />
+        <location filename="../artisanlib/devices.py" line="1060" />
         <source>Network IP address or name of the remote VirtualHub</source>
         <translation>Uzak VirtualHub'ın ağ IP adresi veya adı</translation>
     </message>
     <message>
-        <location filename="../artisanlib/devices.py" line="1285" />
-        <location filename="../artisanlib/devices.py" line="1239" />
+        <location filename="../artisanlib/devices.py" line="1284" />
+        <location filename="../artisanlib/devices.py" line="1238" />
         <source>Receive {} event from machine</source>
         <translation>Makineden {} olayını al</translation>
     </message>
     <message>
-        <location filename="../artisanlib/devices.py" line="1281" />
+        <location filename="../artisanlib/devices.py" line="1280" />
         <source>If checked, the machines internal PID is used, otherwise the software PID</source>
         <translation>İşaretlenirse, makinenin dahili PID'si kullanılır, aksi takdirde yazılım PID'si kullanılır.</translation>
     </message>
     <message>
-        <location filename="../artisanlib/devices.py" line="1536" />
+        <location filename="../artisanlib/devices.py" line="1535" />
         <source>Recaclulates ET and BT and updates their values in the profile</source>
         <translation>ET ve BT'yi yeniden hesaplar ve profildeki değerlerini günceller</translation>
     </message>
     <message>
-        <location filename="../artisanlib/devices.py" line="1754" />
-        <location filename="../artisanlib/devices.py" line="1669" />
+        <location filename="../artisanlib/devices.py" line="1753" />
+        <location filename="../artisanlib/devices.py" line="1668" />
         <source>Choose the model of your scale</source>
         <translation>Terazi modelinizi seçin</translation>
     </message>
     <message>
-        <location filename="../artisanlib/devices.py" line="1674" />
+        <location filename="../artisanlib/devices.py" line="1673" />
         <source>Reserve scale 1 for green beans</source>
-        <translation>Yeşil fasulye için 1 numaralı ölçeği ayırın.</translation>
+        <translation>Yeşil çekirdek için 1 numaralı ölçeği ayırın.</translation>
     </message>
     <message>
-        <location filename="../artisanlib/devices.py" line="1762" />
-        <location filename="../artisanlib/devices.py" line="1677" />
+        <location filename="../artisanlib/devices.py" line="1761" />
+        <location filename="../artisanlib/devices.py" line="1676" />
         <source>Choose your scale</source>
-        <translation>Ölçeğinizi seçin</translation>
+        <translation>Terazinizi seçin</translation>
     </message>
     <message>
-        <location filename="../artisanlib/devices.py" line="1768" />
-        <location filename="../artisanlib/devices.py" line="1683" />
+        <location filename="../artisanlib/devices.py" line="1767" />
+        <location filename="../artisanlib/devices.py" line="1682" />
         <source>Start scanning to discover your scale</source>
-        <translation>Ölçeğinizi keşfetmek için taramaya başlayın</translation>
+        <translation>Terazinizi bulmak için taramayı başlatın</translation>
     </message>
     <message>
-        <location filename="../artisanlib/devices.py" line="1772" />
-        <location filename="../artisanlib/devices.py" line="1687" />
+        <location filename="../artisanlib/devices.py" line="1771" />
+        <location filename="../artisanlib/devices.py" line="1686" />
         <source>Rename your scale</source>
-        <translation>Ölçeğinizin adını değiştirin</translation>
+        <translation>Terazinizin adını değiştirin</translation>
     </message>
     <message>
-        <location filename="../artisanlib/devices.py" line="1784" />
-        <location filename="../artisanlib/devices.py" line="1699" />
+        <location filename="../artisanlib/devices.py" line="1783" />
+        <location filename="../artisanlib/devices.py" line="1698" />
         <source>Tare your scale</source>
         <translation>Terazinizi sıfırlayın</translation>
     </message>
     <message>
-        <location filename="../artisanlib/devices.py" line="1759" />
+        <location filename="../artisanlib/devices.py" line="1758" />
         <source>Reserve scale 2 for roasted coffee</source>
-        <translation>Kavrulmuş kahve için 2 numaralı ölçeği ayırın.</translation>
+        <translation>Kavrulmuş kahve için 2 numaralı teraziyi ayırın</translation>
     </message>
     <message>
         <location filename="../artisanlib/devices.py" line="1847" />
@@ -22769,14 +22780,14 @@ daha fazla parti eklemeyi mümkün kılın.</translation>
         <translation>Örnek: 100 + x</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="13148" />
+        <location filename="../artisanlib/canvas.py" line="13178" />
         <source>Stop monitoring</source>
-        <translation>Stop gözetleme</translation>
+        <translation>İzlemeyi durdur</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="13984" />
+        <location filename="../artisanlib/canvas.py" line="14015" />
         <source>Stop recording</source>
-        <translation>Stop teybe almak</translation>
+        <translation>Kaydı durdur</translation>
     </message>
     <message>
         <location filename="../artisanlib/colors.py" line="125" />
@@ -22816,12 +22827,12 @@ daha fazla parti eklemeyi mümkün kılın.</translation>
     <message>
         <location filename="../artisanlib/cup_profile.py" line="78" />
         <source>Cupping form selector</source>
-        <translation>Kupa formu seçici</translation>
+        <translation>Cupping formu seçici</translation>
     </message>
     <message>
         <location filename="../artisanlib/cup_profile.py" line="111" />
         <source>Correction offset added to the total result</source>
-        <translation>Düzeltme farkı toplam sonuca eklendi.</translation>
+        <translation>Düzeltme ofseti toplam sonuca eklenir</translation>
     </message>
     <message>
         <location filename="../artisanlib/cup_profile.py" line="133" />
@@ -22841,7 +22852,7 @@ daha fazla parti eklemeyi mümkün kılın.</translation>
     <message>
         <location filename="../artisanlib/cup_profile.py" line="156" />
         <source>Draw background profiles cupping results</source>
-        <translation>Arka plan profillerini çizin, kupa çekme sonuçlarını belirleyin.</translation>
+        <translation>Arka plan profillerinin cupping sonuçlarını çiz</translation>
     </message>
     <message>
         <location filename="../artisanlib/cup_profile.py" line="163" />
@@ -22854,19 +22865,19 @@ daha fazla parti eklemeyi mümkün kılın.</translation>
         <translation>bir bileşen ekle</translation>
     </message>
     <message>
-        <location filename="../plus/schedule.py" line="2318" />
+        <location filename="../plus/schedule.py" line="2320" />
         <source>Update schedule</source>
         <translation>Güncelleme programı</translation>
     </message>
     <message>
-        <location filename="../plus/schedule.py" line="2321" />
+        <location filename="../plus/schedule.py" line="2323" />
         <source>Open scale task display green</source>
-        <translation>Açık ölçekli görev ekranı yeşil</translation>
+        <translation>Tartı görev ekranını aç (yeşil)</translation>
     </message>
     <message>
-        <location filename="../plus/schedule.py" line="2324" />
+        <location filename="../plus/schedule.py" line="2326" />
         <source>Open scale task display roasted</source>
-        <translation>Açık ölçekli görev ekranı kavrulmuş</translation>
+        <translation>Tartı görev ekranını aç (kavrulmuş)</translation>
     </message>
     <message>
         <source>ON/OFF logs serial communication</source>

@@ -389,6 +389,7 @@
     "Background playback or PID is active.": "背景の自動再生またはPIDが有効です。",
     "Both curves need this event.": "両方のカーブにこのイベントが必要です。",
     "Could not verify background movement.": "背景の移動を確認できませんでした。",
+    "Follow is unavailable for None / Manual.": "機器が未選択または手動の場合は追従を使えません。",
     "Follow requires recording.": "追従は記録中に有効にできます。"
   }
 }

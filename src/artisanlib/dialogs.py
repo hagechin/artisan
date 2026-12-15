@@ -39,7 +39,6 @@ if TYPE_CHECKING:
     from PyQt6.QtWidgets import QTextEdit # pylint: disable=unused-import
 
 
-from PyQt6.QtSvgWidgets import QSvgWidget
 from PyQt6.QtCore import Qt, QEvent, QSettings, pyqtSlot, pyqtSignal, QRegularExpression, QSize
 from PyQt6.QtWidgets import (QApplication, QWidget, QDialog, QMessageBox, QDialogButtonBox, QAbstractButton,
             QHBoxLayout, QVBoxLayout, QLabel, QLineEdit, QLayout, QTableWidget, QHeaderView, QPushButton, QSpinBox, QCheckBox)
@@ -156,7 +155,7 @@ class ArtisanDialog(QDialog):
     @override
     def keyPressEvent(self, a0: 'QKeyEvent|None') -> None:
         if a0 is not None:
-            key = int(a0.key())
+            key = a0.key()
             #uncomment next line to find the integer value of a key
             #print(key)
             #modifiers = QApplication.keyboardModifiers()
@@ -169,7 +168,7 @@ class ArtisanDialog(QDialog):
 class ArtisanResizeablDialog(ArtisanDialog):
     def __init__(self, parent:QWidget|None, aw:'ApplicationWindow') -> None:
         super().__init__(parent, aw)
-        if str(platform.system()) == 'Windows':
+        if platform.system() == 'Windows':
             windowFlags = self.windowFlags()
 #            windowFlags |= Qt.WindowType.CustomizeWindowHint # turn off default window title hints
             windowFlags |= Qt.WindowType.WindowMinMaxButtonsHint  # add min/max combo
@@ -265,7 +264,7 @@ class HelpDlg(ArtisanDialog):
 
         # Build the dialog layout
         homeLabel = QLabel()
-        homeLabel.setText(f"{QApplication.translate('Label', 'For more details visit')} <a href='https://artisan-scope.org/docs/'>artisan-scope.org/docs/</a>")
+        homeLabel.setText(f"{QApplication.translate('Label', 'For more details visit')} <a href='https://docs.artisan.tools/'>artisan-scope.org/docs/</a>")
         homeLabel.setOpenExternalLinks(True)
         buttonLayout = QHBoxLayout()
         buttonLayout.addWidget(homeLabel)
@@ -353,11 +352,13 @@ class HelpDlg(ArtisanDialog):
 
             # Collect all matches.
             for _ in range(1000):  # arbitrarily large limit, better than while True, should always exit via break
-                found = self.phelp.document().find(regex, cursor)  # type: ignore[union-attr]  #self.phelp.document() will never be None
-                if found.isNull():
-                    break
-                self.matches.append(found)
-                cursor.setPosition(found.selectionEnd())
+                help_document = self.phelp.document()
+                if help_document is not None:
+                    found = help_document.find(regex, cursor)
+                    if found.isNull():
+                        break
+                    self.matches.append(found)
+                    cursor.setPosition(found.selectionEnd())
         else:
             # For repeated searches with the same search_term, cycle to the next match
             if not self.matches:
@@ -1303,7 +1304,7 @@ class tareDlg(ArtisanDialog):
         weight_widget.setAlignment(Qt.AlignmentFlag.AlignRight)
         # NOTE: we support container weights up to 5kg (11,023lb)
         if self.aw.qmc.weight[2] == 'g':
-            weight_widget.setText(str(int(round(weight))))
+            weight_widget.setText(str(round(weight)))
             weight_widget.setValidator(QIntValidator(0,9999, weight_widget))
         elif self.aw.qmc.weight[2] == 'Kg':
             w = convertWeight(weight,0,weight_units.index(self.aw.qmc.weight[2]))
@@ -1568,6 +1569,7 @@ def about_dialog(parent:QWidget, aw:'ApplicationWindow') -> None:
     close_btn.clicked.connect(dialog.accept)
     dialog.setButtonTranslations(close_btn,'OK',QApplication.translate('Button','OK'))
 
+    from PyQt6.QtSvgWidgets import QSvgWidget
     logo = QSvgWidget(os.path.join(getResourcePath(), 'artisan-combo-mark-white.svg'))
     svg_renderer = logo.renderer()
     if svg_renderer is not None:
@@ -1578,7 +1580,7 @@ def about_dialog(parent:QWidget, aw:'ApplicationWindow') -> None:
     logoLayout.addWidget(logo)
     logoLayout.addSpacing(20)
 
-    version = f'v{__version__} {(__build__ if __build__ != '0' else '')}{(f' ({str(__revision__)})' if str(__revision__) != '' else '')}'
+    version = f'v{__version__} {(__build__ if __build__ != '0' else '')}{(f' ({__revision__})' if __revision__ != '' else '')}' # type:ignore[reportUnnecessaryComparison, unused-ignore]
     version_label = QLabel(f'{application_viewer_name} version' if aw.app.artisanviewerMode else version)
     version_label.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
     version_label.setStyleSheet('QLabel { color: #ffffff; font-size: 16px; }')

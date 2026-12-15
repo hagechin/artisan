@@ -69,7 +69,7 @@ cp "$OUTPUT_DIR/BUILD-SOURCE.json" "$OUTPUT_DIR/BUILD-DEPENDENCIES.txt" "$APP_DI
 cp "$PROJECT_ROOT/doc/bullet-ai/CLOSED-TEST.ja.md" "$OUTPUT_DIR/CLOSED-TEST.ja.md"
 cp "$PROJECT_ROOT/doc/bullet-ai/CLOSED-TEST.en.md" "$OUTPUT_DIR/CLOSED-TEST.en.md"
 cat > "$APP_DIR/Contents/Resources/BULLET-AI-NOTICE.txt" <<'NOTICE'
-Independent h.coffee development build of Artisan 5.0.0, with embedded AI
+Independent h.coffee development build of Artisan, with embedded AI
 conversation, all-roaster planning and guidance, and retained Fuji Royal support.
 This is not an official Artisan
 release. Source identity is recorded in BUILD-SOURCE.json. Licensed under

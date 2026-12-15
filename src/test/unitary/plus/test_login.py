@@ -15,9 +15,6 @@ modules_to_isolate = [
     'PyQt6.QtCore',
     'PyQt6.QtWidgets',
     'PyQt6.QtGui',
-    'PyQt5.QtCore',
-    'PyQt5.QtWidgets',
-    'PyQt5.QtGui',
     'artisanlib.main',
     'artisanlib.dialogs',
     'plus.config',
@@ -169,7 +166,6 @@ class MockArtisanDialog:
 
 
 # Import the login module with targeted patches
-# Only patch PyQt6 since PyQt5 is not installed and should be ignored
 class MockQLabel:
     def __init__(self, *_args: Any) -> None:
         self.setOpenExternalLinks = Mock()
@@ -249,7 +245,7 @@ with patch('PyQt6.QtWidgets.QApplication', MockQApplication), patch(
 
 
 @pytest.fixture(scope='session', autouse=True)
-def ensure_login_isolation() -> Generator[None, None, None]:
+def ensure_login_isolation() -> Generator[None]:
     """
     Ensure modules are properly isolated for login tests at session level.
 
@@ -284,7 +280,7 @@ def ensure_login_isolation() -> Generator[None, None, None]:
 
 
 @pytest.fixture(scope='module', autouse=True)
-def cleanup_login_mocks() -> Generator[None, None, None]:
+def cleanup_login_mocks() -> Generator[None]:
     """
     Clean up login test mocks at module level to prevent cross-file contamination.
 
@@ -319,7 +315,7 @@ def cleanup_login_mocks() -> Generator[None, None, None]:
 
 
 @pytest.fixture(autouse=True)
-def reset_login_state() -> Generator[None, None, None]:
+def reset_login_state() -> Generator[None]:
     """
     Reset login module state before and after each test to ensure complete isolation.
 

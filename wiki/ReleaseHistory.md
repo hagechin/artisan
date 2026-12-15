@@ -2,6 +2,34 @@ Detailed Release History
 ========================
 
 ----
+v5.0.2
+------------------
+
+* ADDITIONS
+  - adds `SRM auto`setup with autoCHARGE/autoDROP estimation for [Sivetz](https://docs.artisan.tools/desktop/machines/sivetz/) machines
+  - adds support for newer [Santoker](https://docs.artisan.tools/desktop/machines/santoker/) models incl. X3 pre-heat support
+
+* CHANGES
+  - Revise Slovak translations ([PR #2255](../../../pull/2255)) contributed by [Patrik Cevela](https://github.com/pcevela))
+  - Revise Spanish translations ([PR #2286](../../../pull/2286)) contributed by [fmsuban](https://github.com/fmsuban))
+  - improved framer protocol implementation for Acaia, Hottop, Santoker, Orbiter, and Lebrew
+  - libusb updated to v1.0.30 on macOS and Linux and v1.0.30.1 on Windows
+
+* FIXES
+  - fixes Svietz SRM machine setup quantifier range (min was 0, but should be 20)
+  - disables zoom follow for NONE / Manual device ([Issue #2252](../../../issues/2252))
+  - fixes BLE loop deadlock on disconnect ([PR #2260](../../../pull/2260) contributed by [Brian Schmitt](https://github.com/brianschmitt))
+  - prevents clearing of extra devices data on theme loading
+  - prevents default theme to adjust axis limits
+  - fixes memory leak in BLE scanning ([bleak PR #20406](https://github.com/hbldh/bleak/pull/2040#issuecomment-6660071329))
+  - prevents opening more than two artisan instances on Windows
+  - fixes auto open of Viewer on Windows when 'Open completed roasts in viewer' is enabled
+  - prevents double click in Comparator from occasionally sending profile as background when the Alt key is not held down on Windows
+  - fixes regression introduced in v5.0 which applied reordering twice for right-to-left text ([PR #2285](../../../pull/2285) contributed by [Mohammad Essam](https://github.com/DrEssam97) to resolve [Issue #2284](../../../issues/2284))
+  - fixes an issue that prevented the application of Event dialog changes if not in Expert mode ([Issue #2287](../../../issues/2287))
+  - many minor fixes to issues revealed by an external audit
+
+----
 v5.0.0 (Nov 5, 2026)
 ------------------
 
@@ -39,6 +67,8 @@ v5.0.0 (Nov 5, 2026)
   - fixes the image export of profiles with very long titles that could result in compressed time axis ([Discussion #2231](../../../discussions/2231))
   - fixes random crashes of v4.2 on latest macOS versions (26.7.2 and 27.2) caused by issues in the bundled Qt 6.11.0 version ([Issue #2245](../../../issues/2245) and [Issue #2246](../../../issues/2246))
 
+**NOTE:**
+_This is the last version supporting macOS 13 on Intel hardware_
 
 ----
 v4.2.0 (Jun 30, 2026)
@@ -138,8 +168,6 @@ v4.0.0 (Jan 28, 2026)
 v3.4.0 (Oct 31, 2025)
 ------------------
 
-Last version featuring legacy builds supporting macOS 10.13+, Window 8, as well as last version supporting RPi OS bookworm.
-
 * ADDITIONS
   - adds tooltip to phases widget in Comparator displaying 2nd and 3rd phase bean temperatures (or RoR if ALT/Option key is pressed) limits ([Issue #1906](../../../issues/1906))
   - adds support for [Kraffe](https://docs.artisan.tools/desktop/machines/kraffe/) shop roasters
@@ -214,20 +242,23 @@ Last version featuring legacy builds supporting macOS 10.13+, Window 8, as well 
   - adds additional margin to cupping spider graph to prevent clipping in full screen mode
   - fixes a build issue on Linux ([Issue #2003](../../../issues/2003))
 
+**NOTE:**
+_This is the last version featuring legacy builds supporting macOS 10.13+, Window 8, as well as last version supporting RPi OS bookworm._
+
+
 
 ----
 v3.2.0 (June 23, 2025)
 ------------------
 
-Last version supporting macOS 12, Ubuntu 22.04 and RedHat 8.4 (glibc 2.3.5).
 
 * ADDITIONS
-  - adds [batch manager](https://doc.artisan.plus/docs/batch-manager)
-  - adds support for Acaia relay scales like the [Umbra](https://acaia.co/products/umbra-lunar) and the [Cosmo](https://buy.artisan.plus/Acaia-Cosmo-Scale)
+  - adds [batch manager](https://docs.artisan.tools/web-platform/features/batch-manager)
+  - adds support for Acaia relay scales like the [Umbra](https://acaia.co/products/umbra-lunar) and the [Cosmo](https://artisan.tools/shop/acaia-cosmo-100/)
   - adds custom local scale names
-  - adds button to manual synchronize the roast schedule with the [artisan platform](https://artisan.plus)
+  - adds button to manual synchronize the roast schedule with the [artisan platform](https://artisan.tools)
   - adds URL open handler for Linux/RPi
-  - adds possibility to dock sliders to the right side of the main window ([Discussion #1880](../../../discussions/1880))
+  - adds possibility to dock sliders to the right side of the main window ([Issue #1880](../../../issues/1880))
 
 * CHANGES
   - improves WebSocket performance communicating with slow servers
@@ -246,6 +277,9 @@ Last version supporting macOS 12, Ubuntu 22.04 and RedHat 8.4 (glibc 2.3.5).
   - hardens event name substitution on background load ([Issue #1863](../../../issues/1863))
   - prevents smoothing extra device curves using rate of rise symbolic variables
   - deactivates processing of event state flag returned from Kaleido machines to trigger events like CHARGE and DROP in artisan ([Issue #1851](../../../issues/1851))
+
+**NOTE:**
+_This is the last version supporting macOS 12, Ubuntu 22.04 and RedHat 8.4 (glibc 2.3.5)._
 
 
 
@@ -288,7 +322,7 @@ v3.1.2 (April 30, 2025)
   - adds quick keyboard focused event slider input using numeric keys followed by the ENTER/RETURN key. The last digit can be removed by using the backspace key. ESC cancels the action.
   - a double click on the graph canvas temporarily scales the y-axis to cover all artists
   - adds search to help pages
-  - adds non-standard bean label formatting for inventory managed on the [artisan platform](https://artisan.plus)
+  - adds non-standard bean label formatting for inventory managed on the [artisan platform](https://artisan.tools)
   - adds implicit automatic reconnection on errors for WebSocket connections
 
 
@@ -316,8 +350,8 @@ v3.1.2 (April 30, 2025)
   - the quick custom event entry using the q, w, e and e key followed by number keys now requires the ENTER/RETURN key to establish the new value.  The last entered digit can be removed by using the backspace key. ESC cancels the action.
   - event replay at any time ensures that only future events are replayed. As the set of future events may change on moving the background profile, an event can still be replayed again. In previous artisan scope versions, events did replay only once per roast.
   - persist Energy Tab summary choice
-  - suppresses pick year received from the [artisa nplatform](https://artisan.plus) in the beans pop up and roast name suggestion if origin/name combination is unique
-  - improved accuracy on rendering blend components and schedule item weights received from the [artisan platform](https://artisan.plus)
+  - suppresses pick year received from the [artisan platform](https://artisan.tools) in the beans pop up and roast name suggestion if origin/name combination is unique
+  - improved accuracy on rendering blend components and schedule item weights received from the [artisan platform](https://artisan.tools)
   - improved Cropster importer
   - the autosave mechanism will no longer save accidentally produced recordings on OFF lacking the CHARGE and DROP events. Note that that for roasts longer than 7min, the end of a roast is automatically added as DROP event on OFF, if no DROP event was set before.
   - disables playback of DROP event, only active after CHARGE, for the first 7min into the roast
@@ -327,7 +361,7 @@ v3.1.2 (April 30, 2025)
   - fixes processing of MODBUS function 2 request which broke the just introduced autoCHARGE/autoDROP triggered by [Loring machines](https://docs.artisan.tools/desktop/machines/loring/)
   - ensure complete reset to defaults in energy tab loads tab
   - makes loading of (broken) profiles with inconsistent data length more robust
-  - prevents exceptions caused by empty event type names ([Discussion #1745](../../../discussions/1745))
+  - prevents exceptions caused by empty event type names ([Issue #1745](../../../issues/1745))
   - fixes a typo which allowed to open multiple Roast Properties dialogs ([Issue #1781](../../../issues/1781))
   - fixes regression introduced in v3.0 which prevented the replay of events before CHARGE
   - fixes an issue in event replay where certain events failed to be replayed by temperature
@@ -336,9 +370,9 @@ v3.1.2 (April 30, 2025)
   - fixes communication with some Santoker R Master Series machines ([Issue #1811](../../../issues/1811))
   - fixes DROP being triggered by Kaleido machine on CHARGE ([Issue #1808](../../../issues/1808))
   - ensures that projection lines are immediately redrawn after full redraw ([Issue #1826](../../../issues/1826))
-  - fixes a case where disconnecting from the [artisan platform](https://artisan.plus) was not functional
-  - makes indication of connection loss to the [artisan platform](https://artisan.plus) more reliable
-  - list single blend with only replacement stock on the [artisan platform](https://artisan.plus) if no other blend has stock which was not listed by error before
+  - fixes a case where disconnecting from the [artisan platform](https://artisan.tools) was not functional
+  - makes indication of connection loss to the [artisan platform](https://artisan.tools) more reliable
+  - list single blend with only replacement stock on the [artisan platform](https://artisan.tools) if no other blend has stock which was not listed by error before
   - fixes broken rendering of roasting times in CSV production reports
   - remembered last batch size now correctly converted to current weight unit
   - sliders send decimal values (instead of rounded integers via MODBUS, PWM, Artisan, WebSocket, IO, VOUT, S7 and RC Commands)
@@ -355,7 +389,7 @@ v3.1.0 (November 22, 2024)
 
 * ADDITIONS
   - adds (total) correction to cup profiles and enables column drag-and-drop ([Discussion #1690](../../../discussions/1690))
-  - adds option to manually add a roast to an open schedule item assigned by the [artisan platform](https://artisan.plus)
+  - adds option to manually add a roast to an open schedule item assigned by the [artisan platform](https://artisan.tools)
   - adds option to synchronization of the artisan PID SV slider with external MODBUS/S7 PIDs
   - adds symbolic expression `bit(n,x)` which returns the n-th bit of x interpreted as integer
 
@@ -371,7 +405,7 @@ v3.1.0 (November 22, 2024)
   - adds importer for [Stronghold](https://docs.artisan.tools/desktop/machines/stronghold/) profiles exported as XLSX
 
 * CHANGES
-  - automatically start of the scheduler while connected to the [artisan platform](https://artisan.plus) if there are incompleted scheduled items
+  - automatically start of the scheduler while connected to the [artisan platform](https://artisan.tools) if there are incompleted scheduled items
   - disable items in coffee popups of the Custom Blend dialog without stock in the selected store or, if no store is selected, without stock in every store
   - reduces the size of builds by removing unnecessary files
   - upgrades MODBUS communication from sync to async IO ([Issue #1694](../../../issues/1694))
@@ -428,7 +462,7 @@ v3.0.0 (August 1, 2024)
 
 
 * ADDITIONS
-  - adds support for the [execution of roast plans](https://doc.artisan.plus/docs/schedule/#plan-execution) scheduled on the [artisan platform](https://artisan.plus)
+  - adds support for the [execution of roast plans](https://docs.artisan.tools/web-platform/roasting/schedule#plan-execution) scheduled on the [artisan platform](https://artisan.tools)
   - adds advanced summary statistics
   - adds support for transparent colors
   - adds `{WEIGHTin}` placeholder substitute by the current batch size (g) in command actions
@@ -533,7 +567,7 @@ v2.10.0 (November 28, 2023)
   - adds extra device curves to Comparator
   - adds new font graph font options [Comic Neue](http://comicneue.com/) (a redesigned Comic Sans) and [xkcd Script](https://github.com/ipython/xkcd-font/) (a more complete version of Humor)
   - adds alternative slider layout (controlled by the menu `Config >> Events`, Slider tab `Alternative Layout` flag)
-  - adds optional alternative weight units in stock received from the [artisan platform](https://artisan.plus/), activated by holding the ALT (Windows) or OPTION (macOS) key on opening the stock menus
+  - adds optional alternative weight units in stock received from the [artisan platform](https://artisan.tools/), activated by holding the ALT (Windows) or OPTION (macOS) key on opening the stock menus
   - adds flags to control ET and BT projection lines separately
   - adds actions to clicks on large LCDs to set tare and to show/hide curves
   - adds additional translatable button labels (`\i`: STIRRER, `\f`: FILL, `\r`: RELEASE)
@@ -567,7 +601,7 @@ v2.10.0 (November 28, 2023)
   - use default spawn instead fork multiprocessing also on macOS and replaced troublesome multiprocessing for Hottop and WebLCDs communication by asyncio
   - internal improvements leading to faster app start and exit as well as faster start of WebLCDs and more stable communication with Hottop roasters. As a consequence of this re-implementation, CONTROL can only be started after a connection to the Hottop via the button ON has been initialized.
   - upgrades dependencies (PyQt 6.6, matplotlib 3.8, pymodbus 3.5)
-  - adds Idempotency-Key header to POST requests send to the [artisan platform](https://artisan.plus/)
+  - adds Idempotency-Key header to POST requests send to the [artisan platform](https://artisan.tools/)
 
 * FIXES
   - improve autoDROP accuracy for most setups ([Issue #1232](../../../issues/1232))
@@ -593,8 +627,6 @@ v2.10.0 (November 28, 2023)
 ----
 v2.8.4 (June 21, 2023)
 ------------------
-
-Last version supporting macOS 11, but newer legacy builds still support macOS 10.13 and newer.
 
 * ADDITIONS
   - adds official support for [Kaleido]([https://www.kaleido-roaster.com/](https://docs.artisan.tools/desktop/machines/kaleido/)) Network, Serial and Legacy protocols
@@ -666,12 +698,13 @@ Last version supporting macOS 11, but newer legacy builds still support macOS 10
   - removes support for original *.txt profile format of artisan scope v0.4.0 (2011) and earlier
   - Aillio imports until a proper export is provided
 
+**NOTE:**
+_This is the last version supporting macOS 11, but newer legacy builds still support macOS 10.13 and newer._
+
 
 ----
 v2.8.2 (December 21, 2022)
 ------------------
-
-Last version supporting macOS 10.15, but legacy builds of v2.8 still supports macOS 10.13+.
 
 * NEW FEATURES
   - adds [Sivetz fluid bed roasting machines](https://docs.artisan.tools/desktop/machines/sivetz/) support
@@ -717,6 +750,9 @@ Last version supporting macOS 10.15, but legacy builds of v2.8 still supports ma
 * REMOVALS
    - drops builds for RPi Buster
 
+**NOTE:**
+_This is the last version supporting macOS 10.15, but legacy builds of v2.8 still supports macOS 10.13+._
+
 
 ----
 v2.8.0 (October 21, 2022)
@@ -745,8 +781,8 @@ v2.8.0 (October 21, 2022)
 * CHANGES
   - autoDROP on OFF only if CHARGE is set before
   - artisanViewer logs to separate file
-  - artisanViewer submits changes to [artisan.plus](https://artisan.plus)
-  - send roast templates temperature, pressure, humidity along every roast record to [artisan.plus](https://artisan.plus)
+  - artisanViewer submits changes to the [artisan platform](https://artisan.tools)
+  - send roast templates temperature, pressure, humidity along every roast record to the [artisan platform](https://artisan.tools)
   - support unicode characters in filenames ([Issue #869](../../../issues/869))
   - CONTROL button rendered in red if PID is active
   - sets default batch size from nominal batch size
@@ -778,7 +814,7 @@ v2.8.0 (October 21, 2022)
   - fixes TE-VA18B decoding ([Issue #882](../../../issues/882))
   - prevents a potential deadlock on RampSoak processing
   - updates playback mode indicator (color of background profile name as subtitle in the upper right corner) on Artisan Command playback mode
-  - avoids sending -1 error temperatures to the [artisan platform](https://artisan.plus)
+  - avoids sending -1 error temperatures to the [artisan platform](https://artisan.tools)
   - avoids unproductive event quantification while OFF
   - don't replay background events after background profile DROP
   - ensures that relative event buttons work correctly after PID control is turned off
@@ -817,10 +853,10 @@ v2.6.0 (March 11, 2022)
   - adds automatic mark DROP on OFF if at least 7min were recorded and either Auto DROP is active or DROP button is hidden
   - adds PDF as export format of roast, production and ranking reports
   - adds "PDF Report" as additional format to autosave ([Issue #478](../../../issues/478))
-  - adds notifications incl. Artisan Commands `notify` and `notifications` with support for the [artisan platform](https://artisan.plus) reminders
+  - adds notifications incl. Artisan Commands `notify` and `notifications` with support for the [artisan platform](https://artisan.tools) reminders
   - improves fidelity of analyzer calculations when samples are missing and other circumstances
-  - adds support for the [artisan platform](https://artisan.plus) quota system
-  - adds custom blend editor for the [artisan platform](https://artisan.plus) ([Issue #760](../../../issues/760))
+  - adds support for the [artisan platform](https://artisan.tools) quota system
+  - adds custom blend editor for the [artisan platform](https://artisan.tools) ([Issue #760](../../../issues/760))
   - adds Artisan Command "keyboard" to enable/disable keyboard mode
   - adds Artisan Commands `showCurve`, `showExtraCurve`, `showEvents`, and `showBackgroundEvents` to show/hide curves and events
   - implements Artisan Commands `PIDon`, `PIDoff`, `PIDtoggle`, `pidmode` for Fujji PIDs
@@ -872,7 +908,7 @@ v2.6.0 (March 11, 2022)
   - fixes inverted Artisan Commands pidON and pidOFF
   - fixes Fuji PID saving of Ramp/Soak settings ([Issue #777](../../../issues/777))
   - fixes print layout on macOS
-  - fixes missing time axis labels in Comparator ([Discussion #788](../../../discussions/786))
+  - fixes missing time axis labels in Comparator ([Discussion #788](../../../discussions/788))
   - corrects timer lcd update rate in simulation mode
   - fixes redraw issue on time axis extension
   - ensures that the New menu item is added after factory reset
@@ -885,8 +921,6 @@ v2.6.0 (March 11, 2022)
 ----
 v2.4.6 (July 30, 2021)
 ------------------
-
-Last version supporting Windows 8, but legacy build of v2.6.0 supports Windows 8.
 
 * NEW FEATURES
   - adds [energy and CO2 calculator](https://artisan-roasterscope.blogspot.com/2021/07/tracking-energy-consumption-co2.html)
@@ -933,7 +967,7 @@ Last version supporting Windows 8, but legacy build of v2.6.0 supports Windows 8
   - allows for a y-axis step sizes below 10
   - a step size of 0 (or the empty step entry for the x-axis) removes the ticks on the corresponding axis
   - better handling of decimal number input in Roast Properties by automatic conversion of decimal separators
-  - dynamically update recent roasts according to the [artisan platform](https://artisan.plus) stock blend replacement situations
+  - dynamically update recent roasts according to the [artisan platform](https://artisan.tools) stock blend replacement situations
   - when available use greens temp in linear regressions computed by the profile analyzer
   - slider actions do now bind floats to the placeholder `{}` instead of integers, also for S7 commands (in previous versions only for IO, VOUT and RC Commands)
   - replaces the AUC readings per phase in the statistic line by the temperature delta per phase
@@ -944,7 +978,7 @@ Last version supporting Windows 8, but legacy build of v2.6.0 supports Windows 8
   - align to begin of background profile on START instead of its CHARGE event ([Issue #616](../../../issues/616))
   - energy result values added to ranking reports
   - Dry, Mid and Finish Phase values added to the Excel and CSV ranking reports
-  - synchronizes the behavior of opening profiles per double-click on Linux to the one on macOS and Windows (see [Working Together – Artisan, ArtisanViewer and artisan.plus
+  - synchronizes the behavior of opening profiles per double-click on Linux to the one on macOS and Windows (see [Working Together – Artisan, ArtisanViewer and the artisan platform
   ](https://artisan-roasterscope.blogspot.com/2020/06/working-together-artisan-artisanviewer.html))
   - the currently displayed profile is reopened after loading a new settings file
 * FIXES
@@ -963,11 +997,13 @@ Last version supporting Windows 8, but legacy build of v2.6.0 supports Windows 8
   - correctly open profiles with spaces in the file path per double-click under Linux
   - fixes an unhandled exception in the quantifiers dialog box ([Issue #607](../../../issues/607))
 
+**NOTE:**
+_This is the last version supporting Windows 8, but legacy build of v2.6.0 supports Windows 8._
+
+
 ----
 v2.4.4 (December 14, 2020)
 ------------------
-
-Last version supporting Raspbian Stretch.
 
 * NEW FEATURES
   - adds machine setups for the PLC equipped machines from [Nordic](https://docs.artisan.tools/desktop/machines/nordic/), [Fabrica Roasters](https://docs.artisan.tools/desktop/machines/fabrica/) and [MCR Series in C](https://docs.artisan.tools/desktop/machines/mcr/)
@@ -999,7 +1035,7 @@ Last version supporting Raspbian Stretch.
   - use proper time edit widget to set alarm times in alarm table
   - extends ranking reports by additional attributes (Excel, CSV)
   - extends the Cropster XLS importer to work also with exports done in languages others than English
-  - optimized synchronization with the [artisan platform](https://artisan.plus/)
+  - optimized synchronization with the [artisan platform](https://artisan.tools/)
   - improved S7 serial logging and communication error handling
   - [special events annotations](https://artisan-roasterscope.blogspot.com/2020/05/special-events-annotations.html) respect the decimal places setting
   - updated Spanish translations ([PR #525](../../../pull/525), [PR #527](../../../pull/427), [PR #530](../../../pull/530), [PR #535](../../../pull/535), [PR #536](../../../pull/536) and [PR #537](../../../pull/537) by [
@@ -1023,12 +1059,13 @@ Richard Rodrigues](https://github.com/rich1n))
   - applies Delta BT auto axis computation also to Web Ranking reports
 
 
+**NOTE:**
+_This is the last version supporting Raspbian Stretch._
 
 ----
 v2.4.2 (October 2, 2020)
 ------------------
 
-Last version supporting macOS 10.13 and 10.14; note that legacy builds of v2.6.0 and v2.8.0 again supports those systems-
 
 * NEW FEATURES
   - extended machine support
@@ -1044,7 +1081,7 @@ Last version supporting macOS 10.13 and 10.14; note that legacy builds of v2.6.0
   - adds font options "Source Han Sans" offering CN, TW, KR, JP character sets and "WenQuanYi Zen Hei" offering CN and TW character sets ([Issue #493](../../../issues/493))
   - adds sliders Bernoulli mode to emit values respecting Bernoulli's gas law translating non-linear between gas flow (slider values) and gas pressure (gas valve). See [the corresponding discussion on home-barista.com](https://www.home-barista.com/home-roasting/coffee-roasting-best-practices-scott-rao-t65601-70.html#p724654).
   - adds input filter to interpolate duplicate readings that may disturb the RoR computation
-  - adds support for the [artisan platform](https://artisan.plus/) dynamic blend replacements
+  - adds support for the [artisan platform](https://artisan.tools/) dynamic blend replacements
   - adds additional date and time fields to [autosave](https://artisan-roasterscope.blogspot.com/2020/05/autosave-file-naming.html)
   - adds ET and BT rate-of-rise to [special events annotations](https://artisan-roasterscope.blogspot.com/2020/05/special-events-annotations.html)
   - adds post roast update for symbolic ET and BT values in the profile
@@ -1079,8 +1116,8 @@ Last version supporting macOS 10.13 and 10.14; note that legacy builds of v2.6.0
   - fixes regression that calculated axis limits automatically on incomplete profiles while recording on leaving the Axis dialog ([Issue #476](../../../issues/476))
   - ensures that normal saves respect the autosave path for extra files (JSON, PDF,..) ([Issue #480](../../../issues/480))
   - allow to enter super-user mode with a simple left-click on the timer LCD as right-clicks are not available on touch screens ([Issue #481](../../../issues/481))
-  - fixes a regression that prevented some roasts not to be successfully uploaded to the [artisan platform](https://artisan.plus/) in rare cases related to Fahrenheit conversion
-  - ensures that autosave profiles get synced to the [artisan platform](https://artisan.plus/) in any case
+  - fixes a regression that prevented some roasts not to be successfully uploaded to the [artisan platform](https://artisan.tools/) in rare cases related to Fahrenheit conversion
+  - ensures that autosave profiles get synced to the [artisan platform](https://artisan.tools/) in any case
   - fixes special event annotations will show when there is no DROP event
   - fixes plotting specialevents >100 while recording in step modes
   - makes the Comparator compatible to profiles created by legacy versions of artisan scope
@@ -1090,6 +1127,9 @@ Last version supporting macOS 10.13 and 10.14; note that legacy builds of v2.6.0
   - prevents saving NaN annotation and flag coordinates in profiles ([Issue #505](../../../issues/505))
   - fixes Transposer crash ([Issue #506](../../../issues/506))
   - fixes palette loading from .apal files
+
+**NOTE:**
+_This is the last version supporting macOS 10.13 and 10.14; note that later legacy builds of v2.6.0 and v2.8.0 again supports those systems_
 
 
 ----
@@ -1137,8 +1177,8 @@ v2.4.0 (June 3, 2020)
   - the axis system to render custom events in Step/Step+/Combo mode extends now from the temperature axis minimum up to the lowest phases temperature if snap mode is not active (or the newly introduced explicit 100% y-axis limit given
   - extends grid alpha range from 1-5 to 1-10
   - allows to edit batch number in super mode also if the batch counter is deactivated
-  - [artisan platform](https://artisan.plus/): after 3 month of expired subscription stop trying to login automatically!
-  - [artisan platform](https://artisan.plus/): on changing the batch size the beans field is automatically updated to listing the weight per component of blends
+  - [artisan platform](https://artisan.tools/): after 3 month of expired subscription stop trying to login automatically!
+  - [artisan platform](https://artisan.tools/): on changing the batch size the beans field is automatically updated to listing the weight per component of blends
   - on loading profiles with extra device channels artisan scope will always ask to update your setup or not. Extra devices settings concerning just the visualization (like color) will always be taken from your current artisan scope settings and never modified on loading a profile.
   - replace the generic "Select" label on extra device color buttons by the name of the selected color
   - suppress event quantification for slider changes triggered by the artisan scope PID
@@ -1260,9 +1300,9 @@ function 16
   - PHIDGETS: fully supports all 16 ports of the REL1101 (not only the first 4 as before)
   - PHIDGETS: adds ALT-RESET (OPTION-RESET on macOS) button action to additionally detach all IO Phidgets
   - PHIDGETS: adds Phidgets driver version to the about dialog
-  - PLUS: adds [artisan platform](artisan.plus) subscription status indicator
-  - PLUS: adds artisan://roast/<uuid> URL scheme to link back to artisan scope (click to the title) and to the [artisan platform](artisan.plus) (click to the date) on html roast, production and ranking reports
-  - PLUS: adds confirmation dialog on disconnecting from the [artisan platform](artisan.plus)
+  - PLUS: adds [artisan platform](artisan.tools) subscription status indicator
+  - PLUS: adds artisan://roast/<uuid> URL scheme to link back to artisan scope (click to the title) and to the [artisan platform](artisan.tools) (click to the date) on html roast, production and ranking reports
+  - PLUS: adds confirmation dialog on disconnecting from the [artisan platform](artisan.tools)
   - PLUS: adds CTR-click (COMMAND on macOS) on plus icon to disconnect and erase credentials from keychain
   - PLUS: adds ALT+CTR-click (OPTION+COMMAND on macOS) on plus icon to toggle debug logging (defaults to off)
   - PLUS: adds ALT-click (OPTION on macOS) on plus icon to compose an email containing the plus log
@@ -1321,7 +1361,7 @@ v2.0.0 (June 4, 2019)
 ------------------
 
 * NEW FEATURES
-  - adds support for the [artisan platform](https://artisan.plus/) ([Issue #231](../../../issues/231) and [Issue #308](../../../issues/308))
+  - adds support for the [artisan platform](https://artisan.tools/) ([Issue #231](../../../issues/231) and [Issue #308](../../../issues/308))
   - adds support for the [Coffee-Tech Engineering Silon ZR7](https://www.coffee-tech.com/products/shop-roasters/silon-zr-7-shop-roaster/)
   - adds support for [Has Garanti HGS and HSR series](http://www.hasgaranti.com.tr/en/products/shop-type-products/shop-type-roasting-coffee-machine.html)
   - adds support for [Kaldi Fortis](https://eng.homecaffe.net/product/kaldi-fortis-grande-coffee-roaster/126/category/223/display/1/)
@@ -1741,8 +1781,8 @@ v1.2.0 (December 21, 2017)
   - fixes PID background-follow mode messing up at the end of the background profile
   - fixes Fuji PXR set p-i-d and set Ramp/Soaks
 
-**NOTE**
-_This is the last version supporting supporting Mac OS X 10.12 and Linux glibc 2.17_
+**NOTE:**
+_This is the last version supporting supporting macOS 10.12 and Linux glibc 2.17_
 
 ----
 v1.1.0 (June 10, 2017)
@@ -1783,8 +1823,8 @@ v1.1.0 (June 10, 2017)
    * fixes a Fuji MODBUS decoding issue on Python3
 
 
-**NOTE**
-_This is the last version supporting supporting Mac OS X 10.9, Windows XP/7 and 32bit OS versions_
+**NOTE:**
+_This is the last version supporting supporting macOS 10.9, Windows XP/7 and 32bit OS versions_
 
 ----
 v1.0.0 (February 24, 2017)
@@ -1854,8 +1894,8 @@ v1.0.0 (February 24, 2017)
    * fixes hang on RESET serial action
    * fixes Phidgets remote access on Python 3
 
-**NOTE**
-_This is the last version supporting Mac OS X 10.7 and 10.9_
+**NOTE:**
+_This is the last version supporting macOS 10.7 and 10.9_
 
 ----
 v0.9.9 (March 14, 2016)
@@ -1897,8 +1937,8 @@ v0.9.9 (March 14, 2016)
    * ensures that alarms are sorted based on alarm numbers on opening the dialog
    * fixed volume increase calculation
 
-**NOTE**
-_This is the last version supporting Mac OS X 10.7 and 10.8_
+**NOTE:**
+_This is the last version supporting macOS 10.7 and 10.8_
 
 ----
 v0.9.8 (October 21, 2015)
@@ -1976,8 +2016,8 @@ v0.9.5 (July 6, 2015)
   * fixed a redraw bug introduced in v0.9.4
 
 
-**Note**
-_This is the last version supporting the Windows Celeron platform and Mac OS X 10.6 (Intel only)_
+**NOTE:**
+_This is the last version supporting the Windows Celeron platform and macOS 10.6 (Intel only)_
 
 ----
 v0.9.4 (June 6, 2015)
@@ -2376,8 +2416,8 @@ v0.5.6 (November 8, 2012)
 * added support for Voltcraft K201 and fixed CENTER 301
 * bug fixes
 
-**NOTE**
-_This is the last version supporting Mac OS X 10.4 and 10.5 (on Intel and PCC)_
+**NOTE:**
+_This is the last version supporting macOS 10.4 and 10.5 (on Intel and PCC)_
 
 ----
 v0.5.5 (September 28, 2011)

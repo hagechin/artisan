@@ -177,7 +177,7 @@ class AlarmDlg(ArtisanResizeablDialog):
         self.popupTimoutSpinBox.setSingleStep(1)
         self.popupTimoutSpinBox.setRange(0,120)
         self.popupTimoutSpinBox.setAlignment(Qt.AlignmentFlag.AlignRight)
-        self.popupTimoutSpinBox.setValue(int(self.aw.qmc.alarm_popup_timout))
+        self.popupTimoutSpinBox.setValue(self.aw.qmc.alarm_popup_timout)
         popupTimeoutLabel = QLabel(QApplication.translate('Label', 'Pop Up timeout'))
 
         alarmLabelLabel = QLabel(QApplication.translate('Label', 'Label'))
@@ -301,6 +301,8 @@ class AlarmDlg(ArtisanResizeablDialog):
             ok_button: QPushButton|None = self.dialogbuttons.button(QDialogButtonBox.StandardButton.Ok)
             if ok_button is not None:
                 ok_button.setFocus()
+                ok_button.setDefault(True)
+                ok_button.setAutoDefault(True)
         else:
             self.TabWidget.setFocus()
 
@@ -422,10 +424,12 @@ class AlarmDlg(ArtisanResizeablDialog):
 
     @pyqtSlot(bool)
     def alarmsAllOn(self, _:bool = False) -> None:
+        self.savealarms()
         self.alarmson(1)
 
     @pyqtSlot(bool)
     def alarmsAllOff(self, _:bool = False) -> None:
+        self.savealarms()
         self.alarmson(0)
 
     def alarmson(self, flag:int) -> None:
@@ -558,7 +562,7 @@ class AlarmDlg(ArtisanResizeablDialog):
                         alarm_temperature = self.aw.qmc.alarmtemperature[selected_row]
                         alarm_action = self.aw.qmc.alarmaction[selected_row]
                         alarm_beep = self.aw.qmc.alarmbeep[selected_row]
-                        alarm_string= self.aw.qmc.alarmstrings[selected_row]
+                        alarm_string = self.aw.qmc.alarmstrings[selected_row]
                     except Exception: # pylint: disable=broad-except
                         pass
                     self.aw.qmc.alarmflag.insert(selected_row,alarm_flag)
@@ -597,14 +601,14 @@ class AlarmDlg(ArtisanResizeablDialog):
                     for i in range(self.alarmtable.rowCount()):
                         guard = cast(QLineEdit, self.alarmtable.cellWidget(i,2))
                         try:
-                            guard_value = int(str(guard.text())) - 1
+                            guard_value = int(guard.text()) - 1
                         except Exception: # pylint: disable=broad-except
                             guard_value = -1
                         if guard_value >= selected_row:
                             guard.setText(str(guard_value+2))
                         nguard = cast(QLineEdit, self.alarmtable.cellWidget(i,3))
                         try:
-                            nguard_value = int(str(nguard.text())) - 1
+                            nguard_value = int(nguard.text()) - 1
                         except Exception: # pylint: disable=broad-except
                             nguard_value = -1
                         if nguard_value >= selected_row:
@@ -653,18 +657,22 @@ class AlarmDlg(ArtisanResizeablDialog):
                     for i in range(self.alarmtable.rowCount()):
                         guard = cast(QLineEdit, self.alarmtable.cellWidget(i,2))
                         try:
-                            guard_value = int(str(guard.text())) - 1
+                            guard_value = int(guard.text()) - 1
                         except Exception: # pylint: disable=broad-except
                             guard_value = -1
-                        if guard_value >= selected_row:
+                        if guard_value > selected_row:
                             guard.setText(str(guard_value))
+                        elif guard_value == selected_row:
+                            guard.setText('0')
                         nguard = cast(QLineEdit, self.alarmtable.cellWidget(i,3))
                         try:
-                            nguard_value = int(str(nguard.text())) - 1
+                            nguard_value = int(nguard.text()) - 1
                         except Exception: # pylint: disable=broad-except
                             nguard_value = -1
-                        if nguard_value >= selected_row:
+                        if nguard_value > selected_row:
                             nguard.setText(str(nguard_value))
+                        elif guard_value == selected_row:
+                            guard.setText('0')
             else:
                 self.alarmtable.removeRow(self.alarmtable.rowCount() - 1)
                 # nothing selected, we pop the last element
@@ -700,22 +708,46 @@ class AlarmDlg(ArtisanResizeablDialog):
                 self.aw.qmc.alarmsfile = filename
                 self.alarmsfile.setText(self.aw.qmc.alarmsfile)
                 self.aw.qmc.alarmflag = alarms['alarmflags']
-                self.aw.qmc.alarmguard = alarms['alarmguards']
-                if 'alarmnegguards' in alarms:
+                if 'alarmguards' in alarms and len(alarms['alarmguards']) == len(self.aw.qmc.alarmflag):
+                    self.aw.qmc.alarmguard = alarms['alarmguards']
+                else:
+                    self.aw.qmc.alarmguard = [-1]*len(self.aw.qmc.alarmflag)
+                if 'alarmnegguards' in alarms and len(alarms['alarmnegguards']) == len(self.aw.qmc.alarmflag):
                     self.aw.qmc.alarmnegguard = alarms['alarmnegguards']
                 else:
-                    self.aw.qmc.alarmnegguard = [0]*len(self.aw.qmc.alarmflag)
-                self.aw.qmc.alarmtime = alarms['alarmtimes']
-                self.aw.qmc.alarmoffset = alarms['alarmoffsets']
-                self.aw.qmc.alarmcond = alarms['alarmconds']
-                self.aw.qmc.alarmsource = alarms['alarmsources']
-                self.aw.qmc.alarmtemperature = alarms['alarmtemperatures']
-                self.aw.qmc.alarmaction = alarms['alarmactions']
-                if 'alarmbeep' in alarms:
+                    self.aw.qmc.alarmnegguard = [-1]*len(self.aw.qmc.alarmflag)
+                if 'alarmtime' in alarms and len(alarms['alarmtime']) == len(self.aw.qmc.alarmflag):
+                    self.aw.qmc.alarmtime = alarms['alarmtimes']
+                else:
+                    self.aw.qmc.alarmtime = [-1]*len(self.aw.qmc.alarmflag)
+                if 'alarmoffsets' in alarms and len(alarms['alarmoffsets']) == len(self.aw.qmc.alarmflag):
+                    self.aw.qmc.alarmoffset = alarms['alarmoffsets']
+                else:
+                    self.aw.qmc.alarmoffset = [0]*len(self.aw.qmc.alarmflag)
+                if 'alarmconds' in alarms and len(alarms['alarmconds']) == len(self.aw.qmc.alarmflag):
+                    self.aw.qmc.alarmcond = alarms['alarmconds']
+                else:
+                    self.aw.qmc.alarmcond = [1]*len(self.aw.qmc.alarmflag)
+                if 'alarmsources' in alarms and len(alarms['alarmsources']) == len(self.aw.qmc.alarmflag):
+                    self.aw.qmc.alarmsource = alarms['alarmsources']
+                else:
+                    self.aw.qmc.alarmsource = [1]*len(self.aw.qmc.alarmflag)
+                if 'alarmtemperatures' in alarms and len(alarms['alarmtemperatures']) == len(self.aw.qmc.alarmflag):
+                    self.aw.qmc.alarmtemperature = alarms['alarmtemperatures']
+                else:
+                    self.aw.qmc.alarmtemperature = [500.]*len(self.aw.qmc.alarmflag)
+                if 'alarmactions' in alarms and len(alarms['alarmactions']) == len(self.aw.qmc.alarmflag):
+                    self.aw.qmc.alarmaction = alarms['alarmactions']
+                else:
+                    self.aw.qmc.alarmaction = [0]*len(self.aw.qmc.alarmflag)
+                if 'alarmbeep' in alarms and len(alarms['alarmbeep']) == len(self.aw.qmc.alarmflag):
                     self.aw.qmc.alarmbeep = alarms['alarmbeep']
                 else:
                     self.aw.qmc.alarmbeep = [0]*len(self.aw.qmc.alarmflag)
-                self.aw.qmc.alarmstrings = alarms['alarmstrings']
+                if 'alarmstrings' in alarms and len(alarms['alarmstrings']) == len(self.aw.qmc.alarmflag):
+                    self.aw.qmc.alarmstrings = alarms['alarmstrings']
+                else:
+                    self.aw.qmc.alarmstrings = ['']*len(self.aw.qmc.alarmflag)
             elif ext == '.alog':
                 obj = deserialize(filename)
                 self.aw.plusAddPath(obj, filename)
@@ -772,7 +804,7 @@ class AlarmDlg(ArtisanResizeablDialog):
         # save column widths
         self.aw.qmc.alarmtablecolumnwidths = [self.alarmtable.columnWidth(c) for c in range(self.alarmtable.columnCount())]
 
-        self.aw.qmc.alarm_popup_timout = int(self.popupTimoutSpinBox.value())
+        self.aw.qmc.alarm_popup_timout = self.popupTimoutSpinBox.value()
         self.aw.qmc.alarmsetlabel = self.alarmLabelEdit.text()
         self.closeHelp()
         settings = QSettings()
@@ -817,7 +849,7 @@ class AlarmDlg(ArtisanResizeablDialog):
                             self.aw.qmc.alarmflag[i] = int(flag.isChecked())
                 guard = cast(QLineEdit, self.alarmtable.cellWidget(i,2))
                 try:
-                    guard_value = int(str(guard.text())) - 1
+                    guard_value = int(guard.text()) - 1
                 except Exception: # pylint: disable=broad-except
                     guard_value = -1
                 if -1 < guard_value < nalarms:
@@ -826,7 +858,7 @@ class AlarmDlg(ArtisanResizeablDialog):
                     self.aw.qmc.alarmguard[i] = -1
                 negguard = cast(QLineEdit, self.alarmtable.cellWidget(i,3))
                 try:
-                    negguard_value = int(str(negguard.text())) - 1
+                    negguard_value = int(negguard.text()) - 1
                 except Exception: # pylint: disable=broad-except
                     negguard_value = -1
                 if -1 < negguard_value < nalarms:
@@ -834,17 +866,17 @@ class AlarmDlg(ArtisanResizeablDialog):
                 else:
                     self.aw.qmc.alarmnegguard[i] = -1
                 timez = cast(MyQComboBox, self.alarmtable.cellWidget(i,4))
-                self.aw.qmc.alarmtime[i] = self.aw.qmc.menuidx2alarmtime[timez.currentIndex()]
+                self.aw.qmc.alarmtime[i] = self.aw.qmc.menuidx2alarmtime[max(0,min(11,timez.currentIndex()))]
                 offset = cast(QTimeEdit, self.alarmtable.cellWidget(i,5))
                 tx = self.aw.QTime2time(offset.time())
-                self.aw.qmc.alarmoffset[i] = max(0,int(round(tx)))
+                self.aw.qmc.alarmoffset[i] = max(0,round(tx))
                 atype = cast(MyQComboBox, self.alarmtable.cellWidget(i,6))
                 self.aw.qmc.alarmsource[i] = int(str(atype.currentIndex())) - 3
                 cond = cast(MyQComboBox, self.alarmtable.cellWidget(i,7))
                 self.aw.qmc.alarmcond[i] = int(str(cond.currentIndex()))
                 temp = cast(QLineEdit, self.alarmtable.cellWidget(i,8))
                 try:
-                    self.aw.qmc.alarmtemperature[i] = float(comma2dot(str(temp.text())))
+                    self.aw.qmc.alarmtemperature[i] = float(comma2dot(temp.text()))
                 except Exception: # pylint: disable=broad-except
                     self.aw.qmc.alarmtemperature[i] = 0.0
                 action = cast(MyQComboBox, self.alarmtable.cellWidget(i,9))
@@ -927,7 +959,7 @@ class AlarmDlg(ArtisanResizeablDialog):
                                QApplication.translate('Label','DROP'), # qmc.alarmtime 6
                                QApplication.translate('ComboBox','COOL END'), # qmc.alarmtime 7
                                QApplication.translate('ComboBox','If Alarm')]) # qmc.alarmtime 10
-        timeComboBox.setCurrentIndex(self.aw.qmc.alarmtime2menuidx[self.aw.qmc.alarmtime[i]])
+        timeComboBox.setCurrentIndex(self.aw.qmc.alarmtime2menuidx[max(0,min(11,self.aw.qmc.alarmtime[i]))])
         #5: time after selected event
         timeoffsetedit = QTimeEdit()
         timeoffsetedit.setStyleSheet(spin_box_style(self.aw.app.darkmode))
@@ -945,7 +977,7 @@ class AlarmDlg(ArtisanResizeablDialog):
         if self.aw.qmc.alarmsource[i] + 3 < len(aitems):
             typeComboBox.setCurrentIndex(self.aw.qmc.alarmsource[i] + 3)
         else:
-            typeComboBox.setCurrentIndex(3)
+            typeComboBox.setCurrentIndex(4)
         #7: condition
         condComboBox = MyQComboBox()
         delegate = AlignDelegate(condComboBox)

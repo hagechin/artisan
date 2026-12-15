@@ -114,6 +114,13 @@ class ToolTests(unittest.TestCase):
         self.driver.set_heater.assert_not_called()
         self.driver.set_fan.assert_not_called()
 
+    def test_manual_device_cannot_enable_follow(self):
+        self.qmc.device = 18
+        self.qmc.zoom_follow = False
+        self.assertFalse(self.call('set_graph_follow', enabled=True)['ok'])
+        self.assertFalse(self.qmc.zoom_follow)
+        self.assertTrue(self.call('set_graph_follow', enabled=False)['ok'])
+
     def test_background_alignment_mapping_and_follow(self):
         q = self.qmc
         q.zoom_follow = False

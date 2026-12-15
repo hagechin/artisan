@@ -25,6 +25,16 @@
 # AUTHOR
 # Marko Luther, 2023
 
+
+__lazy_modules__ = {'threading', 'shlex', 'yoctopuce.yocto_api', 'Phidget22', 'Phidget22.Phidget',
+    'Phidget22.Devices.Manager', 'Phidget22.Devices', 'Phidget22.Net', 'Phidget22.PhidgetException',
+    'Phidget22.DeviceID', 'Phidget22.Devices.TemperatureSensor',
+    'Phidget22.Devices.HumiditySensor', 'Phidget22.Devices.PressureSensor', 'Phidget22.Devices.VoltageRatioInput',
+    'Phidget22.Devices.VoltageInput', 'Phidget22.Devices.DigitalInput', 'Phidget22.Devices.DigitalOutput',
+    'Phidget22.Devices.VoltageOutput', 'Phidget22.Devices.RCServo', 'Phidget22.Devices.CurrentInput', 'Phidget22.Devices.Stepper',
+    'Phidget22.Devices.FrequencyCounter', 'Phidget22.Devices.DCMotor', 'Phidget22.Devices.BLDCMotor' }
+
+
 import os
 import sys
 import struct
@@ -35,7 +45,6 @@ import shlex
 import threading
 import platform
 import logging
-import requests
 from collections.abc import Callable
 from typing import override, Final, Any, cast, TYPE_CHECKING
 
@@ -48,7 +57,7 @@ if TYPE_CHECKING:
     from Phidget22.RTDType import RTDType # pylint: disable=unused-import
     from Phidget22.RTDWireSetup import RTDWireSetup # pylint: disable=unused-import
     from Phidget22.BridgeGain import BridgeGain # pylint: disable=unused-import
-    from Phidget22 import TemperatureSensor # pylint: disable=unused-import
+    from Phidget22 import TemperatureSensor, DeviceID # pylint: disable=unused-import
     from yoctopuce.yocto_voltageoutput import YVoltageOutput # type: ignore[import-untyped] # pylint: disable=unused-import
     from yoctopuce.yocto_currentloopoutput import YCurrentLoopOutput # type: ignore[import-untyped] # pylint: disable=unused-import
     from yoctopuce.yocto_relay import YRelay # type: ignore[import-untyped] # pylint: disable=unused-import
@@ -193,10 +202,10 @@ class nonedevDlg(QDialog):
         self.setWindowTitle(QApplication.translate('Form Caption','Manual Temperature Logger'))
         if len(self.aw.qmc.timex):
             if self.aw.qmc.manuallogETflag:
-                etval = str(int(round(aw.qmc.temp1[-1])))
+                etval = str(round(aw.qmc.temp1[-1]))
             else:
                 etval = '0'
-            btval = str(int(round(aw.qmc.temp2[-1])))
+            btval = str(round(aw.qmc.temp2[-1]))
         else:
             etval = '0'
             btval = '0'
@@ -671,7 +680,7 @@ class serialport:
                 return b'0'
             return b'0'
         except Exception: # pylint: disable=broad-except
-            timez = str(QDateTime.currentDateTime().toString('hh:mm:ss.zzz'))    #zzz = milliseconds
+            timez = QDateTime.currentDateTime().toString('hh:mm:ss.zzz')    #zzz = milliseconds
             error = QApplication.translate('Error Message','Serial Exception:') + ' ser.sendFUJIcommand()'
             _, _, exc_tb = sys.exc_info()
             self.aw.qmc.adderror(timez + ' ' + error,getattr(exc_tb, 'tb_lineno', '?'))
@@ -682,7 +691,7 @@ class serialport:
             #note: logged chars should be unicode not binary
             if self.aw.seriallogflag:
                 import binascii
-                settings = self.comport + ',' + str(self.baudrate) + ',' + str(self.bytesize)+ ',' + str(self.parity) + ',' + str(self.stopbits) + ',' + str(self.timeout)
+                settings = self.comport + ',' + str(self.baudrate) + ',' + str(self.bytesize)+ ',' + self.parity + ',' + str(self.stopbits) + ',' + str(self.timeout)
                 self.aw.addserial('Fuji: ' + settings + ' || Tx = ' + cmd2str(binascii.hexlify(binstring)) + ' || Rx = ' + cmd2str(binascii.hexlify(r)))
 
     #finds time, ET and BT when using Fuji PID. Updates sv (set value) LCD. Finds power duty cycle
@@ -734,28 +743,38 @@ class serialport:
             self.aw.qmc.updateLargePIDLCDs(sv='', duty='')
             return self.aw.qmc.timeclock.elapsedMilli(),-1,-1
         lcdformat = ('%.1f' if self.aw.qmc.LCDdecimalplaces else '%.0f')
+        duty:float|None
         if not self.aw.pidcontrol.externalPIDControl() and \
             (self.aw.qmc.device == 19 or self.aw.qmc.device in {29, 79}):
                 # TC4 (19) or MODBUS/S7 (29/79) with Artisan Software PID
-            duty = self.aw.qmc.pid.getDuty()
-            duty = (-1.0 if duty is None else min(100.0, max(-100.0, duty)))
-            self.aw.qmc.updateLargePIDLCDs(sv=lcdformat%self.aw.qmc.pid.target, duty=lcdformat%duty)
-            return self.aw.qmc.timeclock.elapsedMilli(), duty, self.aw.qmc.pid.target
+            duty = -1.0
+            target = -1.0
+            if self.aw.qmc.pid is not None:
+                d = self.aw.qmc.pid.getDuty()
+                if d is not None:
+                    duty = d
+                target = self.aw.qmc.pid.target
+            self.aw.qmc.updateLargePIDLCDs(sv=lcdformat%target, duty=lcdformat%duty)
+            return self.aw.qmc.timeclock.elapsedMilli(), duty, target
         sv = self.aw.pidcontrol.sv if self.aw.pidcontrol.sv is not None else -1
         if self.aw.qmc.device == 29: # external MODBUS PID
             duty = -1
-        else:
-            duty = self.aw.qmc.pid.getDuty()
+        else: # internal software PID
+            duty = (None if self.aw.qmc.pid is None else self.aw.qmc.pid.getDuty())
             duty = (-1.0 if duty is None else min(100.0, max(-100.0, duty)))
         self.aw.qmc.updateLargePIDLCDs(sv=lcdformat%sv, duty=lcdformat%duty)
         return tx, duty, sv
 
     def pidPtermIterm(self) -> tuple[float,float,float]:
         tx = self.aw.qmc.timeclock.elapsedMilli()
+        if self.aw.qmc.pid is None:
+            return tx, -1, -1
         return tx, self.aw.qmc.pid.getIterm(), self.aw.qmc.pid.getPterm()
 
     def pidDtermError(self) -> tuple[float,float,float]:
         tx = self.aw.qmc.timeclock.elapsedMilli()
+        if self.aw.qmc.pid is None:
+            return tx, -1, -1
         return tx, self.aw.qmc.pid.getError(), self.aw.qmc.pid.getDterm()
 
     def Shelly3EMPro_EnergyReturn(self) -> tuple[float,float,float]:
@@ -765,6 +784,7 @@ class serialport:
         try:
             shelly_connect_timeout = 0.5
             shelly_read_timeout = 0.5
+            import requests
             r = requests.get(f'http://{self.aw.shelly_3EMPro_host}/rpc/EMData.GetStatus?id=0',
                 headers={'Content-Type': 'application/json'},
                 timeout=(shelly_connect_timeout, shelly_read_timeout))
@@ -786,6 +806,7 @@ class serialport:
         try:
             shelly_connect_timeout = 0.5
             shelly_read_timeout = 0.5
+            import requests
             r = requests.get(f'http://{self.aw.shelly_3EMPro_host}/rpc/EM.GetStatus?id=0',
                 headers={'Content-Type': 'application/json'},
                 timeout=(shelly_connect_timeout, shelly_read_timeout))
@@ -810,6 +831,7 @@ class serialport:
         try:
             shelly_connect_timeout = 0.5
             shelly_read_timeout = 0.5
+            import requests
             r = requests.get(f'http://{self.aw.shelly_PlusPlug_host}/rpc/Switch.GetStatus?id=0',
                 headers={'Content-Type': 'application/json'},
                 timeout=(shelly_connect_timeout, shelly_read_timeout))
@@ -964,7 +986,7 @@ class serialport:
             return -1
         except Exception: # pylint: disable=broad-except
             error = QApplication.translate('Error Message','Serial Exception:') + ' ser.sendDTAcommand()'
-            timez = str(QDateTime.currentDateTime().toString('hh:mm:ss.zzz'))    #zzz = milliseconds
+            timez = QDateTime.currentDateTime().toString('hh:mm:ss.zzz')    #zzz = milliseconds
             _, _, exc_tb = sys.exc_info()
             self.aw.qmc.adderror(timez + ' ' + error,getattr(exc_tb, 'tb_lineno', '?'))
             return -1
@@ -972,7 +994,7 @@ class serialport:
             if self.COMsemaphore.available() < 1:
                 self.COMsemaphore.release(1)
             if self.aw.seriallogflag:
-                settings = str(self.comport) + ',' + str(self.baudrate) + ',' + str(self.bytesize)+ ',' + str(self.parity) + ',' + str(self.stopbits) + ',' + str(self.timeout)
+                settings = self.comport + ',' + str(self.baudrate) + ',' + str(self.bytesize)+ ',' + self.parity + ',' + str(self.stopbits) + ',' + str(self.timeout)
                 self.aw.addserial('Delta DTA: ' + settings + ' || Tx = ' + command + ' || Rx = ' + str(r))
 
 
@@ -1071,8 +1093,8 @@ class serialport:
             if self.aw.qmc.backgroundprofile is not None and len(self.aw.qmc.timeB)>0: # a non-empty background profile is loaded
                 # set CM reference timeb to first reading of the background profile, if any
                 first_timeb:float = self.aw.qmc.timeB[0]
-                t1 = -1
-                t2 = -1
+                t1 = -1.
+                t2 = -1.
                 # update counts and sum_of_squared_differences
                 BTlimit = self.aw.qmc.phases[1]
                 BT = (self.aw.qmc.temp2[-1] if len(self.aw.qmc.temp2)>0 else -1)
@@ -1908,7 +1930,7 @@ class serialport:
             self.baudrate = self.SP.baudrate
             self.bytesize = self.SP.bytesize
             self.parity = self.SP.parity
-            self.stopbits = int(round(self.SP.stopbits))
+            self.stopbits = round(self.SP.stopbits)
             self.timeout = self.SP.timeout or self.timeout
         t1,t2 = self.ARDUINOTC4temperature('1200') # t1 = chan1 (MET/Exhaust); t2 = chan2 (IT)
 # if the machine would return 4 channel (see comment in ARC_BTET above, one could fetch data with two requests (still a CHAN is needed before every READ!)
@@ -1930,7 +1952,7 @@ class serialport:
             self.baudrate = self.SP.baudrate
             self.bytesize = self.SP.bytesize
             self.parity = self.SP.parity
-            self.stopbits = int(round(self.SP.stopbits))
+            self.stopbits = round(self.SP.stopbits)
             self.timeout = self.SP.timeout or self.timeout
         t2,t1 = self.ARDUINOTC4temperature('2400')  # t2 = Extra2 = chan2 (Exhaust/MET); t1 = Extra1 = chan4 (ET/Drum)
         return self.aw.qmc.extraArduinoTX,t2,t1 # tx, Extra2, Extra1
@@ -2275,7 +2297,7 @@ class serialport:
             # if in Kaleido PID mode, we turn adjust the SV if TS data changes to sync with the machine state
             if self.aw.kaleidoPID:
                 try:
-                    ts = int(round(t1))
+                    ts = round(t1)
                     self.aw.setSVSignal.emit(ts)
                 except Exception as e: # pylint: disable=broad-except
                     _log.error(e)
@@ -2545,8 +2567,7 @@ class serialport:
             # note: logged chars should be unicode not binary
             if self.aw.seriallogflag:
                 import binascii
-                settings = str(self.comport) + ',' + str(self.baudrate) + ',' + str(self.bytesize) + ',' + str(
-                    self.parity) + ',' + str(self.stopbits) + ',' + str(self.timeout)
+                settings = self.comport + ',' + str(self.baudrate) + ',' + str(self.bytesize) + ',' + self.parity + ',' + str(self.stopbits) + ',' + str(self.timeout)
                 self.aw.addserial(
                     'EXTECH755: ' + settings + ' || Tx = ' + cmd2str(binascii.hexlify(b'\x56\xaa\x01')) + ' || Rx = ' + cmd2str(
                         binascii.hexlify(r[5:])))
@@ -2834,7 +2855,7 @@ class serialport:
                 else:
                     libtime.sleep(.1) # avoid possible hickups on startup
                 if self.aw.seriallogflag:
-                    settings = str(self.comport) + ',' + str(self.baudrate) + ',' + str(self.bytesize)+ ',' + str(self.parity) + ',' + str(self.stopbits) + ',' + str(self.timeout)
+                    settings = self.comport + ',' + str(self.baudrate) + ',' + str(self.bytesize)+ ',' + self.parity + ',' + str(self.stopbits) + ',' + str(self.timeout)
                     self.aw.addserial('serial port opened: ' + settings)
         except Exception: # pylint: disable=broad-except
             self.SP.close()
@@ -2968,11 +2989,11 @@ class serialport:
                     elif r[index+11] == 10: # 10="\x0a"
                         ts1 = s1
                         s1 = s2
-                        s2 = s2-s1
+                        s2 = s2 - ts1
                     elif r[index+11] == 138: # 138="\x8a"
                         ts1 = s1
                         s1 = s2
-                        s2 = s1 + s2
+                        s2 = ts1 + s2
                     elif r[index+11] in {66, 194}:  # 66="\x42" and 194="\xc2"
                         s1 = s2
                         s2 = -1.
@@ -3015,7 +3036,7 @@ class serialport:
             #note: logged chars should be unicode not binary
             if self.aw.seriallogflag:
                 import binascii
-                settings = str(self.comport) + ',' + str(self.baudrate) + ',' + str(self.bytesize)+ ',' + str(self.parity) + ',' + str(self.stopbits) + ',' + str(self.timeout)
+                settings = self.comport + ',' + str(self.baudrate) + ',' + str(self.bytesize)+ ',' + self.parity + ',' + str(self.stopbits) + ',' + str(self.timeout)
                 self.aw.addserial('MS6514: ' + settings + ' || Rx = ' + cmd2str(binascii.hexlify(r)))
 
     def DT301temperature(self, retry:int=2) -> tuple[float, float]:
@@ -3030,7 +3051,7 @@ class serialport:
                 libtime.sleep(0.01)  # this may not be necessary but works well
                 r = self.SP.read(11)
                 if len(r)==11:
-                    data = bytes(r)
+                    data = r
                     if len(data)==11 and data[0] == 0xfc and data[1] == 0x13 and data[10] == 0xf3:
                         for i in range(2,6):
                             temp = (temp << 4) | (data[i] & 0xf)
@@ -3063,7 +3084,7 @@ class serialport:
             #note: logged chars should be unicode not binary
             if self.aw.seriallogflag:
                 import binascii
-                settings = str(self.comport) + ',' + str(self.baudrate) + ',' + str(self.bytesize)+ ',' + str(self.parity) + ',' + str(self.stopbits) + ',' + str(self.timeout)
+                settings = self.comport + ',' + str(self.baudrate) + ',' + str(self.bytesize)+ ',' + self.parity + ',' + str(self.stopbits) + ',' + str(self.timeout)
                 self.aw.addserial('DT301: ' + settings + ' || Rx = ' + cmd2str(binascii.hexlify(data)))
 
     # if serial input is not \0 terminated standard pyserial readline returns only after the timeout
@@ -3103,7 +3124,7 @@ class serialport:
                             t = fromCtoFstrict(t)
                         temps[i] = t
                         if self.aw.seriallogflag:
-                            settings = str(self.comport) + ',' + str(self.baudrate) + ',' + str(self.bytesize)+ ',' + str(self.parity) + ',' + str(self.stopbits) + ',' + str(self.timeout)
+                            settings = self.comport + ',' + str(self.baudrate) + ',' + str(self.bytesize)+ ',' + self.parity + ',' + str(self.stopbits) + ',' + str(self.timeout)
                             self.aw.addserial(f'Behmor: {settings} || Tx = {command} || Rx = {res!r} || Ts= {t:.2f}')
                     except Exception: # pylint: disable=broad-except
                         pass
@@ -3181,7 +3202,7 @@ class serialport:
             #note: logged chars should be unicode not binary
             if self.aw.seriallogflag:
                 import binascii
-                settings = str(self.comport) + ',' + str(self.baudrate) + ',' + str(self.bytesize)+ ',' + str(self.parity) + ',' + str(self.stopbits) + ',' + str(self.timeout)
+                settings = self.comport + ',' + str(self.baudrate) + ',' + str(self.bytesize)+ ',' + self.parity + ',' + str(self.stopbits) + ',' + str(self.timeout)
                 self.aw.addserial('H806: ' + settings + ' || Tx = ' + cmd2str(binascii.hexlify(command)) + ' || Rx = ' + cmd2str(binascii.hexlify(r)))
 
     def HH806Winit(self) -> None:
@@ -3206,7 +3227,7 @@ class serialport:
             #note: logged chars should be unicode not binary
             if self.aw.seriallogflag:
                 command = '#0A0000RA6\r\n #0A0000RA6\r\n \x21\x05\x00\x58\x7E'
-                settings = str(self.comport) + ',' + str(self.baudrate) + ',' + str(self.bytesize)+ ',' + str(self.parity) + ',' + str(self.stopbits) + ',' + str(self.timeout)
+                settings = self.comport + ',' + str(self.baudrate) + ',' + str(self.bytesize)+ ',' + self.parity + ',' + str(self.stopbits) + ',' + str(self.timeout)
                 self.aw.addserial('H806Winit: ' + settings + ' || Tx = ' + command + ' || Rx = ')
 
     #UNDER WORK 806 wireless meter
@@ -3244,7 +3265,7 @@ class serialport:
             #note: logged chars should be unicode not binary
             if self.aw.seriallogflag:
                 import binascii
-                settings = str(self.comport) + ',' + str(self.baudrate) + ',' + str(self.bytesize)+ ',' + str(self.parity) + ',' + str(self.stopbits) + ',' + str(self.timeout)
+                settings = self.comport + ',' + str(self.baudrate) + ',' + str(self.bytesize)+ ',' + self.parity + ',' + str(self.stopbits) + ',' + str(self.timeout)
                 self.aw.addserial('H806Wtemperature: ' + settings + ' || Rx = ' + cmd2str(binascii.hexlify(r)))
 
     # input: value x; divider d; mode m
@@ -3383,12 +3404,12 @@ class serialport:
         if dialogx.exec():
             try:
                 ETraw = dialogx.etEdit.text().split('.')
-                ET = (int(str(ETraw[0])) * 10)/10.
+                ET = (int(ETraw[0]) * 10)/10.
             except Exception: # pylint: disable=broad-except
                 ET = -1
             try:
                 BTraw = dialogx.btEdit.text().split('.')
-                BT = (int(str(BTraw[0])) * 10)/10.
+                BT = (int(BTraw[0]) * 10)/10.
             except Exception as e: # pylint: disable=broad-except
                 _log.exception(e)
                 BT = -1
@@ -3450,7 +3471,7 @@ class serialport:
         finally:
             #note: logged chars should be unicode not binary
             if self.aw.seriallogflag:
-                settings = str(self.comport) + ',' + str(self.baudrate) + ',' + str(self.bytesize)+ ',' + str(self.parity) + ',' + str(self.stopbits) + ',' + str(self.timeout)
+                settings = self.comport + ',' + str(self.baudrate) + ',' + str(self.bytesize)+ ',' + self.parity + ',' + str(self.stopbits) + ',' + str(self.timeout)
                 self.aw.addserial('H506: ' + settings + ' || Rx = ' + str(ID))
 
     #HH506RA Device
@@ -3498,7 +3519,7 @@ class serialport:
             #note: logged chars should be unicode not binary
             if self.aw.seriallogflag:
                 import binascii
-                settings = str(self.comport) + ',' + str(self.baudrate) + ',' + str(self.bytesize)+ ',' + str(self.parity) + ',' + str(self.stopbits) + ',' + str(self.timeout)
+                settings = self.comport + ',' + str(self.baudrate) + ',' + str(self.bytesize)+ ',' + self.parity + ',' + str(self.stopbits) + ',' + str(self.timeout)
                 self.aw.addserial('H506: ' + settings + ' || Tx = ' + cmd2str(binascii.hexlify(command)) + ' || Rx = ' + cmd2str(binascii.hexlify(r)))
 
     # TASI TA612C
@@ -3545,7 +3566,7 @@ class serialport:
 
                 nbytes = len(line)
                 error = QApplication.translate('Error Message','TA612C(): {0} bytes received but 13 needed').format(nbytes)
-                timez = str(QDateTime.currentDateTime().toString('hh:mm:ss.zzz'))    #zzz = milliseconds
+                timez = QDateTime.currentDateTime().toString('hh:mm:ss.zzz')    #zzz = milliseconds
                 self.aw.qmc.adderror(timez + ' ' + error)
                 return -1,-1
             return -1,-1
@@ -3559,7 +3580,7 @@ class serialport:
             #note: logged chars should be unicode not binary
             if self.aw.seriallogflag:
                 import binascii
-                settings = str(self.comport) + ',' + str(self.baudrate) + ',' + str(self.bytesize)+ ',' + str(self.parity) + ',' + str(self.stopbits) + ',' + str(self.timeout)
+                settings = self.comport + ',' + str(self.baudrate) + ',' + str(self.bytesize)+ ',' + self.parity + ',' + str(self.stopbits) + ',' + str(self.timeout)
                 self.aw.addserial('TA612C: ' + settings + ' || Tx = ' + cmd2str(binascii.hexlify(command_frame)) + ' || Rx = ' + cmd2str(binascii.hexlify(line)))
 
     def CENTER302temperature(self,retry:int = 2) -> tuple[float, float]:
@@ -3598,7 +3619,7 @@ class serialport:
                     return self.CENTER302temperature(retry=retry-1)
                 nbytes = len(r)
                 error = QApplication.translate('Error Message','CENTER302temperature(): {0} bytes received but 7 needed').format(nbytes)
-                timez = str(QDateTime.currentDateTime().toString('hh:mm:ss.zzz'))    #zzz = milliseconds
+                timez = QDateTime.currentDateTime().toString('hh:mm:ss.zzz')    #zzz = milliseconds
                 self.aw.qmc.adderror(timez + ' ' + error)
                 return -1,-1
             return -1,-1
@@ -3611,7 +3632,7 @@ class serialport:
         finally:
             #note: logged chars should be unicode not binary
             if self.aw.seriallogflag:
-                settings = str(self.comport) + ',' + str(self.baudrate) + ',' + str(self.bytesize)+ ',' + str(self.parity) + ',' + str(self.stopbits) + ',' + str(self.timeout)
+                settings = self.comport + ',' + str(self.baudrate) + ',' + str(self.bytesize)+ ',' + self.parity + ',' + str(self.stopbits) + ',' + str(self.timeout)
                 self.aw.addserial('CENTER302: ' + settings + ' || Tx = ' + cmd2str(binascii.hexlify(command)) + ' || Rx = ' + cmd2str(binascii.hexlify(r)))
 
     def CENTER303temperature(self,retry:int = 2) -> tuple[float, float]:
@@ -3658,7 +3679,7 @@ class serialport:
                     return self.CENTER303temperature(retry=retry-1)
                 nbytes = len(r)
                 error = QApplication.translate('Error Message','CENTER303temperature(): {0} bytes received but 8 needed').format(nbytes)
-                timez = str(QDateTime.currentDateTime().toString('hh:mm:ss.zzz'))    #zzz = milliseconds
+                timez = QDateTime.currentDateTime().toString('hh:mm:ss.zzz')    #zzz = milliseconds
                 self.aw.qmc.adderror(timez + ' ' + error)
                 return -1,-1
             return -1,-1
@@ -3671,7 +3692,7 @@ class serialport:
         finally:
             #note: logged chars should be unicode not binary
             if self.aw.seriallogflag:
-                settings = str(self.comport) + ',' + str(self.baudrate) + ',' + str(self.bytesize)+ ',' + str(self.parity) + ',' + str(self.stopbits) + ',' + str(self.timeout)
+                settings = self.comport + ',' + str(self.baudrate) + ',' + str(self.bytesize)+ ',' + self.parity + ',' + str(self.stopbits) + ',' + str(self.timeout)
                 self.aw.addserial('CENTER303: ' + settings + ' || Tx = ' + cmd2str(binascii.hexlify(command)) + ' || Rx = ' + cmd2str(binascii.hexlify(r)))
 
     def VOLTCRAFTPL125T2temperature(self,retry:int = 2) -> tuple[float, float]:
@@ -3702,7 +3723,7 @@ class serialport:
                     return self.VOLTCRAFTPL125T2temperature(retry=retry-1)
                 nbytes = len(r)
                 error = QApplication.translate('Error Message','VOLTCRAFTPL125T2temperature(): {0} bytes received but 26 needed').format(nbytes)
-                timez = str(QDateTime.currentDateTime().toString('hh:mm:ss.zzz'))    #zzz = milliseconds
+                timez = QDateTime.currentDateTime().toString('hh:mm:ss.zzz')    #zzz = milliseconds
                 _,_, exc_tb = sys.exc_info()
                 self.aw.qmc.adderror(timez + ' ' + error)
                 return -1,-1
@@ -3717,7 +3738,7 @@ class serialport:
             #note: logged chars should be unicode not binary
             if self.aw.seriallogflag:
                 import binascii
-                settings = str(self.comport) + ',' + str(self.baudrate) + ',' + str(self.bytesize)+ ',' + str(self.parity) + ',' + str(self.stopbits) + ',' + str(self.timeout)
+                settings = self.comport + ',' + str(self.baudrate) + ',' + str(self.bytesize)+ ',' + self.parity + ',' + str(self.stopbits) + ',' + str(self.timeout)
                 self.aw.addserial('VOLTCRAFTPL125T2: ' + settings + ' || Tx = ' + cmd2str(binascii.hexlify(command)) + ' || Rx = ' + cmd2str(binascii.hexlify(r)))
 
     def VOLTCRAFTPL125T4temperature(self,retry:int = 2) -> tuple[float, float]:
@@ -3751,7 +3772,7 @@ class serialport:
                     return self.VOLTCRAFTPL125T4temperature(retry=retry-1)
                 nbytes = len(r)
                 error = QApplication.translate('Error Message','VOLTCRAFTPL125T4temperature(): {0} bytes received but 26 needed').format(nbytes)
-                timez = str(QDateTime.currentDateTime().toString('hh:mm:ss.zzz'))    #zzz = milliseconds
+                timez = QDateTime.currentDateTime().toString('hh:mm:ss.zzz')    #zzz = milliseconds
                 _,_, exc_tb = sys.exc_info()
                 self.aw.qmc.adderror(timez + ' ' + error)
                 return -1,-1
@@ -3766,7 +3787,7 @@ class serialport:
             #note: logged chars should be unicode not binary
             if self.aw.seriallogflag:
                 import binascii
-                settings = str(self.comport) + ',' + str(self.baudrate) + ',' + str(self.bytesize)+ ',' + str(self.parity) + ',' + str(self.stopbits) + ',' + str(self.timeout)
+                settings = self.comport + ',' + str(self.baudrate) + ',' + str(self.bytesize)+ ',' + self.parity + ',' + str(self.stopbits) + ',' + str(self.timeout)
                 self.aw.addserial('VOLTCRAFTPL125T4: ' + settings + ' || Tx = ' + cmd2str(binascii.hexlify(command)) + ' || Rx = ' + cmd2str(binascii.hexlify(r)))
 
 
@@ -3814,7 +3835,7 @@ class serialport:
                     return self.CENTER306temperature(retry=retry-1)
                 nbytes = len(r)
                 error = QApplication.translate('Error Message','CENTER306temperature(): {0} bytes received but 10 needed').format(nbytes)
-                timez = str(QDateTime.currentDateTime().toString('hh:mm:ss.zzz'))    #zzz = milliseconds
+                timez = QDateTime.currentDateTime().toString('hh:mm:ss.zzz')    #zzz = milliseconds
                 _,_, exc_tb = sys.exc_info()
                 self.aw.qmc.adderror(timez + ' ' + error,getattr(exc_tb, 'tb_lineno', '?'))
                 return -1,-1
@@ -3828,7 +3849,7 @@ class serialport:
         finally:
             #note: logged chars should be unicode not binary
             if self.aw.seriallogflag:
-                settings = str(self.comport) + ',' + str(self.baudrate) + ',' + str(self.bytesize)+ ',' + str(self.parity) + ',' + str(self.stopbits) + ',' + str(self.timeout)
+                settings = self.comport + ',' + str(self.baudrate) + ',' + str(self.bytesize)+ ',' + self.parity + ',' + str(self.stopbits) + ',' + str(self.timeout)
                 self.aw.addserial('CENTER306: ' + settings + ' || Tx = ' + cmd2str(binascii.hexlify(command)) + ' || Rx = ' + cmd2str(binascii.hexlify(r)))
 
     def CENTER309temperature(self, retry:int = 1) -> tuple[float, float]:
@@ -3913,7 +3934,7 @@ class serialport:
             #note: logged chars should be unicode not binary
             if self.aw.seriallogflag:
                 import binascii
-                settings = str(self.comport) + ',' + str(self.baudrate) + ',' + str(self.bytesize)+ ',' + str(self.parity) + ',' + str(self.stopbits) + ',' + str(self.timeout)
+                settings = self.comport + ',' + str(self.baudrate) + ',' + str(self.bytesize)+ ',' + self.parity + ',' + str(self.stopbits) + ',' + str(self.timeout)
                 self.aw.addserial('CENTER309: ' + settings + ' || Tx = ' + cmd2str(binascii.hexlify(command)) + ' || Rx = ' + cmd2str(binascii.hexlify(r)))
 
 #---
@@ -4088,7 +4109,8 @@ class serialport:
 
     # this one is reused for the 1045 (IR), the 1051 (1xTC), TMP1100 (1xTC), and TMP1200/TMP1202 (1xRTD)
     # if alternative_conf is set, the second configuration for the TMP1200/TMP1202 module is used
-    def PHIDGET1045temperature(self, deviceType:int=DeviceID.PHIDID_1045, retry:bool = True, alternative_conf:bool = False) -> tuple[float, float]:
+    def PHIDGET1045temperature(self, deviceType:int=32,#=DeviceID.PHIDID_1045,
+            retry:bool = True, alternative_conf:bool = False) -> tuple[float, float]:
         try:
             if self.PhidgetIRSensor is None and self.aw.qmc.phidgetManager is not None:
                 ser,port = self.aw.qmc.phidgetManager.getFirstMatchingPhidget('PhidgetTemperatureSensor',deviceType,
@@ -4386,7 +4408,8 @@ class serialport:
 
     # mode = 0 for probe 1 and 2; mode = 1 for probe 3 and 4; mode 2 for Ambient Temperature
     # works for the 4xTC USB_Phidget 1048 and the 4xTC VINT Phidget TMP1101
-    def PHIDGET1048temperature(self, deviceType:int = DeviceID.PHIDID_1048, mode:int = 0, retry:bool = True) -> tuple[float, float]:
+    def PHIDGET1048temperature(self, deviceType:int = 26, #='DeviceID.PHIDID_1048',
+            mode:int = 0, retry:bool = True) -> tuple[float, float]:
         try:
             if not self.PhidgetTemperatureSensor and self.aw.qmc.phidgetManager is not None:
                 ser = None
@@ -6284,7 +6307,9 @@ class serialport:
             if deviceType in [DeviceID.PHIDID_VCP1000, DeviceID.PHIDID_VCP1001, DeviceID.PHIDID_VCP1002]:
                 try:
                     voltageRangeIdx = self.aw.qmc.phidgetVCP100x_voltageRanges[channel]
-                    cast(VoltageInput, self.PhidgetIO[idx]).setVoltageRange(self.aw.qmc.phidgetVCP100x_voltageRangeValues[voltageRangeIdx])
+#                    cast(VoltageInput, self.PhidgetIO[idx]).setVoltageRange(self.aw.qmc.phidgetVCP100x_voltageRangeValues[voltageRangeIdx])
+                    from Phidget22.VoltageRange import VoltageRange
+                    cast(VoltageInput, self.PhidgetIO[idx]).setVoltageRange(VoltageRange(self.aw.qmc.phidgetVCP100x_voltageRangeValues[voltageRangeIdx]))
                 except Exception as e: # pylint: disable=broad-except
                     _log.exception(e)
             # set the PowerSupply for the DAQ1400
@@ -6452,8 +6477,8 @@ class serialport:
 
     # the API parameter is one of "voltage", "digital", "current", "frequency"
     # if single is set, only the first channel of the two is allocated
-    def PHIDGET1018values(self, deviceType:int = DeviceID.PHIDID_1010_1013_1018_1019, mode:int = 0, API:str = 'voltage', retry:bool = True, single:bool = False) -> tuple[float, float]:
-
+    def PHIDGET1018values(self, deviceType:int = 6, #='DeviceID.PHIDID_1010_1013_1018_1019',
+            mode:int = 0, API:str = 'voltage', retry:bool = True, single:bool = False) -> tuple[float, float]:
         try:
             if self.PhidgetIO is None and self.aw.qmc.phidgetManager is not None:
                 ser:int|None = None
@@ -6770,7 +6795,7 @@ class serialport:
                         if self.aw.qmc.YOCTO_dataRate > 1000:
                             reportFrequency = '60/m' # in this mode the average of a measurements over the last second is returned
                         else:
-                            reportFrequency = f'{int(round(1000/self.aw.qmc.YOCTO_dataRate))}/s'   # 30/s => 30ms
+                            reportFrequency = f'{round(1000/self.aw.qmc.YOCTO_dataRate)}/s'   # 30/s => 30ms
                             # if reportFrequency is set to "1/s", every second the last measurement sampled by the device is returned
                             # note that this is different from "60/m" which returns an average over many values
 
@@ -6808,8 +6833,8 @@ class serialport:
                             _log.exception(e)
                         # get units
                         try:
-                            unit:str = cast(str, self.YOCTOsensor.get_unit())
-                            if len(unit) > 0 and unit[-1] != 'C':
+                            unit:str = self.YOCTOsensor.get_unit()
+                            if len(unit) > 0 and unit[-1] != 'C':  # pyright:ignore[reportUnknownArgumentType]
                                 self.aw.qmc.YOCTOchanUnit = 'F'
                             else:
                                 self.aw.qmc.YOCTOchanUnit = 'C'
@@ -6819,7 +6844,7 @@ class serialport:
                             if self.aw.qmc.YOCTO_dataRate > 1000:
                                 reportFrequency = '60/m' # in this mode the average of a measurements over the last second is returned
                             else:
-                                reportFrequency = f'{int(round(1000/self.aw.qmc.YOCTO_dataRate))}/s'   # 30/s => 30ms
+                                reportFrequency = f'{round(1000/self.aw.qmc.YOCTO_dataRate)}/s'   # 30/s => 30ms
                                 # if reportFrequency is set to "1/s", every second the last measurement sampled by the device is returned
                                 # note that this is different from "60/m" which returns an average over many values
                             self.YOCTOsensor.set_reportFrequency(reportFrequency)
@@ -7140,8 +7165,8 @@ class serialport:
                         raise Exception(QApplication.translate('Error Message','Arduino could not set channels')) # pylint: disable=broad-exception-raised
 
                     if self.aw.seriallogflag:
-                        settings = str(self.comport) + ',' + str(self.baudrate) + ',' + str(self.bytesize)+ ',' + str(self.parity) + ',' + str(self.stopbits) + ',' + str(self.timeout)
-                        self.aw.addserial('ArduinoTC4: ' + settings + ' || Tx = ' + str(command) + ' || Rx = ' + str(result))
+                        settings = self.comport + ',' + str(self.baudrate) + ',' + str(self.bytesize)+ ',' + self.parity + ',' + str(self.stopbits) + ',' + str(self.timeout)
+                        self.aw.addserial('ArduinoTC4: ' + settings + ' || Tx = ' + command + ' || Rx = ' + result)
 
                     if result.startswith('#') and chan is None:
                         #OK. NOW SET UNITS
@@ -7178,7 +7203,7 @@ class serialport:
                 res = [('-1' if el.strip() == '' else el) for el in rl.rsplit(',')]
 
                 if self.aw.seriallogflag:
-                    self.aw.addserial('ArduinoTC4: Tx = ' + str(command) + ' || Rx = ' + str(rl))
+                    self.aw.addserial('ArduinoTC4: Tx = ' + str(command) + ' || Rx = ' + rl)
 #                _log.debug("command: %s",command)
 #                _log.debug("res: %s",res)
 
@@ -7298,7 +7323,7 @@ class serialport:
             if self.COMsemaphore.available() < 1:
                 self.COMsemaphore.release(1)
             if self.aw.seriallogflag:
-                settings = str(self.comport) + ',' + str(self.baudrate) + ',' + str(self.bytesize)+ ',' + str(self.parity) + ',' + str(self.stopbits) + ',' + str(self.timeout)
+                settings = self.comport + ',' + str(self.baudrate) + ',' + str(self.bytesize)+ ',' + self.parity + ',' + str(self.stopbits) + ',' + str(self.timeout)
                 self.aw.addserial(f'ArduinoTC4: {settings} || Tx = {command} || Rx = {res} || Ts= {t1:.2f}, {t2:.2f}, {self.aw.qmc.extraArduinoT1:.2f}, {self.aw.qmc.extraArduinoT2:.2f}, {self.aw.qmc.extraArduinoT3:.2f}, {self.aw.qmc.extraArduinoT4:.2f}')
 
 
@@ -7469,7 +7494,7 @@ class serialport:
         except ValueError:
             #self.closeport()
             error = QApplication.translate('Error Message','Value Error:') + ' ser.TEVA18Btemperature()'
-            timez = str(QDateTime.currentDateTime().toString('hh:mm:ss.zzz'))    #zzz = milliseconds
+            timez = QDateTime.currentDateTime().toString('hh:mm:ss.zzz')    #zzz = milliseconds
             _, _, exc_tb = sys.exc_info()
             self.aw.qmc.adderror(timez + ' ' + error,getattr(exc_tb, 'tb_lineno', '?'))
             return -1,-1
@@ -7482,7 +7507,7 @@ class serialport:
         finally:
             #note: logged chars should not be binary
             if self.aw.seriallogflag:
-                settings = str(self.comport) + ',' + str(self.baudrate) + ',' + str(self.bytesize)+ ',' + str(self.parity) + ',' + str(self.stopbits) + ',' + str(self.timeout)
+                settings = self.comport + ',' + str(self.baudrate) + ',' + str(self.bytesize)+ ',' + self.parity + ',' + str(self.stopbits) + ',' + str(self.timeout)
                 self.aw.addserial('TEVA18B: ' + settings + ' || Tx = ' + 'No command' + ' || Rx = ' + cmd2str(binascii.hexlify(r)))
 
     def HHM28multimeter(self) -> tuple[str, str]:
@@ -7572,7 +7597,7 @@ class serialport:
         except ValueError:
             #self.closeport()
             error  = QApplication.translate('Error Message','Value Error:') + ' ser.HHM28multimeter()'
-            timez = str(QDateTime.currentDateTime().toString('hh:mm:ss.zzz'))    #zzz = milliseconds
+            timez = QDateTime.currentDateTime().toString('hh:mm:ss.zzz')    #zzz = milliseconds
             _, _, exc_tb = sys.exc_info()
             self.aw.qmc.adderror(timez + ' ' + error,getattr(exc_tb, 'tb_lineno', '?'))
             #find device index
@@ -7593,7 +7618,7 @@ class serialport:
         finally:
             #note: logged chars should not be binary
             if self.aw.seriallogflag:
-                settings = str(self.comport) + ',' + str(self.baudrate) + ',' + str(self.bytesize)+ ',' + str(self.parity) + ',' + str(self.stopbits) + ',' + str(self.timeout)
+                settings = self.comport + ',' + str(self.baudrate) + ',' + str(self.bytesize)+ ',' + self.parity + ',' + str(self.stopbits) + ',' + str(self.timeout)
                 self.aw.addserial('HHM28multimeter: ' + settings + ' || Tx = ' + 'No command' + ' || Rx = ' + str(frame))
 
     #sends a command to the ET/BT device. (used by eventaction to send serial command to e.g. Arduino)
@@ -7623,7 +7648,7 @@ class serialport:
                 self.aw.qmc.samplingSemaphore.release(1)
             #note: logged chars should not be binary
             if self.aw.seriallogflag:
-                settings = str(self.comport) + ',' + str(self.baudrate) + ',' + str(self.bytesize)+ ',' + str(self.parity) + ',' + str(self.stopbits) + ',' + str(self.timeout)
+                settings = self.comport + ',' + str(self.baudrate) + ',' + str(self.bytesize)+ ',' + self.parity + ',' + str(self.stopbits) + ',' + str(self.timeout)
                 self.aw.addserial(f'Serial Command: {settings} || Tx = {command!r} || Rx = No answer needed')
 
 
@@ -7691,7 +7716,7 @@ class extraserialport:
         if self.SP is not None:
             try:
                 self.openport()
-                return bool(self.SP.is_open)
+                return self.SP.is_open
             except Exception as e:  # pylint: disable=broad-except
                 if error:
                     _, _, exc_tb = sys.exc_info()
