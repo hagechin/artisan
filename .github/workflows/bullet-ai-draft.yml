@@ -1,0 +1,29 @@
+name: Attach one platform to the beta draft
+on:
+  workflow_call:
+    inputs:
+      artifact:
+        type: string
+        required: true
+
+jobs:
+  attach:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency:
+      group: roast-ai-draft-${{ github.sha }}
+      queue: max
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          sparse-checkout: .ci
+      - uses: actions/download-artifact@v7
+        with:
+          name: ${{ inputs.artifact }}
+          path: release-assets
+      - name: Verify and attach one build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash .ci/attach-roast-ai-draft.sh

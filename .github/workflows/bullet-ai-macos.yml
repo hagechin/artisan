@@ -9,27 +9,32 @@ on:
       - '.github/workflows/bullet-ai-macos.yml'
       - 'LICENSE'
   workflow_dispatch:
+    inputs:
+      arch:
+        description: Mac architecture
+        type: choice
+        default: both
+        options: [both, arm64, x86_64]
 
 permissions:
   contents: read
 
 concurrency:
-  group: bullet-ai-macos-${{ github.ref }}
+  group: bullet-ai-macos-${{ github.ref }}-${{ inputs.arch || 'both' }}
   cancel-in-progress: true
 
 jobs:
   build:
     name: macOS ${{ matrix.arch }}
-    runs-on: ${{ matrix.runner }}
+    runs-on: ${{ matrix.arch == 'arm64' && 'macos-26' || 'macos-15-intel' }}
     timeout-minutes: 90
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - runner: macos-26
-            arch: arm64
-          - runner: macos-15-intel
-            arch: x86_64
+        arch: >-
+          ${{ fromJSON((inputs.arch == 'arm64') && '["arm64"]' ||
+             (inputs.arch == 'x86_64') && '["x86_64"]' ||
+             '["arm64","x86_64"]') }}
     env:
       BULLET_AI_ARCH: ${{ matrix.arch }}
       MACOSX_DEPLOYMENT_TARGET: '14.4'

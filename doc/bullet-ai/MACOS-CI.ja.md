@@ -1,6 +1,6 @@
 # macOS署名・公証付きβビルドCI
 
-`.github/workflows/bullet-ai-macos-release.yml` はIntel（x86_64）とApple Silicon（arm64）を別々のGitHubホストランナーでビルドします。各アプリをDeveloper ID Applicationで署名し、Appleに公証を申請してチケットを添付します。両方成功した場合だけ、同じソースコミットのZIPとSHA256をドラフトのプレリリースに登録します。ドラフトは公開配布されません。
+`.github/workflows/bullet-ai-macos-release.yml` はIntel（x86_64）とApple Silicon（arm64）を別々のGitHubホストランナーでビルドします。各アプリをDeveloper ID Applicationで署名し、Appleに公証を申請してチケットを添付します。成功した機種から順にZIPとSHA256を同一コミットの下書きへ追加します。Windows x64も同じ下書きを使います。ドラフトは公開配布されません。
 
 ## GitHub Actions Secrets
 
@@ -19,6 +19,17 @@
 ## 実行と確認
 
 Secretsの登録後、対象コミットに `bullet-ai-ci-*` というタグを付けてpushすると起動します。通常のブランチpushでは署名用Secretsを使うジョブは起動しません。ワークフローが既定ブランチに入った後は、Actions画面の手動実行も使えます。
+
+手動実行の `arch` は `both`、`arm64`、`x86_64` から選びます。片方だけ再試行する場合も同じコミットを指定してください。タグ実行では以下の末尾に毎回異なる識別子を付けます。
+
+| タグの先頭 | 実行対象 |
+| --- | --- |
+| `bullet-ai-ci-arm64-` | Apple Silicon |
+| `bullet-ai-ci-x86_64-` | Intel Mac |
+| `bullet-ai-ci-both-` | Mac両方 |
+| `bullet-ai-win-x64-` | Windows x64 |
+
+従来の `bullet-ai-ci-*` は機種を指定しなければMac両方を実行します。Windowsは専用ワークフローです。各ビルドは独立し、下書きへの追加だけをコミット単位で順番に処理します。公開済みのリリースや別のコミットを指す下書きには追加しません。下書きの存在だけでは全機種の完了は判断できません。
 
 1. `Check signing credentials` が通ることを確認します。Secretsが不足していればMacランナーは起動しません。
 2. Intelとarm64の両ジョブで、ビルド、署名検証、公証Accepted、stapler検証、Gatekeeper評価が通ることを確認します。

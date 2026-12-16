@@ -4,10 +4,11 @@ on:
   push:
     branches: ['codex/bullet-ai-assistant']
     paths: ['.github/workflows/bullet-ai-windows.yml']
+    tags: ['bullet-ai-win-x64-*']
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   build:
@@ -88,12 +89,11 @@ jobs:
             src/artisan-win-x64-*-setup.exe.sha256
           if-no-files-found: error
           retention-days: 14
-      - name: Attach to draft prerelease
-        shell: pwsh
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          $tag = "bullet-ai-beta-$($env:GITHUB_SHA.Substring(0, 7))"
-          $installer = (Get-ChildItem 'src/artisan-win-x64-*-setup.exe' | Select-Object -First 1).FullName
-          gh release create $tag --draft --prerelease --target $env:GITHUB_SHA --title "Artisan Roast AI beta $tag" --notes "Windows x64 test build from commit $env:GITHUB_SHA. This is a draft release pending installation checks." $installer "$installer.sha256"
-          if ($LASTEXITCODE -ne 0) { throw 'Draft release upload failed' }
+
+  release:
+    needs: build
+    permissions:
+      contents: write
+    uses: ./.github/workflows/bullet-ai-draft.yml
+    with:
+      artifact: Artisan-Roast-AI-Windows-x64-${{ github.sha }}

@@ -10,4 +10,4 @@
 
 ## 配布前の署名
 
-CI のアプリは ad-hoc 署名なので、AirDrop などで渡すβ版は Developer ID で再署名し、Apple 公証を通してチケットを添付します。ZIP を展開した状態で `codesign --verify --deep --strict`、`xcrun stapler validate`、`spctl --assess --type execute -vv` を確認します。証明書の秘密鍵や公証用資格情報はリポジトリへ保存しません。CI 内で署名・公証まで自動化するには、GitHub Secrets への資格情報登録を別途設計する必要があります。
+CI のアプリは ad-hoc 署名なので、AirDrop などで渡すβ版は Developer ID で再署名し、Apple 公証を通してチケットを添付します。ZIP を展開した状態で `codesign --verify --deep --strict`、`xcrun stapler validate`、`spctl --assess --type execute -vv` を確認します。証明書の秘密鍵や公証用資格情報はリポジトリへ保存しません。署名・公証と機種別の実行方法は [Mac版の配布手順](MACOS-CI.ja.md) を参照してください。テスト用の手動実行でも arch で片方を選択できます。
