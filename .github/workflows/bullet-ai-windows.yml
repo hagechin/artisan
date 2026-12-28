@@ -45,6 +45,7 @@ jobs:
           Invoke-WebRequest 'https://github.com/thurask/Qt-Linguist/releases/download/20260425/linguist_6.11.0.zip' -OutFile linguist.zip
           Expand-Archive linguist.zip -DestinationPath QtLinguist
           if (-not (Test-Path QtLinguist\lrelease.exe)) { throw 'Qt Linguist missing' }
+          "LRELEASE_PATH=$((Resolve-Path 'QtLinguist').Path)" >> $env:GITHUB_ENV
           Invoke-WebRequest 'https://aka.ms/vc14/vc_redist.x64.exe' -OutFile vc_redist.x64.exe
       - name: Build Windows installer
         shell: pwsh
@@ -113,6 +114,7 @@ jobs:
           retention-days: 14
 
   release:
+    if: ${{ !endsWith(github.ref, '-artifact-only') }}
     needs: build
     permissions:
       contents: write
