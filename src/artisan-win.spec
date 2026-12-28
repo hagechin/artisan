@@ -146,6 +146,7 @@ hiddenimports_list=[#'charset_normalizer.md__mypyc', # part of requests 2.28.2 #
                             ]
 
 datas = collect_data_files('bleak', subdir=r'backends\winrt')
+datas.append(('artisanlib/roast_ai_locales.json', 'artisanlib'))
 
 binaries = collect_dynamic_libs('bleak')
 
@@ -429,7 +430,6 @@ logging.info(">>>>> Removing unneeded folders")
 for dp in [
     r'_internal\PyQt6\Qt6\plugins\generic',
     r'_internal\PyQt6\Qt6\plugins\networkinformation',
-    r'_internal\PyQt6\Qt6\plugins\tls',
     r'_internal\matplotlib\mpl-data\sample_data',
     ]:
     remove_dir(f'{TARGET}{dp}', True)

@@ -72,6 +72,28 @@ jobs:
           $env:APPVEYOR = 'True'
           pyinstaller --noconfirm --log-level=WARN artisan-win.spec
           if ($LASTEXITCODE -ne 0) { throw 'PyInstaller failed' }
+          $bundle = (Resolve-Path 'dist\artisan').Path
+          foreach ($file in @('_internal\artisanlib\roast_ai_locales.json', '_internal\PyQt6\Qt6\plugins\tls\qschannelbackend.dll')) {
+            if (-not (Test-Path (Join-Path $bundle $file))) { throw "Missing runtime file: $file" }
+          }
+          $app = Start-Process -FilePath "$bundle\artisan.exe" -WorkingDirectory $bundle -PassThru
+          try {
+            $deadline = (Get-Date).AddSeconds(90)
+            do {
+              Start-Sleep -Seconds 2
+              $app.Refresh()
+              if ($app.HasExited) { throw "Artisan exited during startup ($($app.ExitCode))" }
+              if ($app.MainWindowTitle -like "*artisan $version*" -and $app.Responding) {
+                Write-Host "Windows startup verified: $($app.MainWindowTitle)"
+                break
+              }
+            } while ((Get-Date) -lt $deadline)
+            if ($app.MainWindowTitle -notlike "*artisan $version*" -or -not $app.Responding) {
+              throw "Artisan main window did not appear: $($app.MainWindowTitle)"
+            }
+          } finally {
+            if (-not $app.HasExited) { Stop-Process -InputObject $app -Force }
+          }
           $nsis = @("${env:ProgramFiles(x86)}\NSIS\makensis.exe", "$env:ProgramFiles\NSIS\makensis.exe") | Where-Object { Test-Path $_ } | Select-Object -First 1
           if (-not $nsis) { throw 'NSIS makensis.exe missing' }
           & $nsis "/DPRODUCT_VERSION=$version" "/DPRODUCT_BUILD=$build" setup-install3-pi.nsi
