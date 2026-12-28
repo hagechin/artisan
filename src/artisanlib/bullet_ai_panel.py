@@ -71,6 +71,7 @@ class BulletAIDock(QDockWidget):
         self._call_ids: set[str] = set()
         self._auto_check_pending = False
         self._check_context = None
+        self._mark_batch: tuple[Any, ...] | None = None
         self._plan_batch = None
 
         body = QWidget(self)
@@ -161,7 +162,11 @@ class BulletAIDock(QDockWidget):
         buttons.addWidget(self.send_button)
         chat_layout.addLayout(buttons)
         self.status = QLabel()
+        self.status.setTextFormat(Qt.TextFormat.PlainText)
         self.status.setWordWrap(True)
+        self._notice_timer = QTimer(self)
+        self._notice_timer.setSingleShot(True)
+        self._notice_timer.timeout.connect(lambda: self._set_status(''))
         self.status.hide()
         chat_layout.addWidget(self.status)
 
@@ -245,7 +250,7 @@ class BulletAIDock(QDockWidget):
         settings_layout.addWidget(self.allow_edit)
         self.allow_control = QCheckBox(tr('Experimental: allow AI P/F/D machine commands for this session'))
         settings_layout.addWidget(self.allow_control)
-        control_note = QLabel(tr('Machine commands are single actions, not continuous tracking. Changes require measurement readback. Cancel stops future requests but cannot undo commands already sent.'))
+        control_note = QLabel(tr('Bullet R1: single P/F/D commands while roasting and recording. AI cannot use PRS or preheat. Changes require measurement readback. Cancel stops future requests but cannot undo commands already sent.'))
         control_note.setWordWrap(True)
         settings_layout.addWidget(control_note)
         self.tools = ArtisanTools(aw, can_edit=self.allow_edit.isChecked, can_control=self.allow_control.isChecked,
@@ -318,6 +323,7 @@ class BulletAIDock(QDockWidget):
         self.refresh_state()
 
     def _set_status(self, message: str) -> None:
+        self._notice_timer.stop()
         self.status.setText(message)
         self.status.setVisible(bool(message))
 
@@ -361,8 +367,13 @@ class BulletAIDock(QDockWidget):
         self.tools.guidance.clear()
         self._guidance_changed()
 
+    def _show_notice(self, text: str, label: str) -> None:
+        self.transcript.append_message('status', text, label)
+        self._set_status(text)
+        self._notice_timer.start(10000)
+
     def test_guidance_notification(self) -> None:
-        self.transcript.append_message('status', tr('This is a guidance notification test. No roaster command was sent.'), tr('Roast guidance · Test notification'))
+        self._show_notice(tr('This is a guidance notification test. No roaster command was sent.'), tr('Roast guidance · Test notification'))
         self.tabs.setCurrentIndex(0)
         QApplication.alert(self.aw, 3000)
         if self.guidance_sound.isChecked():
@@ -444,7 +455,7 @@ class BulletAIDock(QDockWidget):
             self.guidance_notice.setText(text[:200] + ('…' if len(text) > 200 else ''))
             self.guidance_notice.setToolTip(text)
             self.guidance_notice.show()
-            self.transcript.append_message('status', text, tr('Roast guidance · Notification'))
+            self._show_notice(text, tr('Roast guidance · Notification'))
         if notices:
             QApplication.alert(self.aw, 3000)
             if self.guidance_sound.isChecked():
@@ -815,6 +826,7 @@ class BulletAIDock(QDockWidget):
             self._tool_audit = []
             self._call_ids.clear()
             self._turn_snapshot = snapshot
+            self._mark_batch = self._batch_context() if snapshot is not None and self.aw.qmc.flagstart else None
             self._turn_tools = self.tools.list_tools(self.attach_data.isChecked())
             api = build_request(config, self._pending_history, snapshot, tools=self._turn_tools)
         except (AIError, ValueError, IndexError, AttributeError) as exc:
@@ -839,7 +851,8 @@ class BulletAIDock(QDockWidget):
         self._response.clear()
         self._abort_reason = ''
         self._set_busy(True)
-        self._set_status('' if kind == 'auto' else tr('Fetching the model list.') if kind == 'models' else tr('The AI is preparing a response.'))
+        if kind != 'chat' or not self._steps:
+            self._set_status('' if kind == 'auto' else tr('Fetching the model list.') if kind == 'models' else tr('The AI is preparing a response.'))
         try:
             if not QSslSocket.supportsSsl():
                 raise AIError(tr("The app's HTTPS module could not be loaded. Update to a build with TLS support."))
@@ -971,15 +984,19 @@ class BulletAIDock(QDockWidget):
                 self._call_ids.update(ids)
                 allowed = {tool['name'] for tool in self._turn_tools} if self.attach_data.isChecked() else set()
                 if answer.text:
-                    self.transcript.append_message('assistant', answer.text, tr('Artisan actions'))
+                    self.transcript.append_message('status', answer.text, tr('Artisan actions'))
                 results = []
                 for call in answer.calls:
                     self._set_status(tr('Running an Artisan action: ') + tr(TOOL_LABELS.get(call.name, call.name)))
+                    if call.name == 'record_roast_event' and self._mark_batch != self._batch_context():
+                        raise AIError(tr('Check recording and the event type.'))
                     result = self.tools.call_tool(call, allowed)
                     results.append(result)
                     audit = call.name + ': ' + json.dumps(result, ensure_ascii=False, allow_nan=False)[:1600]
                     self._tool_audit.append(audit)
-                    self.transcript.append_message('status', self._operation_message(call.name, result), 'Artisan', audit)
+                    summary = self._operation_message(call.name, result)
+                    self.transcript.append_message('status', summary, 'Artisan', audit)
+                    self._set_status(summary)
                 self._tool_count += len(answer.calls)
                 self._steps.append(ToolStep(answer, results))
                 continuation = build_request(self._config(), self._pending_history, self._turn_snapshot,

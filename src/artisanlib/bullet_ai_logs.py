@@ -3,6 +3,8 @@
 import ast
 from datetime import UTC, datetime
 import math
+import re
+import unicodedata
 from pathlib import Path
 from typing import Any
 
@@ -84,12 +86,26 @@ def inspect_log(path: Path) -> dict[str, Any]:
             'channel_curves': curves}
 
 
-def search_logs(folder: Path, query: str, limit: int = 10) -> list[tuple[Path, dict[str, Any]]]:
+def search_key(text: str) -> str:
+    # macOS filenames may store kana and voicing marks separately.
+    return unicodedata.normalize('NFKC', text).casefold().strip()
+
+
+def _profile_text(value: Any) -> str:
+    # Older Artisan profiles store literal backslash-u sequences inside strings.
+    return re.sub(r'\\u([0-9A-Fa-f]{4})', lambda m: chr(int(m[1], 16))
+                  if not 0xD800 <= int(m[1], 16) <= 0xDFFF else m[0], str(value or ''))
+
+
+def search_logs(folder: Path, query: str, limit: int = 10, *,
+                stats: dict[str, int] | None = None) -> list[tuple[Path, dict[str, Any]]]:
+    needle = search_key(query)
     root = folder.resolve(strict=True)
     if not root.is_dir():
         raise ValueError('Log folder is not a directory')
     matches: list[tuple[Path, dict[str, Any], float]] = []
-    paths = list(root.rglob('*.alog'))
+    paths = list(root.rglob('*.alog', case_sensitive=False))
+    skipped = 0
     def modified(path: Path) -> float:
         try:
             return path.stat().st_mtime
@@ -103,13 +119,15 @@ def search_logs(folder: Path, query: str, limit: int = 10) -> list[tuple[Path, d
                 continue
             stat = resolved.stat()
             if stat.st_size > MAX_PROFILE_BYTES:
+                skipped += 1
                 continue
             profile = ast.literal_eval(resolved.read_text(encoding='utf-8'))
             if not isinstance(profile, dict):
+                skipped += 1
                 continue
-            title = str(profile.get('title') or '')[:200]
-            beans = str(profile.get('beans') or '')[:500]
-            if query.casefold() not in (path.name + ' ' + title + ' ' + beans).casefold():
+            title = _profile_text(profile.get('title'))
+            beans = _profile_text(profile.get('beans'))
+            if not any(needle in search_key(field) for field in (path.name, title, beans)):
                 continue
             epoch = profile.get('roastepoch')
             roast_epoch = float(epoch) if isinstance(epoch, (int, float)) and epoch > 0 else None
@@ -125,8 +143,8 @@ def search_logs(folder: Path, query: str, limit: int = 10) -> list[tuple[Path, d
                         and isinstance(timex[0], (int, float)) and isinstance(timex[-1], (int, float)) else None)
             metadata = {
                 'filename': path.name,
-                'title': title or None,
-                'beans': beans or None,
+                'title': title[:200] or None,
+                'beans': beans[:500] or None,
                 'roasted_at_utc': roast_date,
                 'modified_at_utc': datetime.fromtimestamp(stat.st_mtime, UTC).isoformat(timespec='minutes'),
                 'date_basis': 'roast' if roast_epoch is not None else 'file_modified',
@@ -139,6 +157,9 @@ def search_logs(folder: Path, query: str, limit: int = 10) -> list[tuple[Path, d
             }
             matches.append((resolved, metadata, roast_epoch if roast_epoch is not None else stat.st_mtime))
         except (OSError, UnicodeError, SyntaxError, ValueError, TypeError, OverflowError, RecursionError):
+            skipped += 1
             continue
+    if stats is not None:
+        stats.update(total=len(paths), skipped=skipped, matches=len(matches))
     matches.sort(key=lambda item: item[2], reverse=True)
     return [(path, metadata) for path, metadata, _ in matches[:limit]]

@@ -11,12 +11,12 @@ from pathlib import Path
 from typing import Any, Callable
 import uuid
 
-from artisanlib.bullet_ai import AIError, ToolCall, capture_roast_snapshot
+from artisanlib.bullet_ai import AIError, ToolCall, _temperature, capture_roast_snapshot
 from artisanlib.bullet_ai_guidance import RoastGuidance
 
 
 from artisanlib.bullet_ai_i18n import tr
-from artisanlib.bullet_ai_logs import MAX_FILES, inspect_log, search_logs
+from artisanlib.bullet_ai_logs import MAX_FILES, inspect_log, search_key, search_logs
 
 def _object(properties: dict[str, Any], required: list[str] | None = None) -> dict[str, Any]:
     return {'type': 'object', 'properties': properties,
@@ -34,6 +34,8 @@ def _enum(*values: str) -> dict[str, Any]:
 def _tool(name: str, description: str, parameters: dict[str, Any]) -> dict[str, Any]:
     return {'name': name, 'description': description, 'parameters': parameters}
 
+
+_EVENT_FIELDS = {'event_type': _text(100), 'value': {'type': 'integer', 'minimum': 0, 'maximum': 100}}
 
 TOOLS = [
     _tool('get_roast_state', '現在の温度、RoR、背景、P/F/D、計測の鮮度を取得する。実機操作の直前に必須。', _object({})),
@@ -96,8 +98,12 @@ TOOLS = [
         'event': _enum('charge', 'dry', 'fc_start', 'fc_end', 'sc_start', 'sc_end', 'drop')}, [])),
     _tool('confirm_background_sensor', 'ユーザーが明示した背景と現在の同一センサー対応をこの背景について記憶。', _object({
         'channel': {'type': 'integer', 'minimum': 1, 'maximum': 2}, 'confirmed': {'type': 'boolean'}})),
-    _tool('record_roast_event', '記録中に現在の操作を記録だけする。event_typeはevent_typesの正確な名称、valueはArtisan表示値。', _object({
-        'event_type': _text(100), 'value': {'type': 'integer', 'minimum': 0, 'maximum': 100}})),
+    _tool('record_roast_event', '操作の記録のみ。event_typeはevent_typesの名称、valueは表示値。alsoは同時操作。'
+          'temperature_c指定時は今回のBT上昇通過時点、未指定は現在。occurrenceは複数候補から本人が指定した番号のみ。', _object({
+              **_EVENT_FIELDS, 'temperature_c': {'type': 'number', 'minimum': 0, 'maximum': 350},
+              'occurrence': {'type': 'integer', 'minimum': 1},
+              'also': {'type': 'array', 'minItems': 1, 'maxItems': 3, 'items': _object(_EVENT_FIELDS)}
+          }, ['event_type', 'value'])),
     _tool('set_roaster_control', '実験的なBullet R1 V2の単発操作。power=P0..9、fan=F1..12、drum=D1..9。'
           'get_roast_stateのcontrol_tokenと現在値expectedを渡す。送信後は次の実測で反映を確認する。',
           _object({'control': _enum('power', 'fan', 'drum'), 'value': {'type': 'integer', 'minimum': 0, 'maximum': 12},
@@ -244,6 +250,10 @@ class ArtisanTools:
         return {'available_tools': [tool['name'] for tool in TOOLS if tool['name'] in available], 'unavailable_tools': unavailable,
                 'target_design_requires_hardware': False, 'guidance_is_notification_only': not self.guidance.ai_check, 'automatic_checks_supported': True,
                 'background_display_requires_idle': False,
+                'bullet_r1_ai': {'pfd_session_allowed': self.can_control(),
+                                 'pfd_device_supported': self.aw.qmc.device in (83, 99),
+                                 'pfd_recording_required': True, 'pfd_roasting_required': True,
+                                 'prs_supported': False, 'preheat_supported': False},
                 'default_bt_target_channel': 1 if self.aw.qmc.device in (99, 176) else 2}
 
     def call_tool(self, call: ToolCall, allowed: set[str]) -> dict[str, Any]:
@@ -282,7 +292,8 @@ class ArtisanTools:
             raise AIError(tr('Choose a roast log folder in Settings first.'))
         self._log_matches.clear()
         try:
-            matches = search_logs(self.log_folder, query, limit=10)
+            stats: dict[str, int] = {}
+            matches = search_logs(self.log_folder, query, limit=10, stats=stats)
         except (OSError, ValueError):
             raise AIError(tr('The selected roast log folder is unavailable. Choose it again in Settings.')) from None
         candidates = []
@@ -291,9 +302,16 @@ class ArtisanTools:
             identity = str(uuid.uuid4())
             self._log_matches[identity] = (path, stat.st_mtime_ns, stat.st_size)
             candidates.append({'log_id': identity, **metadata})
-        scanned_limit = sum(1 for _ in self.log_folder.rglob('*.alog')) > MAX_FILES
-        return {'candidates': candidates, 'count': len(candidates), 'paths_shared': False,
-                'scan_limited_to_recently_modified_files': scanned_limit, 'scan_limit': MAX_FILES}
+        scanned_limit = stats['total'] > MAX_FILES
+        latest = None
+        if candidates and not scanned_limit and not stats['skipped']:
+            first = candidates[0]
+            if first['date_basis'] == 'roast' and (len(candidates) == 1 or
+                    first['roasted_at_utc'] != candidates[1]['roasted_at_utc']):
+                latest = first['log_id']
+        return {'latest_log_id': latest, 'skipped_files': stats['skipped'], 'total_matches': stats['matches'],
+                'scan_limited_to_recently_modified_files': scanned_limit, 'scan_limit': MAX_FILES,
+                'candidates': candidates, 'count': len(candidates), 'paths_shared': False}
 
     def _checked_log_path(self, log_id: str) -> Path:
         match = self._log_matches.get(log_id)
@@ -328,7 +346,7 @@ class ArtisanTools:
         for path in paths[:MAX_FILES]:
             try:
                 resolved = path.resolve(strict=True)
-                if not resolved.is_relative_to(root) or not resolved.is_file() or query.casefold() not in path.name.casefold():
+                if not resolved.is_relative_to(root) or not resolved.is_file() or search_key(query) not in search_key(path.name):
                     continue
                 stat = resolved.stat()
                 if stat.st_size > 24 * 1024 * 1024:
@@ -493,11 +511,63 @@ class ArtisanTools:
         (self._channels.add if confirmed else self._channels.discard)(channel)
         return {'user_confirmed_same_channels': sorted(self._channels)}
 
-    def _record_roast_event(self, event_type: str, value: int) -> dict[str, Any]:
+    def _mark_at_sample(self, events: list[dict[str, Any]], temperature_c: float | None,
+                        occurrence: int | None) -> dict[str, Any]:
+        q = self.aw.qmc
+        names = list(q.etypes[:4])
+        semaphore = q.profileDataSemaphore
+        if not semaphore.tryAcquire(1):
+            raise AIError(tr('No new event was verified.'))
+        try:
+            index = len(q.timex) - 1
+            start = q.timeindex[0]
+            if not q.flagstart or not q.flagon or index < 0 or q.timeindex[6] or start > index:
+                raise AIError(tr('Check recording and the event type.'))
+            result: dict[str, Any] = {}
+            if temperature_c is not None:
+                bt = q.temp1 if q.device in (99, 176) else q.temp2
+                if start < 0 or len(bt) != len(q.timex):
+                    raise AIError(tr('No rising BT crossing found.'))
+                samples = [_temperature(v, q.mode) for v in bt[start:]]
+                matches = [i for i, (before, after) in enumerate(zip(samples, samples[1:]), start + 1)
+                           if before is not None and after is not None and before < temperature_c <= after]
+                if not matches or (occurrence is not None and occurrence > len(matches)):
+                    raise AIError(tr('No rising BT crossing found.'))
+                if len(matches) > 1 and occurrence is None:
+                    times = ', '.join(f'{n}: {q.timex[i] - q.timex[start]:.1f}s' for n, i in enumerate(matches[:10], 1))
+                    raise AIError(tr('Choose a BT crossing.') + ' ' + times)
+                index = matches[(occurrence or 1) - 1]
+                result['bt_c'] = samples[index - start]
+            pending = []
+            for event in events:
+                name = event['event_type']
+                if not name.strip() or names.count(name) != 1:
+                    raise AIError(tr('Check recording and the event type.'))
+                kind = names.index(name)
+                if any(k == kind for k, _ in pending) or any(
+                        i == index and k == kind for i, k in zip(q.specialevents, q.specialeventstype, strict=True)):
+                    raise AIError(tr('Duplicate event at this sample.'))
+                pending.append((kind, q.eventsExternal2InternalValue(event['value'])))
+            result['time_s'] = q.timex[index] - q.timex[start] if start >= 0 else None
+            for kind, internal in pending:
+                q.addEvent(index, kind, '', internal)
+        finally:
+            semaphore.release(1)
+        q.fileDirtySignal.emit()
+        self.aw.orderEvents()
+        q.redraw_keep_view(recomputeAllDeltas=False)
+        return {**result, 'recorded': True, 'events': events}
+
+    def _record_roast_event(self, event_type: str, value: int, temperature_c: float | None = None,
+                            also: list[dict[str, Any]] | None = None, occurrence: int | None = None) -> dict[str, Any]:
         q = self.aw.qmc
         names = list(q.etypes[:4])
         if not q.flagstart or not q.flagon or not q.timex or q.timeindex[6] or not event_type.strip() or names.count(event_type) != 1:
             raise AIError(tr('Check recording and the event type.'))
+        if occurrence is not None and temperature_c is None:
+            raise AIError(tr('No rising BT crossing found.'))
+        if temperature_c is not None or also:
+            return self._mark_at_sample([{'event_type': event_type, 'value': value}, *(also or [])], temperature_c, occurrence)
         kind = names.index(event_type)
         internal = q.eventsExternal2InternalValue(value)
         count = len(q.specialevents)

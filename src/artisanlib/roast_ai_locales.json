@@ -215,7 +215,7 @@
     "Test guidance notification": "ガイド通知をテスト",
     "Allow AI changes to curves, roast details, targets, and guidance": "AIによる表示・焙煎情報・目標カーブの変更を許可",
     "Experimental: allow AI P/F/D machine commands for this session": "実験的：この起動中にAIの実機P/F/D操作を許可",
-    "Machine commands are single actions, not continuous tracking. Changes require measurement readback. Cancel stops future requests but cannot undo commands already sent.": "実機操作は単発の指示に対応します。連続自動追従は未実装です。機器への反映は実測で確認します。中止は今後の要求を止め、送信済みの操作は取り消しません。",
+    "Bullet R1: single P/F/D commands while roasting and recording. AI cannot use PRS or preheat. Changes require measurement readback. Cancel stops future requests but cannot undo commands already sent.": "Bullet R1の焙煎・記録中にP/F/Dを単発で操作できます。AIからのPRS操作・予熱は未対応です。機器への反映は実測で確認します。中止は今後の要求を止め、送信済みの操作は取り消しません。",
     "Preview data to send": "送信データを確認",
     "This is a guidance notification test. No roaster command was sent.": "ガイド通知のテストです。焙煎機の操作は行っていません。",
     "Roast guidance · Test notification": "焙煎ガイド · テスト通知",
@@ -390,6 +390,9 @@
     "Both curves need this event.": "両方のカーブにこのイベントが必要です。",
     "Could not verify background movement.": "背景の移動を確認できませんでした。",
     "Follow is unavailable for None / Manual.": "機器が未選択または手動の場合は追従を使えません。",
+    "No rising BT crossing found.": "指定した豆温の上昇通過点が見つかりません。",
+    "Choose a BT crossing.": "通過時刻を選んでください（投入からの秒数）。",
+    "Duplicate event at this sample.": "同じ時刻に同じ種類のイベントが重複しています。",
     "Follow requires recording.": "追従は記録中に有効にできます。"
   }
 }

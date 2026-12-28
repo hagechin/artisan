@@ -221,7 +221,7 @@ class BulletAIPanelTests(unittest.TestCase):
         self.directory.cleanup()
         set_language('ja')
 
-    def test_export_conversation_writes_visible_messages_only(self) -> None:
+    def test_export_conversation_keeps_diagnostics_out_of_chat(self) -> None:
         self.dock.transcript.append_message('user', '焙煎を比較して')
         self.dock.transcript.append_message('assistant', '# 提案', 'Model')
         self.dock.transcript.append_message('status', 'Opened', 'Artisan', 'open_roast_log: {"ok": true}')
@@ -256,7 +256,7 @@ class BulletAIPanelTests(unittest.TestCase):
         self.assertIn('Enter an API key', self.dock.status.text())
         with patch('artisanlib.bullet_ai_panel.QApplication.alert'):
             self.dock.test_guidance_button.click()
-        self.assertIn('Test notification', self.dock.transcript.toPlainText())
+        self.assertIn('Test notification', self.dock.transcript.export_markdown())
 
     def test_feedback_info_is_local_and_excludes_credentials_chat_and_roast_contents(self):
         self.dock.prompt.setPlainText('private draft')
@@ -337,7 +337,7 @@ class BulletAIPanelTests(unittest.TestCase):
         output = json.loads(json.loads(self.transport.calls[-1][1])['input'][-1]['output'])
         self.assertTrue(output['ok'], output)
         self.assertEqual(output['result']['channel'], 2)
-        self.assertIn('9:30', self.dock.transcript.toPlainText())
+        self.assertIn('9:30', self.dock.status.text())
         self.assertEqual(self.aw.qmc.device, 209)
         self.transport.calls[-1][2].deliver(self.answer('目標を作成しました。'))
 
@@ -358,7 +358,7 @@ class BulletAIPanelTests(unittest.TestCase):
         self.assertIn('火力を一段', self.dock.guidance_notice.text())
         self.assertTrue(self.dock._guidance_timer.isActive())
         self.assertEqual(len(self.transport.calls), count)
-        self.assertEqual(self.dock.transcript.toPlainText().count('焙煎ガイド · 通知'), 1)
+        self.assertEqual(self.dock.transcript.export_markdown().count('焙煎ガイド · 通知'), 1)
         second = BulletAIDock(self.aw, self.settings, self.store)
         self.assertEqual(second.tools.guidance.title, '手動機のガイド')
         self.assertEqual(second.tools.guidance.device_id, 212)
@@ -417,7 +417,9 @@ class BulletAIPanelTests(unittest.TestCase):
         with patch('artisanlib.bullet_ai_panel.QApplication.alert') as alert:
             self.dock.test_guidance_button.click()
             alert.assert_called_once()
-        self.assertIn('テスト通知', self.dock.transcript.toPlainText())
+        self.assertIn('テスト通知', self.dock.transcript.export_markdown())
+        self.assertTrue(self.dock._notice_timer.isActive())
+        self.assertEqual(self.dock.transcript.toPlainText(), '')
         self.assertEqual(self.transport.calls, [])
         self.assertEqual(self.dock.tools.guidance.steps, [])
 
@@ -838,6 +840,57 @@ class BulletAIPanelTests(unittest.TestCase):
     def tool_answer(name='get_roast_state', args=None, identity='tool-1'):
         return json.dumps({'status': 'completed', 'output': [{'type': 'function_call',
             'call_id': identity, 'name': name, 'arguments': json.dumps(args or {})}]}).encode()
+
+    def test_mark_does_not_follow_into_next_batch(self):
+        self.dock.allow_edit.setChecked(True)
+        q = self.aw.qmc
+        q.EventRecordActionSlot = Mock()
+        first = self.send('ガス8でマーク')
+        q.timex = list(q.timex)
+        first.deliver(self.tool_answer('record_roast_event', dict(event_type='Power', value=8)))
+        q.EventRecordActionSlot.assert_not_called()
+        self.assertTrue(self.dock.status.text())
+
+    def test_mark_by_temperature_from_chat(self):
+        self.dock.allow_edit.setChecked(True)
+        q = self.aw.qmc
+        q.temp1 = [169., 170.1, 173.]
+        q.EventRecordActionSlot = Mock()
+        q.eventsExternal2InternalValue = lambda v: (v + 10) / 10
+        q.addEvent = Mock()
+        q.fileDirtySignal = Mock()
+        q.redraw_keep_view = Mock()
+        self.aw.orderEvents = Mock()
+        self.send('170℃でガス8、ダンパー2に操作したのでマークして').deliver(self.tool_answer(
+            'record_roast_event', dict(event_type='Power', value=8, temperature_c=170,
+                                      also=[dict(event_type='Damper', value=2)])))
+        self.assertEqual([c.args for c in q.addEvent.call_args_list], [(1, 3, '', 1.8), (1, 2, '', 1.2)])
+        q.EventRecordActionSlot.assert_not_called()
+        self.transport.calls[-1][2].deliver(self.answer('0:01に記録しました。'))
+        self.assertTrue(self.dock.status.isHidden())
+        self.assertEqual(len(self.dock.transcript._messages), 2)
+
+    def test_two_operations_leave_only_conversation_and_preserve_diagnostics(self):
+        self.dock.allow_edit.setChecked(True)
+        self.aw.qmc.EventRecordActionSlot = Mock()
+        first = self.send('いまマーク')
+        calls = [json.loads(self.tool_answer('record_roast_event', {'event_type': kind, 'value': value}, kind))['output'][0]
+                 for kind, value in [('Power', 8), ('Damper', 2)]]
+        interim = json.loads(self.answer('操作を確認中'))
+        interim['output'].extend(calls)
+        with patch.object(self.dock.tools, 'call_tool', return_value={'ok': True, 'result': {'recorded': True}}) as record:
+            first.deliver(json.dumps(interim).encode())
+            self.assertEqual(record.call_count, 2)
+        self.assertEqual(self.dock.transcript.toPlainText(), 'いまマーク')
+        self.assertTrue(self.dock.status.text())
+        self.transport.calls[-1][2].deliver(self.answer('ガス8、ダンパー2を記録しました。'))
+        self.assertEqual(self.dock.transcript.toPlainText(), 'いまマーク\n\nガス8、ダンパー2を記録しました。')
+        self.assertTrue(self.dock.status.isHidden())
+        self.assertEqual(len(self.dock.transcript._messages), 2)
+        log = self.dock.transcript.export_markdown()
+        self.assertEqual(log.count('record_roast_event:'), 2)
+        self.assertIn('操作を確認中', log)
+        self.assertIn('OpenAI', log)
 
     def test_tool_result_continuation_then_final_reply(self):
         first = self.send('現在の状態を確認してください')

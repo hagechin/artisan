@@ -95,6 +95,52 @@ class ToolTests(unittest.TestCase):
         self.assertTrue(self.call('import_roast_csv', file_id=csv_file['file_id'], format='artisan')['ok'])
         self.aw.importCSVAI.assert_called_once_with(str((nested / 'ikawa.csv').resolve()))
 
+    def test_temperature_mark(self):
+        q = self.qmc
+        q.device = 212
+        q.timex = [10., 11., 12., 13., 14., 15.]
+        q.timeindex[0] = 1
+        q.temp2 = [160., 180., 145., 169., 170.2, 175.]
+        q.EventRecordActionSlot = Mock()
+        def add(i, kind, label, value):
+            q.specialevents.append(i)
+            q.specialeventstype.append(kind)
+            q.specialeventsStrings.append(label)
+            q.specialeventsvalue.append(value)
+        q.addEvent = add
+        self.aw.orderEvents = Mock()
+        q.redraw_keep_view = Mock()
+        args = dict(event_type='Power', value=8, temperature_c=170, also=[dict(event_type='Damper', value=2)])
+        result = self.call('record_roast_event', **args)['result']
+        self.assertEqual((result['time_s'], result['bt_c']), (3., 170.2))
+        self.assertEqual(q.specialevents, [4, 4])
+        self.assertEqual(q.specialeventstype, [3, 2])
+        self.assertEqual(q.specialeventsvalue, [1.8, 1.2])
+        self.assertFalse(self.call('record_roast_event', **args)['ok'])
+        self.assertEqual(q.specialevents, [4, 4])
+        q.fileDirtySignal.emit.assert_called_once()
+        q.EventRecordActionSlot.assert_not_called()
+        self.driver.set_heater.assert_not_called()
+        self.driver.set_fan.assert_not_called()
+
+    def test_temperature_mark_requires_unambiguous_sample(self):
+        q = self.qmc
+        q.mode = 'F'
+        q.EventRecordActionSlot = Mock()
+        q.addEvent = Mock()
+        q.redraw_keep_view = Mock()
+        self.aw.orderEvents = Mock()
+        q.timex = [0., 1., 2., 3.]
+        args = dict(event_type='Power', value=8, temperature_c=170)
+        for q.temp1 in ([340., 335., 330., 329.], [330., -1., 340., 341.], [330., 340., 330., 340.]):
+            self.assertFalse(self.call('record_roast_event', **args)['ok'])
+            self.assertTrue(q.profileDataSemaphore.available)
+        self.assertFalse(self.call('record_roast_event', **args, occurrence=2, also=[dict(event_type='Unknown', value=2)])['ok'])
+        q.addEvent.assert_not_called()
+        q.EventRecordActionSlot.assert_not_called()
+        self.assertEqual(self.call('record_roast_event', **args, occurrence=2)['result']['time_s'], 3.)
+        q.addEvent.assert_called_once_with(3, 3, '', 1.8)
+
     def test_live_weight_and_recorded_actions_without_commands(self):
         q = self.qmc
         q.weight = (0.3, 0, 'Kg')
@@ -245,6 +291,51 @@ class ToolTests(unittest.TestCase):
         self.assertTrue(ApplicationWindow.importCSVAI(aw, str(filename), Mock(return_value=valid)))
         qmc.reset.assert_called_once_with(redraw=False, soundOn=False, fireResetAction=False)
         aw.setProfile.assert_called_once_with(str(filename), valid, reset=False)
+
+    def test_latest_kana_log_uses_roast_date_across_mac_filenames(self):
+        folder = Path(self.directory.name)
+        self.tools.set_log_folder(folder)
+        sub = folder / 'Artisan'
+        sub.mkdir()
+        recent = sub / '26-11-17_2126エチオヒ\u309aアフ\u3099ナフ\u3099ナH.alog'
+        recent.write_text(repr({'title': 'Roaster Scope', 'roastepoch': 1794918360}))
+        (folder / 'old.alog').write_text(repr({'title': r'\u30d6\u30ca\u30d6\u30caH', 'roastepoch': 1766927820}))
+        (folder / 'other.alog').write_text(repr({'beans': 'ブナブナM', 'roastepoch': 1795000000}))
+        for query in ('ブナブナH', 'ブナブナh', 'ﾌﾞﾅﾌﾞﾅＨ'):
+            result = self.call('search_roast_logs', query=query)['result']
+            self.assertEqual(result['count'], 2)
+            self.assertEqual(result['candidates'][1]['title'], 'ブナブナH')
+            self.assertEqual(result['latest_log_id'], result['candidates'][0]['log_id'])
+            self.assertEqual(self.tools._checked_log_path(result['latest_log_id']), recent.resolve())
+        (folder / 'bad.alog').write_text('broken')
+        result = self.call('search_roast_logs', query='ブナブナH')['result']
+        self.assertEqual(result['skipped_files'], 1)
+        self.assertIsNone(result['latest_log_id'])
+
+    def test_latest_not_guessed_from_mtime_or_partial_search(self):
+        folder = Path(self.directory.name)
+        self.tools.set_log_folder(folder)
+        (folder / 'one.alog').write_text('{}')
+        self.assertIsNone(self.call('search_roast_logs', query='')['result']['latest_log_id'])
+        for name in ('one.alog', 'two.alog'):
+            (folder / name).write_text(repr({'roastepoch': 4000}))
+        self.assertIsNone(self.call('search_roast_logs', query='')['result']['latest_log_id'])
+        with patch('artisanlib.bullet_ai_logs.MAX_FILES', 1), patch('artisanlib.bullet_ai_tools.MAX_FILES', 1):
+            result = self.call('search_roast_logs', query='')['result']
+            self.assertTrue(result['scan_limited_to_recently_modified_files'])
+            self.assertIsNone(result['latest_log_id'])
+
+    def test_bullet_permission_is_separate_from_prs_and_preheat(self):
+        for device, allowed in ((212, False), (99, False), (99, True)):
+            self.qmc.device = device
+            self.control = allowed
+            state = self.call('get_artisan_settings')['result']
+            info = state['bullet_r1_ai']
+            self.assertEqual(info['pfd_device_supported'], device == 99)
+            self.assertEqual(info['pfd_session_allowed'], allowed)
+            self.assertEqual('set_roaster_control' in state['available_tools'], allowed and device == 99)
+            self.assertFalse(info['prs_supported'] or info['preheat_supported'])
+        self.driver.parent_pipe.send.assert_not_called()
 
     def test_selected_logs_can_be_inspected_and_loaded_as_background(self):
         folder = Path(self.directory.name)

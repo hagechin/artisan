@@ -58,9 +58,9 @@ class _MessageText(QTextBrowser):
 
 
 class _MessageRow(QWidget):
-    def __init__(self, role: str, text: str, metadata: str, parent: QWidget) -> None:
+    def __init__(self, role: str, text: str, parent: QWidget) -> None:
         super().__init__(parent)
-        self.role, self.text, self.metadata = role, text, metadata
+        self.role, self.text = role, text
         self.setMinimumWidth(0)
         row = QHBoxLayout(self)
         row.setContentsMargins(0, 0, 0, 0)
@@ -71,11 +71,6 @@ class _MessageRow(QWidget):
         content.setSpacing(6)
         padding = (14, 11, 14, 11) if role == 'user' else (0, 3, 0, 3)
         content.setContentsMargins(*padding)
-        self.caption = QLabel(metadata, self.bubble)
-        self.caption.setTextFormat(Qt.TextFormat.PlainText)
-        self.caption.setWordWrap(True)
-        self.caption.setVisible(bool(metadata))
-        content.addWidget(self.caption)
         self.body = _MessageText(text, role == 'assistant', self.bubble)
         content.addWidget(self.body)
         if role == 'user':
@@ -95,17 +90,13 @@ class _MessageRow(QWidget):
     def apply_colors(self, palette: QPalette | None = None) -> None:
         palette = palette if palette is not None else self.palette()
         ink = palette.color(QPalette.ColorRole.Text).name()
-        red, green, blue, alpha = palette.color(QPalette.ColorRole.PlaceholderText).getRgb()
-        muted = f'rgba({red}, {green}, {blue}, {alpha})'
-        self.caption.setStyleSheet(f'QLabel {{ color: {muted}; font-size: 11px; background: transparent; border: none; }}')
         if self.role == 'user':
             background = palette.color(QPalette.ColorRole.AlternateBase).name()
             border = palette.color(QPalette.ColorRole.Mid).name()
             self.bubble.setStyleSheet(f'QFrame#userBubble {{ background: {background}; border: 1px solid {border}; border-radius: 16px; }}')
         else:
             self.bubble.setStyleSheet('QFrame#assistantMessage { background: transparent; border: none; }')
-        color = palette.color(QPalette.ColorRole.Link).name() if self.role == 'error' else muted if self.role == 'status' else ink
-        self.body.setStyleSheet(f'QTextBrowser {{ color: {color}; background: transparent; border: none; padding: 0; }}')
+        self.body.setStyleSheet(f'QTextBrowser {{ color: {ink}; background: transparent; border: none; padding: 0; }}')
 
 
 class ChatTranscript(QScrollArea):
@@ -128,7 +119,7 @@ class ChatTranscript(QScrollArea):
         self._content.setBackgroundRole(QPalette.ColorRole.Base)
         self._layout = QVBoxLayout(self._content)
         self._layout.setContentsMargins(14, 14, 14, 14)
-        self._layout.setSpacing(22)
+        self._layout.setSpacing(14)
         self._placeholder = QLabel(tr('Talk about your beans, flavor goals, past roasts, or current adjustments.'))
         self._placeholder.setWordWrap(True)
         self._placeholder.setMinimumHeight(100)
@@ -140,12 +131,15 @@ class ChatTranscript(QScrollArea):
         self.verticalScrollBar().rangeChanged.connect(self._range_changed)
 
     def append_message(self, role: str, text: str, metadata: str = '', debug_detail: str = '') -> None:
-        message = _MessageRow(role, text, metadata, self._content)
-        message.created_at = datetime.now(UTC).isoformat(timespec='seconds')
-        self._export_entries.append((role, text, metadata, message.created_at, debug_detail))
+        # Keep diagnostics for export without allocating a row or evicting chat.
+        created_at = datetime.now(UTC).isoformat(timespec='seconds')
+        self._export_entries.append((role, text, metadata, created_at, debug_detail))
         if len(self._export_entries) > self.MAX_EXPORT_MESSAGES:
             self._export_entries.pop(0)
             self._export_dropped += 1
+        if role not in ('user', 'assistant'):
+            return
+        message = _MessageRow(role, text, self._content)
         self._messages.append(message)
         self._placeholder.hide()
         self._layout.insertWidget(self._layout.count() - 1, message)
@@ -167,7 +161,7 @@ class ChatTranscript(QScrollArea):
         self._follow_tail = True
 
     def toPlainText(self) -> str:
-        return '\n\n'.join((message.metadata + '\n' if message.metadata else '') + message.text for message in self._messages)
+        return '\n\n'.join(message.text for message in self._messages)
 
     def has_messages(self) -> bool:
         return bool(self._export_entries)
